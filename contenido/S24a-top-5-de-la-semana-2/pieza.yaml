@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: redactada
+estado: programada
 fecha: 2026-11-29 22:15
 tema_hashtag: '#GTA6Gameplay'
 objetivo: ''
@@ -61,4 +61,20 @@ historial:
   nota: 'revisor: DEVUELTA. #3 «SALUDO AL CAMIONERO» (7,53-10,47 s): con el recorte [0.0,0.11,0.46,0.9] solo se
     ve la rueda; el camión azul pasa por la derecha (g4_24_1518 1:45.5-1:47.8, x 0,55-0,95) y no sale nunca. Cambiar
     el recorte del tramo 4 a [0.40,0.11,0.86,0.9] y volver a montar; textos sin cambios'
+- fecha: 2026-11-29 20:45
+  estado: disenada
+  quien: Claude
+  nota: 'v2: recorte del #3 con el camión'
+- fecha: 2026-11-29 20:45
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (el camión azul entra y pasa en 7,6-10,4 s; sin aviso de conducción automática ni HUD)'
+- fecha: 2026-11-29 20:45
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-29 20:46
+  estado: programada
+  quien: Claude
+  nota: 29/11 22:15 IG + TikTok + YouTube
 titulo_youtube: 'El único que conduce bien en GTA 6 😇 #Shorts'
