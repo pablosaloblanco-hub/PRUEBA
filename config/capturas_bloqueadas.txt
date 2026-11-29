@@ -30,7 +30,7 @@ Places/Grassrivers/Grassrivers_01.jpg # rifles a la vista y animales abatidos (c
 Places/Grassrivers/Grassrivers_06.jpg # hombre con escopeta en primer plano y caimán colgado: armas + caza
 Places/Grassrivers/Grassrivers_07.jpg # cuchillo en primer plano y caimán muerto
 Places/Grassrivers/Grassrivers_08.jpg # hombre con escopeta al hombro en un hidrodeslizador acechando un caimán: armas + caza
-Ambrosia_03
-Vice_City_12
-Vice_City_14
-Mount_Kalaga_National_Park_03
+Places/Ambrosia/Ambrosia_03.jpg # revólver: armas (redactor, 29/11)
+Places/Vice City/Vice_City_12.jpg # rifle: armas (redactor, 29/11)
+Places/Vice City/Vice_City_14.jpg # pistola: armas (redactor, 29/11)
+Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_03.jpg # cazadores con rifles: armas (redactor, 29/11)
