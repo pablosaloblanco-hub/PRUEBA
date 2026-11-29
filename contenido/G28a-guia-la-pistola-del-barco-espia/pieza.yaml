@@ -3,7 +3,7 @@ titulo: Dónde está la pistola secreta del barco espía en GTA 6
 formato: carrusel
 redes:
 - tiktok
-estado: disenada
+estado: revisada
 fecha: 2026-12-02 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué secreto quieren ahora
@@ -36,7 +36,6 @@ enlaces: {}
 notas: |-
   Formato M (guía paso a paso), carrusel de TikTok en modo foto, 2/12 18:00. 6 diapositivas: archivos G28a-1.jpg … G28a-6.jpg.
   Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places (ninguna de webs). Crédito en el texto.
-  PENDIENTE (director/investigador): la investigación no da los nombres de las fuentes de esta guía; el texto dice «Fuentes: medios especializados». Si el investigador los pasa, cambiar por «Fuentes: <medio>, <medio>».
   NO USAR (armas a la vista y aún fuera de config/capturas_bloqueadas.txt): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
   EXCEPCIÓN DE ARMAS: solo dónde está la pistola y cómo se coge. Nunca para qué sirve, ni silenciador, ni disparar, ni apuntar. Ninguna foto con armas, ni emoji de pistola. «Cómo llegar: barco o helicóptero» sale de que está en una isla (la investigación lo da como indicación, sin marca V aparte).
   OJO DIRECTOR: según la lista sin verificar de docs/secretos-leonida.md (PC Gamer), podría pedir el capítulo 1; la investigación no lo confirma y el texto no habla de capítulos. Si hiciera falta pasar del capítulo 1, el formato M no lo permite.
@@ -94,3 +93,8 @@ historial:
   quien: Claude
   nota: 'diseñador: 6 JPG sin armas en foto ni emoji de pistola; cierre con Raul_Bautista_03 (yate) para no repetir
     Vice_City_11 de G26a'
+- fecha: 2026-11-29 20:57
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (solo dónde está y cómo se coge; sin armas en fotos ni emoji de pistola; fuentes PC Gamer y
+    Dexerto)'

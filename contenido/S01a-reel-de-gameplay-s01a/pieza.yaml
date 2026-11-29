@@ -1,26 +1,54 @@
 id: S01a-reel-de-gameplay-s01a
-titulo: Reel de gameplay S01a
+titulo: 'Un paseo por Leonida: del mar a la carretera'
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-01 11:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: guardar y comentar (pregunta del cierre)
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Un paseo por Leonida 🌴
+
+    Agua turquesa a vista de dron, manglares, carreteras entre árboles, curvas sin prisa y un puerto precioso… hasta que toca aparcar la lancha en las rocas 🙃. ¿Qué sitio de Leonida te gusta más? Comenta 👇 y guárdalo para cuando necesites desconectar.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Un paseo por Leonida 🌴 Mar turquesa, manglares y carreteras entre árboles… hasta que toca aparcar 🙃 ¿Qué
+    sitio te gusta más? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Un paseo por Leonida 🌴 Mar turquesa a vista de dron, manglares, carreteras entre árboles y un puerto, con un aparcamiento de 6/10 al final. ¿Qué sitio de Leonida te gusta más? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Un paseo por Leonida 🌴 ¿Qué sitio te gusta más?
+medios:
+- S01a-reel-de-gameplay-s01a.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor). Material: g3_20_1933.mp4 y g4_24_1518.mp4. Formato K (relax / paseo bonito), modo cuadrado,
+  subtítulos de narrador serenos, sin memes salvo el guiño final. Concepto: recorrido por Leonida de día (mar turquesa,
+  manglares, carretera, puerto) y remate con la lancha «aparcada» contra las rocas, sello 6/10. Tramos: #1 g3_20_1933
+  10:34.3-10:38.3 (dron sobre agua turquesa); #2 g3_20_1933 03:19.4-03:23.4 (dron sobre los manglares); #3 g4_24_1518
+  00:55.0-00:58.4 (dron sobre la carretera); #4 g4_24_1518 01:50.2-01:53.0 (curva); #5 g3_20_1933 11:38.5-11:42.5
+  (puerto a vista de dron); #6 g3_20_1933 12:52.9-12:56.3 (lancha contra las rocas). Textos: POV: DESCONECTAS UN
+  RATO EN LEONIDA, Los manglares desde el aire, Carreteras entre árboles, Curvas sin prisa, Y el mar más turquesa
+  de Leonida, Hasta que toca aparcar…, 6/10, EN LAS ROCAS; cierre ¿QUÉ SITIO DE LEONIDA TE GUSTA MÁS? 👇. Revisado:
+  sin HUD (y0 0,11), sin marcadores, carteles verdes de localidad, policía, armas ni robos; el personaje de la lancha
+  va de espaldas con camiseta de tirantes y una bolsa; matrícula de la lancha normal (LN 5963 51). No repite tramos
+  de R24nove, S24a, S24b ni S24c. Música propia (musica.py, 120 bpm, tono 1). Sin audio original. Duración 24,2
+  s, 2,47 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg. Minutos usados:
+  g3_20_1933 03:19.4-03:23.4, 10:34.3-10:38.3, 11:38.5-11:42.5, 12:52.9-12:56.3; g4_24_1518 00:55.0-00:58.4, 01:50.2-01:53.0.'
 historial:
 - fecha: 2026-11-29 20:42
   estado: idea
@@ -30,3 +58,12 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'Aprobada (29/11: dos días sin Reels, reponer volumen)'
+- fecha: 2026-11-29 20:56
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-11-29 20:56
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+titulo_youtube: 'Un paseo por Leonida en GTA 6 🌴 ¿Qué sitio te gusta más? #Shorts'

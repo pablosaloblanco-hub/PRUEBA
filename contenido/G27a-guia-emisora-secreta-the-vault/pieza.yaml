@@ -3,20 +3,18 @@ titulo: Cómo desbloquear la emisora secreta The Vault en GTA 6
 formato: carrusel
 redes:
 - tiktok
-estado: disenada
+estado: redactada
 fecha: 2026-12-01 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué secreto quieren ahora
 datos_usados:
 - 'Guía G27a, solo pasos V (investigador, 26/11): club The Vault en el centro de Vice City; se escanea su cartel
-  con la app WAiNK; recompensa: emisora «The Vault»; extra: otra lista secreta escaneando 4 carteles en La Perle
-  y Crosstown'
+  con la app WAiNK; recompensa: emisora «The Vault»'
 capturas:
 - Places/Vice City/Vice_City_27.jpg
 - Places/Vice City/Vice_City_26.jpg
 - Places/Vice City/Vice_City_09.jpg
 - People/DreQuan Priest/DreQuan_Priest_04.jpg
-- Places/Vice City/Vice_City_03.jpg
 - People/DreQuan Priest/DreQuan_Priest_03.jpg
 - Places/Vice City/Vice_City_10.jpg
 textos:
@@ -32,57 +30,51 @@ medios:
 - G27a-4.jpg
 - G27a-5.jpg
 - G27a-6.jpg
-- G27a-7.jpg
 drive: {}
 metricool: {}
 enlaces: {}
 notas: |-
-  Formato M (guía paso a paso), carrusel de TikTok en modo foto, 1/12 18:00. 7 diapositivas: archivos G27a-1.jpg … G27a-7.jpg.
-  Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places (ninguna de webs). Crédito en el texto.
-  PENDIENTE (director/investigador): la investigación no da los nombres de las fuentes de esta guía; el texto dice «Fuentes: medios especializados». Si el investigador los pasa, cambiar por «Fuentes: <medio>, <medio>».
-  NO USAR (armas a la vista y aún fuera de config/capturas_bloqueadas.txt): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
+  Formato M (guía paso a paso), carrusel de TikTok en modo foto, 1/12 18:00. 6 diapositivas: archivos G27a-1.jpg … G27a-6.jpg.
+  Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places y People (ninguna de webs). Crédito en el texto.
+  NO USAR (armas a la vista): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
   Fuera (1 sola fuente): qué botones se pulsan en WAiNK (se dice «abre WAiNK y escanéalo») y el color del cartel. Los «errores típicos» salen de los propios pasos V (no son datos nuevos).
+  Fuera (revisor, 29/11): el extra de los 4 carteles de La Perle y Crosstown, porque pide el capítulo 3 y el formato M no pasa del capítulo 1. No se menciona en ninguna diapositiva ni texto.
 
-  GUION DISEÑO:
-  TOTAL = 7. Clases de color: ye / cy / mag. La etiqueta grande de cada foto es la ZONA de la captura o el bloque de la guía; ninguna foto se rotula como «The Vault» (no sabemos si es ese club).
+  GUION DISEÑO (versión final del diseñador):
+  TOTAL = 6. Clases de color: ye / cy / mag. La etiqueta grande es el número de paso o el bloque de la guía; ninguna foto se rotula como «The Vault» (no sabemos si es ese club).
 
-  1/7 · cover(Places/Vice City/Vice_City_13.jpg) (discoteca: el diseñador comprueba a tamaño real que no haya nada subido de tono; si lo hay, Vice_City_27)
-    kicker: EL SECRETO MÁS ESCONDIDO DE GTA 6 🤫
+  1/6 · cover(Places/Vice City/Vice_City_27.jpg) (Vice_City_13 descartada: bailarinas en tarima y tops de bikini a tamaño real)
+    kicker: GUÍA SECRETA DE GTA 6 🤫
     título: ESCANEA ESTE CARTEL Y DESBLOQUEAS UNA <span class="ye">EMISORA</span> <span class="mag">SECRETA</span>
     subtítulo: Cómo conseguir <span class="cy">The Vault</span> con la app WAiNK, paso a paso
-    chips: (pin, CENTRO DE VICE CITY) · (cam, APP WAINK) · (disc, EMISORA NUEVA) · (star, EXTRA: 4 CARTELES)
+    chips: (pin, CENTRO DE VICE CITY) · (cam, APP WAINK) · (disc, EMISORA NUEVA)
 
-  2/7 · info(Places/Vice City/Vice_City_26.jpg, "ANTES DE EMPEZAR", "REQUISITOS")
+  2/6 · info(Places/Vice City/Vice_City_26.jpg, "ANTES DE EMPEZAR", "PASO 0 · REQUISITOS")
     (pin, DÓNDE, CENTRO DE VICE CITY, El club The Vault, ye)
     (cam, QUÉ NECESITAS, LA APP WAINK, En el móvil de tu personaje, cy)
     (clock, CUÁNTO TARDAS, UN MOMENTO, Son solo 3 pasos, mag)
 
-  3/7 · info(Places/Vice City/Vice_City_09.jpg, "VICE CITY", "PASOS 1–3")
+  3/6 · info(Places/Vice City/Vice_City_09.jpg, "PASOS 1–3", "VICE CITY")
     (pin, PASO 1, CLUB THE VAULT, Ve al club The Vault, en el centro de Vice City, ye)
     (eye, PASO 2, SU CARTEL, Busca el cartel del club, cy)
     (cam, PASO 3, ESCANÉALO CON WAINK, Abre WAiNK en el móvil y escanea el cartel, mag)
 
-  4/7 · info(Places/Vice City/Vice_City_27.jpg, "LA RECOMPENSA", "EMISORA NUEVA")
+  4/6 · info(People/DreQuan Priest/DreQuan_Priest_04.jpg, "RECOMPENSA", "EMISORA NUEVA") (estudio de música)
     (trophy, RECOMPENSA, THE VAULT, Una emisora nueva en la radio, ye)
     (disc, QUÉ ES, UNA EMISORA DE RADIO, Se suma a las emisoras del juego, cy)
     (check, EN TOTAL, 3 PASOS, Ir, buscar el cartel y escanearlo, mag)
 
-  5/7 · info(Places/Vice City/Vice_City_03.jpg, "EXTRA", "LA PERLE Y CROSSTOWN")
-    (eye, EXTRA, 4 CARTELES MÁS, Repartidos por La Perle y Crosstown, ye)
-    (cam, CÓMO, ESCANÉALOS CON WAINK, Igual que el de The Vault, cy)
-    (star, PREMIO, OTRA LISTA SECRETA, Se desbloquea al escanear los 4, mag)
-
-  6/7 · info(Places/Vice City/Vice_City_15.jpg, "ERRORES TÍPICOS", "NO TE PASES DE LISTO")
+  5/6 · info(People/DreQuan Priest/DreQuan_Priest_03.jpg, "ERRORES TÍPICOS", "NO TE PASES DE LISTO")
     (x, ERROR 1, BUSCARLA EN LA RADIO, No sale hasta que escaneas el cartel, ye)
     (alert, ERROR 2, UN CARTEL CUALQUIERA, Tiene que ser el del club The Vault, cy)
-    (eye, ERROR 3, QUEDARTE EN UNA, Te dejas la lista extra de los 4 carteles, mag)
+    (map, ERROR 3, BUSCARLO FUERA DEL CENTRO, El club está en el centro de Vice City, mag)
 
-  7/7 · close(Places/Vice City/Vice_City_10.jpg)
+  6/6 · close(Places/Vice City/Vice_City_10.jpg)
     título (brocha): GUÁRDALO 📌 para cuando juegues
     subtítulo: ¿Qué secreto quieres ahora? 👇
     botones: (save, GUARDA) · (chat, COMENTA) · (send, COMPARTE)
 
-  CAPTURAS: Vice_City_27 sale también el 30/11 (pieza 22) y Vice_City_15 el 29/11 y el 5/12; Vice_City_10 el 30/11. Si se quiere no repetir en la semana, se pueden cambiar por otra de Places sin armas.
+  CAPTURAS: Vice_City_27 y Vice_City_10 salen también el 30/11 (pieza 22).
 historial:
 - fecha: 2026-11-26 10:34
   estado: idea
@@ -102,3 +94,10 @@ historial:
   nota: 'diseñador: 7 JPG; portada Vice_City_13 descartada (bailarinas en tarima y tops de bikini a tamaño real),
     se usa Vice_City_27; DreQuan_Priest_04 y _03 en las diapositivas 4 y 6 para no repetir Vice_City_27/15 en la
     serie'
+- fecha: 2026-11-29 20:56
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. Quitar el extra de los 4 carteles de La Perle y Crosstown (Jack of Hearts pide el capítulo
+    3): diapositiva 5 «PASO EXTRA» entera, chip «EXTRA: 4 CARTELES» de la portada, error 3 de la 6 («te dejas la
+    lista extra de los 4 carteles») y la mención en datos_usados y en el guion de notas. Queda en 6 diapositivas
+    con el contador 1/6…6/6'

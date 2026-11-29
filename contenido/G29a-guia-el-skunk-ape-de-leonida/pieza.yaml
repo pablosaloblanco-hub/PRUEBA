@@ -3,7 +3,7 @@ titulo: Cómo empezar la caza del Skunk Ape (el Bigfoot de Leonida) en GTA 6
 formato: carrusel
 redes:
 - tiktok
-estado: disenada
+estado: revisada
 fecha: 2026-12-03 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué secreto quieren ahora
@@ -40,7 +40,6 @@ enlaces: {}
 notas: |-
   Formato M (guía paso a paso), carrusel de TikTok en modo foto, 3/12 18:00. 7 diapositivas: archivos G29a-1.jpg … G29a-7.jpg.
   Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places (ninguna de webs). Crédito en el texto.
-  PENDIENTE (director/investigador): la investigación no da los nombres de las fuentes de esta guía; el texto dice «Fuentes: medios especializados». Si el investigador los pasa, cambiar por «Fuentes: <medio>, <medio>».
   NO USAR (armas a la vista y aún fuera de config/capturas_bloqueadas.txt): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
   Solo cómo empieza y la búsqueda de efigies: NADA de la tercera parte (caza con rifle). Fuera (1 sola fuente): los cocodrilos y que haga falta ver antes al Skunk Ape. No se dice cuántas efigies hay ni dónde está cada una (no está verificado). La «recompensa» es desbloquear el encargo de las efigies (no hay otra verificada).
 
@@ -101,3 +100,7 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'diseñador: 7 JPG con las capturas del guion; hoja revisada'
+- fecha: 2026-11-29 20:57
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (solo cómo empieza y las efigies, sin la tercera parte; capturas permitidas; fuentes y crédito)'
