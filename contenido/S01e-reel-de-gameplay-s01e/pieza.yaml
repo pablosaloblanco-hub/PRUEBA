@@ -1,0 +1,30 @@
+id: S01e-reel-de-gameplay-s01e
+titulo: Reel de gameplay S01e
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: aprobada
+fecha: 2026-12-01 22:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: ''
+datos_usados: []
+capturas: []
+textos:
+  tiktok: ''
+  youtube: ''
+titulo_tiktok: ''
+medios: []
+drive: {}
+metricool: {}
+enlaces: {}
+notas: ''
+historial:
+- fecha: 2026-11-29 20:42
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-29 20:42
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada (29/11: dos días sin Reels, reponer volumen)'
