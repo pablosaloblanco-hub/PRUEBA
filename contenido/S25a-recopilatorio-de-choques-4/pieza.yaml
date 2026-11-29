@@ -20,7 +20,9 @@ medios: []
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: |2-
+
+  29/11 (editor): la caída del puente de g4_24_1458 (05:00-05:30) es una persecución de misión de la historia con policía y protagonistas: descartada. Espera grabación nueva.
 historial:
 - fecha: 2026-11-23 18:27
   estado: idea
