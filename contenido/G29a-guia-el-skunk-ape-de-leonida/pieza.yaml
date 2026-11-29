@@ -1,22 +1,82 @@
 id: G29a-guia-el-skunk-ape-de-leonida
-titulo: 'Guía: el Skunk Ape de Leonida'
+titulo: Cómo empezar la caza del Skunk Ape (el Bigfoot de Leonida) en GTA 6
 formato: carrusel
 redes:
 - tiktok
-estado: aprobada
+estado: redactada
 fecha: 2026-12-03 18:00
 tema_hashtag: '#GTA6Guia'
-objetivo: ''
-datos_usados: []
-capturas: []
+objetivo: guardar (📌) y comentar qué secreto quieren ahora
+datos_usados:
+- 'Guía G29a, solo pasos V (investigador, 26/11): cartel de Kirk en el bar Rusty Anchor (North Key Lento), a la
+  derecha al entrar; leerlo guarda su número; llamarle marca una cita; ir de noche (si es de día, dormir en casa
+  para adelantar la hora); Kirk abre un chat de grupo y llega «Search for Tree Effigies»: buscar efigies en los
+  manglares. Sin la tercera parte'
+capturas:
+- Places/Grassrivers/Grassrivers_05.jpg
+- Places/Port Gellhorn/Port_Gellhorn_06.jpg
+- Places/Leonida Keys/Leonida_Keys_03.jpg
+- Places/Port Gellhorn/Port_Gellhorn_01.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_05.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
+- Places/Grassrivers/Grassrivers_02.jpg
 textos:
-  tiktok: ''
-titulo_tiktok: ''
+  tiktok: 'Bigfoot existe en GTA 6 y este cartel te mete en su caza 🤫 Cómo empezar el encargo del Skunk Ape y buscar
+    las efigies, paso a paso. GUÁRDALO 📌 para cuando juegues y comenta qué secreto quieres ahora 👇 Fuentes: GamesRadar,
+    Push Square, PC Gamer, Dexerto y Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español
+    #ViceCity #Leonida #GTA6Guia #parati'
+titulo_tiktok: 'Bigfoot existe en GTA 6: cómo empezar la caza del Skunk Ape en Leonida 🤫'
 medios: []
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: |-
+  Formato M (guía paso a paso), carrusel de TikTok en modo foto, 3/12 18:00. 7 diapositivas: archivos G29a-1.jpg … G29a-7.jpg.
+  Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places (ninguna de webs). Crédito en el texto.
+  PENDIENTE (director/investigador): la investigación no da los nombres de las fuentes de esta guía; el texto dice «Fuentes: medios especializados». Si el investigador los pasa, cambiar por «Fuentes: <medio>, <medio>».
+  NO USAR (armas a la vista y aún fuera de config/capturas_bloqueadas.txt): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
+  Solo cómo empieza y la búsqueda de efigies: NADA de la tercera parte (caza con rifle). Fuera (1 sola fuente): los cocodrilos y que haga falta ver antes al Skunk Ape. No se dice cuántas efigies hay ni dónde está cada una (no está verificado). La «recompensa» es desbloquear el encargo de las efigies (no hay otra verificada).
+
+  GUION DISEÑO:
+  TOTAL = 7. Clases de color: ye / cy / mag. La etiqueta grande es la ZONA de la captura o el bloque de la guía; solo Leonida_Keys_03 se rotula con el sitio, porque en la foto se lee «The Rusty Anchor».
+
+  1/7 · cover(Places/Grassrivers/Grassrivers_05.jpg) (manglares con la ciudad al fondo)
+    kicker: EL SECRETO MÁS ESCONDIDO DE GTA 6 🤫
+    título: <span class="ye">BIGFOOT</span> EXISTE EN <span class="mag">LEONIDA</span>
+    subtítulo: Cómo empezar la caza del <span class="cy">Skunk Ape</span> y buscar las efigies
+    chips: (pin, RUSTY ANCHOR) · (chat, LLAMA A KIRK) · (clock, DE NOCHE) · (eye, EFIGIES)
+
+  2/7 · info(Places/Port Gellhorn/Port_Gellhorn_06.jpg, "ANTES DE EMPEZAR", "REQUISITOS") (atardecer)
+    (pin, DÓNDE EMPIEZA, NORTH KEY LENTO, En el bar Rusty Anchor, ye)
+    (clock, HORA DEL JUEGO, DE NOCHE, La cita con Kirk es de noche, cy)
+    (chat, QUÉ NECESITAS, EL MÓVIL, Para llamar a Kirk y leer el chat, mag)
+
+  3/7 · info(Places/Leonida Keys/Leonida_Keys_03.jpg, "RUSTY ANCHOR", "PASOS 1–2") (se lee el rótulo del bar)
+    (pin, PASO 1, BAR RUSTY ANCHOR, Ve al bar Rusty Anchor, en North Key Lento, ye)
+    (eye, PASO 2, EL CARTEL DE KIRK, A la derecha según entras: léelo, cy)
+    (save, AL LEERLO, SE GUARDA SU NÚMERO, Ya tienes a Kirk en el móvil, mag)
+
+  4/7 · info(Places/Port Gellhorn/Port_Gellhorn_01.jpg, "LA CITA", "PASOS 3–4") (motel de noche)
+    (chat, PASO 3, LLAMA A KIRK, Al llamarle, te da una cita, ye)
+    (clock, PASO 4, VE DE NOCHE, La cita es de noche, cy)
+    (star, ¿ES DE DÍA?, DUERME EN CASA, Así adelantas la hora, mag)
+
+  5/7 · info(Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_05.jpg, "LAS EFIGIES", "PASOS 5–6 · RECOMPENSA") (animales en el pantano)
+    (users, PASO 5, CHAT DE GRUPO, Después, Kirk abre un chat de grupo, ye)
+    (eye, PASO 6, «SEARCH FOR TREE EFFIGIES», Busca las efigies en los manglares, cy)
+    (trophy, LO QUE DESBLOQUEAS, LA BÚSQUEDA, El encargo de las efigies del Skunk Ape, mag)
+
+  6/7 · info(Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg, "ERRORES TÍPICOS", "KIRK NO APARECE")
+    (x, ERROR 1, IR DE DÍA, La cita es de noche: duerme en casa y vuelve, ye)
+    (alert, ERROR 2, SOLO LEER EL CARTEL, Guarda el número, pero hay que llamar a Kirk, cy)
+    (eye, ERROR 3, BUSCAR EL CARTEL FUERA, Está dentro, a la derecha según entras, mag)
+
+  7/7 · close(Places/Grassrivers/Grassrivers_02.jpg)
+    título (brocha): GUÁRDALO 📌 para cuando juegues
+    subtítulo: ¿Qué secreto quieres ahora? 👇
+    botones: (save, GUARDA) · (chat, COMENTA) · (send, COMPARTE)
+
+  CAPTURAS: Leonida_Keys_03 sale también en la historia del 6/12; Grassrivers_02 y Grassrivers_05 el 28/11 y el 9/12; Mount_Kalaga_National_Park_05 y _06 el 30/11 y el 9/12; Port_Gellhorn_06 el 28/11 y el 8/12; Port_Gellhorn_01 el 2/12. Si se quiere no repetir en la semana, cambiar por otra de Places sin armas (Leonida_Keys_03 conviene mantenerla: es el bar).
 historial:
 - fecha: 2026-11-26 10:34
   estado: idea
@@ -26,3 +86,7 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (formato M, datos en trabajo/guias)
+- fecha: 2026-11-29 20:48
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos y guion v1'

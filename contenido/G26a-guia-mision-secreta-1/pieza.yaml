@@ -1,22 +1,80 @@
 id: G26a-guia-mision-secreta-1
-titulo: 'Guía: misión secreta 1'
+titulo: Cómo llegar a la Vice City original en GTA 6 (camisa de Tommy Vercetti)
 formato: carrusel
 redes:
 - tiktok
-estado: aprobada
+estado: redactada
 fecha: 2026-11-30 18:00
 tema_hashtag: '#GTA6Guia'
-objetivo: ''
-datos_usados: []
-capturas: []
+objetivo: guardar (📌) y comentar qué secreto quieren ahora
+datos_usados:
+- 'Guía G26a, solo pasos V (investigador, 26/11): hora 19:00-6:00, helicóptero, torre de Badger R&D en Key Lento,
+  palanca + botón con sonido de GTA: Vice City, 12 subestaciones LPL en orden, SMS a la central LPL de Turtle Head,
+  portal a la discoteca de la Vice City original, camisa de Tommy Vercetti + moto, qué reinicia la secuencia'
+capturas:
+- Places/Vice City/Vice_City_01.jpg
+- Places/Vice City/Vice_City_11.jpg
+- Places/Leonida Keys/Leonida_Keys_01.jpg
+- Places/Ambrosia/Ambrosia_04.jpg
+- Places/Vice City/Vice_City_22.jpg
+- Places/Ambrosia/Ambrosia_02.jpg
+- Places/Vice City/Vice_City_08.jpg
 textos:
-  tiktok: ''
-titulo_tiktok: ''
+  tiktok: 'El secreto más escondido de GTA 6 🤫 Cómo llegar a la Vice City original y llevarte la camisa de Tommy
+    Vercetti, paso a paso. GUÁRDALO 📌 para cuando juegues y comenta qué secreto quieres ahora 👇 Fuentes: Vandal,
+    Kotaku, Push Square, Dexerto, Pure Xbox y GamesRadar. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6
+    #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia #parati'
+titulo_tiktok: Cómo llegar a la Vice City original en GTA 6 (camisa de Tommy Vercetti) 🤫
 medios: []
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: |-
+  Formato M (guía paso a paso), carrusel de TikTok en modo foto, 30/11 18:00. 7 diapositivas: archivos G26a-1.jpg … G26a-7.jpg.
+  Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Fuera (1 sola fuente): el orden exacto de las 12 subestaciones; por eso se dice «en un orden concreto». Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». El descubridor no se nombra (usuario sin confirmar).
+  Sin nada de la historia. En las fotos solo capturas de Places (ninguna de webs). Crédito en el texto.
+
+  GUION DISEÑO:
+  TOTAL = 7. Clases de color: ye / cy / mag. La etiqueta grande de cada foto es la ZONA de la carpeta de la captura o el bloque de la guía, nunca un sitio concreto que no sepamos que sale en la foto.
+
+  1/7 · cover(Places/Vice City/Vice_City_01.jpg) (letras de Vice City al atardecer)
+    kicker: EL SECRETO MÁS ESCONDIDO DE GTA 6 🤫
+    título: CÓMO LLEGAR A LA <span class="ye">VICE CITY</span> <span class="mag">ORIGINAL</span>
+    subtítulo: El portal secreto con la <span class="cy">camisa de Tommy Vercetti</span>, paso a paso
+    chips: (clock, 19:00–6:00) · (pin, KEY LENTO) · (bolt, 12 SUBESTACIONES) · (trophy, CAMISA + MOTO)
+
+  2/7 · info(Places/Vice City/Vice_City_11.jpg, "ANTES DE EMPEZAR", "REQUISITOS") (helicóptero sobre la ciudad)
+    (clock, HORA DEL JUEGO, DE 19:00 A 6:00, Se hace de noche en el juego, ye)
+    (globe, TRANSPORTE, HELICÓPTERO, Muy recomendable: el viaje rápido reinicia la secuencia, cy)
+    (users, PERSONAJE, NO LO CAMBIES, Haz todo con tu personaje, sin cambiar a mitad, mag)
+
+  3/7 · info(Places/Leonida Keys/Leonida_Keys_01.jpg, "LEONIDA KEYS", "PASOS 1–2")
+    (pin, PASO 1, TORRE DE BADGER R&D, Ve a la torre de radio de Badger R&D, en Key Lento, ye)
+    (bolt, PASO 2, PALANCA + BOTÓN, Acciona la palanca y el botón de la torre, cy)
+    (disc, SEÑAL, SONIDO DE VICE CITY, Suena un sonido clásico de GTA: Vice City: vas bien, mag)
+
+  4/7 · info(Places/Ambrosia/Ambrosia_04.jpg, "RED LPL", "PASOS 3–4") (torres eléctricas al atardecer)
+    (bolt, PASO 3, 12 SUBESTACIONES LPL, Visítalas en un orden concreto, ye)
+    (check, EN CADA UNA, BOTÓN O PALANCA, Acciónalo antes de ir a la siguiente, cy)
+    (chat, PASO 4, LLEGA UN SMS, Tras la última, te manda a la central LPL de Turtle Head, mag)
+
+  5/7 · info(Places/Vice City/Vice_City_22.jpg, "VICE CITY", "PASO 5 · RECOMPENSA") (gasolinera de neón de noche)
+    (clock, PASO 5, ENTRA DE 19:00 A 6:00, En la central LPL de Turtle Head, ye)
+    (star, EL PORTAL, LA VICE CITY ORIGINAL, Te lleva a una recreación de su discoteca, cy)
+    (trophy, RECOMPENSA, CAMISA + MOTO, La camisa de Tommy Vercetti y una moto para siempre, mag)
+
+  6/7 · info(Places/Ambrosia/Ambrosia_02.jpg, "ERRORES TÍPICOS", "SE REINICIA SI…") (Ambrosia de noche)
+    (alert, ERROR 1, MORIR, Si mueres, la secuencia vuelve a empezar, ye)
+    (x, ERROR 2, ESTRELLAS O VIAJE RÁPIDO, Las dos cosas reinician la secuencia, cy)
+    (users, ERROR 3, CAMBIAR DE PERSONAJE, También la reinicia: termina con el mismo, mag)
+
+  7/7 · close(Places/Vice City/Vice_City_08.jpg) (Vice City de noche)
+    título (brocha): GUÁRDALO 📌 para cuando juegues
+    subtítulo: ¿Qué secreto quieres ahora? 👇
+    botones: (save, GUARDA) · (chat, COMENTA) · (send, COMPARTE)
+
+  CAPTURAS: Vice_City_08 también sale el 3/12 (pieza 25) y Vice_City_22 salió el 27/11; si el diseñador prefiere no repetir en la semana, alternativas sin armas: Port_Gellhorn_01 (motel de noche) o Vice_City_27 (sale el 30/11 a las 10:00 en la pieza 22, mismo día: mejor no).
+  NO USAR (armas a la vista y aún fuera de config/capturas_bloqueadas.txt; avisado al director): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
 historial:
 - fecha: 2026-11-26 10:31
   estado: idea
@@ -26,3 +84,7 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada por el director (26/11)
+- fecha: 2026-11-29 20:46
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos y guion v1'
