@@ -3,7 +3,7 @@ titulo: Cómo desbloquear la emisora secreta The Vault en GTA 6
 formato: carrusel
 redes:
 - tiktok
-estado: redactada
+estado: disenada
 fecha: 2026-12-01 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué secreto quieren ahora
@@ -101,3 +101,8 @@ historial:
     3): diapositiva 5 «PASO EXTRA» entera, chip «EXTRA: 4 CARTELES» de la portada, error 3 de la 6 («te dejas la
     lista extra de los 4 carteles») y la mención en datos_usados y en el guion de notas. Queda en 6 diapositivas
     con el contador 1/6…6/6'
+- fecha: 2026-11-29 20:58
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: v2 en 6 diapositivas, sin el extra de La Perle y Crosstown (portada sin el chip, diapositiva
+    5 fuera, error 3 nuevo: buscarlo fuera del centro); datos_usados y notas al día'
