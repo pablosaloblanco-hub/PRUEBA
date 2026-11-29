@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: revisada
+estado: programada
 fecha: 2026-11-29 23:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar SÍ o NO antes de ver el final
@@ -71,4 +71,12 @@ historial:
   quien: Claude
   nota: 'revisor: ok (salto del jugador, no guionizado: sale la opción PARACAÍDAS y el acompañante reacciona; subtítulos,
     marcador, distancia y HUD fuera; personaje en el tejado de lejos; sin sangre)'
+- fecha: 2026-11-29 22:18
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-29 22:18
+  estado: programada
+  quien: Claude
+  nota: '29/11 23:30 IG + TikTok + YouTube (Pablo: «a las once y media ya»)'
 titulo_youtube: '¿Sobrevive sin paracaídas? 🤔 El avión que no llegó en GTA 6 #Shorts'
