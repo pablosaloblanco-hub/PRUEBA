@@ -3,7 +3,7 @@ titulo: Dónde está la pistola secreta del barco espía en GTA 6
 formato: carrusel
 redes:
 - tiktok
-estado: redactada
+estado: disenada
 fecha: 2026-12-02 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué secreto quieren ahora
@@ -17,13 +17,19 @@ capturas:
 - Places/Leonida Keys/Leonida_Keys_06.jpg
 - Places/Leonida Keys/Leonida_Keys_04.jpg
 - Places/Leonida Keys/Leonida_Keys_07.jpg
-- Places/Vice City/Vice_City_11.jpg
+- People/Raul Bautista/Raul_Bautista_03.jpg
 textos:
   tiktok: 'La pistola secreta escondida en un barco espía de GTA 6 🤫 Dónde está y cómo se coge, paso a paso. GUÁRDALO
     📌 para cuando juegues y comenta qué secreto quieres ahora 👇 Fuentes: PC Gamer y Dexerto. Imágenes: Rockstar
     Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia #parati'
 titulo_tiktok: Dónde está la pistola secreta del barco espía en GTA 6 🤫
-medios: []
+medios:
+- G28a-1.jpg
+- G28a-2.jpg
+- G28a-3.jpg
+- G28a-4.jpg
+- G28a-5.jpg
+- G28a-6.jpg
 drive: {}
 metricool: {}
 enlaces: {}
@@ -83,3 +89,8 @@ historial:
   estado: redactada
   quien: Claude
   nota: 'redactor: textos y guion v1'
+- fecha: 2026-11-29 20:55
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: 6 JPG sin armas en foto ni emoji de pistola; cierre con Raul_Bautista_03 (yate) para no repetir
+    Vice_City_11 de G26a'

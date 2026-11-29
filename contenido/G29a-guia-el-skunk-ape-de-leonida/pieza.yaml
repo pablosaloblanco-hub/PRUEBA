@@ -3,7 +3,7 @@ titulo: Cómo empezar la caza del Skunk Ape (el Bigfoot de Leonida) en GTA 6
 formato: carrusel
 redes:
 - tiktok
-estado: redactada
+estado: disenada
 fecha: 2026-12-03 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué secreto quieren ahora
@@ -26,7 +26,14 @@ textos:
     Push Square, PC Gamer, Dexerto y Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español
     #ViceCity #Leonida #GTA6Guia #parati'
 titulo_tiktok: 'Bigfoot existe en GTA 6: cómo empezar la caza del Skunk Ape en Leonida 🤫'
-medios: []
+medios:
+- G29a-1.jpg
+- G29a-2.jpg
+- G29a-3.jpg
+- G29a-4.jpg
+- G29a-5.jpg
+- G29a-6.jpg
+- G29a-7.jpg
 drive: {}
 metricool: {}
 enlaces: {}
@@ -90,3 +97,7 @@ historial:
   estado: redactada
   quien: Claude
   nota: 'redactor: textos y guion v1'
+- fecha: 2026-11-29 20:55
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: 7 JPG con las capturas del guion; hoja revisada'

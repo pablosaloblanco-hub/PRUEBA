@@ -3,7 +3,7 @@ titulo: Cómo desbloquear la emisora secreta The Vault en GTA 6
 formato: carrusel
 redes:
 - tiktok
-estado: redactada
+estado: disenada
 fecha: 2026-12-01 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué secreto quieren ahora
@@ -12,12 +12,12 @@ datos_usados:
   con la app WAiNK; recompensa: emisora «The Vault»; extra: otra lista secreta escaneando 4 carteles en La Perle
   y Crosstown'
 capturas:
-- Places/Vice City/Vice_City_13.jpg
+- Places/Vice City/Vice_City_27.jpg
 - Places/Vice City/Vice_City_26.jpg
 - Places/Vice City/Vice_City_09.jpg
-- Places/Vice City/Vice_City_27.jpg
+- People/DreQuan Priest/DreQuan_Priest_04.jpg
 - Places/Vice City/Vice_City_03.jpg
-- Places/Vice City/Vice_City_15.jpg
+- People/DreQuan Priest/DreQuan_Priest_03.jpg
 - Places/Vice City/Vice_City_10.jpg
 textos:
   tiktok: 'Escanea este cartel en GTA 6 y desbloqueas una emisora secreta 🤫 Así se consigue The Vault con la app
@@ -25,7 +25,14 @@ textos:
     Kotaku, Push Square y Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español
     #ViceCity #Leonida #GTA6Guia #parati'
 titulo_tiktok: 'La emisora secreta de GTA 6: cómo desbloquear The Vault con la app WAiNK 🤫'
-medios: []
+medios:
+- G27a-1.jpg
+- G27a-2.jpg
+- G27a-3.jpg
+- G27a-4.jpg
+- G27a-5.jpg
+- G27a-6.jpg
+- G27a-7.jpg
 drive: {}
 metricool: {}
 enlaces: {}
@@ -89,3 +96,9 @@ historial:
   estado: redactada
   quien: Claude
   nota: 'redactor: textos y guion v1'
+- fecha: 2026-11-29 20:55
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: 7 JPG; portada Vice_City_13 descartada (bailarinas en tarima y tops de bikini a tamaño real),
+    se usa Vice_City_27; DreQuan_Priest_04 y _03 en las diapositivas 4 y 6 para no repetir Vice_City_27/15 en la
+    serie'
