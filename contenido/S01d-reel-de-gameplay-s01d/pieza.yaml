@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: programada
 fecha: 2026-12-01 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y compartir
@@ -69,4 +69,17 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 formato A (g3_20_1745, norma abierta)'
+- fecha: 2026-11-30 23:44
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok con docs/normas-gameplay.md (sin sangre, disparos ni nadie en el suelo; 19:13-19:20 fuera;
+    carteles del fondo ilegibles)'
+- fecha: 2026-11-30 23:45
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-30 23:46
+  estado: programada
+  quien: Claude
+  nota: 1/12 20:30 IG + TikTok + YouTube
 titulo_youtube: 'Huyendo de la policía en GTA 6 🚨 #Shorts'
