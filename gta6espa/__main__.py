@@ -8,6 +8,7 @@
   revisar-calendario  días vacíos y choques       payload    peticiones listas para Metricool
   capturas    prepara el pack oficial             reel       monta un Reel con ffmpeg
   tablero     resumen de todo el contenido
+  exportar    datos públicos para la web y la app (compartido/datos/)
 """
 from __future__ import annotations
 
@@ -191,6 +192,12 @@ def cmd_tablero(a):
         print(f"  · {p['id']} [{p['estado']}] {p.get('fecha') or 'sin fecha'}")
 
 
+def cmd_exportar(a):
+    from .exportar import exportar
+    for r in exportar():
+        print(r.relative_to(RAIZ))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="gta6espa", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="orden", required=True)
@@ -230,6 +237,7 @@ def main(argv=None):
     s.add_argument("clips", help="JSON con [{ruta, inicio, fin}]"); s.add_argument("salida")
     s.add_argument("--musica"); s.add_argument("--max", type=float)
     s = sub.add_parser("tablero"); s.set_defaults(f=cmd_tablero)
+    s = sub.add_parser("exportar", help="datos públicos para la web y la app"); s.set_defaults(f=cmd_exportar)
 
     a = ap.parse_args(argv)
     try:
