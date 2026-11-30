@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-01 16:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre)
@@ -59,4 +59,9 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1'
+- fecha: 2026-11-30 16:27
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok con docs/normas-gameplay.md (nadie golpeado ni en el suelo; subtítulos con palabrotas fuera,
+    y1 0,80; «EL DUEÑO» se ve en la ventanilla)'
 titulo_youtube: 'POV: necesito un coche ya en GTA 6 🚗 ¿Con cuál te quedas? #Shorts'

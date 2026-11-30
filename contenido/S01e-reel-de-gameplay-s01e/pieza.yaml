@@ -1,24 +1,44 @@
 id: S01e-reel-de-gameplay-s01e
-titulo: Reel de gameplay S01e
+titulo: 'POV: te caes del puente y vuelves a casa nadando'
 formato: reel
 redes:
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-01 22:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (pregunta del cierre) y compartir
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  tiktok: 'POV: te caes del puente en GTA 6 y vuelves a casa nadando 🏊 Plan fácil… hasta que llegas a la orilla
+    equivocada 🙃 ¿Tú también vuelves así a casa? Comenta 👇 Solo en el juego, eh. #GTA6 #GTAVI #GTA6Español #ViceCity
+    #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5
+    por @gta6espa.'
+  youtube: |-
+    POV: te caes del puente en GTA 6 y vuelves a casa nadando 🏊 Plaf, un plan fácil, ¡tierra!… la orilla equivocada y otra vez al agua: 20 minutos de brazada por el río de Leonida. ¿Tú también vuelves así a casa? Comenta 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'POV: te caes del puente en GTA 6 y vuelves nadando 🏊'
+medios:
+- S01e-reel-de-gameplay-s01e.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, grabación g4_24_1458.mp4, norma abierta del 30/11): formato G «POV» narrado con subtítulos.
+  Gancho: el chapuzón en el río bajo el puente con «POV: te acabas de caer del puente 🌉» y «PLAF 💦» desde el primer
+  fotograma; cierre ¿TÚ TAMBIÉN VUELVES ASÍ A CASA? 👇. Tramos (g4_24_1458.mp4): 5:30.00-5:32.60 chapuzón a ras de
+  agua (empieza en 5:30.0; lo anterior es del otro editor); 5:45.00-5:52.00 a 1,75x nadando hacia el pilar («Plan:
+  volver a casa nadando», «FÁCIL 👍»); 5:59.00-6:07.50 a 2x llegando a la orilla («¡TIERRA!»); 6:40.00-6:50.00 a
+  2x vuelta al agua («Esta no es mi orilla», «OTRA VEZ AL AGUA»); 8:20.00-8:41.50 a 4x nadando («20 minutos después…»,
+  «MIS BRAZOS: 💀»), cortado antes del mensaje de Lucía de 8:42 («¡Me he escapado!…», pista de la misión). Fuera:
+  el primer plano de 5:39.5-5:41, la rueda de armas de 5:52.5-5:59 y 6:08-6:09 y el mapa de 7:02. Con la norma abierta
+  se ven el rifle a la espalda y las estrellas (estas, fuera del recorte); sin sangre, personas heridas ni disparos.
+  Subtítulos y avisos de botón fuera del recorte [0.27,0.11,0.73,0.80]. Música propia (musica.py, 104 bpm, tono
+  4). Sin audio original. Duración 23,6 s, 2,76 MB, 720x1280. Minutos usados de g4_24_1458: 5:30.00-5:32.60, 5:45.00-5:52.00,
+  5:59.00-6:07.50, 6:40.00-6:50.00 y 8:20.00-8:41.50.'
 historial:
 - fecha: 2026-11-29 20:42
   estado: idea
@@ -28,3 +48,12 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'Aprobada (29/11: dos días sin Reels, reponer volumen)'
+- fecha: 2026-11-30 16:28
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-11-30 16:28
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 formato G (g4_24_1458, norma abierta)'
+titulo_youtube: 'POV: te caes del puente en GTA 6 y vuelves nadando 🏊 #Shorts'

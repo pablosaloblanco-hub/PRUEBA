@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-01 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y etiquetar
@@ -66,4 +66,9 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1'
+- fecha: 2026-11-30 16:26
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok con docs/normas-gameplay.md (sin sangre; corta cuando se levanta; subtítulos de la llamada
+    fuera)'
 titulo_youtube: 'Yo en moto por Vice City en GTA 6 🏍️💀 ¿Cuál ha sido el peor? #Shorts'
