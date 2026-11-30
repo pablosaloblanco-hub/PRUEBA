@@ -46,5 +46,5 @@ Reels de gameplay con más gancho: recopilatorios de choques y caídas, memes po
 
 ## Memes y textos que funcionan (en español de España)
 «BRO 💀», «ESTO VA BIEN 👍», «EL GPS: SIGA RECTO», «-1 COCHE», «MI SEGURO VIENDO ESTO», «NO LO VI 😭», «SKILL ISSUE», «MODO KAMIKAZE», «PLAN PERFECTO, EJECUCIÓN…», «YO CON EL CARNET RECIÉN SACADO», «POV: CONDUCES EN VICE CITY», «¿QUIÉN ME HA PUESTO ESA FAROLA?», «FÍSICAS DE GTA 6 🤡», «10/10 ATERRIZAJE».
-Evita los planos con letreros de la historia (p. ej. «Brian's»), marcadores de destino de misión y coches de policía persiguiendo.
+Lo que se puede y no se puede enseñar está en `docs/normas-gameplay.md`. Las persecuciones de policía y los planos con HUD de misión ya valen; evita los letreros que destripen la historia.
 Nada de insultos ni de burlarse de colectivos. Los GIF de internet no se usan: tienen derechos. Si Pablo deja GIF propios en Drive, se pueden añadir como pegatina.

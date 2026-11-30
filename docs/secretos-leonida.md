@@ -3,7 +3,7 @@
 Esta sección de Reels enseña ubicaciones escondidas, easter eggs, coches raros, armas escondidas y dónde empiezan las misiones secundarias «ocultas». Pablo lo decidió el 24/11.
 
 ## Reglas
-- **Armas.** Se puede ver el arma escondida y el momento de cogerla. Nunca se dispara, se apunta a alguien ni se usa. Al recogerla se corta.
+- **Armas.** Como en todo el gameplay (`docs/normas-gameplay.md`): se ven y se recogen, nunca se dispara ni se apunta a personas.
 - **Misiones secundarias.** Solo se enseña dónde y cómo empiezan: el sitio, el cartel, el icono o quien la da. Se corta antes de cualquier cinemática, diálogo u objetivo.
 - **Sin historia.** No vale nada que dependa de avanzar la historia ni que la destripe. Tampoco Lucia ni Jason en primer plano, contenido sexual ni nada violento para llegar.
 - **La prueba es la grabación de Pablo.** El texto del Reel solo cuenta lo que se ve en el vídeo: el sitio, lo que hay y el nombre de la zona tal y como sale en el juego. Lo que dicen los artículos y no se ve en la grabación no se publica. El coordinador apunta en el LÉEME cada secreto publicado, con su fecha de grabación.
@@ -11,7 +11,7 @@ Esta sección de Reels enseña ubicaciones escondidas, easter eggs, coches raros
 
 ## Cómo grabarlo (para Pablo)
 1. **Graba un secreto por clip,** de 1 a 3 minutos, y ponle el número de la lista en el nombre (por ejemplo `secreto_01.mp4`).
-2. **Guarda las armas** antes de salir, para que no se vean ni enfundadas en la espalda. No robes coches con gente dentro y evita tener estrellas de búsqueda.
+2. **Juega normal.** Desde el 30/11 valen las armas a la vista, la policía y robar coches (`docs/normas-gameplay.md`). Solo evita disparar o pegar a personas, la sangre y las cinemáticas.
 3. **Graba el mapa** de 2 a 3 segundos con tu marca puesta en el sitio, si puedes. Los iconos de la historia los tapamos nosotros.
 4. **Graba el trayecto** con normalidad. Lo aceleramos en la edición.
 5. **Al llegar,** camina despacio, gira la cámara 360° y acércate al secreto. Interactúa con él y quédate 5 segundos más. Si es de día, mejor.
