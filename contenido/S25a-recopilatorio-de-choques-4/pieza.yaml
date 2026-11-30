@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: programada
 fecha: 2026-11-30 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (SÍ o NO antes de verlo) y etiquetar
@@ -69,4 +69,17 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1'
+- fecha: 2026-11-30 16:20
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok con docs/normas-gameplay.md (nadie dispara, sin sangre ni cuerpos; subtítulos y aviso de misión
+    fuera; plano cenital = cámara de choque; ocupantes apenas visibles)'
+- fecha: 2026-11-30 16:21
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-30 16:22
+  estado: programada
+  quien: Claude
+  nota: 30/11 22:30 IG + TikTok + YouTube
 titulo_youtube: 'La policía me corta el puente en GTA 6: ¿lo consigue? 🚓🌉 #Shorts'

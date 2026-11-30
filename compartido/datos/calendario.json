@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-11-30 16:11",
+ "generado": "2026-11-30 16:22",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -29,6 +29,18 @@
    "titulo": "POV: tu furgo de segunda mano en Leonida",
    "formato": "reel",
    "fecha": "2026-11-30 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S25a-recopilatorio-de-choques-4",
+   "titulo": "La policía me corta el puente en GTA 6: ¿lo consigue?",
+   "formato": "reel",
+   "fecha": "2026-11-30 22:30",
    "redes": [
     "instagram",
     "tiktok",

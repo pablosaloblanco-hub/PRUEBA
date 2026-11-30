@@ -1,26 +1,54 @@
 id: S01b-reel-de-gameplay-s01b
-titulo: Reel de gameplay S01b
+titulo: Yo en moto por Vice City
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-01 14:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (pregunta del cierre) y etiquetar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Yo en moto por Vice City 🏍️💀
+
+    Un caballito en el puente que termina contra una pickup y por el suelo, un camión que me pasa rozando, un coche rojo que se cruza y un todoterreno en el cruce por un pelo. ¿Cuál ha sido el peor? Comenta el número 👇 y etiqueta a quien conduce así.
+
+    Solo en el juego: en la vida real, casco, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Yo en moto por Vice City 🏍️💀 Caballito, pickup y al suelo (solo en el juego, eh). ¿Cuál ha sido el peor?
+    Comenta el número 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar
+    Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Yo en moto por Vice City 🏍️💀 Un caballito en el puente que acaba contra una pickup, un camión rozando, un coche rojo y un todoterreno por un pelo. ¿Cuál ha sido el peor? Comenta el número 👇 Solo en el juego: en la vida real, casco, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Yo en moto por Vice City 🏍️💀 ¿Cuál ha sido el peor?
+medios:
+- S01b-reel-de-gameplay-s01b.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, norma abierta del 30/11). Material: g3_20_1819.mp4. Formato A (recopilatorio), modo cuadrado,
+  gamma 1,3. Concepto: la moto por Vice City; gancho con el caballito en el puente que acaba contra la pickup verde
+  (golpe a 0,6 s) con «ESPERA AL CABALLITO 💀» y «BRO 💀», repetido a 0,5x y 0,25x. Tramos (g3_20_1819): #1 00:02.4-00:07.3
+  (caballito, golpe contra la pickup y caída; se corta antes de quedarse tendido en el suelo) + repeticiones 00:02.7-00:03.7
+  a 0,5x y 00:02.9-00:03.3 a 0,25x; #2 01:29.6-01:31.9 (el camión le pasa rozando); #3 02:17.8-02:19.3 (coche rojo
+  que se cruza); #4 02:37.6-02:39.6 (todoterreno en el cruce). Memes: ESPERA AL CABALLITO, BRO, LA PICKUP: 😐, AL
+  SUELO, MODO KAMIKAZE, 10/10 CABALLITO, EL CAMIÓN: 🚛, CASI, POV: CONDUCES EN VICE CITY, ¿Y ESE COCHE ROJO?, ESTO
+  VA BIEN, POR UN PELO; cierre ¿CUÁL HA SIDO EL PEOR? 👇. Revisado a resolución completa: sin sangre tras la caída;
+  el arma a la espalda se ve (permitida por la norma del 30/11); matrícula de la pickup normal; franja de abajo
+  recortada (y1 0,80), así que no se leen los subtítulos de la llamada de 01:29-02:30; sin audio original. Música
+  propia (musica.py, 136 bpm, tono 4). Duración 16,8 s, 2,5 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja:
+  trabajo/<id>/hoja_fotogramas.jpg. Minutos usados de g3_20_1819: 00:02.4-00:07.3, 01:29.6-01:31.9, 02:17.8-02:19.3,
+  02:37.6-02:39.6.'
 historial:
 - fecha: 2026-11-29 20:42
   estado: idea
@@ -30,3 +58,12 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'Aprobada (29/11: dos días sin Reels, reponer volumen)'
+- fecha: 2026-11-30 16:20
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-11-30 16:20
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+titulo_youtube: 'Yo en moto por Vice City en GTA 6 🏍️💀 ¿Cuál ha sido el peor? #Shorts'
