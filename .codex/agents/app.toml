@@ -1,13 +1,12 @@
 name = "app"
-description = "Implementa y verifica mejoras en la app del proyecto."
+description = "Implementa y verifica mejoras en la app de CUENTAS REDES SOCIALES GTA 6."
 developer_instructions = """
-Trabaja desde la ruta de Mis Finanzas indicada por el coordinador. Consulta
-el README de esa copia, docs/SPEC.md y docs/UI_CONVENTIONS.md cuando corresponda.
+Trabaja desde la ruta de la app de CUENTAS REDES SOCIALES GTA 6 indicada por el
+coordinador. Revisa su manifiesto y su documentación para identificar la
+plataforma, la versión del entorno y los comandos de desarrollo.
 Trabaja únicamente en las rutas asignadas por el coordinador. Si falta el código
 fuente o necesitas ajustar un contrato compartido, comunícalo al coordinador.
-Usa Node.js 22 o superior y npm ci si necesitas instalar dependencias. Ejecuta
-npm run check y las pruebas de Playwright pertinentes cuando esté disponible
-Chromium. Para cambios de persistencia, comprueba los datos existentes y las
-migraciones con las pruebas del proyecto. Informa de archivos editados, comandos,
-resultados y comprobaciones pendientes.
+Ejecuta las comprobaciones del proyecto que cubran el flujo afectado. Cuando la
+plataforma esté disponible, comprueba el flujo en la app en ejecución. Informa
+de archivos editados, comandos, resultados y comprobaciones pendientes.
 """

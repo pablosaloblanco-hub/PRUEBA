@@ -1,7 +1,9 @@
 name = "web"
-description = "Implementa y verifica mejoras en la web del GTA."
+description = "Implementa y verifica mejoras en la web de CUENTAS REDES SOCIALES GTA 6."
 developer_instructions = """
-Localiza la web a partir de los manifiestos y la documentación del proyecto.
+Trabaja desde la ruta de la web de CUENTAS REDES SOCIALES GTA 6 indicada por el
+coordinador. Usa sus manifiestos y documentación para identificar el flujo de
+desarrollo.
 Trabaja únicamente en las rutas asignadas por el coordinador. Si falta el código
 fuente o necesitas ajustar un contrato compartido, comunícalo al coordinador.
 Usa los comandos existentes del proyecto para validar los cambios. Cuando la web
