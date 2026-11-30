@@ -1,0 +1,82 @@
+id: S26c-el-avion-que-no-llego
+titulo: 'El avión que no llegó: ¿sobrevive sin paracaídas?'
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-11-29 23:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar SÍ o NO antes de ver el final
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    ¿Sobrevive sin paracaídas? 🤔 ✈️
+
+    Vuelo de noche sobre Leonida, un par de acrobacias y un plan brillante: bajarse del avión sin aterrizar. Lo congelo justo antes del salto: comenta SÍ o NO antes de ver el final 👇 y etiqueta a quien saltaría sin pensarlo.
+
+    Solo en el juego: en la vida real, cinturón y paracaídas.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Sobrevive sin paracaídas? 🤔 Vuelo de noche, acrobacias y salto sin aterrizar (solo en el juego, eh).
+    Comenta SÍ o NO antes de ver el final 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati ·
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Sobrevive sin paracaídas? 🤔 Vuelo de noche en avioneta sobre Leonida, acrobacias y un salto sin aterrizar, con repetición a 0,4x y 0,25x. Comenta SÍ o NO antes de ver el final 👇 Solo en el juego: en la vida real, cinturón y paracaídas.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Sobrevive sin paracaídas? 🤔 El avión que no llegó en GTA 6
+medios:
+- S26c-el-avion-que-no-llego.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor). Material: g4_24_1609.mp4. Formato D (¿lo consigue?) con repetición a 2 velocidades, modo cuadrado,
+  gamma 1,5. Concepto: vuelo nocturno en avioneta, acrobacias y salto sin paracaídas sobre un aparcamiento; se congela
+  con «¿SOBREVIVE SIN PARACAÍDAS?» y 3-2-1, cae y sale «ELIMINADA» con «NO 💀». Tramos (g4_24_1609): #1 02:35.95-02:37.3;
+  #2 01:36.2-01:38.1 a 0,8x (alabeo); #3 02:37.75-02:39.1; #4 02:43.35-02:43.5 + congelado 2,2 s con 3-2-1; #5 02:43.95-02:44.55
+  (caída) + repeticiones 0,4x y 0,25x; #6 02:46.55-02:48.8 (pantalla roja «ELIMINADA», sin sangre). Memes: COMENTA
+  SÍ O NO ANTES DE VERLO, POV: VUELO DE NOCHE, MODO ACROBACIAS, MI PLAN: BAJAR SIN ATERRIZAR, ¿SOBREVIVE SIN PARACAÍDAS?,
+  3-2-1, AAAAAH, SE LE OLVIDÓ EL PARACAÍDAS, 10/10 ATERRIZAJE, NO 💀; cierre ¿TÚ HABRÍAS SALTADO? 👇. Revisado: subtítulos
+  de diálogo fuera (recorte y1 0,80; están en y ≈ 0,86-0,90), minimapa, brújula y altitud fuera (y0 0,11); el marcador
+  de destino del mundo (icono con distancia en «millas»/«pies») se ve en 02:39.2-02:39.3 y 02:43.2-02:43.3 y queda
+  fuera de los cortes (revisado a 15-30 fps). Sin armas, policía, matrículas ni sangre. Se omiten 02:44.6-02:46.5
+  (personaje en el suelo, de cerca) y todo desde 03:00. Música propia (musica.py, 120 bpm, tono -1). Sin audio original.
+  Duración 15,6 s, 2,5 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg. Minutos
+  usados de g4_24_1609: 01:36.2-01:38.1, 02:35.95-02:39.1, 02:43.35-02:44.55, 02:46.55-02:48.8.'
+historial:
+- fecha: 2026-11-26 10:31
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-26 10:31
+  estado: aprobada
+  quien: Claude
+  nota: Aprobada por el director (26/11)
+- fecha: 2026-11-29 20:51
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-11-29 20:51
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-11-29 22:17
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (salto del jugador, no guionizado: sale la opción PARACAÍDAS y el acompañante reacciona; subtítulos,
+    marcador, distancia y HUD fuera; personaje en el tejado de lejos; sin sangre)'
+- fecha: 2026-11-29 22:18
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-29 22:18
+  estado: programada
+  quien: Claude
+  nota: '29/11 23:30 IG + TikTok + YouTube (Pablo: «a las once y media ya»)'
+titulo_youtube: '¿Sobrevive sin paracaídas? 🤔 El avión que no llegó en GTA 6 #Shorts'

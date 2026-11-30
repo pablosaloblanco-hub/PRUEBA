@@ -1,0 +1,108 @@
+id: G28a-guia-la-pistola-del-barco-espia
+titulo: Dónde está la pistola secreta del barco espía en GTA 6
+formato: carrusel
+redes:
+- tiktok
+estado: programada
+fecha: 2026-12-02 18:00
+tema_hashtag: '#GTA6Guia'
+objetivo: guardar (📌) y comentar qué secreto quieren ahora
+datos_usados:
+- 'Guía G28a, solo pasos V (investigador, 26/11): Permit Keys, al sudeste del mapa; barco «espía» abandonado varado
+  en la orilla sur de la isla; trampilla en el suelo del barco; ahí está la pistola Assassin Nipper. Excepción de
+  armas: solo dónde está y cómo se coge'
+capturas:
+- Places/Vice City/Vice_City_15.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_02.jpg
+- Places/Leonida Keys/Leonida_Keys_06.jpg
+- Places/Leonida Keys/Leonida_Keys_04.jpg
+- Places/Leonida Keys/Leonida_Keys_07.jpg
+- People/Raul Bautista/Raul_Bautista_03.jpg
+textos:
+  tiktok: 'La pistola secreta escondida en un barco espía de GTA 6 🤫 Dónde está y cómo se coge, paso a paso. GUÁRDALO
+    📌 para cuando juegues y comenta qué secreto quieres ahora 👇 Fuentes: PC Gamer y Dexerto. Imágenes: Rockstar
+    Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia #parati'
+titulo_tiktok: Dónde está la pistola secreta del barco espía en GTA 6 🤫
+medios:
+- G28a-1.jpg
+- G28a-2.jpg
+- G28a-3.jpg
+- G28a-4.jpg
+- G28a-5.jpg
+- G28a-6.jpg
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Formato M (guía paso a paso), carrusel de TikTok en modo foto, 2/12 18:00. 6 diapositivas: archivos G28a-1.jpg … G28a-6.jpg.
+  Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places (ninguna de webs). Crédito en el texto.
+  NO USAR (armas a la vista y aún fuera de config/capturas_bloqueadas.txt): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
+  EXCEPCIÓN DE ARMAS: solo dónde está la pistola y cómo se coge. Nunca para qué sirve, ni silenciador, ni disparar, ni apuntar. Ninguna foto con armas, ni emoji de pistola. «Cómo llegar: barco o helicóptero» sale de que está en una isla (la investigación lo da como indicación, sin marca V aparte).
+  OJO DIRECTOR: según la lista sin verificar de docs/secretos-leonida.md (PC Gamer), podría pedir el capítulo 1; la investigación no lo confirma y el texto no habla de capítulos. Si hiciera falta pasar del capítulo 1, el formato M no lo permite.
+
+  GUION DISEÑO:
+  TOTAL = 6. Clases de color: ye / cy / mag. La etiqueta grande es la ZONA de la captura o el bloque de la guía; ninguna foto se rotula como «Permit Keys» ni como el barco (no sabemos si son esos sitios).
+
+  1/6 · cover(Places/Vice City/Vice_City_15.jpg) (puerto con barcos)
+    kicker: EL SECRETO MÁS ESCONDIDO DE GTA 6 🤫
+    título: LA PISTOLA SECRETA DEL <span class="ye">BARCO</span> <span class="mag">ESPÍA</span>
+    subtítulo: Dónde está y cómo se coge, <span class="cy">paso a paso</span>
+    chips: (map, SUDESTE DEL MAPA) · (pin, PERMIT KEYS) · (eye, BAJO UNA TRAMPILLA)
+
+  2/6 · info(Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_02.jpg, "ANTES DE EMPEZAR", "REQUISITOS") (helicóptero)
+    (map, DÓNDE, PERMIT KEYS, Al sudeste del mapa, ye)
+    (globe, CÓMO LLEGAR, BARCO O HELICÓPTERO, El barco está en una isla, cy)
+    (eye, QUÉ BUSCAS, UN BARCO ESPÍA, Abandonado y varado en la orilla, mag)
+
+  3/6 · info(Places/Leonida Keys/Leonida_Keys_06.jpg, "LEONIDA KEYS", "PASOS 1–2")
+    (pin, PASO 1, PERMIT KEYS, Pon rumbo a los Permit Keys, al sudeste del mapa, ye)
+    (eye, PASO 2, EL BARCO ESPÍA, Abandonado y varado en la orilla sur de la isla, cy)
+    (check, PISTA, ORILLA SUR, Rodea la isla por el sur hasta verlo, mag)
+
+  4/6 · info(Places/Leonida Keys/Leonida_Keys_04.jpg, "PASOS 3–4", "RECOMPENSA")
+    (eye, PASO 3, LA TRAMPILLA, Súbete al barco y abre la trampilla del suelo, ye)
+    (check, PASO 4, CÓGELA, Ahí está la pistola: recógela, cy)
+    (trophy, RECOMPENSA, ASSASSIN NIPPER, La pistola secreta del barco espía, mag)
+
+  5/6 · info(Places/Leonida Keys/Leonida_Keys_07.jpg, "ERRORES TÍPICOS", "NO LA ENCUENTRO")
+    (x, ERROR 1, IR EN COCHE, Está en una isla: barco o helicóptero, ye)
+    (alert, ERROR 2, LA ORILLA EQUIVOCADA, El barco está en la orilla sur, cy)
+    (eye, ERROR 3, MIRAR EN CUBIERTA, Está bajo la trampilla del suelo, mag)
+
+  6/6 · close(Places/Vice City/Vice_City_11.jpg)
+    título (brocha): GUÁRDALO 📌 para cuando juegues
+    subtítulo: ¿Qué secreto quieres ahora? 👇
+    botones: (save, GUARDA) · (chat, COMENTA) · (send, COMPARTE)
+
+  CAPTURAS: Mount_Kalaga_National_Park_02 sale también en la historia del 30/11 y la del 9/12; Vice_City_11 en G26a (30/11). Si se quiere no repetir en la semana, cambiar por otra de Places sin armas.
+historial:
+- fecha: 2026-11-26 10:34
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-26 10:34
+  estado: aprobada
+  quien: Claude
+  nota: Aprobada (formato M, datos en trabajo/guias)
+- fecha: 2026-11-29 20:48
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos y guion v1'
+- fecha: 2026-11-29 20:55
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: 6 JPG sin armas en foto ni emoji de pistola; cierre con Raul_Bautista_03 (yate) para no repetir
+    Vice_City_11 de G26a'
+- fecha: 2026-11-29 20:57
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (solo dónde está y cómo se coge; sin armas en fotos ni emoji de pistola; fuentes PC Gamer y
+    Dexerto)'
+- fecha: 2026-11-29 21:00
+  estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-11-29 22:15
+  estado: programada
+  quien: Claude
+  nota: TikTok 18:00 (modo foto)

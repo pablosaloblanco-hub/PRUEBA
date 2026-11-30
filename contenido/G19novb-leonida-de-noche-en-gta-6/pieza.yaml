@@ -1,0 +1,79 @@
+id: G19novb-leonida-de-noche-en-gta-6
+titulo: Leonida de noche en GTA 6
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: publicada
+fecha: 2026-11-19 14:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (¿de día o de noche?) y guardar
+datos_usados:
+- Historia
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    Leonida de noche en GTA 6 🌙
+
+    Carretera, farolas y luces de neón, grabado por nosotros en PS5 en nuestro primer día. Sin spoilers: solo conducir. ¿Tú eres más de jugar de día o de noche? Comenta 👇 y guárdalo para tu próxima vuelta.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Leonida de noche en GTA 6 🌙 Grabado en PS5 en nuestro primer día, sin spoilers. ¿De día o de noche? Comenta
+    👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan
+    · No oficial'
+titulo_tiktok: 'Leonida de noche en GTA 6: conducción en PS5, sin spoilers 🌙'
+medios:
+- G19novb-reel.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Vídeo de 23,5 s (720×1280) con el gameplay de Pablo del 19/11. Tramos v2 (minuto de la grabación): 42:38 camioneta por el pueblo (8 s) · 46:38 coche de noche (6 s) · 42:57,5 camioneta en carretera abierta (9,5 s). Quitado el tramo de 46:28 (choques con chispas, devuelto por el revisor); el último plano empieza 1,5 s más tarde para no ver a los ocupantes y acaba antes de que salga el móvil del juego (43:08). Distintos de los del Reel R20nov (42:20 y 46:16). Sin audio original; música propia (musica.py 29 s, 104 BPM, +2 semitonos). Franjas de 400 px abajo y 240 px arriba: tapan subtítulos, objetivos y GPS. Publicación extra pedida por Pablo el 19/11 (segunda de las dos de hoy), a las 20:30.
+  Hora movida a mano en Metricool a las 14:30 (19/11, hacia las 11:16; mismos IDs): se respeta.
+historial:
+- fecha: 2026-11-19 10:00
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-19 10:05
+  estado: aprobada
+  quien: Claude
+  nota: 'director: vídeo de gameplay extra pedido por Pablo'
+- fecha: 2026-11-19 10:05
+  estado: redactada
+  quien: Claude
+  nota: 'director: vídeo de gameplay extra pedido por Pablo'
+- fecha: 2026-11-19 10:05
+  estado: disenada
+  quien: Claude
+  nota: 'director: vídeo de gameplay extra pedido por Pablo'
+- fecha: 2026-11-19 10:07
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: devuelta. Tramo c2 (46:28, 8,0-15,0 s del Reel): choques con otros coches en pleno tráfico, con
+    chispas y piezas volando a 9,0-9,5 s, 10,25 s y 11,0-11,5 s; parece conducción temeraria o persecución y contradice
+    ''solo conducir''. Sustituir c2 por un tramo tranquilo y volver a montar. Revisar también 21,0-22,0 s (c4):
+    se ven dos ocupantes en la cabina de la camioneta.'
+- fecha: 2026-11-19 10:09
+  estado: disenada
+  quien: Claude
+  nota: 'director: v2 sin los choques; móvil del juego recortado'
+- fecha: 2026-11-19 10:13
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (v2, 23,5 s; sin choques, sin ocupantes visibles, sin móvil del juego, solo música propia)'
+- fecha: 2026-11-19 10:15
+  estado: subida
+  quien: Claude
+  nota: 'director: MP4 subido a Drive'
+- fecha: 2026-11-19 10:15
+  estado: programada
+  quien: Claude
+  nota: 'director: Reel IG + TikTok + Short de YouTube 19/11 20:30 (YouTube a petición de Pablo)'
+- fecha: 2026-11-19 14:22
+  estado: publicada
+  quien: Claude
+  nota: 'analista: publicado en Instagram, TikTok y YouTube (comprobado en Metricool 15:22)'

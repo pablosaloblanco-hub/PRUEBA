@@ -1,0 +1,70 @@
+id: H28nov-historia-leonida-vs-florida
+titulo: Historia Leonida vs Florida
+formato: historia
+redes:
+- instagram
+estado: programada
+fecha: 2026-11-28 13:00
+tema_hashtag: '#Florida'
+objetivo: compartir la publicación 20 (y votar en el cuestionario)
+datos_usados:
+- Historia
+- Zonas de Leonida (6, presentadas por Rockstar)
+capturas:
+- Places/Ambrosia/Ambrosia_04.jpg
+textos: {}
+titulo_tiktok: ''
+medios:
+- H-28nov.jpg
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Empuja la 20. Título: «Leonida existe (casi)». 3 puntos: 1) Vice City = Miami, 2) Leonida Keys = Cayos de Florida, 3) Grassrivers = Everglades + «NUEVO POST EN EL PERFIL». Pegatina para Pablo: encuesta «¿Has estado en Florida?» (Sí / Todavía no). (Cambiada el 18/11: el cuestionario anterior tenía la respuesta escrita en la imagen.) Captura: Grassrivers_05.
+  CAPTURA FINAL (diseñador, 18/11): Places/Grassrivers/Grassrivers_03.jpg. Cambiada respecto a la sugerida para no repetir foto con el feed de la semana.
+  CAPTURA (director, 19/11): Grassrivers_03 sustituida por Places/Ambrosia/Ambrosia_04.jpg: una mujer, quizá Lucia, apunta con una escopeta a un caimán. Bloqueada.
+historial:
+- fecha: 2026-11-18 15:41
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-18 15:43
+  estado: aprobada
+  quien: Claude
+  nota: 'director: plan semana 27/11-3/12 aprobado'
+- fecha: 2026-11-18 15:43
+  estado: redactada
+  quien: Claude
+  nota: guion de la historia en notas
+- fecha: 2026-11-18 15:47
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: historia 1080x1920 con story(); hoja revisada'
+- fecha: 2026-11-18 15:51
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok'
+- fecha: 2026-11-18 16:05
+  estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-11-18 16:06
+  estado: programada
+  quien: Claude
+  nota: ''
+- fecha: 2026-11-19 09:24
+  estado: disenada
+  quien: Claude
+  nota: 'director: captura con escopeta sustituida; hay que actualizar Metricool'
+- fecha: 2026-11-19 09:27
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (Ambrosia_04, sin armas). Actualizar Metricool'
+- fecha: 2026-11-19 09:30
+  estado: subida
+  quien: Claude
+  nota: 'publicador: imagen nueva sin armas subida a Drive (v2)'
+- fecha: 2026-11-19 09:30
+  estado: programada
+  quien: Claude
+  nota: 'publicador: imagen sustituida en Metricool con updateScheduledPost; hora, texto e imágenes comprobados'

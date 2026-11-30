@@ -1,0 +1,89 @@
+id: R21nova-recopilatorio-de-choques-en-gta-6-2
+titulo: 'Fails y chapuzas en GTA 6 #2'
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: publicada
+fecha: 2026-11-20 18:00
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (pregunta del cierre) y etiquetar
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    GTA 6, pero todo me sale mal 🔨
+
+    Un tablón escaleras abajo, una teja que acaba en el contenedor, un derrape para aparcar, una pickup que me llevo y que sin llave no arranca, y un día de pecho en el gimnasio que mejor no comentar. ¿Cuál te ha pasado a ti? Comenta el número 👇 y etiqueta a tu compañero de chapuzas en Vice City.
+
+    Solo en el juego: en la vida real, se aparca despacio.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'GTA 6, pero todo me sale mal 🔨: tablón, teja, derrape, pickup sin llave y gimnasio. ¿Cuál te ha pasado
+    a ti? Comenta el número 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar
+    Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    GTA 6, pero todo me sale mal 🔨 Un tablón por la escalera, una teja al contenedor, un derrape al aparcar, una pickup que sin llave no arranca y un día de gimnasio para olvidar. ¿Cuál te ha pasado a ti? Comenta el número 👇 Solo en el juego: en la vida real, se aparca despacio.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: GTA 6, pero todo me sale mal 🔨 ¿Cuál te ha pasado a ti?
+titulo_youtube: 'GTA 6, pero todo me sale mal 🔨 ¿Cuál te ha pasado a ti? #Shorts'
+medios:
+- R21nova-recopilatorio-de-choques-en-gta-6-2.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  v2 (tras la revisión): planos de noche aclarados con gamma 1,8 y #6 movido para que no salga el menú de pesas. Concepto: la grabación b no da más choques limpios (los demás son de noche o con violencia), así que esta es de fails y chapuzas: «GTA 6 pero todo me sale mal». Gancho: el tablón tirado escaleras abajo con polvareda en el primer segundo; repetición a cámara lenta de la teja; cierre con pregunta. Tramos (gta6_20261119_b.mp4): #1 32:28.5-32:30.0 tablón por la escalera, gamma 1,8; #2 18:29.1-18:30.9 teja al contenedor desde el tejado (+ repetición 18:29.4-18:30.6 a 0,4x); #3 36:43.0-36:45.3 derrape al aparcar, gamma 1,8; #4 46:09.4-46:12.4 pickup sin llave, gamma 1,8; #5 20:20.3-20:22.2 pesa rusa; #6 20:49.5-20:52.1 press de banca (desde 20:49.5, ya sin el menú de pesas). Memes: ENTREGA EXPRÉS 📦, BRO 💀, TRIPLE DESDE EL TEJADO 🏀, PLAN PERFECTO, EJECUCIÓN…, MODO DERRAPE 🏎️, APARCAMIENTO 10/10 🅿️, ME LLEVO ESTA PICKUP 😎, SIN LLAVE NO ARRANCA 🔑💀, CUIDADO CON LA CABEZA 😬, YO EL LUNES: DÍA DE PECHO 💪; cierre ¿CUÁL TE HA PASADO A TI? 👇. Música propia (musica.py, 136 bpm, tono +3). Sin audio original. Duración 19,2 s, 2,54 MB, 720x1280. Guion: trabajo/<id>/guion.json.
+  Pablo la adelantó a mano en Metricool al 20/11 18:00.
+historial:
+- fecha: 2026-11-19 10:37
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-19 10:38
+  estado: aprobada
+  quien: Claude
+  nota: 'director: Reel dinámico de choques y caídas con memes (Pablo, 19/11)'
+- fecha: 2026-11-19 14:30
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos v1'
+- fecha: 2026-11-19 14:30
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-11-19 14:38
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA (solo montaje). Planos nocturnos ilegibles: 1) #1 gancho (salida 0,0-1,9 s; luminancia
+    media 31/255): el tablón cae en negro en 1,0-1,9 s y el gancho no se entiende. 2) #3 (6,7-9,0 s; lum. 37): en
+    8,0-9,0 s no se ve el coche, solo la pegatina. 3) #4 (9,0-12,5 s; lum. 33): en 10,5-12,5 s no se ve la pickup
+    ni que no arranca. Aclarar esos tramos (probado gamma 1,8 sobre la fuente: se entienden) o cambiarlos y volver
+    a montar. Resto OK: sin violencia en la pickup, avisos CLONAR LA LLAVE y sin llave fuera de encuadre, audio
+    sin original; el HUD de pesas de #6 (14,4-19,2 s) se acepta, mejor recortarlo.'
+- fecha: 2026-11-19 14:50
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v2 aclarado'
+- fecha: 2026-11-19 14:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (hoja propia 0,5 s; #1, #3 y #4 legibles con gamma 1,8, lum. 75-85; #6 20:49.5-20:52.1 sin
+    menú de pesas; sin sangre en #2, #4, #5 y #6; pickup sin violencia y avisos fuera de encuadre; audio sin original)'
+- fecha: 2026-11-19 14:57
+  estado: subida
+  quien: Claude
+  nota: 'director: MP4 subido a Drive'
+- fecha: 2026-11-19 19:47
+  estado: programada
+  quien: Claude
+  nota: 'director: Reel IG + TikTok + Short 21/11 11:30'
+- fecha: 2026-11-20 21:59
+  estado: publicada
+  quien: Claude
+  nota: 'analista: publicado en IG, TikTok y YouTube (comprobado 20/11 23:00)'

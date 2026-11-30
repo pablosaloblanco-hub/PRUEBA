@@ -1,0 +1,85 @@
+id: S30d-reel-de-gameplay-s30d
+titulo: 'POV: tu furgo de segunda mano en Leonida'
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-11-30 20:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (pregunta del cierre) y etiquetar
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    POV: tu furgo de segunda mano en Leonida 🚐
+
+    Primer cruce y un coche verde que casi me la estrena. Arranca a la primera, que ya es más de lo que hacía mi coche. Paseo por el puente con vistas y sin aire acondicionado, modo tortuga activado y un tráiler que me adelanta como si nada. Pero llega. Siempre llega. ¿Te la comprarías? Comenta 👇 y etiqueta a quien conduce una furgo así.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'POV: tu furgo de segunda mano en Leonida 🚐: un susto en el cruce, el puente en modo tortuga y un tráiler
+    que me humilla… pero llega (solo en el juego, eh). ¿Te la comprarías? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity
+    #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5
+    por @gta6espa.'
+  youtube: |-
+    POV: tu furgo de segunda mano en Leonida 🚐 Un coche verde que casi me la estrena en el cruce, un paseo por el puente con vistas y sin aire acondicionado, modo tortuga y un tráiler que me adelanta como si nada. Pero llega. Siempre llega. ¿Te la comprarías? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'POV: tu furgo de segunda mano en Leonida 🚐 ¿Te la comprarías?'
+medios:
+- S30d-reel-de-gameplay-s30d.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor): formato G (POV narrado con `estilo: subtitulo`), «POV: tu furgo de segunda mano en Leonida»,
+  furgoneta blanca de g4_24_1458; gancho: el coche verde que se cruza muy cerca en el primer segundo («CASI 😳»);
+  cierre con pregunta. Tramos (g4_24_1458.mp4): #1 17:18.2-17:20.4 coche verde que se cruza (recorte [0.18, 0.11,
+  0.59, 0.74] para quitar la tarjeta del objetivo y el minimapa); #2 17:21.0-17:23.5 hacia el cruce del autocine;
+  #3 17:47.4-17:50.4 entra en el puente atirantado; #4 17:50.9-17:53.4 por el puente; #5 17:56.4-17:58.6 la adelanta
+  un tráiler; #6 17:59.4-18:00.5 baja del puente (corta antes de 18:01.5: después aparece en el mundo el marcador
+  verde de destino con la distancia). Recorte [0.295, 0.11, 0.705, 0.80] en el resto: fuera la brújula con el icono
+  de destino y la distancia («0,67 millas»), el minimapa, las notificaciones de la derecha (17:26-17:37) y los subtítulos.
+  Comprobado a resolución completa: sin estrellas de búsqueda en el HUD, sin policía, sin armas (el personaje no
+  sale del vehículo en ningún tramo usado; por las ventanas traseras solo se ve carga), sin móvil, sin rótulos de
+  la historia; la pintada «ATOMIK» de la furgoneta no tiene doble sentido. Evitado: 16:15-16:38 y 17:04-17:13 (primeros
+  planos del conductor), 16:39-17:03 (cámara cinematográfica), 17:14-17:16 (se baja de la furgoneta), 17:38-17:46
+  (móvil), 18:02+ (marcador de destino) y 18:08-18:15 (se baja junto al deportivo azul). Memes: CASI 😳, ✅, 🌉😎, MODO
+  TORTUGA 🐢, HUMILLADO 😭, 🚐💪; cierre ¿TE LA COMPRARÍAS? 👇. Música propia (musica.py, 122 bpm, tono 6). Sin audio
+  original. Duración 15,5 s, 2,59 MB, 720x1280. Guion: trabajo/<id>/guion.json; hoja: trabajo/<id>/hoja_final.jpg.'
+historial:
+- fecha: 2026-11-29 20:42
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-29 20:42
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada (29/11: dos días sin Reels, reponer volumen)'
+- fecha: 2026-11-29 20:53
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-11-29 20:53
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-11-29 20:54
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (tarjeta del objetivo, GPS, minimapa y subtítulos fuera; sin marcador de destino, policía,
+    armas ni primer plano del conductor)'
+- fecha: 2026-11-29 20:55
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-29 20:55
+  estado: programada
+  quien: Claude
+  nota: 30/11 20:30 IG + TikTok + YouTube
+titulo_youtube: 'POV: tu furgo de segunda mano en GTA 6 🚐 #Shorts'

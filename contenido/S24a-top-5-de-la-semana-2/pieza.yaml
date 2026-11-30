@@ -1,0 +1,80 @@
+id: S24a-top-5-de-la-semana-2
+titulo: El único que conduce bien en GTA 6 (versión muscle car)
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-11-29 22:15
+tema_hashtag: '#GTA6Gameplay'
+objetivo: ''
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    El único que conduce bien en GTA 6 😇
+
+    Muscle car, carretera de campo y yo en modo autoescuela: respeto las líneas, curva de manual y saludo al camionero. Hasta que el GPS dijo «atajo por el campo» 🌿 y acabé entre los arbustos como si nada. ¿Conduzco bien o no? Comenta 👇 y etiqueta a quien jura que conduce perfecto.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'El único que conduce bien en GTA 6 😇 Líneas respetadas, curva de manual, saludo al camionero… y atajo
+    por el campo 🌿 (solo en el juego, eh). ¿Conduzco bien o no? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
+    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    El único que conduce bien en GTA 6 😇 Un muscle car rojo por una carretera de campo de Leonida: respeto las líneas, curva de manual y saludo al camionero… hasta que el GPS manda atajar por el campo y acabo entre los arbustos 🌿 ¿Conduzco bien o no? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: El único que conduce bien en GTA 6 😇 Espera al atajo 🌿
+medios:
+- S24a-top-5-de-la-semana-2.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |2-
+
+  Textos: director 29/11. Formato H (ironía) con g4_24_1518 01:00-01:48; sale el 29/11 22:15 tras dos días sin Reels (límite de uso).
+historial:
+- fecha: 2026-11-23 18:27
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-23 18:27
+  estado: aprobada
+  quien: Claude
+  nota: 'director: formato nuevo del catálogo (Pablo, 23/11: estilos distintos)'
+- fecha: 2026-11-29 20:41
+  estado: redactada
+  quien: Claude
+  nota: Textos del director
+- fecha: 2026-11-29 20:41
+  estado: disenada
+  quien: Claude
+  nota: Vídeo del editor (26/11)
+- fecha: 2026-11-29 20:43
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. #3 «SALUDO AL CAMIONERO» (7,53-10,47 s): con el recorte [0.0,0.11,0.46,0.9] solo se
+    ve la rueda; el camión azul pasa por la derecha (g4_24_1518 1:45.5-1:47.8, x 0,55-0,95) y no sale nunca. Cambiar
+    el recorte del tramo 4 a [0.40,0.11,0.86,0.9] y volver a montar; textos sin cambios'
+- fecha: 2026-11-29 20:45
+  estado: disenada
+  quien: Claude
+  nota: 'v2: recorte del #3 con el camión'
+- fecha: 2026-11-29 20:45
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (el camión azul entra y pasa en 7,6-10,4 s; sin aviso de conducción automática ni HUD)'
+- fecha: 2026-11-29 20:45
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-29 20:46
+  estado: programada
+  quien: Claude
+  nota: 29/11 22:15 IG + TikTok + YouTube
+titulo_youtube: 'El único que conduce bien en GTA 6 😇 #Shorts'

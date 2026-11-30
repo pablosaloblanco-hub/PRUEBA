@@ -1,0 +1,71 @@
+id: S26e-reel-de-gameplay-s26e
+titulo: ¿Cuánto duro sin chocar? A 0,3 segundos del récord
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-11-30 16:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (récord del cierre) y compartir
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  tiktok: '¿Cuánto duro sin chocar en GTA 6? ⏱️ 39,7 segundos de conductor ejemplar con la pick-up… y a 0,3 del
+    récord 💀 (solo en el juego, eh). ¿Cuánto duras tú? Comenta tu récord 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
+    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Cuánto duro sin chocar en GTA 6? ⏱️ Una pick-up blanca por una carretera de montaña de Leonida: 39,7 segundos de conductor ejemplar y choque frontal a 0,3 del récord. ¿Cuánto duras tú? Comenta tu récord 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Cuánto duro sin chocar en GTA 6? ⏱️ 39,7 segundos
+medios:
+- S26e-reel-de-gameplay-s26e.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, grabación g4_24_1458.mp4): formato E «Contrarreloj»: cronómetro «SIN CHOCAR» con el tiempo real
+  de conducción (la pick-up blanca arranca en 19:48.6; el tramo empieza en 20:21.0 con el contador en 32,0 s) que
+  se para en el choque frontal (39,7 s). Gancho: «RÉCORD A BATIR: 40 SEGUNDOS 🏆» y el contador corriendo desde el
+  primer fotograma; golpe con zoom, temblor, boom y «BRO 💀» y repetición a 0,4x; cierre ¿CUÁNTO DURAS TÚ? COMENTA
+  TU RÉCORD 👇. Tramos (g4_24_1458.mp4): 20:21.00-20:28.75 conducción por la carretera de montaña (empieza después
+  de los carteles de 20:19.4-20:20.6); 20:28.75-20:30.75 choque con la cámara de choque del juego + repetición 20:28.75-20:29.75
+  a 0,4x; 20:30.80-20:31.70 la pick-up sigue entre restos (congelado revisado: solo un sedán y una caravana al fondo).
+  Fuera 20:36 en adelante (sale a pie y se acerca a otro coche). Subtítulo «Tendría que repostar…» de 20:28.6 y
+  distancia del GPS fuera del recorte [0.27,0.11,0.73,0.80]; sin minimapa, nombre del vehículo ni marcadores (comprobado
+  a 30 fps buscando rosa). Sin policía, armas, peatones ni sangre. Memes: RÉCORD A BATIR: 40 SEGUNDOS 🏆, CONDUCTOR
+  EJEMPLAR 😇, YA CASI 😎, EL OTRO COCHE: 🚗, 39,7 S 💀, BRO 💀, A 0,3 S DEL RÉCORD 😭, Y SIGO COMO SI NADA 😤. Música
+  propia (musica.py, 132 bpm, tono -6). Sin audio original. Duración 15,9 s, 2,37 MB, 720x1280. Minutos usados de
+  g4_24_1458: 20:21.00-20:31.70.'
+historial:
+- fecha: 2026-11-26 10:31
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-26 10:31
+  estado: aprobada
+  quien: Claude
+  nota: Aprobada por el director (26/11)
+- fecha: 2026-11-29 20:48
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-11-29 20:48
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 formato E (g4_24_1458)'
+- fecha: 2026-11-29 20:51
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (sin armas, estrellas, peatones ni HUD; cronómetro 32,0-39,7 s coherente con textos)'
+- fecha: 2026-11-29 20:52
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-29 20:52
+  estado: programada
+  quien: Claude
+  nota: 30/11 16:30 TikTok + YouTube
+titulo_youtube: '¿Cuánto duro sin chocar en GTA 6? ⏱️ #Shorts'

@@ -1,0 +1,102 @@
+id: R22novb-momentos-absurdos-de-gta-6-1
+titulo: 'Momentos absurdos de GTA 6 #1'
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: publicada
+fecha: 2026-11-20 14:00
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (pregunta del cierre) y etiquetar
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    Lo más absurdo de mi partida de GTA 6 🤡
+
+    Cruzo la carretera entre los faros en modo Frogger, dejo la camioneta porque ya no me gusta, me quedo un coche rojo, me bajo del coche rojo porque tampoco, y el GPS diciendo «ve a casa» mientras me llevo un camión con tráiler sin carnet de camión. Una noche cualquiera en Leonida. ¿Cuál es el más absurdo? Comenta el número 👇 y etiqueta a quien cambia de coche igual que de idea.
+
+    Solo en el juego: en la vida real, se cruza por el paso de peatones.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Lo más absurdo de mi partida de GTA 6 🤡: Frogger, coche rojo, «este tampoco» y un camión que me quedo
+    (solo en el juego, eh). ¿Cuál es el más absurdo? Comenta el número 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
+    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Lo más absurdo de mi partida de GTA 6 🤡 Cruzar la carretera en modo Frogger, cambiar la camioneta por un coche rojo, dejar el coche rojo y acabar con un camión con tráiler en Vice City. ¿Cuál es el más absurdo? Comenta el número 👇 Solo en el juego: en la vida real, por el paso de peatones.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'Lo más absurdo de mi partida de GTA 6: de Frogger al camión 🤡 ¿Cuál es el más absurdo?'
+titulo_youtube: 'Lo más absurdo de mi partida de GTA 6 🤡 ¿Cuál es el más absurdo? #Shorts'
+medios:
+- R22novb-momentos-absurdos-de-gta-6-1.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Concepto: momentos absurdos de una misma noche: cruzar la carretera entre los faros y cambiar tres veces de vehículo (camioneta → coche rojo → camión con tráiler) en vez de ir a casa. Memes encima, zoom, temblor y sonidos propios. Montado con `efectos` (guion en trabajo/<id>/guion.json), modo cuadrado, título «LO MÁS ABSURDO DE MI PARTIDA 🤡».
+  Duración: 21,4 s (720×1280, 2,6 MB). Música propia (musica.py, 136 bpm, tono −3), sin audio original.
+  Tramos de la grabación gta6_20261119.mp4 (minuto): #1 45:04,3–45:08,0 se baja del coche y cruza entre los faros (gancho, con repetición a cámara lenta 45:04,7–45:06,1) · #2 45:40,0–45:45,9 deja la camioneta y va a por el coche rojo (×2,5) + 45:49,6–45:50,8 abre la puerta (se salta 45:46–45:49, aviso «Romper la ventana») · #3 46:44,2–46:50,8 aparca el coche rojo y va a por un camión (×2; termina antes del aviso de 46:51) · #4 46:59,0–47:14,0 se lleva el camión con tráiler (×3).
+  Memes: «ESPERA AL CAMIÓN 🚚», «MODO FROGGER 🐸», «MIRA A LOS DOS LADOS 👀», «ESTE YA NO ME GUSTA», «EL DE AL LADO: 👀», «ME LO QUEDO 😎», «1 MINUTO DESPUÉS…», «ESTE TAMPOCO 🙄», «EL CAMIÓN: 👀», «EL GPS: VE A CASA 🏠», «YO: 🚚💨», «CARNET DE CAMIÓN: NO TENGO». Cierre: «¿CUÁL ES EL MÁS ABSURDO? 👇».
+  Gamma para los planos de noche: #1 1,8 · #2 1,9 (puerta 1,7) · #3 1,7 · #4 1,7. Recorte sin brújula, distancia del GPS, marcadores, minimapa, avisos, subtítulos ni objetivos. Sin cinemáticas, diálogos, armas ni atropellos.
+  V2 (19/11, editor): devuelta por el revisor (rótulo «Brian's» en el fuselaje, marcador rosa de destino y misión del hidroavión de Brian). Quitados enteros los tramos del hidroavión y la natación (32:00,6–32:03,6, 32:20,9–32:22,7 y 29:44–29:51). Nuevo gancho: cruzar la carretera entre los faros. Nuevo tramo #3 (46:44,2–46:50,8). No repite tramos con R22nova ni con R20nov (46:38–46:44).
+  Descartados de la grabación: la huida del atraco (10:15–11:08, historia), la lancha con disparos, 45:28 (corte de cámara sin HUD), 48:00 (pelea) y 48:13 (sacar a alguien del coche).
+  Pablo la adelantó a mano en Metricool al 20/11 14:00.
+historial:
+- fecha: 2026-11-19 10:37
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-19 10:38
+  estado: aprobada
+  quien: Claude
+  nota: 'director: Reel dinámico de choques y caídas con memes (Pablo, 19/11)'
+- fecha: 2026-11-19 14:32
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos v1'
+- fecha: 2026-11-19 14:32
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-11-19 14:40
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) #3 (fuente 29:44-29:51; salida 8,2-12,2 s): se lee BRIAN''S en el fuselaje del hidroavión
+    en 8,2, 10,8 y 11,4 s (la nota del editor dice lo contrario). 2) #1 y #2 (salida 0,0-8,2 s): marcador rosa de
+    destino de misión visible de 0,0 a 7,5 s. No es aceptable: #1-#3 son de la misión del hidroavión de Brian (objetivos
+    Sube al hidroavión / Aterriza cerca del muelle) y además #1-#2 apenas se ven por la tormenta. Quitar #1-#3 y
+    buscar otro gancho. 3) Nocturnos ilegibles: #4 12,0-13,0 s casi negro, #5 16,0-17,5 s, #6 21,0-23,0 s: aclarar
+    o cambiar. 4) Reescribir IG/TikTok/YouTube sin el hidroavión. OK: ROMPER LA VENTANA y Sube a tu coche fuera
+    de encuadre en #5, sin violencia ni atropellos, audio sin original.'
+- fecha: 2026-11-19 14:50
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos v2'
+- fecha: 2026-11-19 14:50
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v2'
+- fecha: 2026-11-19 14:56
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (hoja propia 0,5 s; sin hidroavión, natación ni marcador rosa; Romper la ventana (45:47)
+    fuera del tramo, que termina en 45:45.9; Sube a tu coche, RESTABLECER y DESENGANCHAR fuera del recorte; sin
+    sangre en el cruce Frogger; sin violencia al coger el coche y el camión; nocturnos legibles con gamma; audio
+    sin original)'
+- fecha: 2026-11-19 14:57
+  estado: subida
+  quien: Claude
+  nota: 'director: MP4 subido a Drive'
+- fecha: 2026-11-19 19:47
+  estado: programada
+  quien: Claude
+  nota: 'director: Reel IG + TikTok + Short 22/11 20:30'
+- fecha: 2026-11-20 21:59
+  estado: publicada
+  quien: Claude
+  nota: 'analista: publicado en IG, TikTok y YouTube (comprobado 20/11 23:00)'

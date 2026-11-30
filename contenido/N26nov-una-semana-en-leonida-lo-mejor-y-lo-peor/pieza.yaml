@@ -1,0 +1,85 @@
+id: N26nov-una-semana-en-leonida-lo-mejor-y-lo-peor
+titulo: 'Una semana en Leonida: lo mejor y lo peor'
+formato: suelta
+redes:
+- instagram
+- tiktok
+estado: programada
+fecha: 2026-11-26 10:00
+tema_hashtag: '#GTA6Opinion'
+objetivo: comentar (lo mejor y lo peor, sin spoilers)
+datos_usados:
+- Lanzamiento
+capturas:
+- Places/Vice City/Vice_City_15.jpg
+textos:
+  instagram: |-
+    Una semana en Leonida 🌴 ¿Cómo te está yendo?
+
+    Llevamos siete días con GTA 6 desde el estreno del 19 de noviembre y queremos tu balance sincero. Comenta lo mejor 👍 y lo peor 👎 de tu primera semana: lo que más te ha enganchado y lo que más te ha desesperado. Eso sí, sin spoilers: nada de misiones ni de la historia, que hay gente que va con calma.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Opinion
+  tiktok: 'Una semana en Leonida 🌴 Comenta lo mejor 👍 y lo peor 👎 de GTA 6 hasta ahora, sin spoilers. #GTA6 #GTAVI
+    #GTA6Español #ViceCity #Leonida #GTA6Opinion #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial'
+titulo_tiktok: 'Una semana en Leonida: lo mejor y lo peor de GTA 6 (sin spoilers) 🌴'
+medios:
+- N26nov-1.jpg
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Publicación suelta, 1 imagen: archivo N26nov-1.jpg. Recuperada del plan retirado (publicación 18).
+  Ángulo: balance de la primera semana (19/11 → 26/11). Gancho: «UNA SEMANA EN LEONIDA». Bloque interactivo de 2 columnas: «LO MEJOR 👍 / LO PEOR 👎». CTA: «Comenta lo mejor y lo peor, sin spoilers».
+  Pablo: los comentarios pueden traer spoilers; ocultar o borrar los que cuenten la historia.
+  Al día siguiente (27/11) sale el Black Friday con A/B/C: no repetir el formato de 3 opciones aquí.
+  Captura: Vice_City_15 (puerto deportivo con el skyline).
+  Sin nada de la historia del juego (ni misiones, ni giros, ni finales). Crédito obligatorio en el texto: «Imágenes: Rockstar Games · Cuenta fan · No oficial». Capturas sin armas ni nada subido de tono; ninguna se repite entre el 19 y el 26/11.
+
+  GUION DISEÑO:
+  (1 imagen, archivo N26nov-1.jpg. Dato: fila «Lanzamiento» (19/11/2026; del 19 al 26 van 7 días, cálculo propio). Es una pregunta a la comunidad: no se afirma nada del juego. Bloque de 2 opciones (lo mejor / lo peor) + una tercera casilla que es la norma, no una opción, para no repetir el A/B/C del 27/11.)
+
+  single(Places/Vice City/Vice_City_15.jpg, kicker, título, subtítulo, mini([...]), cta, size=130)
+  - kicker: BALANCE DE LA PRIMERA SEMANA
+  - título: UNA SEMANA EN <span class="cy">LEONIDA</span>
+  - subtítulo: ¿Qué te ha <span class="ye">enganchado</span> y qué te ha <span class="mag">desesperado</span>?
+  - bloque interactivo: mini([
+      ("heart", "LO MEJOR 👍", "Lo que más te ha enganchado"),
+      ("x", "LO PEOR 👎", "Lo que te saca de quicio"),
+      ("eye", "SIN SPOILERS", "Nada de la historia"),
+    ])
+    (si los emojis no salen bien con la fuente, quitarlos: los iconos ya hacen de 👍 y 👎)
+  - cta (píldora magenta): COMENTA LO MEJOR Y LO PEOR 👇
+
+  DISEÑO (18/11): los emojis 👍/👎/👇 se ven bien con la fuente; se mantienen. Guion sin cambios de texto.
+historial:
+- fecha: 2026-11-18 16:08
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-18 16:13
+  estado: aprobada
+  quien: Claude
+  nota: 'director: plan nuevo 19-26/11 aprobado (máx. 1 post + 1 historia/día en IG)'
+- fecha: 2026-11-18 23:26
+  estado: redactada
+  quien: Claude
+  nota: textos IG/TikTok y guion de diseño (suelta)
+- fecha: 2026-11-18 23:28
+  estado: disenada
+  quien: Claude
+  nota: JPG generados con la plantilla; hoja de contacto revisada a ojo
+- fecha: 2026-11-18 23:30
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Ojo publicador: en Metricool siguen PENDIENTES (no borrador) los posts del plan antiguo del
+    26/11 10:00 (IG 432692367 y TikTok 432692426); retirarlos antes de programar esta pieza o habra 2 feeds en IG
+    ese dia'
+- fecha: 2026-11-18 23:32
+  estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-11-18 23:33
+  estado: programada
+  quien: Claude
+  nota: ''

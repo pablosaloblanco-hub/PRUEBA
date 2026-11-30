@@ -1,0 +1,116 @@
+id: 31-9-cosas-para-hacer-en-leonida-que-no-son
+titulo: 9 cosas para hacer en Leonida que no son la historia
+formato: carrusel
+redes:
+- instagram
+- tiktok
+estado: programada
+fecha: 2026-12-09 10:00
+tema_hashtag: '#GuiaGTA6'
+objetivo: guardar (lista de 9 cosas para hacer en Leonida sin tocar la historia)
+datos_usados:
+- Zonas de Leonida (6, presentadas por Rockstar)
+capturas:
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
+- Places/Vice City/Vice_City_26.jpg
+- Places/Grassrivers/Grassrivers_05.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_05.jpg
+- Places/Grassrivers/Grassrivers_02.jpg
+textos:
+  instagram: |-
+    ¿Y si hoy en GTA 6 no haces ni una misión? 🌴
+
+    Hemos juntado 9 planes para Leonida que no son la historia, solo con lo que Rockstar ha contado de sus zonas: de pasear por Ocean Beach en Vice City a cruzar los puentes de Leonida Keys o salir de pesca por Mount Kalaga 🎣 Ve tachando a medida que llegues a cada zona, sin prisa. Comenta cuántas llevas de 9 y guarda la lista para tu próxima tarde en GTA VI 👇
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GuiaGTA6
+  tiktok: '9 cosas para hacer en Leonida que no son la historia de GTA 6: de Ocean Beach en Vice City a salir de
+    pesca por Mount Kalaga 🌴 Comenta cuántas llevas de 9 y guárdalo 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
+    #GuiaGTA6 #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial'
+titulo_tiktok: 9 cosas para hacer en Leonida que no son la historia de GTA 6 🌴
+medios:
+- 31-1.jpg
+- 31-2.jpg
+- 31-3.jpg
+- 31-4.jpg
+- 31-5.jpg
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Carrusel, 5 diapositivas: archivos 31-1.jpg … 31-5.jpg.
+  Ángulo: lista de cosas de juego libre para quien quiere desconectar de la historia, sacadas tal cual de la fila «Zonas de Leonida». Gancho de portada: «9 COSAS PARA HACER EN LEONIDA QUE NO SON LA HISTORIA». Llamada: «¿Cuántas llevas de 9? Guárdalo».
+  OJO CON EL 2/12 («Diccionario de Leonida»): los nombres coinciden. Aquí cada tarjeta es una ACCIÓN (verbo + sitio), no una definición, y la llamada es «marca cuántas llevas». Que el redactor no reutilice las frases del diccionario.
+  Fuera la caza de Mount Kalaga (lleva a armas): solo pesca y rutas todoterreno.
+  No prometer que todo está abierto desde el principio (no sabemos si alguna zona se abre con la historia): decir «cuando llegues» o «si ya has llegado», nunca «desde el minuto 1».
+  No rotular una foto con un barrio concreto: el rótulo de cada foto es la zona de su carpeta.
+
+  GUION:
+  1/5 · portada (Mount_Kalaga_National_Park_06, kayak bajo el puente): etiqueta «SIN SPOILERS» · título «9 COSAS PARA HACER EN <ye>LEONIDA</ye>» · subtítulo «…que no son la historia» · chips: 9 PLANES · 6 ZONAS · GUÁRDALO.
+  2/5 · datos (Vice_City_26, piscina desde arriba), rótulo «VICE CITY»: «01 · PASEA · Ocean Beach» / «02 · PIÉRDETE · Little Cuba» / «03 · CURIOSEA · El mercadillo Tisha-Wocka».
+  3/5 · datos (Grassrivers_03, hidrodeslizador entre manglares), rótulo «GRASSRIVERS»: «04 · ACÉRCATE · Al puerto de Vice City» / «05 · CRUZA · Los puentes entre las islas de Leonida Keys» / «06 · MÉTETE · En los pantanos y manglares de Grassrivers».
+  4/5 · datos (Mount_Kalaga_National_Park_05, animales en el río), rótulo «MOUNT KALAGA»: «07 · BUSCA · Las atracciones cerradas de Port Gellhorn» / «08 · MIRA · La refinería de azúcar Allied Crystal, en Ambrosia» / «09 · SAL · De pesca o de ruta todoterreno por Mount Kalaga».
+  5/5 · cierre (Grassrivers_02, pueblo sobre pilotes): brocha «¿Cuántas llevas de 9?» · subtítulo «Comenta tu número y guarda la lista» · botones COMENTA / GUARDA / COMPARTE.
+  Pablo: responder en la primera hora; ocultar comentarios que relacionen sitios con misiones.
+  Sin nada de la historia del juego (ni misiones, ni giros, ni finales). Crédito obligatorio en el texto: «Imágenes: Rockstar Games · Cuenta fan · No oficial». Capturas sin armas ni nada subido de tono; ninguna se repite dentro del 4–10/12.
+
+  GUION DISEÑO:
+  (5 diapositivas, TOTAL = 5. Archivos 31-1.jpg … 31-5.jpg. Todo sale de la fila «Zonas de Leonida» de «Datos verificados». Cada tarjeta es una ACCIÓN: la etiqueta lleva número + verbo y el texto dice qué hacer; no se reutilizan las definiciones del diccionario del 2/12. La etiqueta grande encima de cada foto es la ZONA de la carpeta de la captura, nunca un barrio. Nada de caza ni armas; nada de «desde el minuto 1».)
+
+  1/5 · cover(Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg)
+  - kicker: SIN SPOILERS
+  - título: 9 COSAS PARA HACER EN <span class="ye">LEONIDA</span>
+  - subtítulo: …que <span class="mag">no son la historia</span>
+  - chips: ("check", "9 PLANES") · ("map", "6 ZONAS") · ("save", "GUÁRDALO")
+
+  2/5 · info(Places/Vice City/Vice_City_26.jpg, "VICE CITY", "MARCA CUÁNTAS LLEVAS · 01–03")
+  - ("palm", "01 · PASEA", "OCEAN BEACH", "Date una vuelta sin prisa por este rincón de Vice City", "ye")
+  - ("pin", "02 · PIÉRDETE", "LITTLE CUBA", "Callejea sin rumbo fijo y sin mirar el mapa", "cy")
+  - ("star", "03 · CURIOSEA", "TISHA-WOCKA", "Pasa por el mercadillo y mira qué se cuece", "mag")
+
+  3/5 · info(Places/Grassrivers/Grassrivers_03.jpg, "GRASSRIVERS", "MARCA CUÁNTAS LLEVAS · 04–06")
+  - ("eye", "04 · ACÉRCATE", "EL PUERTO", "Remata la ruta por Vice City junto al agua, en su puerto", "ye")
+  - ("car", "05 · CRUZA", "LEONIDA KEYS", "Ve de isla en isla por los puentes cuando llegues a los Keys", "cy")
+  - ("map", "06 · MÉTETE", "GRASSRIVERS", "Adéntrate en los pantanos y manglares, lejos del asfalto", "mag")
+
+  4/5 · info(Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_05.jpg, "MOUNT KALAGA", "MARCA CUÁNTAS LLEVAS · 07–09")
+  - ("pin", "07 · BUSCA", "PORT GELLHORN", "Recorre sus moteles baratos y echa un ojo a las atracciones cerradas", "ye")
+  - ("bolt", "08 · MIRA", "ALLIED CRYSTAL", "Sube a Ambrosia a ver de cerca la refinería de azúcar", "cy")
+  - ("globe", "09 · SAL", "MOUNT KALAGA", "De pesca o de ruta todoterreno por la frontera norte", "mag")
+
+  5/5 · close(Places/Grassrivers/Grassrivers_02.jpg)
+  - título (brocha): ¿Cuántas llevas de 9?
+  - subtítulo: Comenta tu número y guarda la lista para cuando llegues 👇
+  - acciones: ("chat", "COMENTA") · ("save", "GUARDA") · ("send", "COMPARTE")
+
+  DISEÑO (diseñador, 19/11): 3/5 usa Grassrivers_05 (pantano con la ciudad al fondo) en vez de Grassrivers_03: en la 03 el del hidrodeslizador apunta con una escopeta a un caimán (arma + caza).
+  Subetiqueta cian de 2/5, 3/5 y 4/5 acortada de «MARCA CUÁNTAS LLEVAS · 0X–0Y» a «MÁRCALOS · 0X–0Y» (01–03, 04–06, 07–09): la larga pisaba la marca de agua «GTA 6 ESPAÑOL · @gta6espa».
+historial:
+- fecha: 2026-11-19 07:54
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-19 07:57
+  estado: aprobada
+  quien: Claude
+  nota: 'director: plan semana 4-10/12 aprobado'
+- fecha: 2026-11-19 08:00
+  estado: redactada
+  quien: Claude
+  nota: textos IG/TikTok y guion de 5 diapositivas
+- fecha: 2026-11-19 09:22
+  estado: disenada
+  quien: Claude
+  nota: 5 JPG; Grassrivers_03 cambiada por Grassrivers_05 (arma); subetiqueta cian acortada
+- fecha: 2026-11-19 09:27
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok'
+- fecha: 2026-11-19 09:29
+  estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-11-19 09:30
+  estado: programada
+  quien: Claude
+  nota: ''

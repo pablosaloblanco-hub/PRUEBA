@@ -1,0 +1,121 @@
+id: G27a-guia-emisora-secreta-the-vault
+titulo: Cómo desbloquear la emisora secreta The Vault en GTA 6
+formato: carrusel
+redes:
+- tiktok
+estado: programada
+fecha: 2026-12-01 18:00
+tema_hashtag: '#GTA6Guia'
+objetivo: guardar (📌) y comentar qué secreto quieren ahora
+datos_usados:
+- 'Guía G27a, solo pasos V (investigador, 26/11): club The Vault en el centro de Vice City; se escanea su cartel
+  con la app WAiNK; recompensa: emisora «The Vault»'
+capturas:
+- Places/Vice City/Vice_City_27.jpg
+- Places/Vice City/Vice_City_26.jpg
+- Places/Vice City/Vice_City_09.jpg
+- People/DreQuan Priest/DreQuan_Priest_04.jpg
+- People/DreQuan Priest/DreQuan_Priest_03.jpg
+- Places/Vice City/Vice_City_10.jpg
+textos:
+  tiktok: 'Escanea este cartel en GTA 6 y desbloqueas una emisora secreta 🤫 Así se consigue The Vault con la app
+    WAiNK, paso a paso. GUÁRDALO 📌 para cuando juegues y comenta qué secreto quieres ahora 👇 Fuentes: PC Gamer,
+    Kotaku, Push Square y Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español
+    #ViceCity #Leonida #GTA6Guia #parati'
+titulo_tiktok: 'La emisora secreta de GTA 6: cómo desbloquear The Vault con la app WAiNK 🤫'
+medios:
+- G27a-1.jpg
+- G27a-2.jpg
+- G27a-3.jpg
+- G27a-4.jpg
+- G27a-5.jpg
+- G27a-6.jpg
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Formato M (guía paso a paso), carrusel de TikTok en modo foto, 1/12 18:00. 6 diapositivas: archivos G27a-1.jpg … G27a-6.jpg.
+  Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places y People (ninguna de webs). Crédito en el texto.
+  NO USAR (armas a la vista): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
+  Fuera (1 sola fuente): qué botones se pulsan en WAiNK (se dice «abre WAiNK y escanéalo») y el color del cartel. Los «errores típicos» salen de los propios pasos V (no son datos nuevos).
+  Fuera (revisor, 29/11): el extra de los 4 carteles de La Perle y Crosstown, porque pide el capítulo 3 y el formato M no pasa del capítulo 1. No se menciona en ninguna diapositiva ni texto.
+
+  GUION DISEÑO (versión final del diseñador):
+  TOTAL = 6. Clases de color: ye / cy / mag. La etiqueta grande es el número de paso o el bloque de la guía; ninguna foto se rotula como «The Vault» (no sabemos si es ese club).
+
+  1/6 · cover(Places/Vice City/Vice_City_27.jpg) (Vice_City_13 descartada: bailarinas en tarima y tops de bikini a tamaño real)
+    kicker: GUÍA SECRETA DE GTA 6 🤫
+    título: ESCANEA ESTE CARTEL Y DESBLOQUEAS UNA <span class="ye">EMISORA</span> <span class="mag">SECRETA</span>
+    subtítulo: Cómo conseguir <span class="cy">The Vault</span> con la app WAiNK, paso a paso
+    chips: (pin, CENTRO DE VICE CITY) · (cam, APP WAINK) · (disc, EMISORA NUEVA)
+
+  2/6 · info(Places/Vice City/Vice_City_26.jpg, "ANTES DE EMPEZAR", "PASO 0 · REQUISITOS")
+    (pin, DÓNDE, CENTRO DE VICE CITY, El club The Vault, ye)
+    (cam, QUÉ NECESITAS, LA APP WAINK, En el móvil de tu personaje, cy)
+    (clock, CUÁNTO TARDAS, UN MOMENTO, Son solo 3 pasos, mag)
+
+  3/6 · info(Places/Vice City/Vice_City_09.jpg, "PASOS 1–3", "VICE CITY")
+    (pin, PASO 1, CLUB THE VAULT, Ve al club The Vault, en el centro de Vice City, ye)
+    (eye, PASO 2, SU CARTEL, Busca el cartel del club, cy)
+    (cam, PASO 3, ESCANÉALO CON WAINK, Abre WAiNK en el móvil y escanea el cartel, mag)
+
+  4/6 · info(People/DreQuan Priest/DreQuan_Priest_04.jpg, "RECOMPENSA", "EMISORA NUEVA") (estudio de música)
+    (trophy, RECOMPENSA, THE VAULT, Una emisora nueva en la radio, ye)
+    (disc, QUÉ ES, UNA EMISORA DE RADIO, Se suma a las emisoras del juego, cy)
+    (check, EN TOTAL, 3 PASOS, Ir, buscar el cartel y escanearlo, mag)
+
+  5/6 · info(People/DreQuan Priest/DreQuan_Priest_03.jpg, "ERRORES TÍPICOS", "NO TE PASES DE LISTO")
+    (x, ERROR 1, BUSCARLA EN LA RADIO, No sale hasta que escaneas el cartel, ye)
+    (alert, ERROR 2, UN CARTEL CUALQUIERA, Tiene que ser el del club The Vault, cy)
+    (map, ERROR 3, BUSCARLO FUERA DEL CENTRO, El club está en el centro de Vice City, mag)
+
+  6/6 · close(Places/Vice City/Vice_City_10.jpg)
+    título (brocha): GUÁRDALO 📌 para cuando juegues
+    subtítulo: ¿Qué secreto quieres ahora? 👇
+    botones: (save, GUARDA) · (chat, COMENTA) · (send, COMPARTE)
+
+  CAPTURAS: Vice_City_27 y Vice_City_10 salen también el 30/11 (pieza 22).
+historial:
+- fecha: 2026-11-26 10:34
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-11-26 10:34
+  estado: aprobada
+  quien: Claude
+  nota: Aprobada (formato M, datos en trabajo/guias)
+- fecha: 2026-11-29 20:48
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos y guion v1'
+- fecha: 2026-11-29 20:55
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: 7 JPG; portada Vice_City_13 descartada (bailarinas en tarima y tops de bikini a tamaño real),
+    se usa Vice_City_27; DreQuan_Priest_04 y _03 en las diapositivas 4 y 6 para no repetir Vice_City_27/15 en la
+    serie'
+- fecha: 2026-11-29 20:56
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. Quitar el extra de los 4 carteles de La Perle y Crosstown (Jack of Hearts pide el capítulo
+    3): diapositiva 5 «PASO EXTRA» entera, chip «EXTRA: 4 CARTELES» de la portada, error 3 de la 6 («te dejas la
+    lista extra de los 4 carteles») y la mención en datos_usados y en el guion de notas. Queda en 6 diapositivas
+    con el contador 1/6…6/6'
+- fecha: 2026-11-29 20:58
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: v2 en 6 diapositivas, sin el extra de La Perle y Crosstown (portada sin el chip, diapositiva
+    5 fuera, error 3 nuevo: buscarlo fuera del centro); datos_usados y notas al día'
+- fecha: 2026-11-29 20:59
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (6 diapositivas sin el extra de los 4 carteles; error 3 sale del paso verificado «centro
+    de Vice City»)'
+- fecha: 2026-11-29 21:00
+  estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-11-29 22:15
+  estado: programada
+  quien: Claude
+  nota: TikTok 18:00 (modo foto)
