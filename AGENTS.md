@@ -24,12 +24,13 @@ Trabaja en la copia que proporciona el entorno y conserva los cambios existentes
 
 Este repositorio también lo usa el sistema de contenido de las redes sociales (Instagram, TikTok y YouTube), que funciona con Claude Code (`CLAUDE.md`, `.claude/`). Antes de cambiar nada, lee **`COORDINACION.md`**. En resumen:
 
-- **Tus rutas:** `web/`, `app/`, `AGENTS.md` y `.codex/`. Las del sistema de contenido (`gta6espa/`, `contenido/`, `config/`, `docs/`, `tests/`, `scripts/`, `CLAUDE.md`, `.claude/`) solo se leen.
+- **Tus rutas:** `AGENTS.md` y `.codex/` en PRUEBA, y `web/` y `android/` en el espacio privado del Atlas. Asigna esas dos rutas a `web` y `app` respectivamente. Las del sistema de contenido (`gta6espa/`, `contenido/`, `config/`, `docs/`, `tests/`, `scripts/`, `CLAUDE.md`, `.claude/`) solo se leen.
 - **Ramas:** trabaja en ramas `codex/…`. A `main` solo con un pull request que Pablo apruebe.
 - **Datos de GTA VI:** sácalos de `compartido/datos/` (formato en `compartido/datos/LEEME.md`); no los escribas a mano. Para pedir algo al otro sistema, añade una fila en `compartido/PETICIONES.md` y lee ese archivo al empezar.
+- **Arranque y enlaces:** Android abre la web mediante Trusted Web Activity. Revisa el manifiesto Android, la URL de inicio, el manifiesto PWA, el service worker y `assetlinks.json` con ambos agentes cuando un cambio afecte a esa integración.
 - **Reglas comunes:**
   - Repositorio público: sin claves, IDs, correos ni imágenes de Rockstar.
   - Cuenta fan, no oficial: con aviso y crédito, y sin logotipos oficiales.
   - Sin spoilers.
   - No publicar en redes ni usar Metricool.
-  - Pablo aprueba despliegues y fusiones.
+  - Pablo aprueba despliegues, cambios de visibilidad, envíos a Google Play y fusiones a `main`.

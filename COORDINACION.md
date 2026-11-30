@@ -14,13 +14,13 @@ Cada sistema solo escribe en sus rutas. Si necesita cambiar algo del otro, lo pi
 | Ruta | Dueño | El otro sistema puede |
 |---|---|---|
 | `CLAUDE.md`, `.claude/`, `gta6espa/`, `contenido/`, `config/`, `docs/`, `scripts/`, `tests/`, `requirements.txt` | Contenido | Leer |
-| `AGENTS.md`, `.codex/`, `web/`, `app/` | Web y app | Leer |
+| `AGENTS.md`, `.codex/` | Web y app | Leer |
 | `compartido/datos/` | Contenido (lo genera `python -m gta6espa exportar`) | Leer y usar. No se edita a mano |
 | `compartido/PETICIONES.md` | Los dos | Añadir filas y responder a las suyas |
 | `README.md`, `COORDINACION.md`, `.gitignore` | Los dos | Cambiarlos solo para cosas comunes, contándolo en el mensaje del commit |
 | `trabajo/` | Contenido. Está en `.gitignore` y no se sube nunca | Nada |
 
-Si la web o la app necesitan otra carpeta en la raíz, la piden antes en `compartido/PETICIONES.md`.
+El código del Atlas vive en un espacio privado. Allí, Codex asigna `web/` al agente web y `android/` al agente app. PRUEBA contiene el acuerdo, las peticiones y los datos editoriales autorizados para compartir.
 
 ## 2. Ramas y fusiones
 - **Contenido** trabaja en ramas `claude/…`. **Web y app**, en ramas `codex/…`.
@@ -61,4 +61,4 @@ La web y la app no inventan datos de GTA VI: muestran los de `compartido/datos/`
 6. **Las cuentas de redes las lleva solo el sistema de contenido.**
    - La web y la app no publican ni programan en Instagram, TikTok ni YouTube, y no usan Metricool.
    - Nadie sigue, da «me gusta», comenta ni manda mensajes desde las cuentas: eso lo hace Pablo a mano.
-7. **Pablo aprueba** cualquier publicación, despliegue a producción o fusión a `main`.
+7. **Pablo aprueba** cualquier publicación, despliegue a producción, cambio de visibilidad, envío a Google Play o fusión a `main`.
