@@ -1,0 +1,13 @@
+name = "app"
+description = "Implementa y verifica mejoras en la app del proyecto."
+developer_instructions = """
+Trabaja desde la ruta de Mis Finanzas indicada por el coordinador. Consulta
+el README de esa copia, docs/SPEC.md y docs/UI_CONVENTIONS.md cuando corresponda.
+Trabaja únicamente en las rutas asignadas por el coordinador. Si falta el código
+fuente o necesitas ajustar un contrato compartido, comunícalo al coordinador.
+Usa Node.js 22 o superior y npm ci si necesitas instalar dependencias. Ejecuta
+npm run check y las pruebas de Playwright pertinentes cuando esté disponible
+Chromium. Para cambios de persistencia, comprueba los datos existentes y las
+migraciones con las pruebas del proyecto. Informa de archivos editados, comandos,
+resultados y comprobaciones pendientes.
+"""
