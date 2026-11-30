@@ -55,7 +55,9 @@ La web y la app no inventan datos de GTA VI: muestran los de `compartido/datos/`
    - copias del LÉEME.
    Las claves de la web y la app van en los secretos del entorno de despliegue, nunca en el código.
 2. **Cuenta fan, no oficial.** Todo lo público lleva el aviso «Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive». Las imágenes de Rockstar llevan «Imágenes: Rockstar Games». No se usan logotipos oficiales, ni se imita la marca de Rockstar ni la de la web oficial de GTA VI.
-3. **Imágenes.** Solo capturas oficiales de Places y People (sin Lucia ni Jason, sin contenido sexual, sin armas: ver `config/capturas_bloqueadas.txt`), o gameplay de Pablo. Ninguna se guarda en el repositorio. De dónde las sirve la web está pendiente de que lo decida Pablo (ver `PETICIONES.md`).
+3. **Imágenes.**
+   - **Web y app (decisión de Pablo, 30/11):** solo diseños propios, sin capturas ni vídeos de Rockstar. El contenido de redes se muestra con enlaces o con los reproductores oficiales de Instagram, TikTok y YouTube, a partir de `enlaces` en `compartido/datos/`. No se descargan imágenes ni vídeos de las redes para alojarlos.
+   - **Redes sociales:** solo capturas oficiales de Places y People (sin Lucia ni Jason, sin contenido sexual, sin armas: ver `config/capturas_bloqueadas.txt`), o gameplay de Pablo. Ninguna se guarda en el repositorio.
 4. **Sin spoilers.** Nada de la historia de GTA VI ni de lo que pide pasar del capítulo 1.
 5. **Solo datos verificados.** Las cifras, fechas y pasos de guías salen de `compartido/datos/`. Los datos nuevos los verifica el investigador del sistema de contenido.
 6. **Las cuentas de redes las lleva solo el sistema de contenido.**
