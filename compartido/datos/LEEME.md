@@ -18,6 +18,6 @@ Las fechas van en hora de Madrid (Europe/Madrid), en formato `AAAA-MM-DD HH:MM`.
 | `formatos.json` | Formatos de Reel del catálogo. Campos: `letra` y `nombre` |
 
 Reglas para mostrar estos datos:
-- Pon siempre el `aviso` y, si hay imágenes de Rockstar, «Imágenes: Rockstar Games».
-- Enlaza a la publicación original con `enlaces`. No descargues vídeos ni imágenes de las redes para alojarlos tú.
+- Pon siempre el `aviso`. La web y la app no usan imágenes de Rockstar: solo diseños propios (decisión de Pablo, 30/11).
+- Enseña las publicaciones con `enlaces` o con el reproductor oficial de cada red. No descargues vídeos ni imágenes de las redes para alojarlos tú.
 - En las guías, cita las `fuentes`.
