@@ -1,26 +1,55 @@
 id: S02b-reel-de-gameplay-s02b
-titulo: Reel de gameplay S02b
+titulo: 'Puntúo mis maniobras en GTA 6: del 2 al 10'
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-02 14:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (la nota de cada maniobra) y compartir
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Puntúo mis maniobras en GTA 6 📝
+
+    Aterrizar la avioneta en plena calle y acabar en los arbustos (6/10), un derrape junto a la gasolinera que se lleva dos bidones por delante (2/10), un derrape limpio en la curva (9/10) y colarme en el depósito en modo parkour (10/10). ¿Qué nota le das tú? Comenta 👇 y etiqueta a quien conduce así.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Puntúo mis maniobras en GTA 6 📝 Aterrizaje en la calle, bidones fuera, derrape en la curva y parkour
+    en el depósito (solo en el juego, eh). ¿Qué nota le das tú? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
+    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Puntúo mis maniobras en GTA 6 📝 Aterrizar una avioneta en la calle, derrapar junto a la gasolinera, una curva de 9/10 y colarme en el depósito en modo parkour. ¿Qué nota le das tú? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Puntúo mis maniobras en GTA 6 📝 ¿Qué nota le das tú?
+medios:
+- S02b-reel-de-gameplay-s02b.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, norma abierta del 30/11). Material: g5_27_1904.mp4 (720p). Formato F (nota del 1 al 10), modo
+  cuadrado, gamma 1,4. Concepto: cuatro maniobras con su sello de nota, de menos a más, con el 10/10 al final («ESPERA
+  AL 10/10 👀» de gancho desde el fotograma 0). Tramos (g5_27_1904): #1 06:47.8-06:51.6 (la avioneta aterriza en
+  la calle y acaba en los arbustos, 6/10) + congelado 0,6 s; #2 07:22.6-07:27.4 a 1,2x (derrape junto a la gasolinera,
+  se lleva dos bidones naranjas, 2/10); #3 15:03.4-15:05.8 (derrape en la curva, 9/10); #4 14:44.0-14:50.4 a 1,5x
+  (salta al contenedor y entra en el depósito hasta su coche, 10/10). Memes: ESPERA AL 10/10, ATERRIZAR EN LA CALLE,
+  LOS ARBUSTOS, 6/10, DERRAPE JUNTO A LA GASOLINERA, -2 BIDONES, 2/10, DERRAPE EN LA CURVA, 9/10, COLARME EN EL
+  DEPÓSITO, MODO PARKOUR, 10/10; cierre ¿QUÉ NOTA LE DAS TÚ? 👇. Revisado: sin sangre ni personas heridas o tendidas
+  (#1 se corta en 06:51.6, antes de que el personaje salga de la avioneta; se descarta 14:11-14:18, con el motorista
+  atropellado en el suelo); en el #2 lo que se lleva por delante son bidones de obra (comprobado cada 0,2 s), no
+  la palmera; subtítulos de diálogo recortados (y1 0,82); HUD fuera (y0 0,11); matrículas ilegibles; sin carteles
+  sexuales; sin audio original. Música propia (musica.py, 124 bpm, tono 5). Duración 19,1 s, 2,64 MB, 720x1280.
+  Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg. Minutos usados de g5_27_1904: 06:47.8-06:51.6,
+  07:22.6-07:27.4, 14:44.0-14:50.4, 15:03.4-15:05.8.'
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -30,3 +59,12 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 01:05
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 01:05
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+titulo_youtube: 'Puntúo mis maniobras en GTA 6 📝 ¿Qué nota le das tú? #Shorts'
