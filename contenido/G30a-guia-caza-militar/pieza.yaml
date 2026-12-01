@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-04 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué vehículo quieren ahora
@@ -76,4 +76,8 @@ historial:
   estado: subida
   quien: Claude
   nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:59
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
 titulo_youtube: 'Cómo conseguir un CAZA MILITAR en GTA 6 ✈️ #Shorts'

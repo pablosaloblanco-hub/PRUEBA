@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-03 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y compartir
@@ -77,4 +77,8 @@ historial:
   estado: subida
   quien: Claude
   nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:59
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
 titulo_youtube: 'Huyendo de la policía en GTA 6: mi patrulla, un STOP y un camión 🚨 #Shorts'

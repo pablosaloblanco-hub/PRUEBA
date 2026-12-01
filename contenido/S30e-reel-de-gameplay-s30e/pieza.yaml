@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-02 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y compartir
@@ -84,4 +84,9 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: correcciones del revisor'
+- fecha: 2026-12-01 19:58
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v3. «EL OTRO COCHE: 😐» va en la mitad de REALIDAD (y 0,68) mientras dura el roce con el sedán
+    (0,8-3,2 s); «BRO» se ha quitado. La señal de 40 y la salida a la hierba cuadran.'
 titulo_youtube: 'Expectativa vs realidad en GTA 6: mi paseo al atardecer 💀 #Shorts'
