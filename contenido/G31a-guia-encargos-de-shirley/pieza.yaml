@@ -1,10 +1,10 @@
 id: G31a-guia-encargos-de-shirley
-titulo: 'Los encargos de Shirley en GTA 6: la misión que pierdes si no la haces ya'
+titulo: 'Los encargos de Shirley en GTA 6: la misión que pierdes si avanzas la historia sin hacerla'
 formato: reel
 redes:
 - tiktok
 - youtube
-estado: disenada
+estado: aprobada
 fecha: 2026-12-05 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y compartir con quien acaba de empezar
@@ -14,26 +14,25 @@ datos_usados:
   otro favor: la scooter de movilidad de su vecino, que hay que llevarse directamente; si avanzas la historia sin
   hacerlos, se pierden'
 capturas:
-- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
-- Places/Grassrivers/Grassrivers_02.jpg
-- Places/Vice City/Vice_City_22.jpg
 - Places/Ambrosia/Ambrosia_04.jpg
-- Places/Leonida Keys/Leonida_Keys_02.jpg
-- Places/Vice City/Vice_City_15.jpg
-- Places/Vice City/Vice_City_03.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
+- Places/Vice City/Vice_City_22.jpg
+- Places/Vice City/Vice_City_19.jpg
+- Places/Vice City/Vice_City_10.jpg
+- Places/Vice City/Vice_City_27.jpg
 textos:
-  tiktok: 'La misión de GTA 6 que pierdes PARA SIEMPRE si no la haces ya ⏳ Los encargos de Shirley, tu vecina de
-    Key Lento, paso a paso. GUÁRDALO 📌 y pásaselo a quien acaba de empezar 👇 Fuentes: GamesRadar, Push Square y
-    Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+  tiktok: 'La misión de GTA 6 que pierdes si avanzas la historia sin hacerla ⏳ Los encargos de Shirley, tu vecina
+    de Key Lento, paso a paso. GUÁRDALO 📌 y pásaselo a quien acaba de empezar 👇 Fuentes: GamesRadar, Push Square
+    y Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
     #parati'
   youtube: |-
-    La misión de GTA 6 que pierdes PARA SIEMPRE si no la haces ya ⏳ Los encargos de Shirley, tu vecina de Key Lento, paso a paso. Guárdalo para cuando juegues 👇
+    La misión de GTA 6 que pierdes si avanzas la historia sin hacerla ⏳ Los encargos de Shirley, tu vecina de Key Lento, paso a paso. Guárdalo para cuando juegues 👇
 
     Fuentes: GamesRadar, Push Square y Vandal.
     Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
 
     #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
-titulo_tiktok: La misión de GTA 6 que pierdes para siempre si no la haces ya ⏳
+titulo_tiktok: La misión de GTA 6 que pierdes si avanzas la historia sin hacerla ⏳
 medios:
 - G31a-reel.mp4
 drive: {}
@@ -60,4 +59,10 @@ historial:
   estado: disenada
   quien: Claude
   nota: guia-reel; hoja_reel.jpg
-titulo_youtube: 'La misión de GTA 6 que PIERDES para siempre ⏳ #Shorts'
+- fecha: 2026-12-01 15:06
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: devuelta v1. Paso 4 con señora en scooter (Leonida_Keys_02) + 😂: parece quitársela a ella y burlarse;
+    ve a su casa inventado; portada y textos dicen si no la haces ya (el dato es al avanzar la historia); portada
+    y Grassrivers_02 repetidas de G29a; cierre = G30a'
+titulo_youtube: 'La misión de GTA 6 que PIERDES si avanzas sin hacerla ⏳ #Shorts'

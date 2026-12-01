@@ -1,30 +1,8 @@
 {
  "version": 1,
- "generado": "2026-12-01 15:05",
+ "generado": "2026-12-01 19:53",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
-  {
-   "id": "S01c-reel-de-gameplay-s01c",
-   "titulo": "POV: necesito un coche ya en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-01 16:30",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "G27a-guia-emisora-secreta-the-vault",
-   "titulo": "Cómo desbloquear la emisora secreta The Vault en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-01 18:00",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
   {
    "id": "S01d-reel-de-gameplay-s01d",
    "titulo": "Huyendo de la policía en GTA 6: la noche más caótica de Vice City",
@@ -126,10 +104,11 @@
   {
    "id": "G29a-guia-el-skunk-ape-de-leonida",
    "titulo": "Cómo empezar la caza del Skunk Ape (el Bigfoot de Leonida) en GTA 6",
-   "formato": "carrusel",
+   "formato": "reel",
    "fecha": "2026-12-03 18:00",
    "redes": [
-    "tiktok"
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },

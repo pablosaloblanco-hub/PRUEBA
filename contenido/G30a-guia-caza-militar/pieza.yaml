@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: disenada
+estado: redactada
 fecha: 2026-12-04 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué vehículo quieren ahora
@@ -14,11 +14,11 @@ datos_usados:
   saltando la valla en coche; en la pista están los cazas P-996 Lazer; se puede coger y despegar; al entrar te ponen
   nivel de búsqueda; lleva un coche que no sea el tuyo porque se queda allí'
 capturas:
-- Places/Vice City/Vice_City_01.jpg
+- Places/Leonida Keys/Leonida_Keys_06.jpg
 - Places/Leonida Keys/Leonida_Keys_01.jpg
+- Places/Ambrosia/Ambrosia_02.jpg
+- Places/Vice City/Vice_City_08.jpg
 - Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_04.jpg
-- Places/Port Gellhorn/Port_Gellhorn_06.jpg
-- Places/Vice City/Vice_City_11.jpg
 - Places/Vice City/Vice_City_03.jpg
 textos:
   tiktok: 'Así se consigue un CAZA MILITAR en GTA 6 ✈️ Dónde está la base y cómo entrar, paso a paso. GUÁRDALO 📌
@@ -58,4 +58,10 @@ historial:
   estado: disenada
   quien: Claude
   nota: guia-reel; hoja_reel.jpg
+- fecha: 2026-12-01 15:06
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: devuelta v1. Portada con reactor privado (Vice_City_01) bajo CAZA MILITAR; helicóptero (Vice_City_11)
+    bajo SUBE Y DESPEGA; AHÍ ESTÁN sin cazas en la foto; nivel de búsqueda es al entrar, no en cuanto te ven; repetición
+    Port_Gellhorn_06 (G29a) y cierre Vice_City_03 (= G31a)'
 titulo_youtube: 'Cómo conseguir un CAZA MILITAR en GTA 6 ✈️ #Shorts'
