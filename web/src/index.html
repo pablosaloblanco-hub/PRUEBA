@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d101a">
+  <meta name="description" content="Mapa interactivo de GTA VI en español. Explora los barrios de Vice City y Leonida, encuentra códigos, coches y coleccionables y guarda tu progreso.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atlas de Leonida · GTA 6 Español">
+  <meta property="og:description" content="Mapa interactivo, ubicaciones, vehículos y guías de exploración en español.">
+  <title>Atlas de Leonida · GTA 6 Español</title>
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Atlas Leonida">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="mobile.js"></script>
+</head>
+<body>
+  <a class="skip" href="#explorar">Saltar al mapa</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#inicio">
+        <img src="assets/brand.svg" width="41" height="41" alt="">
+        <span><strong>GTA 6 <b>ESPAÑOL</b></strong><small>GUÍAS Y NOTICIAS</small></span>
+      </a>
+      <nav aria-label="Principal" class="navigation">
+        <a href="#explorar" class="current" data-icon="map">Mapa</a>
+        <a href="#regiones" data-icon="compass">Regiones</a>
+        <a href="#rutas" data-icon="route">Rutas</a>
+        <a href="#guias" data-icon="book">Guías</a>
+        <a href="#mi-partida" data-icon="check">Mi partida</a>
+        <a href="#noticias" data-icon="news">Noticias</a>
+      </nav>
+      <a class="top-community" href="#hallazgos" data-icon="users">Comunidad</a>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="intro frame" aria-labelledby="title">
+      <div class="intro-art"></div>
+      <div class="intro-main">
+        <div class="kicker"><span></span> GUÍA INTERACTIVA DE GTA VI</div>
+        <h1 id="title">Atlas de <em>Leonida</em></h1>
+        <p>Explora Vice City y sus alrededores, planifica tus rutas y guarda tus descubrimientos.</p>
+        <div class="intro-actions">
+          <a class="primary" href="#explorar" data-icon="map">Abrir mapa</a>
+          <a class="outline" href="#guias" data-icon="book">Consultar guías</a>
+          <button class="outline install-shortcut" type="button" data-app-menu data-icon="phone" aria-haspopup="dialog">Instalar app</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="atlas frame" id="explorar" aria-label="Mapa interactivo de Leonida">
+      <div id="offline-notice" class="offline-notice" role="status" hidden>Estás sin conexión. Vuelve a conectarte para abrir el atlas privado.</div>
+      <div class="atlas-grid">
+        <aside class="sidebar" aria-label="Filtros y resultados">
+          <div class="rail-top">
+            <div class="filter-heading"><h2>Explorar el mapa</h2><button class="quiet" id="mobile-filters" type="button" aria-expanded="true" aria-controls="filter-options" data-icon="filter">Filtros</button></div>
+            <label class="search" for="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Buscar en el mapa" placeholder="Busca un lugar, misión…" autocomplete="off"><kbd>/</kbd></label>
+            <div id="filter-options">
+              <div class="category-heading"><h3>Categorías</h3><button class="quiet" type="button" id="toggle-all">Ocultar todas</button></div>
+              <div id="categories" class="categories"></div>
+              <label class="region"><span data-icon="compass"></span><select id="region" aria-label="Filtrar por región"><option value="">Todas las regiones</option></select><span data-icon="chevron"></span></label>
+              <div class="saved-controls">
+                <button id="saved-toggle" class="minor" type="button" aria-pressed="false" data-icon="bookmark">Guardados <span id="saved-count">0</span></button>
+                <button id="visited-toggle" class="minor" type="button" aria-pressed="false" data-icon="check">Por visitar</button>
+              </div>
+              <label class="region"><span data-icon="check"></span><select id="map-evidence" aria-label="Filtrar mapa por verificación"><option value="">Cualquier verificación</option><option value="confirmed">Solo verificados</option><option value="pending">Pendientes de verificación</option></select><span data-icon="chevron"></span></label>
+              <label class="map-official-filter"><input id="official-only" type="checkbox"> Rotulados en el mapa oficial</label>
+            </div>
+          </div>
+          <div class="rail-results">
+            <div class="results-head"><h3><span id="result-title">En el mapa</span> <span id="result-total" aria-live="polite"></span></h3><button type="button" class="quiet" id="reset-filters" hidden>Limpiar filtros</button></div>
+            <div id="results" class="results"></div>
+          </div>
+        </aside>
+
+        <div class="map-column">
+          <div id="viewport" class="viewport" tabindex="0" aria-label="Mapa de Leonida. Arrastra para desplazarte, usa los controles de zoom o las flechas del teclado.">
+            <div class="map-grid" aria-hidden="true"></div>
+            <div class="ocean-decals" aria-hidden="true"><span class="gulf">GOLFO DE LEONIDA</span><span class="atlantic">OCÉANO ATLÁNTICO</span></div>
+            <div id="world" class="world" aria-hidden="true"><div class="map-image"></div></div>
+            <div id="map-labels" class="map-labels" aria-hidden="true"></div>
+            <svg id="route-overlay" class="route-overlay" aria-hidden="true"><polyline></polyline></svg>
+            <div id="markers" class="markers"></div>
+            <div class="map-toolbar map-ui">
+              <button type="button" class="map-action" id="layer" data-icon="layers" aria-pressed="false">Vista clara</button>
+              <button type="button" class="map-action" id="spoiler" data-icon="eye-off" aria-pressed="true">Sin spoilers</button>
+            </div>
+            <div class="compass" aria-hidden="true"><b>N</b><svg viewBox="0 0 34 34"><path d="M17 2 22 15l10 2-10 3-5 12-4-12-11-3 11-2Z" fill="none" stroke="currentColor"/><path d="M17 3v14h-4zM17 17h5l-5 14z" fill="currentColor"/><circle cx="17" cy="17" r="12" fill="none" opacity=".42" stroke="currentColor"/></svg></div>
+            <div class="control-stack map-ui" aria-label="Controles de mapa">
+              <button type="button" id="zoom-in" title="Acercar" aria-label="Acercar" data-icon="plus"></button>
+              <button type="button" id="zoom-out" title="Alejar" aria-label="Alejar" data-icon="minus"></button>
+              <button type="button" id="reset-map" title="Centrar mapa" aria-label="Centrar mapa" data-icon="locate"></button>
+              <button type="button" id="expand-map" title="Ampliar mapa" aria-label="Ampliar mapa" aria-pressed="false" data-icon="expand"></button>
+            </div>
+            <div id="pick-point-hint" class="pick-point-hint map-ui" hidden>Selecciona el punto en el mapa. <button type="button" class="minor" id="cancel-pick">Cancelar</button></div>
+            <div id="preview" role="tooltip" class="map-preview" hidden></div>
+            <section id="detail" class="detail map-ui" aria-label="Detalle de ubicación" tabindex="-1" hidden></section>
+            <div id="scale" class="scale" aria-hidden="true"></div>
+          </div>
+          <div id="route-dock" class="route-dock" hidden></div>
+          <div class="map-meta"><span id="map-count"></span><span>Mapa esquemático</span><a href="#fuentes" data-icon="book">Fuentes y precisión</a><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section frame" id="regiones" aria-labelledby="regions-title">
+      <div class="section-head">
+        <div><h2 id="regions-title">Regiones de Leonida</h2><p>Selecciona una zona para centrar el mapa y ver sus fichas.</p></div>
+        <button type="button" class="outline" data-map-all data-icon="map">Ver todo Leonida</button>
+      </div>
+      <div class="district-grid" id="districts"></div>
+    </section>
+
+    <section class="section frame" id="rutas" aria-labelledby="routes-title">
+      <div class="section-head">
+        <div><h2 id="routes-title">Rutas de exploración</h2><p>Guarda un recorrido o crea el tuyo con las ubicaciones que quieras visitar.</p></div>
+        <button class="primary" id="new-route" type="button" data-icon="plus">Crear ruta</button>
+      </div>
+      <div class="route-toolbar" role="group" aria-label="Seleccionar rutas">
+        <button class="outline" id="all-itineraries" type="button" aria-pressed="true" data-icon="route">Recomendadas</button>
+        <button class="outline" id="my-itineraries" type="button" aria-pressed="false" data-icon="bookmark">Mis rutas <span id="my-route-count">0</span></button>
+      </div>
+      <div class="route-grid" id="itineraries"></div>
+      <p class="section-note">El esquema conecta las paradas. Consulta el plano oficial para elegir el camino.</p>
+    </section>
+
+    <section class="section frame" id="guias" aria-labelledby="guide-title">
+      <div class="section-head"><div><h2 id="guide-title">Guías de GTA VI</h2><p>Busca por categoría y abre cada ubicación en el mapa.</p></div></div>
+      <div id="featured" class="guide-cards"></div>
+      <div class="guide-database" hidden id="guide-database">
+        <div class="db-head"><div><h3 id="db-title"></h3><p id="db-copy"></p></div><button class="icon-button" id="close-guide" type="button" aria-label="Cerrar guía" data-icon="x"></button></div>
+        <div class="db-tools">
+          <label class="search" for="guide-search"><span data-icon="search"></span><input id="guide-search" type="search" placeholder="Buscar en esta guía" autocomplete="off"></label>
+          <label class="region" id="subtype-filter" hidden><span data-icon="layers"></span><select id="guide-subtype" aria-label="Tipo de ficha"><option value="">Todos los tipos</option></select><span data-icon="chevron"></span></label>
+          <label class="region"><span data-icon="check"></span><select id="guide-evidence" aria-label="Filtrar guía por verificación"><option value="">Cualquier verificación</option><option value="confirmed">Solo verificados</option><option value="pending">Pendientes de verificación</option></select><span data-icon="chevron"></span></label>
+          <label class="region" id="code-filter" hidden><span data-icon="safe"></span><select id="code-type" aria-label="Tipo de combinación"><option value="">Todas las combinaciones</option><option value="fixed">Código fijo</option><option value="variable">Código variable</option><option value="disputed">Ubicación en disputa</option></select><span data-icon="chevron"></span></label>
+        </div>
+        <div class="db-results" id="db-results"></div><a id="guide-directory" class="outline" target="_blank" rel="noopener" hidden></a>
+      </div>
+      <section class="profile-card publications" aria-labelledby="publications-title">
+        <h3 id="publications-title">Publicaciones de GTA 6 Español</h3>
+        <!-- publicaciones-editoriales -->
+      </section>
+    </section>
+
+    <section class="section frame" id="fuentes" aria-labelledby="sources-title">
+      <div class="section-head"><div><h2 id="sources-title">Fuentes y cobertura</h2><p>Consulta cómo se han comprobado las fichas y qué falta por localizar.</p></div></div>
+      <div class="source-overview">
+        <article class="profile-card">
+          <h3>Cómo leer el mapa</h3>
+          <dl><dt>Oficial</dt><dd>Rockstar documenta el lugar. Si figura «Rotulado en el mapa oficial», su nombre aparece en el plano enlazado.</dd>
+          <dt>Contrastado</dt><dd>Varias guías coinciden en el dato principal. Un marcador de «Zona aproximada» orienta la búsqueda y la ficha enlaza la referencia.</dd>
+          <dt>Pendiente de verificación</dt><dd>Incluye fichas de una sola guía, discrepancias y hallazgos de la comunidad. La moderación revisa las aportaciones antes de mostrarlas.</dd></dl>
+          <a class="source" href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener">Mapa imprimible de Rockstar</a>
+        </article>
+        <article class="profile-card">
+          <h3>Cobertura de exploración</h3>
+          <p>El atlas registra el progreso de sus propias fichas de exploración.</p>
+          <ul><li>Ubicaciones exactas de comercios y referencias geográficas.</li>
+          <li>Series de cartas, escaneos WAiNK y pecios pendientes de incorporar.</li>
+          <li>Apariciones variables de vehículos.</li></ul>
+          <div class="entry-sources">
+            <a class="source" href="https://www.powerpyx.com/gta-6-all-waink-scan-locations/" target="_blank" rel="noopener">Guía WAiNK</a>
+            <a class="source" href="https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/" target="_blank" rel="noopener">Guía submarina</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section frame" id="radio" aria-labelledby="radio-title">
+      <div class="section-head">
+        <div><h2 id="radio-title">Radio de Leonida</h2><p>Seis emisoras presentadas por Rockstar y pódcasts que puedes escuchar desde el móvil del juego.</p></div>
+        <a class="outline" href="https://www.rockstargames.com/VI/music/flash-fm" target="_blank" rel="noopener" data-icon="music">Escuchar en Rockstar</a>
+      </div>
+      <div class="wiki-grid radio-grid" id="radio-stations"></div>
+      <p class="section-note"><a href="https://www.rockstargames.com/es/newswire/article/o3982oa93a23k4/the-music-of-grand-theft-auto-vi-in-game-radio-stations" target="_blank" rel="noopener">Emisoras y pódcasts anunciados por Rockstar</a></p>
+    </section>
+
+    <section class="section frame" id="mi-partida" aria-labelledby="progress-title">
+      <div class="section-head"><div><h2 id="progress-title">Mi partida</h2><p>Abre una ficha y toca «Marcar completado» o «Guardar». El atlas registra tus marcas en este dispositivo.</p></div></div>
+      <div class="progress-panel">
+        <div class="progress-overview" id="progress-overview"></div>
+        <div class="progress-groups" id="progress-groups"></div>
+        <div class="progress-breakdown">
+          <div class="progress-breakdown-heading"><div><h3>Progreso por zona y actividad</h3><p>Cuenta las fichas del atlas visibles con tu configuración de spoilers.</p></div>
+          <label class="region"><select id="progress-filter" aria-label="Filtrar desglose de progreso"><option value="region">Regiones</option><option value="collectible">Colecciones</option></select><span data-icon="chevron"></span></label></div>
+          <div class="progress-breakdown-list" id="progress-breakdown"></div>
+        </div>
+        <div class="progress-saved"><h3>Mis guardados</h3><div id="progress-saved"></div></div>
+        <div class="progress-backup">
+          <div><h3>Copia de seguridad</h3><p>Descarga las visitas, los favoritos y las rutas. Importa el archivo en otro navegador o dispositivo para recuperarlos.</p></div>
+          <div class="backup-actions">
+            <button class="outline" id="backup-export" type="button" data-icon="download">Exportar progreso</button>
+            <button class="outline" id="backup-import" type="button" data-icon="upload">Importar progreso</button>
+            <input id="backup-file" type="file" accept=".json,application/json" hidden>
+          </div>
+          <p id="backup-status" class="backup-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section frame" id="enciclopedia" aria-labelledby="wiki-title">
+      <div class="section-head">
+        <div><h2 id="wiki-title">Personajes y ediciones</h2><p>Conoce a Jason, Lucia y su entorno, y consulta qué trae cada edición.</p></div>
+        <a class="outline" href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener" data-icon="users">Personajes en Rockstar</a>
+      </div>
+      <div class="wiki-grid" id="characters"></div>
+      <div class="editions-panel"><h3>Ediciones y extras</h3><div class="edition-grid" id="editions"></div></div>
+    </section>
+
+    <section class="section frame" id="multimedia" aria-labelledby="media-title">
+      <div class="section-head"><div><h2 id="media-title">Multimedia</h2><p>Vídeos, capturas, música y descargas de Rockstar Games.</p></div></div>
+      <div class="media-grid" id="media-grid"></div>
+    </section>
+
+    <section class="section frame" id="noticias" aria-labelledby="news-title">
+      <div class="section-head"><div><div class="kicker"><span></span> ROCKSTAR GAMES</div><h2 id="news-title">Noticias de Leonida</h2></div><a class="outline" href="https://www.rockstargames.com/newswire?tag=vi" target="_blank" rel="noopener" data-icon="news">Todos los comunicados</a></div>
+      <div id="news" class="news-grid"></div>
+    </section>
+
+    <section class="section frame" id="ayuda" aria-labelledby="help-title">
+      <div class="section-head"><div><h2 id="help-title">Preguntas frecuentes</h2></div></div>
+      <div class="faq-grid" id="questions"></div>
+    </section>
+
+    <section class="section frame" id="hallazgos" aria-labelledby="finds-title">
+      <div class="section-head">
+        <div><h2 id="finds-title">Hallazgos de la comunidad</h2><p>Envía una ubicación o una corrección para revisión. Las aportaciones aprobadas se muestran dentro del atlas privado.</p></div>
+        <button class="primary" id="new-find" type="button" data-icon="plus">Enviar hallazgo</button>
+      </div>
+      <div class="find-toolbar">
+        <button class="outline" id="my-finds" type="button" data-icon="bookmark" aria-expanded="false" aria-controls="find-personal">Mis aportaciones</button>
+        <a class="outline" id="review-link" href="/revision.html" data-icon="filter" hidden>Revisar aportaciones</a>
+        <a class="quiet" href="/normas-comunidad.html">Normas de la comunidad</a>
+        <button class="quiet" id="clear-find-blocks" type="button" hidden>Desbloquear autores</button>
+      </div>
+      <p class="dialog-status" id="find-feedback" role="status"></p>
+      <section class="community-box" id="find-personal" aria-label="Mis aportaciones" hidden></section>
+      <div class="find-grid" id="find-list">
+        <p class="community-box" role="status">Cargando aportaciones…</p>
+      </div>
+    </section>
+
+    <section id="comunidad" class="community frame" aria-labelledby="community-title">
+      <div><div class="kicker"><span></span> @GTA6ESPA</div><h2 id="community-title">GTA 6 Español</h2><p>Sigue nuestras guías, vídeos y novedades de Leonida.</p></div>
+      <div id="socials" class="socials"></div>
+    </section>
+  </main>
+  <footer class="footer frame"><span>Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive</span><nav aria-label="Enlaces del pie de página"><a href="#enciclopedia">Personajes</a><a href="#multimedia">Multimedia</a><a href="#ayuda">Ayuda</a><a href="/privacidad.html">Privacidad</a><a href="#inicio">Volver al inicio</a></nav></footer>
+  <nav class="mobile-dock" aria-label="Navegación móvil">
+    <a href="#explorar" data-icon="map">Mapa</a>
+    <a href="#rutas" data-icon="route">Rutas</a>
+    <a href="#guias" data-icon="book">Guías</a>
+    <a href="#mi-partida" data-icon="check">Mi partida</a>
+    <button type="button" data-app-menu data-icon="menu" aria-haspopup="dialog">Más</button>
+  </nav>
+  <dialog id="app-menu" class="app-menu" aria-labelledby="app-menu-title">
+    <div class="app-menu-header">
+      <img src="assets/brand.svg" width="44" height="44" alt="">
+      <h2 id="app-menu-title">Atlas Leonida</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Cerrar menú de la app" data-icon="x"></button></form>
+    </div>
+    <div class="app-install" id="app-install">
+      <h3>Instalar en el móvil</h3>
+      <p>Abre el atlas desde su icono en la pantalla de inicio.</p>
+      <button class="primary" id="native-install" type="button" data-icon="download" hidden>Instalar Atlas Leonida</button>
+      <details id="install-steps">
+        <summary>Cómo instalarlo</summary>
+        <ul>
+          <li><strong>Android.</strong> En Chrome, abre el menú ⋮ y elige «Instalar» o «Añadir a pantalla de inicio».</li>
+          <li><strong>iPhone.</strong> En Safari, toca Compartir, elige «Añadir a pantalla de inicio» y activa «Abrir como app web» si aparece.</li>
+        </ul>
+      </details>
+    </div>
+    <p id="app-install-status" role="status" hidden></p>
+    <p id="app-offline-status" class="app-offline-status" role="status">Para abrir el atlas privado necesitas conexión y acceso con tu cuenta.</p>
+    <nav class="app-menu-links" aria-label="Más secciones del atlas">
+      <a href="#regiones" data-icon="compass">Regiones</a>
+      <a href="#enciclopedia" data-icon="users">Personajes y ediciones</a>
+      <a href="#multimedia" data-icon="music">Multimedia</a>
+      <a href="#radio" data-icon="music">Radio</a>
+      <a href="#noticias" data-icon="news">Noticias</a>
+      <a href="#hallazgos" data-icon="users">Hallazgos</a>
+      <a href="#comunidad" data-icon="users">Comunidad</a>
+      <a href="#ayuda" data-icon="book">Ayuda</a>
+      <a href="/privacidad.html" data-icon="link">Privacidad</a>
+    </nav>
+  </dialog>
+  <dialog id="route-editor" class="atlas-dialog" aria-labelledby="route-editor-title">
+    <form id="route-form">
+      <header class="dialog-heading"><h2 id="route-editor-title">Crear ruta</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>
+      <label class="atlas-field">Nombre de la ruta<input id="route-name" minlength="3" maxlength="60" required></label>
+      <div class="route-picker">
+        <label class="atlas-field">Buscar una parada<input type="search" id="route-search" placeholder="Busca por nombre o región" autocomplete="off"></label>
+        <div class="route-suggestions" id="route-suggestions"></div>
+      </div>
+      <h3>Paradas de la ruta</h3><ol class="route-stops-edit" id="route-stops-edit"></ol>
+      <p class="dialog-status" id="route-form-status" role="status"></p>
+      <div class="dialog-actions">
+        <button class="outline" id="route-delete" type="button" hidden>Eliminar ruta</button>
+        <button class="primary" type="submit" data-icon="bookmark">Guardar ruta</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="find-dialog" class="atlas-dialog" aria-labelledby="find-dialog-title">
+    <header class="dialog-heading"><h2 id="find-dialog-title">Enviar hallazgo</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>
+    <div id="find-signin" hidden><p>Inicia sesión con ChatGPT para enviar un hallazgo y seguir su estado.</p><a href="/signin-with-chatgpt?return_to=%2F%3Faportar%3D1%23hallazgos" class="primary" target="_top">Iniciar sesión</a></div>
+    <form id="find-form" hidden>
+      <label class="atlas-field">Tipo de aportación<select name="kind"><option value="find">Hallazgo nuevo</option><option value="correction">Corrección</option></select></label>
+      <label class="atlas-field">Título<input name="title" minlength="4" maxlength="90" required></label>
+      <label class="atlas-field">Región<select name="region" required><option value="">Selecciona una región</option></select></label>
+      <label class="atlas-field">Ubicación y detalles<textarea name="description" rows="4" minlength="15" maxlength="1200" placeholder="Incluye una referencia para llegar y cuándo aparece." required></textarea></label>
+      <div class="pin-actions"><button class="outline" type="button" id="pick-find-point" data-icon="pin">Elegir punto en el mapa</button><button class="quiet" id="clear-find-point" type="button" hidden>Quitar punto</button><span id="find-point" role="status">Punto opcional</span></div>
+      <input type="hidden" name="x"><input type="hidden" name="y"><input type="hidden" name="reference">
+      <label class="atlas-field">Captura propia <span>Opcional · JPG, PNG o WebP de hasta 2 MB.</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <label class="community-check"><input type="checkbox" name="spoiler"> Contiene spoilers</label>
+      <label class="community-check"><input type="checkbox" name="consent" required> Confirmo que puedo compartir este contenido y autorizo a publicarlo en el atlas tras la revisión.</label>
+      <div class="community-check"><input id="find-terms" type="checkbox" name="terms" value="2026-11-27" required><div><label for="find-terms">Acepto las normas de la comunidad.</label> <a class="quiet" href="/normas-comunidad.html" target="_blank" rel="noopener">Leer las normas</a></div></div>
+      <p class="dialog-status">Evita incluir nombres reales, correos y otros datos personales.</p>
+      <div class="dialog-actions"><button class="primary" type="submit">Enviar a revisión</button></div>
+    </form>
+    <p class="dialog-status" id="find-status" role="status"></p>
+  </dialog>
+  <dialog id="report-dialog" class="atlas-dialog" aria-labelledby="report-title">
+    <header class="dialog-heading"><h2 id="report-title">Enviar un aviso</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>
+    <p id="report-target"></p>
+    <a id="report-signin" class="primary" target="_top" hidden>Iniciar sesión para enviar el aviso</a>
+    <form id="report-form" hidden>
+      <label class="atlas-field">El aviso se refiere a<select name="scope"><option value="content">El hallazgo o su captura</option><option value="author">La conducta del autor</option></select></label>
+      <label class="atlas-field">Motivo<select name="reason" required>
+        <option value="">Selecciona un motivo</option><option value="inappropriate">Contenido inapropiado o acoso</option><option value="privacy">Datos personales</option><option value="rights">Uso de contenido sin permiso</option><option value="spam">Spam o engaño</option>
+      </select></label>
+      <div class="dialog-actions"><button class="primary" type="submit">Enviar aviso</button></div>
+    </form>
+    <p class="dialog-status" id="report-status" role="status"></p>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

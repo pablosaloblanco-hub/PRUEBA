@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+google-services.json
+
+# Recursos gráficos propios del Atlas.
+!/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+!/ficha/icono-atlas-512.png
+!/ficha/grafico-atlas-1024x500.png

@@ -1,0 +1,1439 @@
+import { groups, regions, entries as catalog, sources, featuredGuides, news, socials, directories } from './data.js';
+import { districts, itineraries, characters, editionGuide, media, questions } from './editorial.js';
+import { backupLimit, createBackup, mergeBackup, readBackup } from './progress.js';
+import {cleanRoutes, cleanSavedRoutes, escapeText, routeLimit, stopLimit} from './routes.js';
+import {setupCommunity} from './community.js';
+import { mapRaster, radioStations } from './atlas-update.js';
+import { evidenceLabels } from './research.js';
+
+const icons = {
+  phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+  download:'<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',
+  upload:'<path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/>',
+  route:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h9a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h9"/>',
+  music:'<path d="M9 18V6l11-3v12M9 12l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="15" rx="3" ry="2"/>',
+  map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
+  book:'<path d="M12 6c-3-3-7-3-10-1v14c3-2 7-2 10 1 3-3 7-3 10-1V5c-3-2-7-2-10 1Zm0 0v14"/>',
+  news:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-3-12a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/>',
+  filter:'<path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
+  pin:'<path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  flag:'<path d="M5 22V3m0 2c4-3 7 2 14-1v11c-7 3-10-2-14 1"/>',
+  safe:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="3"/><path d="M12 9v1m0 4v1M9 12h1m4 0h1"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
+  car:'<path d="M5 17v2m14-2v2M5 11l2-5h10l2 5m-14 6h14a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2Zm2-3h1m8 0h1"/>',
+  gem:'<path d="m3 9 4-5h10l4 5-9 11Zm0 0h18M10 4 8 9l4 11 4-11-2-5"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
+  chevron:'<path d="m7 10 5 5 5-5"/>',
+  bookmark:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4z"/>',
+  check:'<path d="m5 12 4 4 10-10"/>',
+  layers:'<path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>',
+  'eye-off':'<path d="M3 3l18 18M2 12s3-6 10-6c6 0 10 6 10 6s-2 3-4 4M4 9l-2 3s4 6 10 6c1 0 2 0 3-.5m-6-5.5a3 3 0 0 0 3 3"/>',
+  eye:'<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  minus:'<path d="M5 12h14"/>',
+  locate:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
+  expand:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
+  shrink:'<path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>',
+  external:'<path d="M12 4h8v8m0-8L10 14m8 0v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  x:'<path d="m6 6 12 12M18 6 6 18"/>',
+  link:'<path d="M10 13a4 4 0 0 0 6 .5l4-4a4 4 0 0 0-5.5-5.5l-2 2m1 5a4 4 0 0 0-6-.5l-4 4a4 4 0 0 0 5.5 5.5l2-2"/>',
+  instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+  tiktok:'<path d="M14 3v13a4.5 4.5 0 1 1-4-4.5M14 3c1 3.5 3 5 6 5"/>',
+  youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+  twitch:'<path d="M4 3h17v10l-5 5h-4l-3 3v-3H4zm7 4v5m5-5v5"/>'
+};
+
+const el = (selector) => document.querySelector(selector);
+const icon = (name) => `<svg aria-hidden="true" class="icon" viewBox="0 0 24 24">${icons[name]}</svg>`;
+const entries = [...catalog];
+const index = new Map(entries.map((entry) => [entry.id, entry]));
+const routeIndex = new Map();
+const {width:worldW,height:worldH,left:worldLeft,top:worldTop} = mapRaster;
+const map = el('#viewport');
+const world = el('#world');
+const markers = el('#markers');
+const preview = el('#preview');
+const detail = el('#detail');
+const results = el('#results');
+const input = el('#search');
+const region = el('#region');
+const officialOnly = el('#official-only');
+const mapEvidence = el('#map-evidence');
+const guideEvidence = el('#guide-evidence');
+const guideSubtype = el('#guide-subtype');
+const routeOverlay = el('#route-overlay');
+const routeLine = routeOverlay.querySelector('polyline');
+const routeDock = el('#route-dock');
+const mobileLayout = matchMedia('(max-width: 760px)');
+const camera = {x:0,y:0,z:1,width:0,height:0,base:1};
+const minZoom = .76;
+const maxZoom = 6;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const active = new Set(Object.keys(groups));
+const pointers = new Map();
+let drag;
+let filtered = [];
+let selected;
+let selectedCluster;
+let focusedFrom;
+let previewAt;
+let clustered = [];
+let clusterZoom;
+let markerNodes = [];
+let onlySaved = false;
+let onlyUnvisited = false;
+let guide;
+let guideButton;
+let toastTimer;
+let ready = false;
+let cameraFrame;
+let showCode = false;
+let pendingSharedId;
+let activeRoute;
+let mobileFiltersOpen = false;
+let progressState;
+let routeState;
+let myRoutesOnly = false;
+let editingRoute;
+let draftStops = [];
+let pickCommunityPoint;
+let pickStart;
+let communityApp;
+const routeEditor = el('#route-editor');
+
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(`gta6espa-atlas:${key}`)) ?? fallback; }
+  catch { return fallback; }
+}
+
+function write(key, value) {
+  try {
+    localStorage.setItem(`gta6espa-atlas:${key}`,JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function readProgress() {
+  const stored = read('progress', {});
+  const saved = stored.saved ?? read('saved', []);
+  const visited = stored.visited ?? read('visited', []);
+  return {
+    saved: Array.isArray(saved) ? saved : [],
+    visited: Array.isArray(visited) ? visited : [],
+    routes:cleanRoutes(stored.routes),
+    savedRoutes:cleanSavedRoutes(stored.savedRoutes)
+  };
+}
+
+const initialProgress = readProgress();
+const opened = new Set(initialProgress.visited);
+const bookmarked = new Set(initialProgress.saved);
+let personalRoutes = initialProgress.routes;
+let savedRoutes = new Set(initialProgress.savedRoutes);
+
+function currentProgress() {
+  return {saved:[...bookmarked],visited:[...opened],routes:personalRoutes,savedRoutes:[...savedRoutes]};
+}
+
+function applyProgress(progress) {
+  bookmarked.clear();
+  opened.clear();
+  for (const id of progress.saved) bookmarked.add(id);
+  for (const id of progress.visited) opened.add(id);
+  personalRoutes = progress.routes;
+  savedRoutes = new Set(progress.savedRoutes);
+  buildRouteIndex();
+  refresh();
+  renderDetail();
+}
+
+addEventListener('storage', (event) => {
+  if (event.key === 'gta6espa-atlas:progress' || event.key === null) applyProgress(readProgress());
+});
+let safeMode = read('hideSpoilers', true);
+let night = read('night', true);
+
+function normalize(text) {
+  return text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
+}
+
+function matching(entry, query) {
+  const code = safeMode ? '' : entry.code ?? '';
+  const haystack = normalize(`${entry.rawTitle ?? entry.title} ${entry.region} ${groups[entry.type].label} ${entry.subtype ?? ''} ${entry.rawBody ?? entry.body} ${code}`);
+  return normalize(query).split(/\s+/).every((token) => haystack.includes(token));
+}
+
+function byGroup(arr) {
+  return Object.fromEntries(Object.keys(groups).map((type) => [type,arr.filter((item) => item.type === type).length]));
+}
+
+function toast(message) {
+  const node = el('#toast');
+  node.textContent = message;
+  node.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => node.classList.remove('visible'),2600);
+}
+
+function markControls() {
+  el('#spoiler').setAttribute('aria-pressed',String(safeMode));
+  el('#spoiler').innerHTML = icon(safeMode ? 'eye-off' : 'eye') + (safeMode ? 'Sin spoilers' : 'Spoilers visibles');
+  el('#layer').setAttribute('aria-pressed',String(!night));
+  el('#layer').innerHTML = icon('layers') + (night ? 'Vista clara' : 'Vista nocturna');
+  map.classList.toggle('map-contrast',!night);
+}
+
+function renderFilters(facets) {
+  const categoryCounts = byGroup(facets);
+  const categories = el('#categories');
+  categories.innerHTML = Object.entries(groups).filter(([key]) => key !== 'community' || entries.some((entry) => entry.type === key)).map(([key, group]) => `
+    <button type="button" class="category" data-type="${key}" aria-pressed="${active.has(key)}" style="--accent:${group.color}">
+      <span class="category-icon">${icon(group.icon)}</span><span class="category-name">${group.label}</span><span class="category-number">${categoryCounts[key]}</span>
+    </button>`).join('');
+  el('#reset-filters').hidden = !hasMapFilters();
+  el('#toggle-all').textContent = active.size ? 'Ocultar todas' : 'Mostrar todas';
+  el('#saved-toggle').setAttribute('aria-pressed',String(onlySaved));
+  el('#visited-toggle').setAttribute('aria-pressed',String(onlyUnvisited));
+  el('#saved-count').textContent = entries.filter((entry) => bookmarked.has(entry.id) && spoilerVisible(entry)).length;
+}
+
+function spoilerVisible(entry) {
+  return !safeMode || !entry.spoiler;
+}
+
+function evidenceMatches(entry, value) {
+  const confirmed = entry.trust === 'official' || entry.trust === 'verified';
+  return !value || (value === 'confirmed' ? confirmed : !confirmed);
+}
+
+function hasMapFilters() {
+  return Boolean(input.value.trim() || region.value || onlySaved || onlyUnvisited || mapEvidence.value ||
+    officialOnly.checked || active.size !== Object.keys(groups).length);
+}
+
+function refresh() {
+  const scope = activeRoute?.points ?? entries;
+  const facets = scope.filter((entry) => spoilerVisible(entry) && (!region.value || entry.region === region.value) &&
+    (!onlySaved || bookmarked.has(entry.id)) && (!onlyUnvisited || !opened.has(entry.id)) &&
+    (!officialOnly.checked || entry.mapped) && evidenceMatches(entry,mapEvidence.value) && matching(entry,input.value));
+  filtered = facets.filter((entry) => active.has(entry.type));
+  if (input.value.trim() && !activeRoute) {
+    const query = normalize(input.value);
+    const rank = (entry) => {
+      const title = normalize(entry.rawTitle ?? entry.title);
+      return title === query ? 0 : title.startsWith(query) ? 1 : title.includes(query) ? 2 : 3;
+    };
+    filtered.sort((a,b) => rank(a) - rank(b));
+  }
+  if ((selected && !filtered.includes(selected)) || selectedCluster?.some((entry) => !filtered.includes(entry))) closeDetail(false);
+  renderFilters(facets);
+  renderList();
+  renderProgress();
+  renderRoutes();
+  clusterZoom = undefined;
+  draw();
+}
+
+function renderList() {
+  el('#result-title').textContent = onlySaved ? 'Tus guardados' : 'En el mapa';
+  el('#result-total').textContent = filtered.length;
+  const visitedVisible = filtered.filter((entry) => opened.has(entry.id)).length;
+  el('#map-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'ficha visible' : 'fichas visibles'} · ${visitedVisible} ${visitedVisible === 1 ? 'visitada' : 'visitadas'}`;
+  const scrollTop = results.scrollTop;
+  results.innerHTML = filtered.length ? filtered.map((entry) => {
+    const group = groups[entry.type];
+    const status = opened.has(entry.id) ? icon('check') : bookmarked.has(entry.id) ? icon('bookmark') : '';
+    return `<button type="button" class="result" data-id="${entry.id}" aria-current="${selected === entry}" style="--accent:${group.color}">
+      <span class="result-icon">${icon(group.icon)}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${evidenceLabels[entry.trust][0]}</span></span><span class="status-icon">${status}</span>
+    </button>`;
+  }).join('') : '<p class="empty">No hay resultados con estos filtros.</p>';
+  results.scrollTop = scrollTop;
+}
+
+function displayCamera() {
+  const bounds = map.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  const oldX = (camera.width / 2 - camera.x) / camera.z;
+  const oldY = (camera.height / 2 - camera.y) / camera.z;
+  const ratio = camera.z / camera.base;
+  camera.width = bounds.width;
+  camera.height = bounds.height;
+  camera.base = Math.min(bounds.width / 678, (bounds.height - 10) / 1100);
+  if (!ready) {
+    ready = true;
+    resetCamera();
+    return;
+  }
+  camera.z = ratio * camera.base;
+  camera.x = bounds.width / 2 - oldX * camera.z;
+  camera.y = bounds.height / 2 - oldY * camera.z;
+  limitPan();
+  draw();
+}
+
+function limitPan() {
+  const edge = Math.min(camera.width,camera.height) * .24;
+  camera.x = Math.min(camera.width - edge,Math.max(edge - worldW * camera.z,camera.x));
+  camera.y = Math.min(camera.height - edge,Math.max(edge - worldH * camera.z,camera.y));
+}
+
+function fromWorld(x,y) {
+  return [(x - worldLeft) * camera.z + camera.x,(y - worldTop) * camera.z + camera.y];
+}
+
+function resetCamera() {
+  stopCamera();
+  camera.z = camera.base;
+  camera.x = camera.width / 2 - worldW * camera.z * .5;
+  camera.y = camera.height / 2 - worldH * camera.z * .5;
+  hidePreview();
+  draw();
+}
+
+function stopCamera() {
+  cancelAnimationFrame(cameraFrame);
+  cameraFrame = undefined;
+}
+
+function zoom(factor, x = camera.width/2, y = camera.height/2) {
+  stopCamera();
+  const next = Math.min(camera.base * maxZoom,Math.max(camera.base * minZoom,camera.z * factor));
+  const ratio = next / camera.z;
+  camera.x = x - (x - camera.x) * ratio;
+  camera.y = y - (y - camera.y) * ratio;
+  camera.z = next;
+  limitPan();
+  hidePreview();
+  draw();
+}
+
+function centerOn(x,y,nextZoom,panelSpace = 0) {
+  stopCamera();
+  const start = {x:camera.x,y:camera.y,z:camera.z};
+  const end = {
+    x: (camera.width - panelSpace)/2 - (x - worldLeft)*nextZoom,
+    y: camera.height / 2 - (y - worldTop)*nextZoom,
+    z: nextZoom
+  };
+  const started = performance.now();
+  function frame(time) {
+    const progress = reduceMotion.matches ? 1 : Math.min(1,(time-started)/260);
+    const ease = 1 - (1-progress)**3;
+    for (const prop of ['x','y','z']) camera[prop] = start[prop]+(end[prop]-start[prop])*ease;
+    limitPan();
+    draw();
+    cameraFrame = progress < 1 ? requestAnimationFrame(frame) : undefined;
+  }
+  cameraFrame = requestAnimationFrame(frame);
+}
+
+function clusterPoints() {
+  const distance = (camera.z / camera.base < 4.5 ? 35 : 25) / camera.z;
+  const next = [];
+  const pool = [...filtered];
+  while (pool.length) {
+    const first = pool.shift();
+    const nearby = [first];
+    for (let i = pool.length - 1; i >= 0; i--) {
+      const point = pool[i];
+      if (point === selected || first === selected) continue;
+      if (Math.hypot(first.x - point.x,first.y - point.y) < distance) nearby.push(...pool.splice(i,1));
+    }
+    next.push({
+      key: nearby.map((item) => item.id).join('|'),
+      entries: nearby,
+      x: nearby.reduce((sum,item) => sum + item.x,0) / nearby.length,
+      y: nearby.reduce((sum,item) => sum + item.y,0) / nearby.length
+    });
+  }
+  clustered = next;
+}
+
+function renderMarkers() {
+  const previous = new Map(markerNodes.map((node) => [node.point.key,node.button]));
+  markerNodes = clustered.map((point) => {
+    const button = previous.get(point.key) ?? document.createElement('button');
+    previous.delete(point.key);
+    const [entry] = point.entries;
+    const group = groups[entry.type];
+    const isCluster = point.entries.length > 1;
+    button.type = 'button';
+    button.className = `map-point${isCluster ? ' cluster' : ''}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}`;
+    const mixed = [...new Set(point.entries.map((item) => item.type))];
+    const colors = mixed.map((type) => groups[type].color);
+    button.style.setProperty('--accent',isCluster ? colors[0] : group.color);
+    button.style.setProperty('--ring',mixed.length > 1
+      ? `conic-gradient(${colors.map((color,i) => `${color} ${i/colors.length*100}% ${(i+1)/colors.length*100}%`).join(',')})`
+      : group.color);
+    const step = activeRoute && !isCluster ? activeRoute.points.indexOf(entry) + 1 : 0;
+    button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.title}` : entry.title);
+    if (isCluster) button.removeAttribute('aria-current');
+    else button.setAttribute('aria-current',String(entry === selected));
+    const markerContent = isCluster ? String(point.entries.length) : step ? String(step) : icon(group.icon);
+    if (button.dataset.content !== markerContent) {
+      button.innerHTML = markerContent;
+      button.dataset.content = markerContent;
+    }
+    button.classList.toggle('route-stop-marker',Boolean(step));
+    button.classList.toggle('pending-marker',!isCluster && !evidenceMatches(entry,'confirmed'));
+    button.onpointerenter = (event) => { if (event.pointerType === 'mouse') showPreview(point); };
+    button.onpointerleave = hidePreview;
+    button.onfocus = () => showPreview(point);
+    button.onblur = hidePreview;
+    button.onclick = () => {
+      hidePreview();
+      if (!isCluster) {
+        selectEntry(entry,button,false);
+      } else {
+        const nextZoom = Math.min(camera.base * maxZoom,camera.z * 1.95);
+        const staysGrouped = point.entries.every((item) => Math.hypot(item.x - entry.x,item.y - entry.y) * nextZoom < 25);
+        if (staysGrouped || camera.z >= camera.base * maxZoom * .95) showCluster(point,button);
+        else centerOn(point.x,point.y,nextZoom);
+      }
+    };
+    if (!button.parentNode) markers.append(button);
+    return {button,point};
+  });
+  previous.forEach((button) => button.remove());
+}
+
+const labelPoints = [
+  ['MOUNT KALAGA',348,222],['PORT GELLHORN',160,390],['AMBROSIA',410,417],
+  ['VICE CITY',666,572],['GRASSRIVERS',293,777],['LEONIDA KEYS',364,1096]
+];
+el('#map-labels').innerHTML = labelPoints.map(([label]) => `<span class="map-label">${label}</span>`).join('');
+const labels = [...el('#map-labels').children];
+
+function draw() {
+  if (!ready) return;
+  world.style.transform = `translate3d(${camera.x}px,${camera.y}px,0) scale(${camera.z})`;
+  if (activeRoute) {
+    routeLine.setAttribute('points',activeRoute.points.filter(spoilerVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
+  }
+  const ratio = camera.z/camera.base;
+  const bucket = Math.round(ratio*10);
+  if (bucket !== clusterZoom) {
+    clusterZoom = bucket;
+    clusterPoints();
+    renderMarkers();
+  }
+  for (const {button,point} of markerNodes) {
+    const [x,y] = fromWorld(point.x,point.y);
+    button.style.left = `${x}px`;
+    button.style.top = `${y}px`;
+    button.hidden = x < -15 || y < -15 || x > camera.width + 15 || y > camera.height + 15;
+  }
+  labelPoints.forEach(([,x,y],i) => {
+    const [px,py] = fromWorld(x,y);
+    labels[i].style.left = `${px}px`;
+    labels[i].style.top = `${py}px`;
+    labels[i].hidden = ratio > 2.2 || px < 50 || py < 57 || px > camera.width - 50 || py > camera.height - 26;
+  });
+  el('#zoom-in').disabled = ratio >= maxZoom - .001;
+  el('#zoom-out').disabled = ratio <= minZoom + .001;
+  el('#scale').textContent = `${Math.round(ratio*100)} % · Arrastra para explorar`;
+  if (previewAt) positionPreview();
+}
+
+function positionPreview() {
+  const [x,y] = fromWorld(previewAt.x,previewAt.y);
+  const width = preview.offsetWidth;
+  const height = preview.offsetHeight;
+  preview.style.left = `${Math.max(7,Math.min(camera.width - width - 7,x-width/2))}px`;
+  preview.style.top = `${y-height > 12 ? y-height-20 : y+20}px`;
+}
+
+function hidePreview() {
+  preview.hidden = true;
+  previewAt = undefined;
+}
+
+function showPreview(point) {
+  if (map.classList.contains('dragging')) return;
+  const [entry] = point.entries;
+  previewAt = point;
+  preview.innerHTML = point.entries.length === 1 ?
+    `<strong>${entry.title}</strong><small>${groups[entry.type].one} · ${entry.region}<br>${evidenceLabels[entry.trust][0]} · ${referenceText(entry)}</small>` :
+    `<strong>${point.entries.length} ubicaciones</strong><small>${point.entries.slice(0,3).map((item) => item.title).join(' · ')}${point.entries.length > 3 ? '…' : ''}</small>`;
+  preview.hidden = false;
+  positionPreview();
+}
+
+function sourceLink(source) {
+  const [text,href] = sources[source];
+  return `<a class="source" href="${href}" target="_blank" rel="noopener">${text} ${icon('external')}</a>`;
+}
+
+function referenceText(entry) {
+  if (entry.mapped) return 'Rotulado en el mapa oficial';
+  if (entry.type === 'community') return 'Punto propuesto';
+  return entry.approx ? 'Zona aproximada' : 'Referencia regional';
+}
+
+function evidenceBadge(entry) {
+  const [label, explanation] = evidenceLabels[entry.trust];
+  return `<span class="trust-badge" data-trust="${entry.trust}" title="${explanation}">${label}</span>`;
+}
+
+function relatedMarkup(entry) {
+  const related = (entry.related ?? []).map((id) => index.get(id)).filter((item) => item && spoilerVisible(item));
+  if (!related.length) return '';
+  return `<div class="related-entries"><h4>Fichas relacionadas</h4><div>${related.map((item) =>
+    `<button type="button" class="minor" data-point="${item.id}">${icon(groups[item.type].icon)} ${item.title}</button>`).join('')}</div></div>`;
+}
+
+function sourcesMarkup(entry) {
+  return `<div class="entry-sources">${[entry.source,...(entry.evidence ?? [])].map(sourceLink).join('')}</div>`;
+}
+
+function showCluster(point,trigger) {
+  selected = undefined;
+  selectedCluster = point.entries;
+  focusedFrom = trigger;
+  renderDetail();
+  detail.scrollTop = 0;
+  renderList();
+  detail.focus({preventScroll:true});
+}
+
+function codeMarkup(entry, mode) {
+  if (entry.trust === 'disputed') return '<p class="code-review">Combinación pendiente de confirmar para este local.</p>';
+  if (!entry.code) return '';
+  if (entry.code === 'Variable') return '<div class="code-wrap"><span>Combinación</span><strong>Variable</strong></div>';
+  if (safeMode && (mode === 'guide' || !showCode)) {
+    const reveal = mode === 'guide' ? '' : '<button class="quiet" data-action="code" type="button">Mostrar código</button>';
+    return `<div class="code-wrap"><span>Código oculto</span>${reveal}</div>`;
+  }
+  const copy = mode === 'detail' ? '<button class="quiet" type="button" data-action="copy-code">Copiar</button>' : '';
+  const hide = mode === 'detail' && safeMode ? '<button class="quiet" type="button" data-action="code">Ocultar</button>' : '';
+  return `<div class="code-wrap"><span>Combinación</span><strong class="code">${entry.code}</strong>${copy}${hide}</div>`;
+}
+
+function renderDetail() {
+  if (selectedCluster) {
+    detail.style.setProperty('--accent','#65efda');
+    detail.innerHTML = `<div class="detail-head"><div><div class="detail-type">Marcadores próximos</div><h3>${selectedCluster.length} fichas en esta zona</h3></div>
+      <button class="icon-button" type="button" data-action="close" aria-label="Cerrar marcadores próximos">${icon('x')}</button></div>
+      <div class="cluster-entries">${selectedCluster.map((entry) => `<button type="button" class="minor" data-action="cluster-entry" data-id="${entry.id}">${icon(groups[entry.type].icon)} ${entry.title}</button>`).join('')}</div>`;
+    detail.hidden = false;
+    return;
+  }
+  if (!selected) {
+    detail.hidden = true;
+    return;
+  }
+  const group = groups[selected.type];
+  const saved = bookmarked.has(selected.id);
+  const visited = opened.has(selected.id);
+  detail.style.setProperty('--accent',group.color);
+  detail.innerHTML = `<div class="detail-head"><div><div class="detail-type">${selected.subtype ?? group.one}${selected.chapter ? ' · Capítulo '+selected.chapter : ''}</div><h3>${selected.title}</h3></div>
+    <button class="icon-button" type="button" data-action="close" aria-label="Cerrar detalle">${icon('x')}</button></div>
+    <div class="evidence-line">${evidenceBadge(selected)}<span>${selected.region} · ${referenceText(selected)}</span></div>
+    <p class="detail-copy">${selected.body}</p>${codeMarkup(selected,'detail')}
+    <div class="detail-actions">
+      <button type="button" class="minor" data-action="save" aria-pressed="${saved}">${icon('bookmark')} ${saved ? 'Guardado' : 'Guardar'}</button>
+      <button type="button" class="minor" data-action="visit" aria-pressed="${visited}">${icon('check')} ${visited ? 'Completado' : 'Marcar completado'}</button>
+      <button type="button" class="minor" data-action="share">${icon('link')} Enlace privado</button>
+      <button type="button" class="minor" data-action="route">${icon('route')} Añadir a ruta</button>
+      <button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>
+    </div>${relatedMarkup(selected)}${sourcesMarkup(selected)}
+    ${selected.reviewedAt ? `<p class="source-date">Revisión editorial · ${selected.reviewedAt}</p>` : ''}`;
+  detail.hidden = false;
+}
+
+function closeDetail(restore) {
+  selected = undefined;
+  selectedCluster = undefined;
+  showCode = false;
+  renderDetail();
+  renderList();
+  clusterZoom = undefined;
+  draw();
+  if (restore) {
+    const replacement = focusedFrom?.matches('.result') ? results.querySelector(`[data-id="${focusedFrom.dataset.id}"]`) : null;
+    if (replacement) replacement.focus({preventScroll:true});
+    else if (focusedFrom?.isConnected) focusedFrom.focus({preventScroll:true});
+    else map.focus({preventScroll:true});
+  }
+  focusedFrom = undefined;
+}
+
+function selectEntry(entry, trigger, center = true) {
+  selectedCluster = undefined;
+  selected = entry;
+  focusedFrom = trigger;
+  showCode = false;
+  hidePreview();
+  renderDetail();
+  detail.scrollTop = 0;
+  renderList();
+  clusterZoom = undefined;
+  draw();
+  if (center) centerOn(entry.x,entry.y,Math.max(camera.z,camera.base*2.05),camera.width < 540 ? 0 : 195);
+  detail.focus({preventScroll:true});
+}
+
+function resetMapFilters() {
+  for (const type of Object.keys(groups)) active.add(type);
+  onlySaved = false;
+  onlyUnvisited = false;
+  officialOnly.checked = false;
+  mapEvidence.value = '';
+  input.value = '';
+  region.value = '';
+}
+
+function scrollToMap() {
+  const destination = mobileLayout.matches ? map : el('#explorar');
+  destination.scrollIntoView({block:'start',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+}
+
+function openOnMap(id,trigger,scroll = true) {
+  const entry = index.get(id);
+  if (!entry || !spoilerVisible(entry)) return;
+  if (activeRoute && !activeRoute.stops.includes(id)) activeRoute = undefined;
+  resetMapFilters();
+  refresh();
+  if (scroll) scrollToMap();
+  selectEntry(entry,trigger);
+}
+
+async function shareEntry(entry) {
+  const link = new URL('/',location.origin);
+  link.searchParams.set('p',entry.id);
+  if ((mobileLayout.matches || matchMedia('(display-mode: standalone)').matches) && navigator.share) {
+    try {
+      await navigator.share({title:entry.title,url:link.href});
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(link.href);
+    toast('Enlace copiado. Requiere acceso al atlas privado.');
+  } catch {
+    if (selected !== entry) return;
+    const share = document.createElement('input');
+    share.type = 'url';
+    share.value = link.href;
+    share.readOnly = true;
+    share.setAttribute('aria-label','Enlace de la ubicación');
+    share.className = 'share-url';
+    const old = detail.querySelector('.share-url');
+    if (old) old.remove();
+    detail.append(share);
+    share.select();
+  }
+}
+
+function renderGuide() {
+  if (!guide) return;
+  const group = groups[guide];
+  const directory = el('#guide-directory');
+  const [label,href] = directories[guide];
+  directory.hidden = false;
+  directory.href = href;
+  directory.innerHTML = icon('external') + label;
+  el('#code-filter').hidden = guide !== 'safe';
+  el('#db-title').textContent = featuredGuides.find(([type]) => type === guide)?.[1] ?? group.label;
+  el('#db-copy').textContent = group.description;
+  const search = el('#guide-search').value;
+  const codeType = el('#code-type').value;
+  const subtype = guideSubtype.value;
+  const trust = guideEvidence.value;
+  const available = entries.filter((entry) => (
+    entry.type === guide && spoilerVisible(entry) && evidenceMatches(entry,trust) &&
+    (guide !== 'safe' || !codeType || (codeType === 'disputed' ? entry.trust === 'disputed' :
+      codeType === 'variable' ? entry.code === 'Variable' : Boolean(entry.code && entry.code !== 'Variable'))) &&
+    (!subtype || entry.subtype === subtype) &&
+    matching(entry,search)
+  ));
+  el('#db-results').innerHTML = available.length ? available.map((entry) => `<article class="db-result" style="--accent:${group.color}">
+    <div class="evidence-line">${evidenceBadge(entry)}<span>${referenceText(entry)}</span></div>
+    <div class="entry-flags">${entry.region} · ${entry.subtype ?? group.one}${entry.chapter ? ' · Capítulo '+entry.chapter : ''}</div>
+    <h4>${entry.title}</h4><p>${entry.body}</p>${codeMarkup(entry,'guide')}
+    ${sourcesMarkup(entry)}<button type="button" class="minor" data-action="open" data-id="${entry.id}">${icon('pin')} Ver en el mapa</button></article>`).join('') :
+    '<p class="empty">No hay fichas que coincidan con tu búsqueda.</p>';
+}
+
+function changeSpoilers(value) {
+  safeMode = value;
+  showCode = false;
+  write('hideSpoilers',safeMode);
+  markControls();
+  refresh();
+  renderDetail();
+  renderGuide();
+  communityApp?.render();
+  if (!safeMode && pendingSharedId) {
+    const id = pendingSharedId;
+    pendingSharedId = undefined;
+    openOnMap(id,el('#spoiler'));
+  }
+}
+
+function toggleExpand() {
+  const atlas = el('#explorar');
+  const button = el('#expand-map');
+  const expanded = atlas.classList.toggle('expanded');
+  document.body.classList.toggle('map-expanded',expanded);
+  const label = expanded ? 'Salir de mapa ampliado' : 'Ampliar mapa';
+  button.setAttribute('aria-pressed',String(expanded));
+  button.title = label;
+  button.setAttribute('aria-label',label);
+  button.innerHTML = icon(expanded ? 'shrink' : 'expand');
+}
+
+const mapInputs = {
+  pointerdown(event) {
+    if (event.target.closest('button,a,input,.map-ui') || event.button > 0) return;
+    stopCamera();
+    hidePreview();
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    map.setPointerCapture(event.pointerId);
+    map.classList.add('dragging');
+    drag = {x:event.clientX,y:event.clientY};
+  },
+  pointermove(event) {
+    if (!pointers.has(event.pointerId)) return;
+    const old = pointers.get(event.pointerId);
+    pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    if (pointers.size === 2) {
+      const other = [...pointers].find(([key]) => key !== event.pointerId)[1];
+      const before = Math.hypot(old.x-other.x,old.y-other.y);
+      const after = Math.hypot(event.clientX-other.x,event.clientY-other.y);
+      const bounds = map.getBoundingClientRect();
+      if (before > 1 && after > 1) zoom(after/before,(event.clientX+other.x)/2-bounds.left,(event.clientY+other.y)/2-bounds.top);
+      return;
+    }
+    if (drag) {
+      camera.x += event.clientX - drag.x;
+      camera.y += event.clientY - drag.y;
+      drag = {x:event.clientX,y:event.clientY};
+      limitPan();
+      draw();
+    }
+  }
+};
+
+for (const [name,handler] of Object.entries(mapInputs)) map.addEventListener(name,handler);
+for (const name of ['pointerup','pointercancel','lostpointercapture']) map.addEventListener(name,(event) => {
+  pointers.delete(event.pointerId);
+  drag = pointers.size ? [...pointers.values()][0] : undefined;
+  map.classList.toggle('dragging',pointers.size > 0);
+});
+map.addEventListener('wheel',(event) => {
+  if (event.target.closest('.detail') || (!event.ctrlKey && !el('#explorar').classList.contains('expanded'))) return;
+  event.preventDefault();
+  const box = map.getBoundingClientRect();
+  zoom(event.deltaY < 0 ? 1.2 : 1/1.2,event.clientX-box.left,event.clientY-box.top);
+},{passive:false});
+map.addEventListener('keydown',(event) => {
+  if (event.target !== map) return;
+  const delta = {ArrowLeft:[45,0],ArrowRight:[-45,0],ArrowUp:[0,45],ArrowDown:[0,-45]}[event.key];
+  if (delta) {
+    event.preventDefault();
+    stopCamera();
+    camera.x += delta[0];
+    camera.y += delta[1];
+    limitPan();
+    draw();
+  }
+  if (['+','=','-','Home'].includes(event.key)) {
+    event.preventDefault();
+    if (event.key === 'Home') resetCamera();
+    else zoom(event.key === '-' ? 1/1.32 : 1.32);
+  }
+});
+
+el('#zoom-in').onclick = () => zoom(1.32);
+el('#zoom-out').onclick = () => zoom(1/1.32);
+el('#reset-map').onclick = () => activeRoute ? centerRoute() : resetCamera();
+el('#expand-map').onclick = toggleExpand;
+el('#spoiler').onclick = () => changeSpoilers(!safeMode);
+el('#layer').onclick = () => {
+  night = !night;
+  write('night',night);
+  markControls();
+};
+el('#categories').onclick = (event) => {
+  const button = event.target.closest('[data-type]');
+  if (!button) return;
+  const type = button.dataset.type;
+  if (active.has(type)) active.delete(type);
+  else active.add(type);
+  refresh();
+  el(`#categories [data-type="${type}"]`).focus({preventScroll:true});
+};
+el('#toggle-all').onclick = () => {
+  if (active.size) active.clear();
+  else Object.keys(groups).forEach((type) => active.add(type));
+  refresh();
+};
+el('#saved-toggle').onclick = () => { onlySaved = !onlySaved; refresh(); };
+el('#visited-toggle').onclick = () => { onlyUnvisited = !onlyUnvisited; refresh(); };
+officialOnly.onchange = refresh;
+mapEvidence.onchange = refresh;
+el('#reset-filters').onclick = () => {
+  resetMapFilters();
+  refresh();
+  if (activeRoute) centerRoute();
+  else resetCamera();
+  input.focus({preventScroll:true});
+};
+input.oninput = refresh;
+region.onchange = () => {
+  refresh();
+  if (!region.value) resetCamera();
+  else if (filtered.length) {
+    const points = filtered.find((item) => item.type === 'place') ?? filtered[0];
+    centerOn(points.x,points.y,camera.base*1.75);
+  }
+};
+results.onclick = (event) => {
+  const button = event.target.closest('[data-id]');
+  if (!button) return;
+  selectEntry(index.get(button.dataset.id),button);
+  if (mobileLayout.matches) scrollToMap();
+};
+detail.onclick = async (event) => {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const {action} = button.dataset;
+  if (action === 'close') {
+    closeDetail(true);
+    return;
+  }
+  if (action === 'cluster-entry') {
+    selectEntry(index.get(button.dataset.id),focusedFrom);
+    return;
+  }
+  if (!selected) return;
+  if (action === 'route') {
+    editRoute(undefined,selected.id);
+    return;
+  }
+  if (action === 'correction') {
+    const entry = selected;
+    if (el('#explorar').classList.contains('expanded')) toggleExpand();
+    communityApp.open({kind:'correction',title:entry.rawTitle ?? entry.title,region:entry.region,x:entry.x,y:entry.y,reference:entry.id});
+    return;
+  }
+  if (action === 'share') {
+    shareEntry(selected);
+    return;
+  }
+  if (action === 'copy-code') {
+    const code = selected.code;
+    try {
+      await navigator.clipboard.writeText(code);
+      toast('Código copiado.');
+    } catch {
+      const codeText = detail.querySelector('.code');
+      if (codeText?.textContent !== code) return;
+      const selection = window.getSelection();
+      selection?.selectAllChildren(codeText);
+      toast('Código seleccionado para copiar.');
+    }
+    return;
+  }
+  if (action === 'code') showCode = !showCode;
+  if (action === 'save' || action === 'visit') {
+    toggleProgressMark(selected.id, action === 'save');
+  }
+  renderDetail();
+  detail.querySelector(`[data-action="${action}"]`)?.focus({preventScroll:true});
+};
+
+function toggleProgressMark(id, save = false) {
+  const marks = save ? bookmarked : opened;
+  const wasMarked = marks.has(id);
+  if (wasMarked) marks.delete(id);
+  else marks.add(id);
+  const persisted = write('progress',currentProgress());
+  const message = save
+    ? (wasMarked ? 'Ficha eliminada de guardados.' : 'Ficha guardada.')
+    : (wasMarked ? 'Ficha marcada como pendiente.' : 'Ficha marcada como completada.');
+  toast(persisted ? message : 'Cambio aplicado temporalmente. Exporta tu progreso para conservarlo.');
+  refresh();
+}
+
+el('#featured').onclick = (event) => {
+  const button = event.target.closest('[data-guide]');
+  if (!button) return;
+  if (guide === button.dataset.guide) {
+    el('#close-guide').click();
+    return;
+  }
+  if (guideButton) guideButton.setAttribute('aria-expanded','false');
+  guideButton = button;
+  guideButton.setAttribute('aria-expanded','true');
+  guide = button.dataset.guide;
+  el('#guide-database').hidden = false;
+  el('#guide-search').value = '';
+  el('#code-type').value = '';
+  guideEvidence.value = '';
+  const subtypes = [...new Set(entries.filter((entry) => entry.type === guide && entry.subtype).map((entry) => entry.subtype))].sort((a,b) => a.localeCompare(b,'es'));
+  guideSubtype.replaceChildren(new Option('Todos los tipos',''),...subtypes.map((subtype) => new Option(subtype,subtype)));
+  el('#subtype-filter').hidden = subtypes.length < 2;
+  renderGuide();
+  el('#guide-database').scrollIntoView({block:'nearest',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+};
+el('#close-guide').onclick = () => {
+  el('#guide-database').hidden = true;
+  guide = undefined;
+  guideButton?.setAttribute('aria-expanded','false');
+  guideButton?.focus({preventScroll:true});
+};
+el('#db-results').onclick = (event) => {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  openOnMap(button.dataset.id,button);
+};
+el('#guide-search').oninput = renderGuide;
+el('#code-type').onchange = renderGuide;
+guideSubtype.onchange = renderGuide;
+guideEvidence.onchange = renderGuide;
+
+document.addEventListener('keydown',(event) => {
+  if (event.key === 'Escape') {
+    if (pickCommunityPoint) { finishCommunityPick(); return; }
+    if (selected || selectedCluster) closeDetail(true);
+    else if (el('#explorar').classList.contains('expanded')) toggleExpand();
+  }
+  if (event.key === '/' && !routeEditor.open && !el('#find-dialog').open && !event.altKey && !event.metaKey && !event.ctrlKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
+    event.preventDefault();
+    input.focus();
+  }
+});
+function showRegion(name, pending = false) {
+  resetMapFilters();
+  activeRoute = undefined;
+  region.value = name;
+  onlyUnvisited = pending;
+  if (pending) active.delete('community');
+  closeDetail(false);
+  region.onchange();
+  scrollToMap();
+  map.focus({preventScroll:true});
+}
+
+function centerRoute() {
+  const points = activeRoute.points.filter(spoilerVisible);
+  if (!points.length) return;
+  const xs = points.map((entry) => entry.x);
+  const ys = points.map((entry) => entry.y);
+  const west = Math.min(...xs);
+  const east = Math.max(...xs);
+  const north = Math.min(...ys);
+  const south = Math.max(...ys);
+  const idealZoom = Math.min((camera.width - 100)/(east-west || 1),(camera.height - 125)/(south-north || 1));
+  centerOn((west+east)/2,(north+south)/2,Math.max(camera.base,Math.min(camera.base*3,idealZoom)));
+}
+
+function setRoute(id, scroll = true) {
+  resetMapFilters();
+  activeRoute = routeIndex.get(id);
+  closeDetail(false);
+  refresh();
+  displayCamera();
+  if (activeRoute) centerRoute();
+  else resetCamera();
+  if (scroll) {
+    scrollToMap();
+    map.focus({preventScroll:true});
+  }
+}
+
+function buildRouteIndex() {
+  const activeId = activeRoute?.id;
+  routeIndex.clear();
+  for (const route of [...itineraries,...personalRoutes]) {
+    const personal = route.id.startsWith('personal-');
+    routeIndex.set(route.id,{
+      ...(personal ? {label:'Ruta personal',color:'#77ebd6'} : {}),
+      ...route, personal, points:route.stops.map((id) => index.get(id)).filter(Boolean)
+    });
+  }
+  activeRoute = routeIndex.get(activeId);
+  routeState = undefined;
+}
+
+function saveRouteState(routes, saved) {
+  const progress = {...currentProgress(),routes,savedRoutes:[...saved]};
+  if (!write('progress',progress)) {
+    toast('El navegador no ha podido guardar la ruta.');
+    return false;
+  }
+  applyProgress(progress);
+  return true;
+}
+
+function toggleSavedRoute(id) {
+  const saved = new Set(savedRoutes);
+  if (saved.has(id)) saved.delete(id);
+  else {
+    if (saved.size >= routeLimit) {
+      toast('Has alcanzado el límite de rutas guardadas.');
+      return;
+    }
+    saved.add(id);
+  }
+  if (saveRouteState(personalRoutes,saved)) {
+    toast(saved.has(id) ? 'Ruta añadida a Mis rutas.' : 'Ruta quitada de Mis rutas.');
+    (el(`[data-route-save="${id}"]`) ?? el('#my-itineraries')).focus({preventScroll:true});
+  }
+}
+
+function renderRoutes() {
+  const state = JSON.stringify([activeRoute?.id,safeMode,myRoutesOnly,[...opened],[...savedRoutes],personalRoutes]);
+  if (routeState === state) return;
+  routeState = state;
+  const cards = [...routeIndex.values()].filter((route) =>
+    myRoutesOnly ? route.personal || savedRoutes.has(route.id) : !route.personal);
+  el('#all-itineraries').setAttribute('aria-pressed',String(!myRoutesOnly));
+  el('#my-itineraries').setAttribute('aria-pressed',String(myRoutesOnly));
+  el('#my-route-count').textContent = [...routeIndex.values()].filter((route) => route.personal || savedRoutes.has(route.id)).length;
+  el('#itineraries').innerHTML = cards.length ? cards.map((route) => {
+    const visible = route.points.filter(spoilerVisible);
+    const visited = visible.filter((entry) => opened.has(entry.id)).length;
+    const omitted = route.stops.length - visible.length;
+    const saved = savedRoutes.has(route.id);
+    return `<article class="route-card" style="--accent:${route.color}">
+      <div class="route-photo"></div><div class="editorial-card-body">
+        <div class="route-type">${icon('route')} ${route.label}</div>
+        <h3>${escapeText(route.title)}</h3><p>${route.summary ?? (omitted ? `${omitted} paradas ocultas o fuera del catálogo.` : `${visible.length} ${visible.length === 1 ? 'parada' : 'paradas'} a tu medida.`)}</p>
+        <div class="route-card-actions">
+          <button type="button" class="outline" data-route="${route.id}" aria-pressed="${activeRoute?.id === route.id}"
+            aria-label="Abrir ruta: ${escapeText(route.title)}" ${visible.length ? '' : 'disabled'}>
+            Ver en el mapa <span class="route-total">${visited} de ${visible.length} visitadas</span>
+          </button>
+          ${route.personal
+            ? `<button class="minor" type="button" data-route-edit="${route.id}">${icon('route')} Editar ruta</button>`
+            : `<button class="minor" type="button" data-route-save="${route.id}" aria-pressed="${saved}">${icon('bookmark')} ${saved ? 'Guardada' : 'Guardar ruta'}</button>`}
+        </div>
+      </div></article>`;
+  }).join('') : '<p class="community-box">Tus rutas guardadas y las que crees aparecerán aquí.</p>';
+
+  routeDock.hidden = !activeRoute;
+  routeOverlay.toggleAttribute('hidden',!activeRoute);
+  if (!activeRoute) {
+    routeDock.replaceChildren();
+    return;
+  }
+  const dockFocused = routeDock.contains(document.activeElement) ? document.activeElement.dataset : null;
+  routeDock.style.setProperty('--route',activeRoute.color);
+  routeOverlay.style.setProperty('--route',activeRoute.color);
+  const stops = activeRoute.points.filter(spoilerVisible);
+  const nextStop = stops.find((entry) => !opened.has(entry.id));
+  routeDock.innerHTML = `
+    <div class="route-dock-head"><strong>${icon('route')} ${escapeText(activeRoute.title)}</strong><button type="button" class="quiet" data-route-clear>Cerrar ruta</button></div>
+    ${nextStop ? `<button type="button" class="minor route-next" data-point="${nextStop.id}" data-route-next>${icon('locate')} Siguiente parada pendiente</button>` : `<p class="route-next">${stops.length === activeRoute.stops.length ? 'Ruta completada' : 'Consulta las paradas ocultas o que están fuera del catálogo.'}</p>`}
+    <ol>${stops.map((entry,i) => `<li><button type="button" class="minor" data-point="${entry.id}" aria-label="Parada ${i+1}: ${entry.title}${opened.has(entry.id) ? ', visitada' : ''}">
+      <span class="stop-order">${i+1}</span> ${entry.title} ${opened.has(entry.id) ? icon('check') : ''}</button></li>`).join('')}</ol>`;
+  if (dockFocused?.routeNext !== undefined) (routeDock.querySelector('[data-route-next]') ?? routeDock.querySelector('[data-route-clear]')).focus({preventScroll:true});
+  else if (dockFocused?.point) routeDock.querySelector(`[data-point="${dockFocused.point}"]`)?.focus({preventScroll:true});
+  else if (dockFocused) routeDock.querySelector('[data-route-clear]').focus({preventScroll:true});
+}
+
+function editRoute(id,firstStop) {
+  editingRoute = personalRoutes.find((route) => route.id === id);
+  draftStops = editingRoute ? [...editingRoute.stops] : firstStop ? [firstStop] : [];
+  el('#route-editor-title').textContent = editingRoute ? 'Editar ruta' : 'Crear ruta';
+  el('#route-name').value = editingRoute?.title ?? '';
+  el('#route-search').value = '';
+  el('#route-delete').hidden = !editingRoute;
+  el('#route-delete').textContent = 'Eliminar ruta';
+  el('#route-form-status').textContent = '';
+  renderRouteDraft();
+  routeEditor.showModal();
+}
+
+function renderRouteDraft() {
+  const query = el('#route-search').value;
+  const suggestions = entries.filter((entry) =>
+    !draftStops.includes(entry.id) && spoilerVisible(entry) && (query ? matching(entry,query) : bookmarked.has(entry.id))).slice(0,8);
+  el('#route-suggestions').innerHTML = suggestions.length ? suggestions.map((entry) =>
+    `<button type="button" class="minor" data-draft-add="${entry.id}">${icon('plus')} ${entry.title} <small>${entry.region}</small></button>`
+  ).join('') : `<p>${query ? 'No hay coincidencias entre las paradas disponibles.' : 'Busca una ubicación o añade una desde tus favoritos.'}</p>`;
+  el('#route-stops-edit').innerHTML = draftStops.length ? draftStops.map((id,i) => {
+    const entry = index.get(id);
+    const title = entry && spoilerVisible(entry) ? entry.title : 'Parada oculta o fuera del catálogo';
+    return `<li><span>${title}</span><div>
+      <button class="minor" type="button" data-draft="up" data-order="${i}" aria-label="Subir parada ${i+1}" ${i ? '' : 'disabled'}>Subir</button>
+      <button class="minor" type="button" data-draft="down" data-order="${i}" aria-label="Bajar parada ${i+1}" ${i+1 < draftStops.length ? '' : 'disabled'}>Bajar</button>
+      <button class="minor" type="button" data-draft="remove" data-order="${i}" aria-label="Quitar parada ${i+1}">Quitar</button>
+      </div></li>`;
+  }).join('') : '<li>Añade al menos una parada.</li>';
+}
+
+function routeListMode(mine) {
+  myRoutesOnly = mine;
+  renderRoutes();
+}
+
+el('#new-route').onclick = () => editRoute();
+el('#all-itineraries').onclick = () => routeListMode(false);
+el('#my-itineraries').onclick = () => routeListMode(true);
+el('#route-search').oninput = renderRouteDraft;
+el('#route-search').onkeydown = (event) => { if (event.key === 'Enter') event.preventDefault(); };
+routeEditor.addEventListener('click',(event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const {draft,order,draftAdd} = button.dataset;
+  if (draftAdd) {
+    if (draftStops.length >= stopLimit) {
+      el('#route-form-status').textContent = `Puedes añadir hasta ${stopLimit} paradas.`;
+      return;
+    }
+    draftStops.push(draftAdd);
+    renderRouteDraft();
+    el('#route-search').focus();
+  }
+  if (draft) {
+    const i = Number(order);
+    const [id] = draftStops.splice(i,1);
+    const next = i + (draft === 'up' ? -1 : 1);
+    if (draft !== 'remove') draftStops.splice(next,0,id);
+    renderRouteDraft();
+    const focus = el(`[data-draft="${draft}"][data-order="${draft === 'remove' ? i : next}"]:not(:disabled)`);
+    (focus ?? el('#route-search')).focus();
+  }
+});
+el('#route-form').onsubmit = (event) => {
+  event.preventDefault();
+  const status = el('#route-form-status');
+  const title = el('#route-name').value.trim();
+  if (title.length < 3 || !draftStops.length) {
+    status.textContent = 'Escribe un nombre de al menos tres caracteres y añade una parada.';
+    return;
+  }
+  if (!editingRoute && personalRoutes.length >= routeLimit) {
+    status.textContent = 'Has alcanzado el límite de rutas personales.';
+    return;
+  }
+  const route = {id:editingRoute?.id ?? 'personal-' + crypto.randomUUID(),title,stops:[...draftStops]};
+  const routes = editingRoute ? personalRoutes.map((item) => item.id === route.id ? route : item) : [...personalRoutes,route];
+  if (!saveRouteState(routes,savedRoutes)) return;
+  routeListMode(true);
+  routeEditor.close();
+  if (el('#rutas').getBoundingClientRect().top >= 0 && el('#rutas').getBoundingClientRect().top < innerHeight) {
+    el(`[data-route="${route.id}"]`)?.focus({preventScroll:true});
+  } else if (selected) detail.querySelector('[data-action="route"]')?.focus({preventScroll:true});
+  toast('Ruta guardada en Mis rutas.');
+};
+el('#route-delete').onclick = (event) => {
+  if (!editingRoute) return;
+  if (event.currentTarget.textContent !== 'Confirmar eliminación') {
+    event.currentTarget.textContent = 'Confirmar eliminación';
+    el('#route-form-status').textContent = 'Se eliminará esta ruta de tu dispositivo.';
+    return;
+  }
+  if (!saveRouteState(personalRoutes.filter((route) => route.id !== editingRoute.id),savedRoutes)) return;
+  routeEditor.close();
+  el('#my-itineraries').focus({preventScroll:true});
+  toast('Ruta eliminada.');
+};
+
+function renderProgress() {
+  const state = JSON.stringify([safeMode,[...opened],[...bookmarked],entries.length]);
+  if (progressState === state) return;
+  progressState = state;
+  const visible = catalog.filter(spoilerVisible);
+  const visitedCount = visible.filter((entry) => opened.has(entry.id)).length;
+  const saved = entries.filter((entry) => spoilerVisible(entry) && bookmarked.has(entry.id));
+  const percent = Math.round(visitedCount * 100 / visible.length);
+  el('#progress-overview').innerHTML = `
+    <div class="progress-dial" style="--percent:${percent}%"><strong>${percent}%</strong></div>
+    <div><h3>Exploración del atlas</h3><p>${visitedCount} de ${visible.length} fichas completadas</p>
+    <p>${saved.length} ${saved.length === 1 ? 'ubicación guardada' : 'ubicaciones guardadas'}${safeMode ? ' · Modo sin spoilers' : ''}</p></div>
+    <button class="outline" type="button" data-map-pending>${icon('pin')} Ver pendientes</button>`;
+  el('#progress-groups').innerHTML = Object.entries(groups)
+    .filter(([type]) => visible.some((entry) => entry.type === type))
+    .map(([type, group]) => {
+      const available = visible.filter((entry) => entry.type === type);
+      const visited = available.filter((entry) => opened.has(entry.id)).length;
+      return `<div class="progress-item" style="--accent:${group.color}">
+        <span>${icon(group.icon)} ${group.label}</span><strong>${visited} / ${available.length}</strong>
+        <progress max="${available.length}" value="${visited}" aria-label="Progreso en ${group.label.toLowerCase()}"></progress>
+      </div>`;
+    }).join('');
+  el('#progress-saved').innerHTML = saved.length ? `<ul>${saved.map((entry) =>
+    `<li><button class="minor" type="button" data-point="${entry.id}">${icon('bookmark')} ${entry.title}</button></li>`).join('')}</ul>`
+    : '<p>Guarda una ubicación desde su ficha y aparecerá aquí.</p>';
+  renderBreakdown();
+}
+
+function renderBreakdown() {
+  const selection = el('#progress-filter').value;
+  const rows = el('#progress-breakdown');
+  const expanded = new Set([...rows.querySelectorAll('details[open]')].map((node) => node.dataset.progress));
+  const collections = new Map();
+  for (const entry of catalog) {
+    if (!spoilerVisible(entry)) continue;
+    if (selection === 'collectible' && entry.type !== 'collectible') continue;
+    const name = selection === 'region' ? entry.region : entry.subtype ?? 'Otros coleccionables';
+    if (!collections.has(name)) collections.set(name,[]);
+    collections.get(name).push(entry);
+  }
+  const sorted = [...collections].sort(([a],[b]) => a.localeCompare(b,'es',{numeric:true}));
+  rows.innerHTML = sorted.map(([name,group]) => {
+    const pending = group.filter((entry) => !opened.has(entry.id));
+    const completed = group.length - pending.length;
+    const key = escapeText(name);
+    const content = selection === 'region' ? regionBreakdown(key,group,pending) : collectionBreakdown(pending);
+    return `<details class="progress-collection" data-progress="${key}" ${expanded.has(name) ? 'open' : ''}>
+      <summary><span>${key}</span><progress max="${group.length}" value="${completed}" aria-label="${key}"></progress><strong>${completed}/${group.length}</strong>${icon('chevron')}</summary>
+      ${content}
+    </details>`;
+  }).join('');
+}
+
+function collectionBreakdown(pending) {
+  if (!pending.length) return '<p>Has completado todas las fichas de este grupo.</p>';
+  return `<ul>${pending.map((entry) => `<li><button class="minor" type="button" data-point="${entry.id}">${icon('pin')} ${entry.title}</button></li>`).join('')}</ul>`;
+}
+
+function regionBreakdown(name, group, pending) {
+  const total = byGroup(group);
+  const remaining = byGroup(pending);
+  const stats = Object.entries(groups).filter(([type]) => total[type]).map(([type, item]) =>
+    `<li><span>${item.label}</span><strong>${total[type] - remaining[type]} / ${total[type]}</strong></li>`).join('');
+  return `<ul class="region-totals">${stats}</ul><p>${pending.length
+    ? `<button type="button" class="minor" data-progress-region="${name}">${icon('pin')} Ver pendientes en el mapa</button>`
+    : 'Has completado todas las fichas visibles de esta región.'}</p>`;
+}
+
+el('#progress-filter').onchange = renderBreakdown;
+
+function updateMobileFilters() {
+  const expanded = !mobileLayout.matches || mobileFiltersOpen;
+  el('#filter-options').hidden = !expanded;
+  el('#mobile-filters').setAttribute('aria-expanded',String(expanded));
+}
+
+function renderEditorial() {
+  el('#districts').innerHTML = districts.map(([name,id,label,body]) => {
+    const places = entries.filter((entry) => entry.type === 'place' && entry.region === name).length;
+    return `<article class="district-card">
+      <div class="district-photo"><span>${label}</span></div>
+      <div class="editorial-card-body"><h3>${name}</h3><p>${body}</p>
+        <button class="outline" type="button" data-district="${id}" aria-label="Explorar ${name} (${places} ${places === 1 ? 'lugar' : 'lugares'})">${icon('pin')} Explorar zona</button>
+      </div></article>`;
+  }).join('');
+  el('#characters').innerHTML = characters.map(([name,role,bio,id]) => `
+    <article class="profile-card"><span class="profile-role">${role}</span><h3>${name}</h3><p>${bio}</p>
+      ${id ? `<button type="button" class="quiet" data-point="${id}" aria-label="Ver región de ${name} en el mapa">${icon('pin')} Ver región</button>` : ''}
+    </article>`).join('');
+  el('#editions').innerHTML = editionGuide.map(([name,body,href,id]) => `
+    <article><h4>${name}</h4><p>${body}</p>
+      <div class="edition-actions"><a class="quiet" href="${href}" target="_blank" rel="noopener">${icon('external')} Ficha oficial</a>
+      ${id ? `<button class="quiet" type="button" data-point="${id}">${icon('pin')} Ocean Beach</button>` : ''}</div>
+    </article>`).join('');
+  el('#media-grid').innerHTML = media.map(([symbol,title,body,href]) => `
+    <a href="${href}" class="media-card" target="_blank" rel="noopener noreferrer">
+      <span class="media-icon">${icon(symbol)}</span><div><h3>${title}</h3><p>${body}</p></div>
+    </a>`).join('');
+  el('#questions').innerHTML = questions.map(([question,answer]) => `
+    <details class="faq-item"><summary>${question}${icon('chevron')}</summary><p>${answer}</p></details>`).join('');
+  el('#radio-stations').innerHTML = radioStations.map(([name,genre,body]) => `
+    <article class="profile-card"><span class="profile-role">${genre}</span><h3>${name}</h3><p>${body}</p></article>`).join('');
+}
+
+document.addEventListener('click',(event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const {district, route, point, routeSave, routeEdit, progressRegion} = button.dataset;
+  if (district) showRegion(index.get(district).region);
+  else if (progressRegion) showRegion(progressRegion,true);
+  else if (route) setRoute(route);
+  else if (routeSave) toggleSavedRoute(routeSave);
+  else if (routeEdit) editRoute(routeEdit);
+  else if (button.hasAttribute('data-close-dialog')) button.closest('dialog')?.close();
+  else if (point) openOnMap(point,button);
+  else if (button.hasAttribute('data-map-all')) showRegion('');
+  else if (button.hasAttribute('data-route-clear')) {
+    setRoute(undefined,false);
+    map.focus({preventScroll:true});
+  }
+  else if (button.hasAttribute('data-map-pending')) {
+    resetMapFilters();
+    activeRoute = undefined;
+    onlyUnvisited = true;
+    refresh();
+    resetCamera();
+    scrollToMap();
+    map.focus({preventScroll:true});
+  }
+});
+el('#mobile-filters').onclick = () => {
+  mobileFiltersOpen = !mobileFiltersOpen;
+  updateMobileFilters();
+};
+mobileLayout.addEventListener('change',updateMobileFilters);
+
+const backupInput = el('#backup-file');
+const backupStatus = el('#backup-status');
+
+el('#backup-export').onclick = () => {
+  const backup = createBackup(currentProgress());
+  const url = URL.createObjectURL(new Blob([backup],{type:'application/json'}));
+  const file = document.createElement('a');
+  file.href = url;
+  file.download = `atlas-leonida-progreso-${new Date().toISOString().slice(0,10)}.json`;
+  document.body.append(file);
+  file.click();
+  file.remove();
+  setTimeout(() => URL.revokeObjectURL(url),10000);
+  backupStatus.textContent = 'Copia preparada. Busca el archivo JSON en tus descargas.';
+};
+
+el('#backup-import').onclick = () => backupInput.click();
+backupInput.onchange = async () => {
+  const [file] = backupInput.files;
+  backupInput.value = '';
+  if (!file) return;
+  if (file.size > backupLimit) {
+    backupStatus.textContent = 'El archivo supera el tamaño de una copia de seguridad del atlas.';
+    return;
+  }
+  let imported;
+  try {
+    imported = readBackup(await file.text());
+  } catch {
+    backupStatus.textContent = 'El archivo no es una copia válida de Atlas Leonida.';
+    return;
+  }
+  const current = currentProgress();
+  const merged = mergeBackup(current,imported);
+  if (!write('progress',merged)) {
+    backupStatus.textContent = 'El navegador no ha podido guardar la copia. Conserva tu archivo e inténtalo de nuevo.';
+    return;
+  }
+  applyProgress(merged);
+  const count = (progress) => progress.saved.length + progress.visited.length + progress.routes.length + progress.savedRoutes.length;
+  const added = count(merged) - count(current);
+  backupStatus.textContent = added === 0
+    ? 'La copia no tenía marcas ni rutas nuevas.'
+    : added === 1 ? 'Se ha añadido 1 elemento a este dispositivo.' : `Se han añadido ${added} elementos a este dispositivo.`;
+};
+
+const menuLinks = [...document.querySelectorAll('.navigation a,.mobile-dock a')];
+function updateNavigation() {
+  for (const link of menuLinks) {
+    const current = link.hash === (location.hash || '#explorar');
+    link.classList.toggle('current',current);
+    if (current) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('hashchange',updateNavigation);
+updateNavigation();
+document.querySelectorAll('[data-icon]').forEach((node) => node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon)));
+for (const name of regions) region.add(new Option(name,name));
+renderEditorial();
+buildRouteIndex();
+updateMobileFilters();
+el('#featured').innerHTML = featuredGuides.map(([type,title,copy]) => `
+  <button type="button" class="guide-card" data-guide="${type}" aria-expanded="false" aria-controls="guide-database" style="--accent:${groups[type].color}">
+    <span><span class="guide-symbol">${icon(groups[type].icon)}</span><h3>${title}</h3><p>${copy}</p></span>
+  </button>`).join('');
+el('#news').innerHTML = news.map(([date,title,copy,url]) => `<a class="news-card" href="${url}" target="_blank" rel="noopener">
+  <small>${date}</small><h3>${title}</h3><p>${copy}</p></a>`).join('');
+el('#socials').innerHTML = socials.map(([name,symbol,url,handle]) => `<a class="social" aria-label="${name} ${handle}" href="${url}" target="_blank" rel="noopener">${icon(symbol)} ${name}</a>`).join('');
+function finishCommunityPick(point) {
+  if (!pickCommunityPoint) return;
+  const done = pickCommunityPoint;
+  pickCommunityPoint = undefined;
+  pickStart = undefined;
+  map.classList.remove('picking');
+  el('#pick-point-hint').hidden = true;
+  done(point);
+}
+
+function startCommunityPick(done) {
+  pickCommunityPoint = done;
+  closeDetail(false);
+  map.classList.add('picking');
+  el('#pick-point-hint').hidden = false;
+  scrollToMap();
+  map.focus({preventScroll:true});
+}
+
+map.addEventListener('pointerdown',(event) => {
+  if (pickCommunityPoint) pickStart = {x:event.clientX,y:event.clientY};
+},true);
+map.addEventListener('click',(event) => {
+  if (!pickCommunityPoint || event.target.closest('.map-ui') || !pickStart) return;
+  event.stopPropagation();
+  if (Math.hypot(event.clientX-pickStart.x,event.clientY-pickStart.y) > 5) return;
+  const box = map.getBoundingClientRect();
+  const x = Math.round((event.clientX-box.left-camera.x)/camera.z + worldLeft);
+  const y = Math.round((event.clientY-box.top-camera.y)/camera.z + worldTop);
+  if (x < worldLeft || x > worldLeft + worldW || y < worldTop || y > worldTop + worldH) {
+    toast('Selecciona un punto dentro de la cartografía.');
+    return;
+  }
+  finishCommunityPick({x,y});
+},true);
+map.addEventListener('keydown',(event) => {
+  if (!pickCommunityPoint || event.target !== map || event.key !== 'Enter') return;
+  event.preventDefault();
+  const x = Math.round((camera.width/2-camera.x)/camera.z + worldLeft);
+  const y = Math.round((camera.height/2-camera.y)/camera.z + worldTop);
+  if (x >= worldLeft && x <= worldLeft + worldW && y >= worldTop && y <= worldTop + worldH) finishCommunityPick({x,y});
+  else toast('Centra la cartografía antes de seleccionar un punto.');
+});
+el('#cancel-pick').onclick = () => finishCommunityPick();
+
+function hydrateFinds(rows) {
+  const selectedId = selected?.id;
+  for (const entry of entries.splice(catalog.length)) index.delete(entry.id);
+  for (const row of rows) {
+    if (row.kind !== 'find' || !Number.isInteger(row.x) || !Number.isInteger(row.y)) continue;
+    const entry = {id:'community-' + row.id,type:'community',title:escapeText(row.title),rawTitle:row.title,
+      body:escapeText(row.body),rawBody:row.body,region:row.region,x:row.x,y:row.y,source:'community',trust:'community',approx:true,spoiler:Boolean(row.spoiler)};
+    entries.push(entry);
+    index.set(entry.id,entry);
+  }
+  if (selectedId?.startsWith('community-')) {
+    selected = index.get(selectedId);
+    renderDetail();
+  }
+  buildRouteIndex();
+  progressState = undefined;
+  refresh();
+  if (sharedId?.startsWith('community-') && index.has(sharedId) && !openedSharedFind) {
+    openedSharedFind = true;
+    showSharedPoint(sharedId);
+  }
+}
+
+world.style.width = `${worldW}px`;
+world.style.height = `${worldH}px`;
+markControls();
+displayCamera();
+refresh();
+new ResizeObserver(displayCamera).observe(map);
+const sharedId = new URLSearchParams(location.search).get('p');
+let openedSharedFind = false;
+function showSharedPoint(id) {
+  if (!index.has(id)) return;
+  const entry = index.get(id);
+  if (!spoilerVisible(entry)) {
+    pendingSharedId = id;
+    scrollToMap();
+    toast('La ubicación incluye spoilers. Actívalos en el mapa para verla.');
+  } else openOnMap(id,undefined);
+}
+showSharedPoint(sharedId);
+communityApp = setupCommunity({
+  regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
+  hydrate:hydrateFinds,canOpen:(id) => index.has(id) && spoilerVisible(index.get(id))
+});

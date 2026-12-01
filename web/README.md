@@ -1,0 +1,134 @@
+# GTA 6 Español · Atlas de Leonida
+
+PWA del Atlas y sitio que abre la app Android mediante Trusted Web Activity.
+Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive.
+
+## Desarrollo local
+
+Usa Node.js 22.13 o posterior con `node:sqlite` y npm. Desde `web/`:
+
+```bash
+node --version
+npm run build
+npm run dev
+```
+
+El proyecto usa los módulos de Node y del navegador. La compilación genera
+`dist/` a partir de `src/`, la instantánea editorial y `worker/index.js`.
+`dist/server/index.js` es el Worker generado con los recursos web incluidos.
+La vista de desarrollo lo compila y sirve en `http://127.0.0.1:4173/#explorar`,
+con SQLite y los adjuntos en memoria. Reinicia `npm run dev` al cambiar fuentes.
+Puedes elegir otro puerto con `npm run dev -- --port 4174`.
+
+Con la vista local en ejecución, estas peticiones comprueban las rutas de
+arranque y asociación. El fragmento `#explorar` se comprueba en el navegador.
+
+```bash
+curl -fsS http://127.0.0.1:4173/ | grep 'Publicaciones de GTA 6 Español'
+curl -fsSI http://127.0.0.1:4173/app.webmanifest
+curl -fsSI http://127.0.0.1:4173/sw.js
+curl -fsS http://127.0.0.1:4173/.well-known/assetlinks.json
+curl -fsS http://127.0.0.1:4173/api/community/session
+```
+
+Prueba en Chromium de escritorio y con un viewport móvil. Abre `/#explorar`,
+cambia la capa, filtra el mapa, guarda una ficha y una ruta y recarga para
+comprobar la persistencia. En `/#guias`, verifica el aviso de cuenta fan y los
+enlaces originales de las publicaciones. Para probar aportaciones, reinicia
+la vista local con `ATLAS_PREVIEW_MODERATOR=1 npm run dev`, envía datos
+ficticios, consulta «Mis aportaciones» y aprueba el hallazgo en `/revision.html`.
+El servidor local escucha solo en loopback. `ATLAS_PREVIEW_MODERATOR` es
+exclusivo de esta vista de prueba.
+
+## Fuentes editoriales y recursos
+
+`datos/publicaciones.json` es la instantánea local importada de
+`../compartido/datos/publicaciones.json` v1. Para actualizarla desde un commit
+revisado de PRUEBA, ejecuta desde `web/`:
+
+```bash
+git fetch origin main
+revision=$(git rev-parse --verify 'FETCH_HEAD^{commit}')
+git show "$revision:compartido/datos/publicaciones.json" | npm run publicaciones:importar -- "$revision"
+npm run build
+```
+
+El importador conserva hasta seis publicaciones ya publicadas con enlaces
+HTTPS de Instagram, TikTok o YouTube y el aviso del exportador. Omite
+historias y otros enlaces temporales de Instagram, piezas sin enlace válido y
+fechas posteriores a la exportación. La página recibe títulos y enlaces
+escapados como HTML local. Se excluyen el calendario y los pies de foto.
+
+El traspaso conserva el catálogo de exploración, las rutas compatibles y el
+progreso local. El código omite las fichas de trama, misiones y objetivos o
+desbloqueos de capítulos posteriores al primero. Algunas rutas se adaptaron
+a las fichas conservadas. Los datos locales siguen admitiendo identificadores
+antiguos en rutas, favoritos y copias. Las fichas retiradas dejan de aparecer.
+
+Los fondos del Atlas son diseños propios. El esquema interactivo conserva las
+posiciones aproximadas y ofrece un enlace al mapa oficial externo. Los iconos
+de la PWA usan la brújula de la app. Inter y Space Grotesk se distribuyen con
+sus licencias SIL OFL 1.1 en `src/assets/`.
+
+## Alojamiento y despliegue
+
+El Atlas existente es privado y está alojado en el proyecto de ChatGPT que
+publicó `https://gta6-espanol-atlas-leonida.whitebeak17.chatgpt.site`. El servicio
+ejecuta un Worker con interfaces D1 y R2. Este repositorio permite preparar
+el artefacto con `npm run build`. La publicación en esa instancia se gestiona
+desde su proyecto de alojamiento con acceso de escritura. Falta transferir o
+habilitar ese acceso para Claude Code. La configuración enlazada del proyecto
+y los identificadores de los recursos se gestionan en el alojamiento.
+
+| Nombre | Uso |
+| --- | --- |
+| `DB` | Binding D1 con las tablas de hallazgos y avisos. Los SQL de `drizzle/` se aplican por orden al preparar una base nueva. |
+| `BUCKET` | Binding R2 para los adjuntos, vinculado a la base del mismo entorno. |
+| `ATLAS_MODERATOR_EMAIL` | Variable confidencial del alojamiento que identifica la cuenta de moderación. |
+| `oai-authenticated-user-id`, `oai-authenticated-user-email` | Cabeceras de identidad inyectadas por la sesión de ChatGPT en el alojamiento. |
+
+El acceso privado y la autenticidad de las cabeceras dependen de la pasarela
+del alojamiento. El Worker solo debe operar tras una pasarela que filtre
+cabeceras de identidad entrantes e inyecte las de la sesión autenticada.
+
+Tras la aprobación de Pablo y con acceso al proyecto existente, prepara el
+Worker y revisa la vinculación a los recursos privados y la sesión antes de
+publicar con la misma visibilidad. Comprueba el acceso, la comunidad y el
+arranque Android. Mantén `src/.well-known/assetlinks.json` alineado con el
+paquete Android y el certificado de firma de aplicaciones de Google Play.
+La huella es pública; la clave de firma se custodia fuera del repositorio.
+
+## Aportaciones y privacidad
+
+El sitio usa la sesión de ChatGPT. Un usuario con acceso puede enviar un
+hallazgo o una corrección, consultar su estado y notificar contenido. El
+formulario recoge categoría del envío, título de 4–90 caracteres, región,
+descripción de 15–1200 caracteres, referencia o coordenadas opcionales,
+indicador de spoilers, consentimiento y versión de las normas. Permite un
+adjunto JPEG, PNG o WebP de hasta 2 MiB. El Worker limita a cinco envíos y
+quince avisos por cuenta en 24 horas.
+
+D1 guarda el contenido, estado, marcas de tiempo e identificadores derivados
+de la cuenta para atribuir aportaciones y avisos. R2 guarda el archivo de imagen
+original por ID de aportación. El Worker conserva los metadatos embebidos,
+como EXIF, si el archivo los contiene. Las tablas de comunidad carecen de campos para
+guardar el correo o el identificador de cuenta en claro. La cuenta de
+moderación accede a las aportaciones pendientes o archivadas y los avisos.
+Quienes tienen acceso al Atlas ven las propuestas aprobadas con sus datos de
+juego, captura opcional y una etiqueta derivada para bloquear al autor en el
+navegador. El bloqueo, las preferencias, el progreso y las copias importadas
+se gestionan en el dispositivo.
+
+El Worker archiva en lugar de borrar y carece de caducidad automática para
+aportaciones, archivos y avisos. La política describe cómo solicitar la
+retirada desde `/privacidad.html`. La moderación revisa los contenidos y los
+datos personales de texto e imágenes antes de aprobarlos para el Atlas. Para
+enviar algo a redes hace falta la revisión editorial y la aprobación de Pablo.
+
+## Pendiente antes de publicar
+
+- Verificar el acceso de escritura al proyecto existente y reproducir allí la
+  publicación del Worker sin cambiar la visibilidad ni los datos persistidos.
+- Comprobar `/.well-known/assetlinks.json` en el alojamiento real y la TWA con
+  una versión firmada para distribución. La vista local prueba su contenido.
+- Acordar la retención y el procedimiento de retirada para datos persistidos.

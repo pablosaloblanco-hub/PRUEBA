@@ -1,0 +1,12 @@
+/dist/
+/node_modules/
+/.openai/
+/.wrangler/
+/.env
+/.env.*
+/.dev.vars
+/.dev.vars.*
+!/src/assets/app-192.png
+!/src/assets/app-512.png
+!/src/assets/app-maskable-512.png
+!/src/assets/apple-touch-icon.png

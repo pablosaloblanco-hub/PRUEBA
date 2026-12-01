@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Atlas de Leonida · GTA 6 Español",
+  "short_name": "Atlas Leonida",
+  "description": "Mapa, rutas y guías de GTA VI en español. Guarda el progreso de tu exploración.",
+  "lang": "es",
+  "start_url": "/#explorar",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#10121c",
+  "background_color": "#10121c",
+  "icons": [
+    {"src":"/assets/app-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/assets/app-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"/assets/app-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Mapa de Leonida","short_name":"Mapa","url":"/#explorar","icons":[{"src":"/assets/app-192.png","sizes":"192x192"}]},
+    {"name":"Rutas de exploración","short_name":"Rutas","url":"/#rutas","icons":[{"src":"/assets/app-192.png","sizes":"192x192"}]},
+    {"name":"Guías de GTA VI","short_name":"Guías","url":"/#guias","icons":[{"src":"/assets/app-192.png","sizes":"192x192"}]},
+    {"name":"Mi partida","short_name":"Mi partida","url":"/#mi-partida","icons":[{"src":"/assets/app-192.png","sizes":"192x192"}]}
+  ]
+}
