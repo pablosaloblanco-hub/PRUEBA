@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-01 19:55",
+ "generado": "2026-12-01 20:00",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -34,6 +34,18 @@
    "redes": [
     "instagram",
     "tiktok"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S30e-reel-de-gameplay-s30e",
+   "titulo": "Expectativa vs realidad: mi paseo al atardecer en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-02 11:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },
@@ -91,7 +103,7 @@
     "tiktok",
     "youtube"
    ],
-   "estado": "revisada"
+   "estado": "programada"
   },
   {
    "id": "S02e-reel-de-gameplay-s02e",
@@ -102,7 +114,7 @@
     "tiktok",
     "youtube"
    ],
-   "estado": "revisada"
+   "estado": "programada"
   },
   {
    "id": "25-14-dias-de-gta-6-cuando-llega-gta-online",
@@ -125,7 +137,7 @@
     "tiktok",
     "youtube"
    ],
-   "estado": "revisada"
+   "estado": "programada"
   },
   {
    "id": "H03dic-historia-cuando-llega-gta-online",
@@ -147,7 +159,18 @@
     "tiktok",
     "youtube"
    ],
-   "estado": "revisada"
+   "estado": "programada"
+  },
+  {
+   "id": "S03c-reel-de-gameplay-s03c",
+   "titulo": "¿Cuánto duro sin caerme en motocross en GTA 6?",
+   "formato": "reel",
+   "fecha": "2026-12-03 16:30",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
   },
   {
    "id": "G29a-guia-el-skunk-ape-de-leonida",
@@ -155,6 +178,18 @@
    "formato": "reel",
    "fecha": "2026-12-03 18:00",
    "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S03d-reel-de-gameplay-s03d",
+   "titulo": "Huyendo de la policía en GTA 6: mi patrulla, un STOP y un camión",
+   "formato": "reel",
+   "fecha": "2026-12-03 20:30",
+   "redes": [
+    "instagram",
     "tiktok",
     "youtube"
    ],
@@ -169,7 +204,7 @@
     "tiktok",
     "youtube"
    ],
-   "estado": "revisada"
+   "estado": "programada"
   },
   {
    "id": "26-3-anos-del-trailer-1-asi-fue-aquel-4-de-",
@@ -193,6 +228,17 @@
    "estado": "revisada"
   },
   {
+   "id": "G30a-guia-caza-militar",
+   "titulo": "Cómo conseguir un caza militar en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-04 18:00",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
    "id": "27-tierra-mar-o-aire-como-te-mueves-por-leo",
    "titulo": "Tierra, mar o aire: ¿cómo te mueves por Leonida?",
    "formato": "suelta",
@@ -212,6 +258,17 @@
     "instagram"
    ],
    "estado": "revisada"
+  },
+  {
+   "id": "G31a-guia-encargos-de-shirley",
+   "titulo": "Los encargos de Shirley en GTA 6: la misión que pierdes si avanzas la historia sin hacerla",
+   "formato": "reel",
+   "fecha": "2026-12-05 18:00",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
   },
   {
    "id": "28-reto-foto-del-puente-6-fotos-que-tienes-",

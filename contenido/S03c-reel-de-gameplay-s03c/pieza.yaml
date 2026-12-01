@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: revisada
+estado: programada
 fecha: 2026-12-03 16:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (superar el récord) y compartir
@@ -63,4 +63,12 @@ historial:
   quien: Claude
   nota: 'revisor: ok v2. El cronómetro desaparece al empezar la REPETICIÓN (14,5 s) y ya no se solapa con ella;
     YouTube dice «desde que vuelvo a la pista». El cronómetro cuadra: 13,8 s (de 11:55.3 a 12:09.1).'
+- fecha: 2026-12-01 19:59
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 20:00
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
 titulo_youtube: '¿Cuánto duro sin caerme en motocross en GTA 6? 🏍️ Récord: 13,8 s #Shorts'
