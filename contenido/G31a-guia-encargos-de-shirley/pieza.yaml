@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: aprobada
+estado: redactada
 fecha: 2026-12-05 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y compartir con quien acaba de empezar
@@ -65,4 +65,9 @@ historial:
   nota: 'revisor: devuelta v1. Paso 4 con señora en scooter (Leonida_Keys_02) + 😂: parece quitársela a ella y burlarse;
     ve a su casa inventado; portada y textos dicen si no la haces ya (el dato es al avanzar la historia); portada
     y Grassrivers_02 repetidas de G29a; cierre = G30a'
+- fecha: 2026-12-01 19:55
+  estado: redactada
+  quien: Claude
+  nota: 'revisor v2: textos ok; queda para el diseñador cambiar la foto del paso 3 (Vice_City_19, primer plano de
+    un hombre bajo ESPERA SU LLAMADA) por una sin personas'
 titulo_youtube: 'La misión de GTA 6 que PIERDES si avanzas sin hacerla ⏳ #Shorts'

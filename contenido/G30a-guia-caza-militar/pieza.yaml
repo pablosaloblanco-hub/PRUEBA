@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: redactada
+estado: revisada
 fecha: 2026-12-04 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué vehículo quieren ahora
@@ -64,4 +64,12 @@ historial:
   nota: 'revisor: devuelta v1. Portada con reactor privado (Vice_City_01) bajo CAZA MILITAR; helicóptero (Vice_City_11)
     bajo SUBE Y DESPEGA; AHÍ ESTÁN sin cazas en la foto; nivel de búsqueda es al entrar, no en cuanto te ven; repetición
     Port_Gellhorn_06 (G29a) y cierre Vice_City_03 (= G31a)'
+- fecha: 2026-12-01 19:55
+  estado: disenada
+  quien: Claude
+  nota: guia-reel v2 con los cambios del revisor; hoja_reel.jpg
+- fecha: 2026-12-01 19:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (portada sin aviones, nivel de búsqueda al entrar, sin deícticos, solo pasos V; LÉEME 01/12)'
 titulo_youtube: 'Cómo conseguir un CAZA MILITAR en GTA 6 ✈️ #Shorts'
