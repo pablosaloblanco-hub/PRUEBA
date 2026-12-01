@@ -13,3 +13,14 @@ __pycache__/
 *.pyc
 .env
 .claude/settings.local.json
+
+# Web y app: dependencias, builds y secretos
+node_modules/
+dist/
+build/
+.gradle/
+local.properties
+*.keystore
+*.jks
+.dev.vars
+.wrangler/

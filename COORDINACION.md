@@ -8,6 +8,9 @@ Dos sistemas trabajan en este repositorio para **GTA 6 Español (@gta6espa)**, l
 | **Web y app** | Codex (ChatGPT) | Web y app de GTA 6 Español: código, diseño, pruebas y despliegue | `AGENTS.md`, `.codex/` |
 | **Pablo** | — | Decide, aprueba las fusiones a `main`, graba el gameplay y lleva las cuentas a mano | — |
 
+## 0. Migración en curso (Pablo, 01/12)
+La web y la app pasan de Codex a Claude Code (`docs/migracion-web-app.md`). Hasta que el código esté en `web/` y `android/` y Pablo dé el corte (fase 3), este acuerdo sigue en vigor. Codex: la petición 6 de `compartido/PETICIONES.md` es el traspaso.
+
 ## 1. Qué carpeta es de cada uno
 Cada sistema solo escribe en sus rutas. Si necesita cambiar algo del otro, lo pide (apartado 4).
 
