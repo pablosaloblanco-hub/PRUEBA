@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: redactada
+estado: revisada
 fecha: 2026-12-05 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y compartir con quien acaba de empezar
@@ -17,7 +17,7 @@ capturas:
 - Places/Ambrosia/Ambrosia_04.jpg
 - Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
 - Places/Vice City/Vice_City_22.jpg
-- Places/Vice City/Vice_City_19.jpg
+- Places/Vice City/Vice_City_11.jpg
 - Places/Vice City/Vice_City_10.jpg
 - Places/Vice City/Vice_City_27.jpg
 textos:
@@ -70,4 +70,13 @@ historial:
   quien: Claude
   nota: 'revisor v2: textos ok; queda para el diseñador cambiar la foto del paso 3 (Vice_City_19, primer plano de
     un hombre bajo ESPERA SU LLAMADA) por una sin personas'
+- fecha: 2026-12-01 19:57
+  estado: disenada
+  quien: Claude
+  nota: 'guia-reel v3: paso 3 con Vice_City_11; hoja_reel.jpg'
+- fecha: 2026-12-01 19:57
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v3 (paso 3 sin personas; solo pasos V del LÉEME 01/12; condición: si avanzas la historia sin
+    hacerla)'
 titulo_youtube: 'La misión de GTA 6 que PIERDES si avanzas sin hacerla ⏳ #Shorts'

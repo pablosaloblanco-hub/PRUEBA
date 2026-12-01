@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: revisada
+estado: subida
 fecha: 2026-12-02 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (¿lo superas?) y etiquetar
@@ -63,4 +63,8 @@ historial:
   quien: Claude
   nota: 'revisor: ok v2. El tramo 5 va de 731.6 a 734.1, nítido y sin rueda de armas, con el cronómetro en 41,6
     s; YouTube dice «desde la pista». El cronómetro cuadra: 103,6 s (de 11:30.0 a 13:13.6).'
+- fecha: 2026-12-01 19:56
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
 titulo_youtube: '¿Cuánto aguanto en avioneta sin estrellarme en GTA 6? ✈️ #Shorts'

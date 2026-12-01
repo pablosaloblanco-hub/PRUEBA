@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: revisada
+estado: subida
 fecha: 2026-12-03 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y etiquetar
@@ -60,4 +60,8 @@ historial:
   nota: 'revisor: ok (g5_27_2019 0:07.5-0:40.2; la pistola va en la mano sin apuntar a nadie, también al pasar junto
     a la peatona de 0:35; caída propia sin sangre, acaba levantándose; pegatinas cuadran; no repite tramos de S03d;
     0 errores)'
+- fecha: 2026-12-01 19:56
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
 titulo_youtube: 'El único que circula bien en Vice City 😇 #Shorts'

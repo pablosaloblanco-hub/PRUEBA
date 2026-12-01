@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-03 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y compartir
@@ -67,4 +67,10 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v2 (opción B: mi patrulla, recorte #3 y1 0,78)'
+- fecha: 2026-12-01 19:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (opción B: «MI PATRULLA: 💀» sobre el 237 del jugador; «EL CONTROL: NI ME HA VISTO» como
+    chiste de velocidad en la repetición; #3 con y1 0,78, sin subtítulo en el borde a 30 fps; textos coherentes;
+    0 errores)'
 titulo_youtube: 'Huyendo de la policía en GTA 6: mi patrulla, un STOP y un camión 🚨 #Shorts'
