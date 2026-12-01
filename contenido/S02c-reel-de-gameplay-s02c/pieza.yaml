@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: disenada
+estado: programada
 fecha: 2026-12-02 16:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y etiquetar
@@ -56,4 +56,17 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1'
+- fecha: 2026-12-01 00:57
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok con docs/normas-gameplay.md (corta en 02:42.7, antes de la explosión y «ELIMINADO»; subtítulo
+    de la carrera fuera; sin sangre ni personas)'
+- fecha: 2026-12-01 00:58
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-12-01 00:58
+  estado: programada
+  quien: Claude
+  nota: 2/12 16:30 TikTok + YouTube
 titulo_youtube: 'El atajo por el río en moto en GTA 6 🏍️💦 #Shorts'

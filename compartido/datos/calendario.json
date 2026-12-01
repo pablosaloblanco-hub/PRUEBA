@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-11-30 23:46",
+ "generado": "2026-12-01 00:58",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -110,6 +110,17 @@
    "fecha": "2026-12-02 13:00",
    "redes": [
     "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S02c-reel-de-gameplay-s02c",
+   "titulo": "El atajo por el río en moto en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-02 16:30",
+   "redes": [
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },
