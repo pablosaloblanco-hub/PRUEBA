@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-03 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: ver hasta el final (repeticiones) y comentar
@@ -75,4 +75,8 @@ historial:
   estado: subida
   quien: Claude
   nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:58
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
 titulo_youtube: 'El salto que acabó debajo de una grúa en GTA 6 👀 Míralo otra vez #Shorts'

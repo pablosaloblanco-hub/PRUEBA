@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: redactada
+estado: disenada
 fecha: 2026-12-02 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y compartir
@@ -37,8 +37,9 @@ drive: {}
 metricool: {}
 enlaces: {}
 notas: |-
-  v1 (editor, norma abierta del 30/11). Material: g5_27_1904.mp4 (720p). Formato C (expectativa vs realidad) con pantalla partida, modo llenar, gamma 1,3-1,7. Concepto: arriba «YO DE PASEO AL ATARDECER» con el muscle car azul; abajo el mismo coche rozando a un sedán oscuro entre chispas (el camión cisterna solo pasa al fondo) y metiéndose en los arbustos. Tramos (g5_27_1904): #1 dividido: arriba 15:19.5-15:24.3, abajo 15:33.8-15:38.6 (roce a 1,3 s); #2 15:34.8-15:35.8 a 0,35x («LAS CHISPAS»); #3 15:38.0-15:40.4 («Y SIGO COMO SI NADA»); #4 15:08.2-15:09.0 (coche de policía derrapando detrás); #5 15:09.0-15:10.3 (pasa junto a la señal de «SPEED LIMIT 40», que sigue en pie, y se sale a la hierba) + congelado 0,4 s. Memes: EXPECTATIVA ✨, REALIDAD 💀, YO DE PASEO AL ATARDECER, BRO, EL OTRO COCHE: 😐, OTRA VEZ A CÁMARA LENTA, LAS CHISPAS, Y SIGO COMO SI NADA, LA POLICÍA: 🌀, LÍMITE: 40. YO: 🌳; cierre ¿A TI TAMBIÉN TE PASA? 👇. Revisado: sin sangre ni personas heridas o tendidas (se descarta 14:11-14:18, donde se atropella a un motorista que queda en el suelo); policía y estrellas permitidas por la norma del 30/11; HUD recortado (y0 0,11); matrículas ilegibles; sin carteles sexuales; sin audio original. Música propia (musica.py, 130 bpm, tono -3). Duración 15,1 s, 2,44 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg. Minutos usados de g5_27_1904: 15:08.2-15:10.3, 15:19.5-15:24.3, 15:33.8-15:40.4.
+  v1 (editor, norma abierta del 30/11). Material: g5_27_1904.mp4 (720p). Formato C (expectativa vs realidad) con pantalla partida, modo llenar, gamma 1,3-1,7. Concepto: arriba «YO DE PASEO AL ATARDECER» con el muscle car azul; abajo el mismo coche rozando a un sedán oscuro entre chispas (el camión cisterna solo pasa al fondo) y metiéndose en los arbustos. Tramos (g5_27_1904): #1 dividido: arriba 15:19.5-15:24.3, abajo 15:33.8-15:38.6 (roce a 1,3 s); #2 15:34.8-15:35.8 a 0,35x («LAS CHISPAS»); #3 15:38.0-15:40.4 («Y SIGO COMO SI NADA»); #4 15:08.2-15:09.0 (coche de policía derrapando detrás); #5 15:09.0-15:10.3 (pasa junto a la señal de «SPEED LIMIT 40», que sigue en pie, y se sale a la hierba) + congelado 0,4 s. Memes: EXPECTATIVA ✨, REALIDAD 💀, YO DE PASEO AL ATARDECER, EL OTRO COCHE: 😐, OTRA VEZ A CÁMARA LENTA, LAS CHISPAS, Y SIGO COMO SI NADA, LA POLICÍA: 🌀, LÍMITE: 40. YO: 🌳; cierre ¿A TI TAMBIÉN TE PASA? 👇. Revisado: sin sangre ni personas heridas o tendidas (se descarta 14:11-14:18, donde se atropella a un motorista que queda en el suelo); policía y estrellas permitidas por la norma del 30/11; HUD recortado (y0 0,11); matrículas ilegibles; sin carteles sexuales; sin audio original. Música propia (musica.py, 130 bpm, tono -3). Duración 15,1 s, 2,44 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg. Minutos usados de g5_27_1904: 15:08.2-15:10.3, 15:19.5-15:24.3, 15:33.8-15:40.4.
   v2 (tras la revisión): el roce con chispas (15:34.6-15:35.0) es contra un sedán oscuro, no contra el camión cisterna (que solo se ve al fondo): pegatina «EL OTRO COCHE: 😐» (ahora en el roce, 0,8-3,2 s) y textos corregidos; la señal de 40 sigue en pie: «-1 SEÑAL DE 40» pasa a «LÍMITE: 40. YO: 🌳» y se quita de los textos. Mismos tramos y duración (15,1 s, 2,45 MB).
+  v3 (tras la revisión): «EL OTRO COCHE: 😐» pasa a la mitad REALIDAD (pos 0,5-0,68), donde está el roce; se quita «BRO 💀» para que no se solape con la marca de abajo.
 historial:
 - fecha: 2026-11-29 20:42
   estado: idea
@@ -79,4 +80,8 @@ historial:
     propio coche, mientras que el roce con el sedán ocurre en la mitad de abajo: hay que bajarla a la mitad de REALIDAD
     (pos [0.5, 0.68]) y mover «BRO 💀» (p. ej., a y 0,84, o quitarla). «LÍMITE: 40. YO: 🌳» y la salida a la hierba
     cuadran (la señal se ve en 10,87-11,13 s).'
+- fecha: 2026-12-01 19:58
+  estado: disenada
+  quien: Claude
+  nota: 'editor: correcciones del revisor'
 titulo_youtube: 'Expectativa vs realidad en GTA 6: mi paseo al atardecer 💀 #Shorts'

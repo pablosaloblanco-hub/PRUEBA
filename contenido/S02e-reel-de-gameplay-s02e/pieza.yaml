@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-02 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (¿lo superas?) y etiquetar
@@ -67,4 +67,8 @@ historial:
   estado: subida
   quien: Claude
   nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:58
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
 titulo_youtube: '¿Cuánto aguanto en avioneta sin estrellarme en GTA 6? ✈️ #Shorts'

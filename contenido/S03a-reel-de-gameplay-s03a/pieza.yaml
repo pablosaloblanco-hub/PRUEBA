@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-03 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (la peor caída) y etiquetar
@@ -79,4 +79,8 @@ historial:
   estado: subida
   quien: Claude
   nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:58
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
 titulo_youtube: 'Top 5 caídas en motocross en GTA 6 🏍️💀 ¿Cuál ha sido la peor? #Shorts'
