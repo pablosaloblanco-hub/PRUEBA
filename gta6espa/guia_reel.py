@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 
 from .efectos import ANCHO, ALTO, EMOJI, FUENTE, SR, _Pintor, guardar_wav, sonido
-from .reglas import RAIZ, TRABAJO
+from .reglas import RAIZ, TRABAJO, reglas
 
 FPS = 30
 TRANS = 0.32          # duración del barrido entre diapositivas
@@ -246,7 +246,15 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
         mezcla.append("[dg]")
         af = ";".join(etiquetas) + ";[m]" + "".join(mezcla) + f"amix=inputs={1 + len(mezcla)}:normalize=0,atrim=0:{total:.3f}[a]"
         salida.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), *a_in, "-filter_complex", af,
-                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
-                        "-movflags", "+faststart", str(salida)], check=True)
+        # mismo tope de tamaño que los demás Reels (formatos.tamano_max_mb): cabe en la subida a Drive
+        max_mb = reglas()["formatos"]["tamano_max_mb"]
+        for factor in (1.0, 0.85, 0.7):
+            kbps = max(int(max_mb * 8_000_000 * 0.93 / max(total, 1) / 1000 * factor) - 96, 300)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), *a_in, "-filter_complex", af,
+                            "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium",
+                            "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k",
+                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-shortest",
+                            "-movflags", "+faststart", str(salida)], check=True)
+            if salida.stat().st_size <= max_mb * 1_000_000:
+                break
     return salida

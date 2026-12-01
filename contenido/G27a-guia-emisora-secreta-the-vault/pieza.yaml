@@ -1,8 +1,9 @@
 id: G27a-guia-emisora-secreta-the-vault
 titulo: Cómo desbloquear la emisora secreta The Vault en GTA 6
-formato: carrusel
+formato: reel
 redes:
 - tiktok
+- youtube
 estado: programada
 fecha: 2026-12-01 18:00
 tema_hashtag: '#GTA6Guia'
@@ -22,18 +23,22 @@ textos:
     WAiNK, paso a paso. GUÁRDALO 📌 para cuando juegues y comenta qué secreto quieres ahora 👇 Fuentes: PC Gamer,
     Kotaku, Push Square y Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español
     #ViceCity #Leonida #GTA6Guia #parati'
+  youtube: |-
+    Escanea este cartel en GTA 6 y desbloqueas una emisora secreta 🤫 Así se consigue The Vault con la app WAiNK, en 3 pasos. Guárdalo para cuando juegues y comenta qué secreto quieres ahora 👇
+
+    Fuentes: PC Gamer, Kotaku, Push Square y Vandal.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
 titulo_tiktok: 'La emisora secreta de GTA 6: cómo desbloquear The Vault con la app WAiNK 🤫'
 medios:
-- G27a-1.jpg
-- G27a-2.jpg
-- G27a-3.jpg
-- G27a-4.jpg
-- G27a-5.jpg
-- G27a-6.jpg
+- G27a-reel.mp4
 drive: {}
 metricool: {}
 enlaces: {}
 notas: |-
+  CAMBIO (Pablo, 01/12: «mucho más visual»): el carrusel pasa a Reel-guía de vídeo con `python -m gta6espa guia-reel` (trabajo/G27a…/guion_reel.json, 19,5 s, mismas 6 capturas y mismos pasos V). Revisor: devuelto por dos etiquetas de zona («CENTRO DE VICE CITY» y «EN EL CLUB» → «VICE CITY»), corregido. Sustituye la publicación de TikTok de las 18:00 y añade el Short.
+
   Formato M (guía paso a paso), carrusel de TikTok en modo foto, 1/12 18:00. 6 diapositivas: archivos G27a-1.jpg … G27a-6.jpg.
   Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places y People (ninguna de webs). Crédito en el texto.
   NO USAR (armas a la vista): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
@@ -119,3 +124,4 @@ historial:
   estado: programada
   quien: Claude
   nota: TikTok 18:00 (modo foto)
+titulo_youtube: 'La emisora SECRETA de GTA 6: cómo desbloquear The Vault 🤫 #Shorts'
