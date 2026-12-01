@@ -1,0 +1,48 @@
+# Migración de la web y la app de Codex a Claude Code (Pablo, 01/12)
+
+Pablo quiere tener todo el sistema en un solo sitio. La web y la app de Android, que hasta ahora desarrollaba Codex (ChatGPT), pasan a este sistema de Claude Code. Los equivalentes de los agentes de Codex ya están creados:
+
+| Codex (`.codex/agents/`) | Claude Code (`.claude/agents/`) | Ruta |
+|---|---|---|
+| Coordinador (`AGENTS.md`) | El director (`CLAUDE.md`) | — |
+| `web` | `web` | `web/` |
+| `app` | `app` | `android/` |
+| `revision` | `revisor-web` | solo lectura |
+
+## Situación de partida (según Codex, `compartido/PETICIONES.md` n.º 1 y 4)
+- **Web:** PWA en HTML, CSS y JavaScript, con Node.js para el desarrollo y un Worker. Tiene un formulario de aportaciones que usa la sesión del alojamiento.
+- **App:** proyecto Gradle en `android/` que abre la PWA con Trusted Web Activity. No tiene cuentas propias.
+- **Dónde está el código:** en el espacio privado de Codex (el «Atlas»), **no en este repositorio**. Hay que traerlo.
+
+## Fases
+### Fase 1 · Traspaso del código (Codex, con permiso de Pablo)
+Petición n.º 6 en `compartido/PETICIONES.md`. Codex abre un pull request desde una rama `codex/…` con:
+1. El código de la web en `web/` y el de la app en `android/`, sin carpetas generadas (`node_modules/`, `dist/`, `build/`, `.gradle/`).
+2. Un `web/README.md` y un `android/README.md` con lo necesario para seguir sin Codex:
+   - cómo se instala, se arranca, se prueba y se compila;
+   - dónde se aloja (proveedor del Worker, dominios, configuración del Worker, como `wrangler.toml` sin claves);
+   - cómo se despliega;
+   - el nombre de cada secreto o variable que hace falta, nunca su valor.
+3. El estado del formulario de aportaciones: dónde se guardan los envíos, quién puede verlos y qué datos personales recoge.
+4. Una lista de lo que tenía pendiente o a medias.
+
+**Nada de claves, keystore, `.env`, `local.properties` ni datos de seguidores en el pull request.**
+
+### Fase 2 · Comprobación (Claude Code)
+1. El director revisa el pull request con `revisor-web` y le pide a Pablo que lo fusione.
+2. El agente `web` instala las dependencias, pasa las pruebas, compila y arranca la web en local, y comprueba los flujos con Playwright. El agente `app` lee el proyecto de Android: este entorno no tiene el SDK de Android, así que la compilación se hace en el ordenador de Pablo o en CI.
+3. Para desplegar desde aquí, la red del entorno tiene que permitir el alojamiento (por ejemplo, la API del Worker). La clave se pide con el formulario seguro de credenciales del entorno, nunca por el chat.
+
+### Fase 3 · Corte (Pablo)
+1. Pablo deja de usar el proyecto de Codex.
+2. Se borran `AGENTS.md` y `.codex/` (en un pull request) y `COORDINACION.md` pasa a describir un solo sistema con dos áreas, redes sociales y web/app.
+3. La primera tarea del agente `web`: leer `compartido/datos/`, si Codex no lo dejó ya hecho.
+
+## Lo que necesita Pablo
+- **Fase 1:** pedirle a Codex que haga el traspaso. Tiene el texto preparado más abajo.
+- **Fusionar** el pull request del traspaso.
+- **Para desplegar desde aquí:** decidir si se hace desde aquí o desde su ordenador. Si es desde aquí, guardar la clave del alojamiento con el formulario seguro cuando se le pida.
+- **Para la app:** conservar él el keystore de firma y compilar en su ordenador, o configurar CI.
+
+### Mensaje para Codex (Fase 1)
+> Vamos a migrar la web y la app a Claude Code. Lee `docs/migracion-web-app.md` y la petición 6 de `compartido/PETICIONES.md` en `main`. En una rama `codex/traspaso`, copia el código de la web a `web/` y el de la app a `android/` (sin `node_modules`, builds, `.env`, keystore ni secretos). Añade `web/README.md` y `android/README.md` con instalación, desarrollo, pruebas, build, alojamiento, despliegue y los nombres (no los valores) de cada secreto. Explica también cómo funciona el formulario de aportaciones y qué datos guarda, y lista lo que esté pendiente. Abre un pull request a `main` y responde en la petición 6.
