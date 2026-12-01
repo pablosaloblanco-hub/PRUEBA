@@ -1,24 +1,42 @@
 id: S03e-reel-de-gameplay-s03e
-titulo: Reel de gameplay S03e
+titulo: El único que circula bien en Vice City (hasta el bordillo)
 formato: reel
 redes:
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-03 22:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (pregunta del cierre) y etiquetar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  tiktok: 'El único que circula bien en Vice City 😇 Por su carril, respetando las normas, conductor ejemplar… hasta
+    que llega el bordillo 💀 (solo en el juego, eh). ¿Tú también circulas así de bien? Comenta 👇 #GTA6 #GTAVI #GTA6Español
+    #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado
+    en PS5 por @gta6espa.'
+  youtube: |-
+    El único que circula bien en Vice City 😇 Un paseo en bici por GTA 6 por su carril y respetando las normas… hasta que un bordillo lo manda de cabeza al seto. ¿Tú también circulas así de bien? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: El único que circula bien en Vice City 😇 hasta el bordillo 💀
+medios:
+- S03e-reel-de-gameplay-s03e.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, grabación g5_27_2019.mp4 a 720p, norma abierta del 30/11): formato H «Ironía: el único que conduce
+  bien». Gancho: «ESPERA AL FINAL 💀» desde el primer fotograma; paseo en bici con memes de buen conductor y caída
+  final contra el bordillo con repetición a 0,4x; cierre ¿TÚ TAMBIÉN CIRCULAS ASÍ DE BIEN? 👇. Tramos (g5_27_2019.mp4):
+  0:07.50-0:12.00 a 1,5x (después del menú de 0:06), 0:19.00-0:24.00 a 1,5x, 0:29.00-0:36.80 a 2x y 0:36.80-0:40.20
+  la caída al seto + repetición 0:37.30-0:38.70 a 0,4x. El personaje lleva una pistola en la mano (permitido con
+  la norma abierta; no apunta a nadie). Piel revisada a tamaño real tras la caída: sin sangre. Fuera 0:41 en adelante
+  (se levanta y después llegan la policía y la escena de 1:04). Memes: ESPERA AL FINAL 💀, POR MI CARRIL 🚲, RESPETO
+  LAS NORMAS 😇, 10/10, CONDUCTOR EJEMPLAR 🏅, HASTA QUE… 😳, BRO 💀, EL BORDILLO: 🧱, 0/10 ATERRIZAJE 🤡. Música propia
+  (musica.py, 112 bpm, tono -1). Sin audio original. Duración 19,5 s, 2,44 MB, 720x1280. Minutos usados de g5_27_2019:
+  0:07.50-0:12.00, 0:19.00-0:24.00 y 0:29.00-0:40.20.'
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -28,3 +46,12 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 14:54
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 14:54
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (g5_27_2019, norma abierta)'
+titulo_youtube: 'El único que circula bien en Vice City 😇 #Shorts'

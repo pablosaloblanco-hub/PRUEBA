@@ -1,24 +1,45 @@
 id: S02e-reel-de-gameplay-s02e
-titulo: Reel de gameplay S02e
+titulo: ¿Cuánto aguanto en avioneta sin estrellarme en GTA 6?
 formato: reel
 redes:
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-02 22:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (¿lo superas?) y etiquetar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  tiktok: '¿Cuánto aguanto en avioneta sin estrellarme en GTA 6? ✈️⏱️ Despegue, tonel, boca abajo, visita turística…
+    y amerizaje, más o menos. Récord: 103,6 s (solo en el juego, eh). ¿Lo superas? Comenta tu tiempo 👇 #GTA6 #GTAVI
+    #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Cuánto aguanto en avioneta sin estrellarme en GTA 6? ✈️⏱️ Despego desde la carretera, hago el tonel, vuelo boca abajo, paso por encima de la ciudad y acabo amerizando… más o menos. Récord: 103,6 segundos en el aire. ¿Lo superas? Comenta tu tiempo 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: '¿Cuánto aguanto en avioneta sin estrellarme en GTA 6? ✈️⏱️ Récord: 103,6 s'
+medios:
+- S02e-reel-de-gameplay-s02e.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, norma abierta del 30/11): formato E (contrarreloj) con la avioneta de g5_27_1816 (27/11): el
+  cronómetro «EN EL AIRE» cuenta el tiempo real desde el despegue (11:30.0) en cada tramo (`valor_inicial` = segundos
+  transcurridos en la grabación) y se para en el amerizaje (13:13.6 → 103,6 s). Gancho: el chapuzón en el primer
+  segundo con «¿CUÁNTO AGUANTÉ? ⏱️» y «REBOBINAMOS ⏪». Tramos (g5_27_1816.mp4): 13:13.3-13:14.6 (gancho); 11:29.4-11:32.9
+  despegue; 11:45.5-11:49.0 tonel; 11:55.5-11:58.5 boca abajo; 12:11.0-12:13.5 sobre la ciudad; 12:59.0-13:01.5
+  bajando; 13:10.0-13:15.7 sobre el agua y amerizaje (+ repetición 13:13.2-13:14.6 a 0,4x con «RÉCORD: 103,6 s 🏆»).
+  Corta antes de 13:15.8 (después se ve de lado el número de la cola). La avioneta estaba aparcada y vacía (10:55-11:00,
+  no se usa). Recorte [0.295, 0.11, 0.705, 0.80]: fuera la brújula y el minimapa. Rótulo «BLACK DRAGON» de las alas,
+  sin problema. Sin personas, sin armas usadas, sin cinemáticas. Sin tramos comunes con S02d. Memes: ¿CUÁNTO AGUANTÉ?
+  ⏱️, REBOBINAMOS ⏪, DESPEGUE ✅, MODO PILOTO PRO 🌀, ¿Y SI VUELO BOCA ABAJO? 🙃, VISITA TURÍSTICA 🏙️, ESTO VA BIEN
+  👍, ¿ESO ES AGUA? 😳, AMERIZAJE… MÁS O MENOS 💀, RÉCORD: 103,6 s 🏆; cierre ¿LO SUPERAS? 👇. Música propia (musica.py,
+  126 bpm, tono -1). Sin audio original. Duración 28,1 s, 2,65 MB, 720x1280. Guion: trabajo/<id>/guion.json; hoja:
+  trabajo/<id>/hoja_final.jpg.'
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -28,3 +49,12 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 10:43
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 10:43
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+titulo_youtube: '¿Cuánto aguanto en avioneta sin estrellarme en GTA 6? ✈️ #Shorts'

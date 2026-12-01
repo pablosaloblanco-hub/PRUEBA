@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: programada
 fecha: 2026-12-02 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (la nota de cada maniobra) y compartir
@@ -67,4 +67,17 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1'
+- fecha: 2026-12-01 10:33
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok con docs/normas-gameplay.md (sin sangre ni nadie tendido; pegatinas cuadran; no repite tramos
+    con S30e)'
+- fecha: 2026-12-01 14:53
+  estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-12-01 14:53
+  estado: programada
+  quien: Claude
+  nota: ''
 titulo_youtube: 'Puntúo mis maniobras en GTA 6 📝 ¿Qué nota le das tú? #Shorts'

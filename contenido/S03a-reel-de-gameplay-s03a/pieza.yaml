@@ -1,26 +1,55 @@
 id: S03a-reel-de-gameplay-s03a
-titulo: Reel de gameplay S03a
+titulo: Top 5 caídas en motocross en GTA 6
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-03 11:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (la peor caída) y etiquetar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Top 5 caídas en motocross en GTA 6 🏍️💀
+
+    Una curva traicionera, una valla que apareció de la nada, una voltereta gratis, un «no lo vi» de manual y, en el número 1, un buggy que me empuja en pleno salto y caballito… y al suelo. ¿Cuál ha sido la peor? Comenta el número 👇 y etiqueta a quien corre así.
+
+    Solo en el juego: en la vida real, casco y cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Top 5 caídas en motocross en GTA 6 🏍️💀 Espera al buggy del número 1 (solo en el juego, eh). ¿Cuál ha
+    sido la peor? Comenta el número 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Top 5 caídas en motocross en GTA 6 🏍️💀 Una curva, una valla, una voltereta y un buggy que me empuja en pleno salto. ¿Cuál ha sido la peor? Comenta el número 👇 Solo en el juego: en la vida real, casco y cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Top 5 caídas en motocross en GTA 6 🏍️💀 ¿Cuál ha sido la peor?
+medios:
+- S03a-reel-de-gameplay-s03a.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, norma abierta del 30/11). Material: g5_28_1412.mp4 (720p, carreras de motocross de día). Formato
+  B (top 5 / cuenta atrás), modo cuadrado. Gancho: avance del #1 en el primer segundo (el buggy empuja la moto)
+  con «¿CUÁL ES EL #1? 👀» y «EL BUGGY: 😈»; luego del #5 al #1, repetición a 0,4x del #1 y cierre con pregunta. Tramos
+  (g5_28_1412): avance 05:18.0-05:18.7; #5 18:02.3-18:04.6 (caída en la curva); #4 08:32.4-08:34.6 (contra la valla);
+  #3 14:20.0-14:23.4 a 1,2x (voltereta); #2 00:24.2-00:26.8 (caída en la recta); #1 05:17.4-05:21.5 a 1,1x (el buggy
+  morado le empuja en el salto, hace el caballito y cae al aterrizar; el buggy sigue entero) + repetición 05:18.3-05:19.9
+  a 0,4x. Memes: ¿CUÁL ES EL #1?, EL BUGGY: 😈, ESTO VA BIEN, LA CURVA: 😐, LA VALLA, SKILL ISSUE, MODO KAMIKAZE,
+  VOLTERETA GRATIS, NO LO VI, FÍSICAS DE GTA 6, YO A MI ROLLO, EL BUGGY: PERDONA, CABALLITO… Y AL SUELO, EL BUGGY
+  ME HA EMPUJADO; cierre ¿CUÁL HA SIDO LA PEOR? 👇. Revisado: piloto con casco, sin sangre; cada tramo se corta antes
+  de la cámara de choque en blanco y negro (el piloto tendido en el suelo); las marcas rosas son puntos de control
+  de la carrera (actividad, no historia); HUD fuera (y0 0,11, y1 0,82); sin espectadores implicados (se descarta
+  05:39-05:44, con gente junto a la pista); sin audio original. Música propia (musica.py, 132 bpm, tono 2). Duración
+  21,1 s, 2,49 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg. Minutos usados
+  de g5_28_1412: 00:24.2-00:26.8, 05:17.4-05:21.5, 08:32.4-08:34.6, 14:20.0-14:23.4, 18:02.3-18:04.6.'
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -30,3 +59,12 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 14:57
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 14:57
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+titulo_youtube: 'Top 5 caídas en motocross en GTA 6 🏍️💀 ¿Cuál ha sido la peor? #Shorts'
