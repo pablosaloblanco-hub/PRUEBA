@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-02 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y etiquetar
@@ -69,4 +69,9 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v2 (cambios del revisor)'
+- fecha: 2026-12-01 19:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2. La pegatina del #3 dice «bloque», igual que los textos (choca a 10:43.6-10:43.8); la etiqueta
+    del #1 cabe en una línea a y 0,36 y no tapa el contador. Lo demás ya estaba bien en la v1.'
 titulo_youtube: 'Top 3 aterrizajes de mi partida en GTA 6 💀 #Shorts'

@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-03 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: ver hasta el final (repeticiones) y comentar
@@ -65,4 +65,10 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1'
+- fecha: 2026-12-01 19:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. El otro piloto sale volando boca abajo bajo la moto (11:49.8-11:50.2) y nunca se le ve tendido
+    en el suelo; no hay cámara de choque en blanco y negro. «CHOQUE EN EL AIRE», «EL OTRO PILOTO» y «LA GRÚA» cuadran
+    con la imagen. HUD y subtítulos fuera. Sin solapes.'
 titulo_youtube: 'El salto que acabó debajo de una grúa en GTA 6 👀 Míralo otra vez #Shorts'

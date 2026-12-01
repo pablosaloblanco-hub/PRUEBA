@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-03 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (la peor caída) y etiquetar
@@ -67,4 +67,12 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1'
+- fecha: 2026-12-01 19:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Cada tramo corta antes de la cámara de choque en blanco y negro (la del #1 empieza en 05:22.4
+    y el tramo acaba en 05:21.5; la del #3, en 14:24.4 frente a 14:23.4; la del #5, en 18:05.3 frente a 18:04.6).
+    Solo sale el piloto cayendo y deslizándose, sin sangre. En el #1 la rueda del buggy toca la moto en 05:18.35-05:18.45,
+    justo cuando se levanta: «EL BUGGY ME HA EMPUJADO» cuadra. Los subtítulos (y ≈ 0,89) y el HUD quedan fuera.
+    No comparte tramos con S03b ni con S03c.'
 titulo_youtube: 'Top 5 caídas en motocross en GTA 6 🏍️💀 ¿Cuál ha sido la peor? #Shorts'

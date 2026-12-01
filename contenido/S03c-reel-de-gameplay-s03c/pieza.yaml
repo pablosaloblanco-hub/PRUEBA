@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: disenada
+estado: redactada
 fecha: 2026-12-03 16:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (superar el récord) y compartir
@@ -56,4 +56,12 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1'
+- fecha: 2026-12-01 19:55
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) El cronómetro «SIN CAERME» (y 0,255) sigue en pantalla hasta 16,0 s y solapa con
+    la etiqueta REPETICIÓN de 14,5 a 16,0 s: poner cronometro.visible_hasta 13.0 (desaparece a 14,5 s) o bajar la
+    etiqueta. 2) YouTube: «Cronómetro en marcha desde la salida» → «desde que vuelvo a la pista» (11:55.3 es después
+    de restablecer, no la salida de la carrera). El cronómetro cuadra: 13,8 s (de 11:55.3 a 12:09.1, cuando la moto
+    se va en el caballito). Contenido OK.'
 titulo_youtube: '¿Cuánto duro sin caerme en motocross en GTA 6? 🏍️ Récord: 13,8 s #Shorts'

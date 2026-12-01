@@ -1,8 +1,9 @@
 id: G28a-guia-la-pistola-del-barco-espia
 titulo: Dónde está la pistola secreta del barco espía en GTA 6
-formato: carrusel
+formato: reel
 redes:
 - tiktok
+- youtube
 estado: programada
 fecha: 2026-12-02 18:00
 tema_hashtag: '#GTA6Guia'
@@ -13,27 +14,31 @@ datos_usados:
   armas: solo dónde está y cómo se coge'
 capturas:
 - Places/Vice City/Vice_City_15.jpg
-- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_02.jpg
 - Places/Leonida Keys/Leonida_Keys_06.jpg
-- Places/Leonida Keys/Leonida_Keys_04.jpg
-- Places/Leonida Keys/Leonida_Keys_07.jpg
-- People/Raul Bautista/Raul_Bautista_03.jpg
+- Places/Leonida Keys/Leonida_Keys_01.jpg
+- Places/Leonida Keys/Leonida_Keys_02.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_02.jpg
+- Places/Vice City/Vice_City_11.jpg
 textos:
   tiktok: 'La pistola secreta escondida en un barco espía de GTA 6 🤫 Dónde está y cómo se coge, paso a paso. GUÁRDALO
     📌 para cuando juegues y comenta qué secreto quieres ahora 👇 Fuentes: PC Gamer y Dexerto. Imágenes: Rockstar
     Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia #parati'
+  youtube: |-
+    La pistola secreta escondida en un barco espía de GTA 6 🤫 Dónde está y cómo se coge, en 3 pasos. Guárdalo para cuando juegues 👇
+
+    Fuentes: PC Gamer y Dexerto.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
 titulo_tiktok: Dónde está la pistola secreta del barco espía en GTA 6 🤫
 medios:
-- G28a-1.jpg
-- G28a-2.jpg
-- G28a-3.jpg
-- G28a-4.jpg
-- G28a-5.jpg
-- G28a-6.jpg
+- G28a-reel.mp4
 drive: {}
 metricool: {}
 enlaces: {}
 notas: |-
+  CAMBIO (Pablo, 01/12): carrusel → Reel-guía (guia-reel). Revisor 01/12: v2 APROBADA (fotos de buceadores cambiadas por Leonida_Keys_01/02; «la trampilla está en el suelo»). Sustituye TikTok 18:00 y añade el Short.
+
   Formato M (guía paso a paso), carrusel de TikTok en modo foto, 2/12 18:00. 6 diapositivas: archivos G28a-1.jpg … G28a-6.jpg.
   Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places (ninguna de webs). Crédito en el texto.
   NO USAR (armas a la vista y aún fuera de config/capturas_bloqueadas.txt): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
@@ -106,3 +111,4 @@ historial:
   estado: programada
   quien: Claude
   nota: TikTok 18:00 (modo foto)
+titulo_youtube: 'La pistola SECRETA del barco espía de GTA 6 🤫 #Shorts'

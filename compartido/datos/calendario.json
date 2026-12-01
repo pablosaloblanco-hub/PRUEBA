@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-01 19:53",
+ "generado": "2026-12-01 19:55",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -73,12 +73,36 @@
   {
    "id": "G28a-guia-la-pistola-del-barco-espia",
    "titulo": "Dónde está la pistola secreta del barco espía en GTA 6",
-   "formato": "carrusel",
+   "formato": "reel",
    "fecha": "2026-12-02 18:00",
    "redes": [
-    "tiktok"
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
+  },
+  {
+   "id": "S02d-reel-de-gameplay-s02d",
+   "titulo": "Top 3 aterrizajes de mi partida en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-02 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "revisada"
+  },
+  {
+   "id": "S02e-reel-de-gameplay-s02e",
+   "titulo": "¿Cuánto aguanto en avioneta sin estrellarme en GTA 6?",
+   "formato": "reel",
+   "fecha": "2026-12-02 22:30",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "revisada"
   },
   {
    "id": "25-14-dias-de-gta-6-cuando-llega-gta-online",
@@ -92,6 +116,18 @@
    "estado": "programada"
   },
   {
+   "id": "S03a-reel-de-gameplay-s03a",
+   "titulo": "Top 5 caídas en motocross en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-03 11:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "revisada"
+  },
+  {
    "id": "H03dic-historia-cuando-llega-gta-online",
    "titulo": "Historia cuándo llega GTA Online",
    "formato": "historia",
@@ -100,6 +136,18 @@
     "instagram"
    ],
    "estado": "programada"
+  },
+  {
+   "id": "S03b-reel-de-gameplay-s03b",
+   "titulo": "Míralo otra vez: el salto que acabó debajo de una grúa en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-03 14:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "revisada"
   },
   {
    "id": "G29a-guia-el-skunk-ape-de-leonida",

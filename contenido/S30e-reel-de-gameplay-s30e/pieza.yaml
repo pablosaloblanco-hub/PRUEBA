@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: redactada
 fecha: 2026-12-02 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y compartir
@@ -72,4 +72,11 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v2 pegatinas corregidas'
+- fecha: 2026-12-01 19:55
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA v2. «EL OTRO COCHE: 😐» (pos y 0,36) está en la mitad de EXPECTATIVA, encima de nuestro
+    propio coche, mientras que el roce con el sedán ocurre en la mitad de abajo: hay que bajarla a la mitad de REALIDAD
+    (pos [0.5, 0.68]) y mover «BRO 💀» (p. ej., a y 0,84, o quitarla). «LÍMITE: 40. YO: 🌳» y la salida a la hierba
+    cuadran (la señal se ve en 10,87-11,13 s).'
 titulo_youtube: 'Expectativa vs realidad en GTA 6: mi paseo al atardecer 💀 #Shorts'
