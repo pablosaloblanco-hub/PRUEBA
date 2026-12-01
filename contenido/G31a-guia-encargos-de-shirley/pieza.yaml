@@ -1,0 +1,63 @@
+id: G31a-guia-encargos-de-shirley
+titulo: 'Los encargos de Shirley en GTA 6: la misión que pierdes si no la haces ya'
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-05 18:00
+tema_hashtag: '#GTA6Guia'
+objetivo: guardar (📌) y compartir con quien acaba de empezar
+datos_usados:
+- 'Guía G31a, solo pasos V (investigador, 01/12; GamesRadar, Push Square y Vandal): Shirley, la vecina de Key Lento,
+  pide una botella de ron; se compra en Three Sheets Liquor (Key Lento) y se le lleva; después vuelve a llamar con
+  otro favor: la scooter de movilidad de su vecino, que hay que llevarse directamente; si avanzas la historia sin
+  hacerlos, se pierden'
+capturas:
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
+- Places/Grassrivers/Grassrivers_02.jpg
+- Places/Vice City/Vice_City_22.jpg
+- Places/Ambrosia/Ambrosia_04.jpg
+- Places/Leonida Keys/Leonida_Keys_02.jpg
+- Places/Vice City/Vice_City_15.jpg
+- Places/Vice City/Vice_City_03.jpg
+textos:
+  tiktok: 'La misión de GTA 6 que pierdes PARA SIEMPRE si no la haces ya ⏳ Los encargos de Shirley, tu vecina de
+    Key Lento, paso a paso. GUÁRDALO 📌 y pásaselo a quien acaba de empezar 👇 Fuentes: GamesRadar, Push Square y
+    Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+    #parati'
+  youtube: |-
+    La misión de GTA 6 que pierdes PARA SIEMPRE si no la haces ya ⏳ Los encargos de Shirley, tu vecina de Key Lento, paso a paso. Guárdalo para cuando juegues 👇
+
+    Fuentes: GamesRadar, Push Square y Vandal.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+titulo_tiktok: La misión de GTA 6 que pierdes para siempre si no la haces ya ⏳
+medios:
+- G31a-reel.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'Formato M (vídeo), Reel-guía diario a las 18:00 en TikTok + Short (Pablo, 01/12). Motor: python -m gta6espa
+  guia-reel trabajo/G31a-guia-encargos-de-shirley/guion_reel.json. Solo pasos V del investigador (01/12). Etiquetas
+  de zona: solo la carpeta de la captura y solo si no engaña; si no, sin zona. Capturas de Places permitidas. Sin
+  capítulos ni nada de la historia.'
+historial:
+- fecha: 2026-12-01 15:00
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-01 15:02
+  estado: aprobada
+  quien: Claude
+  nota: 'director: guía con pasos V (investigador 01/12), Reel-guía diario'
+- fecha: 2026-12-01 15:03
+  estado: redactada
+  quien: Claude
+  nota: textos del director con plantilla de guía
+- fecha: 2026-12-01 15:03
+  estado: disenada
+  quien: Claude
+  nota: guia-reel; hoja_reel.jpg
+titulo_youtube: 'La misión de GTA 6 que PIERDES para siempre ⏳ #Shorts'

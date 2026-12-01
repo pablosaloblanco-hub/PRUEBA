@@ -1,26 +1,53 @@
 id: S03b-reel-de-gameplay-s03b
-titulo: Reel de gameplay S03b
+titulo: 'Míralo otra vez: el salto que acabó debajo de una grúa en GTA 6'
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-03 14:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: ver hasta el final (repeticiones) y comentar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Míralo otra vez… y otra 👀
+
+    Un salto de motocross que iba a salir perfecto: choque en el aire con otro piloto y aterrizaje de 10/10 debajo de una grúa. Te lo pongo a velocidad normal, a 0,5x y a 0,25x por si te lo perdiste. ¿Lo habrías salvado? Comenta 👇 y etiqueta a tu compañero de carreras.
+
+    Solo en el juego: en la vida real, casco y cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Míralo otra vez… y otra 👀 Choque en el aire con otro piloto y aterrizaje debajo de una grúa, a 1x, 0,5x
+    y 0,25x (solo en el juego, eh). ¿Lo habrías salvado? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
+    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Míralo otra vez… y otra 👀 Un salto de motocross en GTA 6 con choque en el aire contra otro piloto y aterrizaje debajo de una grúa, a velocidad normal, a 0,5x y a 0,25x. ¿Lo habrías salvado? Comenta 👇 Solo en el juego: en la vida real, casco y cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Míralo otra vez… y otra 👀 El salto que acabó debajo de una grúa en GTA 6
+medios:
+- S03b-reel-de-gameplay-s03b.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, norma abierta del 30/11). Material: g5_28_1412.mp4 (720p, carrera de motocross). Formato I (el
+  fail desde 3 velocidades), modo cuadrado. Gancho: el golpe contra la grúa congelado en el primer segundo con «¿CÓMO
+  HE ACABADO DEBAJO DE UNA GRÚA? 🤨» y «REBOBINAMOS ⏪». Después el salto entero a 1x, repetición a 0,5x (con el choque
+  en el aire) y a 0,25x con zoom creciente sobre el aterrizaje. Tramos (g5_28_1412): avance 11:51.05-11:51.6 + congelado
+  0,7 s; salto 11:48.0-11:52.2 (choque en el aire con otro piloto a 11:49.5; golpe contra la grúa a 11:51.1); repetición
+  0,5x 11:49.3-11:51.6; repetición 0,25x 11:50.85-11:51.5. Memes: ¿CÓMO HE ACABADO DEBAJO DE UNA GRÚA?, REBOBINAMOS,
+  ESTE SALTO VA A SALIR BIEN, EL OTRO PILOTO: 😵, LA GRÚA: 🚛, CHOQUE EN EL AIRE, 10/10 ATERRIZAJE; cierre ¿LO HABRÍAS
+  SALVADO? 👇. Revisado: piloto con casco, sin sangre; el otro piloto se cae de la moto en el aire y no se le ve
+  tendido (se corta en 11:52.2, antes del fondo donde queda en el suelo, y la imagen congelada final es 11:51.5);
+  sin cámara de choque en blanco y negro; HUD fuera (y0 0,11, y1 0,82); sin audio original. Música propia (musica.py,
+  138 bpm, tono -2). Duración 15,2 s, 2,32 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg.
+  Minutos usados de g5_28_1412: 11:48.0-11:52.2.'
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -30,3 +57,12 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 14:59
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 14:59
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+titulo_youtube: 'El salto que acabó debajo de una grúa en GTA 6 👀 Míralo otra vez #Shorts'
