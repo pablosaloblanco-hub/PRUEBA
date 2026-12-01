@@ -39,8 +39,9 @@ Pablo quiere vídeos más dinámicos y con más gancho: recopilatorios de choque
 
 # Reglas
 - Duración 15–40 s (mínimo 8, máximo 60).
-- Nada de escenas de la historia, cinemáticas de misión ni spoilers, aunque sean del gameplay de Pablo. Tapa o recorta subtítulos, objetivos y GPS.
-- SÍ se permiten choques de coches, vuelcos, caídas del personaje, físicas absurdas y acrobacias (decisión de Pablo, 19/11). NO: disparos ni armas a la vista, sangre, atropellos a propósito, peleas, persecuciones con tiros ni primeros planos de los protagonistas en escenas de historia.
+- Manda **`docs/normas-gameplay.md`** (norma abierta, Pablo, 30/11). Léela antes de elegir tramos.
+- SÍ: choques, vuelcos, caídas, explosiones, policía y persecuciones, armas a la vista, disparar a coches u objetos, robar coches sin violencia, misiones jugadas con marcadores y GPS, y los protagonistas en juego normal.
+- NO: sangre ni cuerpos tendidos, disparar, golpear o apuntar a personas, atropellos a propósito, cinemáticas ni spoilers, contenido sexual, drogas ni el audio original.
 - Nada de Lucia o Jason en primer plano en material de Rockstar.
 - Si un clip de Pablo muestra datos personales (nombre de PSN, mensajes, notificaciones), recórtalo o descártalo.
 

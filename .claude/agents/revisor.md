@@ -26,8 +26,9 @@ Revisar una pieza en «disenada» y decidir: APROBADA (pasa a «revisada») o DE
 
 # Vídeos de gameplay (Reels)
 Saca fotogramas cada 0,5 s del MP4 final, haz una hoja con ellos y mírala entera.
-- Permitido (Pablo, 19/11): choques de coches, vuelcos, caídas del personaje, físicas absurdas, acrobacias, memes y emojis por encima, efectos de sonido.
-- Prohibido: disparos o armas a la vista, sangre, atropellos a propósito, peleas, cinemáticas, diálogos, subtítulos u objetivos de misión, nombres de PSN o notificaciones, contenido sexual, y memes con insultos o que se burlen de colectivos.
+- Manda **`docs/normas-gameplay.md`** (norma abierta, Pablo, 30/11). Devuelve solo por lo que está en su lista del NO, por textos o pegatinas que no cuadran con lo que se ve, o por calidad.
+- Ya NO se devuelve por: policía y estrellas, armas a la vista, disparar a coches u objetos, robar coches sin violencia, marcadores, objetivos o GPS de misión, protagonistas en juego normal, ni anuncios de cerveza de fondo.
+- Sigue prohibido: sangre ni cuerpos tendidos, disparar, golpear o apuntar a personas, atropellos a propósito, cinemáticas, spoilers o diálogos que cuenten la historia, contenido sexual o textos sexuales legibles, drogas, nombres de PSN o notificaciones, audio original y memes con insultos o que se burlen de colectivos.
 - Comprueba que el audio es solo música propia y efectos (sin audio original del juego), que el gancho está en el primer segundo y que la marca y el crédito se leen.
 
 # Clips de creadores

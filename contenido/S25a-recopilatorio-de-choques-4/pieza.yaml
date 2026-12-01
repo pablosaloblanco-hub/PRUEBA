@@ -1,28 +1,57 @@
 id: S25a-recopilatorio-de-choques-4
-titulo: Recopilatorio de choques 4
+titulo: 'La policía me corta el puente en GTA 6: ¿lo consigue?'
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
-fecha: 2026-11-30 14:30
+estado: programada
+fecha: 2026-11-30 22:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (SÍ o NO antes de verlo) y etiquetar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    La policía me corta el puente en GTA 6… ¿lo consigue? 🚓🌉
+
+    Control policial al fondo, a tope por el puente atirantado y una sola idea: pasar. Pasar, lo que se dice pasar… el todoterreno se come el quitamiedos, vuela por encima de la valla y aterriza en el río. Plan B ejecutado. Comenta SÍ o NO antes de ver el final 👇 y etiqueta a quien habría frenado.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'La policía me corta el puente en GTA 6… ¿lo consigue? 🚓🌉 Comenta SÍ o NO antes de verlo 👇 (solo en el
+    juego, eh) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta
+    fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    La policía me corta el puente en GTA 6… ¿lo consigue? 🚓🌉 Control policial al fondo, a tope por el puente atirantado, el todoterreno vuela por encima de la valla y acaba en el río. Comenta SÍ o NO antes de verlo 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: La policía me corta el puente en GTA 6 🚓🌉 ¿Lo consigue? Comenta SÍ o NO
+medios:
+- S25a-recopilatorio-de-choques-4.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: |2-
-
-  29/11 (editor): la caída del puente de g4_24_1458 (05:00-05:30) es una persecución de misión de la historia con policía y protagonistas: descartada. Espera grabación nueva.
+notas: 'v1 (editor, norma abierta del 30/11, docs/normas-gameplay.md): formato D («¿lo consigue?»): el todoterreno
+  oscuro va a tope por el puente atirantado hacia el control policial, se congela justo antes del choque con «¿LO
+  CONSIGUE? 🤔» y cuenta 3-2-1, y se revela: se come el quitamiedos, vuela por encima de la valla y cae al río; repetición
+  a 0,4x del vuelco; cierre con pregunta. Gancho: «COMENTA SÍ O NO ANTES DE VERLO 👇» desde 0,0 s. Tramos (g4_24_1458.mp4):
+  #1 05:18.6-05:22.55 por el puente con el control policial al fondo (+ 2,6 s congelado); #2 05:22.55-05:25.0 choque
+  con el quitamiedos y vuelco por encima de la valla (+ repetición 05:22.8-05:24.0 a 0,4x); #3 05:25.0-05:28.5 la
+  caída vista desde arriba (cámara de choque del juego, no cinemática), 1,5x; #4 05:28.7-05:30.2 chapuzón. Recorte
+  [0.295, 0.11, 0.705, 0.80]: fuera los subtítulos del diálogo («Separémonos. Para despistarlos.», «Reduce, Jay.»,
+  que cuentan la huida) y el HUD por estética. El aviso «LUCIA · ESPERA AQUÍ · DISTRAE A LA POLICÍA» sale en 05:07
+  y 05:17, antes del #1 (comprobado cada 0,1 s de 05:18.6 a 05:19.6). Comprobado: nadie dispara ni recibe disparos,
+  sin sangre ni cuerpos tendidos, sin cinemáticas; los dos ocupantes solo se intuyen boca abajo por el parabrisas
+  en 05:23.7-05:23.9 (juego normal, permitido); matrícula «CJ3 18B» normal; sin carteles sexuales. Policía, estrellas,
+  minimapa rojo y azul y la bandera roja del mundo permitidos por la norma nueva. Memes: COMENTA SÍ O NO ANTES DE
+  VERLO 👇, CONTROL POLICIAL AL FONDO 🚓, ¿LO CONSIGUE? 🤔, 3-2-1, SÍ… PERO NO ASÍ 💀, FÍSICAS DE GTA 6 🤡, PLAN B: EL
+  RÍO 🌊, 10/10 ATERRIZAJE 🤡; cierre ¿HABÍAS DICHO SÍ O NO? 👇. Música propia (musica.py, 130 bpm, tono 1). Sin audio
+  original. Duración 17,9 s, 2,72 MB, 720x1280. Guion: trabajo/<id>/guion.json; hoja: trabajo/<id>/hoja_final.jpg.'
 historial:
 - fecha: 2026-11-23 18:27
   estado: idea
@@ -32,3 +61,25 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'director: formato nuevo del catálogo (Pablo, 23/11: estilos distintos)'
+- fecha: 2026-11-30 16:19
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-11-30 16:19
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-11-30 16:20
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok con docs/normas-gameplay.md (nadie dispara, sin sangre ni cuerpos; subtítulos y aviso de misión
+    fuera; plano cenital = cámara de choque; ocupantes apenas visibles)'
+- fecha: 2026-11-30 16:21
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-11-30 16:22
+  estado: programada
+  quien: Claude
+  nota: 30/11 22:30 IG + TikTok + YouTube
+titulo_youtube: 'La policía me corta el puente en GTA 6: ¿lo consigue? 🚓🌉 #Shorts'

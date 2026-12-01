@@ -14,7 +14,7 @@ Cada sistema solo escribe en sus rutas. Si necesita cambiar algo del otro, lo pi
 | Ruta | Dueño | El otro sistema puede |
 |---|---|---|
 | `CLAUDE.md`, `.claude/`, `gta6espa/`, `contenido/`, `config/`, `docs/`, `scripts/`, `tests/`, `requirements.txt` | Contenido | Leer |
-| `AGENTS.md`, `.codex/`, `web/`, `app/` | Web y app | Leer |
+| `AGENTS.md`, `.codex/`, `web/`, `app/`, `android/` | Web y app | Leer |
 | `compartido/datos/` | Contenido (lo genera `python -m gta6espa exportar`) | Leer y usar. No se edita a mano |
 | `compartido/PETICIONES.md` | Los dos | Añadir filas y responder a las suyas |
 | `README.md`, `COORDINACION.md`, `.gitignore` | Los dos | Cambiarlos solo para cosas comunes, contándolo en el mensaje del commit |
