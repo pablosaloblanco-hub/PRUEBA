@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: redactada
 fecha: 2026-12-03 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (pregunta del cierre) y compartir
@@ -66,4 +66,11 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 (g5_27_2019, norma abierta)'
+- fecha: 2026-12-01 15:05
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) «-1 PATRULLA» y «otra patrulla por delante»: la 447 golpeada queda fuera del recorte
+    x0=0,35 en la cámara de choque (2:13.20-2:15.60); partir el #1 y abrir el recorte solo ahí (sin personas) o
+    cambiar pegatina y textos; no abrir en 2:15.6-2:16.3 (agente junto a la 447 a x≈0,17). 2) #3: y1 0,80 a 0,78
+    (medio subtítulo con insulto en 10,43 s). Resto ok: agentes fuera, sin sangre ni tendidos, STOP y camión cuadran'
 titulo_youtube: 'Huyendo de la policía en GTA 6: control, STOP y camión 🚨 #Shorts'

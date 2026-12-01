@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: redactada
+estado: disenada
 fecha: 2026-12-02 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (¿lo superas?) y etiquetar
@@ -54,4 +54,8 @@ historial:
     s: pasarlo a 731.6-734.1 con valor_inicial 41.6. 2) YouTube: «Despego desde la carretera» → «desde la pista»
     (es la pista del aeródromo). El cronómetro está bien: despega en 11:30.0 y toca el agua en 13:13.5-13.6, así
     que los 103,6 s cuadran. Contenido OK.'
+- fecha: 2026-12-01 15:05
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v2 (cambios del revisor)'
 titulo_youtube: '¿Cuánto aguanto en avioneta sin estrellarme en GTA 6? ✈️ #Shorts'

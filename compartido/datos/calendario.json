@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-01 15:03",
+ "generado": "2026-12-01 15:05",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -132,6 +132,17 @@
     "tiktok"
    ],
    "estado": "programada"
+  },
+  {
+   "id": "S03e-reel-de-gameplay-s03e",
+   "titulo": "El único que circula bien en Vice City (hasta el bordillo)",
+   "formato": "reel",
+   "fecha": "2026-12-03 22:30",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "revisada"
   },
   {
    "id": "26-3-anos-del-trailer-1-asi-fue-aquel-4-de-",
