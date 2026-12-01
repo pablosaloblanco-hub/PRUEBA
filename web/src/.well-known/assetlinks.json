@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "es.gta6espa.atlasleonida",
+      "sha256_cert_fingerprints": [
+        "CC:2A:8C:75:92:A5:88:5E:BD:0A:B6:5B:2C:2C:AC:0D:78:19:73:60:06:C9:49:B7:91:A9:CC:C1:E8:98:AD:6C",
+        "DE:59:FE:FB:1E:96:92:D0:DA:20:30:DB:E7:91:29:8C:7F:F9:66:97:95:43:CB:60:79:F3:21:05:FF:33:40:49"
+      ]
+    }
+  }
+]

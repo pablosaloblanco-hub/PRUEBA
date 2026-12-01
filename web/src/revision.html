@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moderación · Atlas de Leonida</title>
+  <link rel="icon" href="/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/review.js"></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><a class="brand" href="/#hallazgos"><img src="/assets/brand.svg" width="41" height="41" alt=""><span><strong>Atlas de Leonida</strong><small>GTA 6 ESPAÑOL</small></span></a></div></header>
+  <main class="section frame">
+    <div class="section-head"><div><h1>Revisión de hallazgos</h1><p>Comprueba la descripción, la ubicación y la captura antes de que la aportación aparezca en el atlas privado.</p></div><a class="outline" href="/#hallazgos">Volver a Hallazgos</a></div>
+    <a class="primary" href="/signin-with-chatgpt?return_to=%2Frevision.html" id="review-signin" hidden>Iniciar sesión con ChatGPT</a>
+    <div class="review-toolbar" id="review-toolbar" hidden>
+      <label class="region"><select id="review-filter" aria-label="Estado de aportación"><option value="pending">En revisión</option><option value="reported">Con avisos</option><option value="published">Publicados</option><option value="archived">Archivados</option></select></label>
+      <button class="outline" id="review-refresh" type="button">Actualizar</button>
+    </div>
+    <p class="dialog-status" id="review-status" role="status">Comprobando permisos…</p>
+    <div class="find-grid" id="review-results"></div>
+  </main>
+  <footer class="footer frame"><span>Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive</span></footer>
+</body>
+</html>

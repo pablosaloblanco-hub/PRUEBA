@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+def uploadKeystore = providers.environmentVariable('ATLAS_UPLOAD_KEYSTORE').orNull
+def signingVariables = [
+    'ATLAS_UPLOAD_STORE_PASSWORD',
+    'ATLAS_UPLOAD_KEY_ALIAS',
+    'ATLAS_UPLOAD_KEY_PASSWORD'
+]
+
+android {
+    namespace 'es.gta6espa.atlasleonida'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'es.gta6espa.atlasleonida'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    if (uploadKeystore) {
+        def missing = signingVariables.findAll { !providers.environmentVariable(it).isPresent() }
+        if (missing) throw new GradleException('Faltan variables de firma: ' + missing.join(', '))
+        signingConfigs {
+            upload {
+                storeFile file(uploadKeystore)
+                storePassword providers.environmentVariable('ATLAS_UPLOAD_STORE_PASSWORD').get()
+                keyAlias providers.environmentVariable('ATLAS_UPLOAD_KEY_ALIAS').get()
+                keyPassword providers.environmentVariable('ATLAS_UPLOAD_KEY_PASSWORD').get()
+            }
+        }
+        buildTypes {
+            release {
+                signingConfig signingConfigs.upload
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0'
+}
