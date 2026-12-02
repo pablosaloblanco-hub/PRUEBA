@@ -1,8 +1,9 @@
 id: G29a-guia-el-skunk-ape-de-leonida
 titulo: Cómo empezar la caza del Skunk Ape (el Bigfoot de Leonida) en GTA 6
-formato: carrusel
+formato: reel
 redes:
 - tiktok
+- youtube
 estado: programada
 fecha: 2026-12-03 18:00
 tema_hashtag: '#GTA6Guia'
@@ -14,30 +15,32 @@ datos_usados:
   manglares. Sin la tercera parte'
 capturas:
 - Places/Grassrivers/Grassrivers_05.jpg
-- Places/Port Gellhorn/Port_Gellhorn_06.jpg
 - Places/Leonida Keys/Leonida_Keys_03.jpg
+- Places/Port Gellhorn/Port_Gellhorn_06.jpg
 - Places/Port Gellhorn/Port_Gellhorn_01.jpg
 - Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_05.jpg
-- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
 - Places/Grassrivers/Grassrivers_02.jpg
 textos:
   tiktok: 'Bigfoot existe en GTA 6 y este cartel te mete en su caza 🤫 Cómo empezar el encargo del Skunk Ape y buscar
     las efigies, paso a paso. GUÁRDALO 📌 para cuando juegues y comenta qué secreto quieres ahora 👇 Fuentes: GamesRadar,
     Push Square, PC Gamer, Dexerto y Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español
     #ViceCity #Leonida #GTA6Guia #parati'
+  youtube: |-
+    Bigfoot existe en GTA 6 y este cartel te mete en su caza 🤫 Cómo empezar el encargo del Skunk Ape y buscar las efigies, en 4 pasos. Guárdalo para cuando juegues 👇
+
+    Fuentes: GamesRadar, Push Square, PC Gamer, Dexerto y Vandal.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
 titulo_tiktok: 'Bigfoot existe en GTA 6: cómo empezar la caza del Skunk Ape en Leonida 🤫'
 medios:
-- G29a-1.jpg
-- G29a-2.jpg
-- G29a-3.jpg
-- G29a-4.jpg
-- G29a-5.jpg
-- G29a-6.jpg
-- G29a-7.jpg
+- G29a-reel.mp4
 drive: {}
 metricool: {}
 enlaces: {}
 notas: |-
+  CAMBIO (Pablo, 01/12: «mucho más visual»): carrusel → Reel-guía de vídeo (guia-reel, trabajo/G29a…/guion_reel.json, mismos pasos V). Revisor 01/12: APROBADA. Sustituye la publicación de TikTok de las 18:00 y añade el Short.
+
   Formato M (guía paso a paso), carrusel de TikTok en modo foto, 3/12 18:00. 7 diapositivas: archivos G29a-1.jpg … G29a-7.jpg.
   Datos: SOLO los pasos marcados V en trabajo/guias/investigacion_26nov.md. Sin «sin avanzar la historia» ni capítulos. Los protagonistas solo como «tu personaje». Sin nada de la historia. En las fotos solo capturas de Places (ninguna de webs). Crédito en el texto.
   NO USAR (armas a la vista y aún fuera de config/capturas_bloqueadas.txt): Ambrosia_03 (revólver), Vice_City_12 (fusil), Vice_City_14 (pistola), Mount_Kalaga_National_Park_03 (rifles).
@@ -112,3 +115,4 @@ historial:
   estado: programada
   quien: Claude
   nota: 3/12 18:00 TikTok (modo foto)
+titulo_youtube: 'BIGFOOT existe en GTA 6: cómo empezar la caza del Skunk Ape 🦶 #Shorts'

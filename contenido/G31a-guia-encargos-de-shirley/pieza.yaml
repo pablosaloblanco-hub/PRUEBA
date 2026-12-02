@@ -1,0 +1,90 @@
+id: G31a-guia-encargos-de-shirley
+titulo: 'Los encargos de Shirley en GTA 6: la misión que pierdes si avanzas la historia sin hacerla'
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-12-05 18:00
+tema_hashtag: '#GTA6Guia'
+objetivo: guardar (📌) y compartir con quien acaba de empezar
+datos_usados:
+- 'Guía G31a, solo pasos V (investigador, 01/12; GamesRadar, Push Square y Vandal): Shirley, la vecina de Key Lento,
+  pide una botella de ron; se compra en Three Sheets Liquor (Key Lento) y se le lleva; después vuelve a llamar con
+  otro favor: la scooter de movilidad de su vecino, que hay que llevarse directamente; si avanzas la historia sin
+  hacerlos, se pierden'
+capturas:
+- Places/Ambrosia/Ambrosia_04.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
+- Places/Vice City/Vice_City_22.jpg
+- Places/Vice City/Vice_City_11.jpg
+- Places/Vice City/Vice_City_10.jpg
+- Places/Vice City/Vice_City_27.jpg
+textos:
+  tiktok: 'La misión de GTA 6 que pierdes si avanzas la historia sin hacerla ⏳ Los encargos de Shirley, tu vecina
+    de Key Lento, paso a paso. GUÁRDALO 📌 y pásaselo a quien acaba de empezar 👇 Fuentes: GamesRadar, Push Square
+    y Vandal. Imágenes: Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+    #parati'
+  youtube: |-
+    La misión de GTA 6 que pierdes si avanzas la historia sin hacerla ⏳ Los encargos de Shirley, tu vecina de Key Lento, paso a paso. Guárdalo para cuando juegues 👇
+
+    Fuentes: GamesRadar, Push Square y Vandal.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+titulo_tiktok: La misión de GTA 6 que pierdes si avanzas la historia sin hacerla ⏳
+medios:
+- G31a-reel.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'Formato M (vídeo), Reel-guía diario a las 18:00 en TikTok + Short (Pablo, 01/12). Motor: python -m gta6espa
+  guia-reel trabajo/G31a-guia-encargos-de-shirley/guion_reel.json. Solo pasos V del investigador (01/12). Etiquetas
+  de zona: solo la carpeta de la captura y solo si no engaña; si no, sin zona. Capturas de Places permitidas. Sin
+  capítulos ni nada de la historia.'
+historial:
+- fecha: 2026-12-01 15:00
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-01 15:02
+  estado: aprobada
+  quien: Claude
+  nota: 'director: guía con pasos V (investigador 01/12), Reel-guía diario'
+- fecha: 2026-12-01 15:03
+  estado: redactada
+  quien: Claude
+  nota: textos del director con plantilla de guía
+- fecha: 2026-12-01 15:03
+  estado: disenada
+  quien: Claude
+  nota: guia-reel; hoja_reel.jpg
+- fecha: 2026-12-01 15:06
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: devuelta v1. Paso 4 con señora en scooter (Leonida_Keys_02) + 😂: parece quitársela a ella y burlarse;
+    ve a su casa inventado; portada y textos dicen si no la haces ya (el dato es al avanzar la historia); portada
+    y Grassrivers_02 repetidas de G29a; cierre = G30a'
+- fecha: 2026-12-01 19:55
+  estado: redactada
+  quien: Claude
+  nota: 'revisor v2: textos ok; queda para el diseñador cambiar la foto del paso 3 (Vice_City_19, primer plano de
+    un hombre bajo ESPERA SU LLAMADA) por una sin personas'
+- fecha: 2026-12-01 19:57
+  estado: disenada
+  quien: Claude
+  nota: 'guia-reel v3: paso 3 con Vice_City_11; hoja_reel.jpg'
+- fecha: 2026-12-01 19:57
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v3 (paso 3 sin personas; solo pasos V del LÉEME 01/12; condición: si avanzas la historia sin
+    hacerla)'
+- fecha: 2026-12-01 19:58
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:59
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
+titulo_youtube: 'La misión de GTA 6 que PIERDES si avanzas sin hacerla ⏳ #Shorts'

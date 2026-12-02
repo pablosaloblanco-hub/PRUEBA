@@ -1,24 +1,44 @@
 id: S02c-reel-de-gameplay-s02c
-titulo: Reel de gameplay S02c
+titulo: El atajo por el río en moto en GTA 6
 formato: reel
 redes:
 - tiktok
 - youtube
-estado: aprobada
+estado: programada
 fecha: 2026-12-02 16:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (pregunta del cierre) y etiquetar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  tiktok: 'El atajo por el río en moto en GTA 6 🏍️💦: esto va bien… plof. Míralo otra vez, y otra (solo en el juego,
+    eh). ¿Qué nota le das al atajo? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati
+    · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    El atajo por el río en moto en GTA 6 🏍️💦 Salgo del circuito por la orilla, esto va bien… y plof, al agua. Míralo otra vez a 0,5x y otra a 0,25x: modo submarino activado. Aquí no ha pasado nada. ¿Qué nota le das al atajo? Comenta 👇 Solo en el juego: en la vida real, casco y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: El atajo por el río en moto en GTA 6 🏍️💦 ¿Qué nota le das?
+medios:
+- S02c-reel-de-gameplay-s02c.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, norma abierta del 30/11): formato I (el fail desde 3 velocidades), una sola caída de la moto
+  al río de g5_28_1317 (28/11). Gancho: el chapuzón en el primer segundo («¿QUÉ HA PASADO AQUÍ? 💀») y «REBOBINAMOS
+  ⏪» con scratch; después el tramo completo («ATAJO POR EL RÍO 🏍️», «ESTO VA BIEN 👍», «PLOF 💦»), repetición a 0,5x
+  («MÍRALO OTRA VEZ… 👀») y a 0,25x con más zoom («MODO SUBMARINO ACTIVADO 🤿») y remate saliendo del agua («AQUÍ
+  NO HA PASADO NADA 😇»); cierre ¿QUÉ NOTA LE DAS AL ATAJO? 👇. Tramos (g5_28_1317.mp4): 02:40.15-02:40.95 (gancho),
+  02:37.0-02:41.3 (tramo completo; repeticiones 02:39.6-02:40.9 a 0,5x y 02:39.95-02:40.85 a 0,25x), 02:41.4-02:42.7
+  (sale del río y vuelve a la moto). Corta antes de 02:44.5: después hay explosión y «ELIMINADO» (fuera). Recorte
+  [0.27, 0.11, 0.73, 0.80]: fuera la brújula, el minimapa y el subtítulo del diálogo de la misión de la carrera
+  (02:34-02:38). Comprobado: sin sangre, sin nadie herido, sin disparos ni armas en mano, sin cinemáticas, sin rótulos
+  sexuales; el resto de g5_28_1317 (00:00-02:20, con el grupo de personajes y diálogos) no se usa. Descartadas:
+  g5_27_1933 (interior de la casa, sin acción, notificaciones de trofeo de PS5) y g5_28_1726 (conducción de noche
+  sin golpe, notificaciones de trofeo). Música propia (musica.py, 128 bpm, tono 8). Sin audio original. Duración
+  15,3 s, 2,41 MB, 720x1280. Guion: trabajo/<id>/guion.json; hoja: trabajo/<id>/hoja_final.jpg.'
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -28,3 +48,25 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 00:56
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 00:56
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-12-01 00:57
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok con docs/normas-gameplay.md (corta en 02:42.7, antes de la explosión y «ELIMINADO»; subtítulo
+    de la carrera fuera; sin sangre ni personas)'
+- fecha: 2026-12-01 00:58
+  estado: subida
+  quien: Claude
+  nota: Vídeo en Drive
+- fecha: 2026-12-01 00:58
+  estado: programada
+  quien: Claude
+  nota: 2/12 16:30 TikTok + YouTube
+titulo_youtube: 'El atajo por el río en moto en GTA 6 🏍️💦 #Shorts'

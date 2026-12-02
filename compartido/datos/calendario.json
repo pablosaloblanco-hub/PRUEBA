@@ -1,74 +1,8 @@
 {
  "version": 1,
- "generado": "2026-11-30 23:46",
+ "generado": "2026-12-01 20:00",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
-  {
-   "id": "23-etiqueta-a-tu-duo-desde-el-instituto",
-   "titulo": "Etiqueta a tu dúo desde el instituto",
-   "formato": "suelta",
-   "fecha": "2026-12-01 10:00",
-   "redes": [
-    "instagram",
-    "tiktok"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S01a-reel-de-gameplay-s01a",
-   "titulo": "Un paseo por Leonida: del mar a la carretera",
-   "formato": "reel",
-   "fecha": "2026-12-01 11:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "H01dic-historia-etiqueta-a-tu-duo",
-   "titulo": "Historia etiqueta a tu dúo",
-   "formato": "historia",
-   "fecha": "2026-12-01 13:00",
-   "redes": [
-    "instagram"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S01b-reel-de-gameplay-s01b",
-   "titulo": "Yo en moto por Vice City",
-   "formato": "reel",
-   "fecha": "2026-12-01 14:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S01c-reel-de-gameplay-s01c",
-   "titulo": "POV: necesito un coche ya en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-01 16:30",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "G27a-guia-emisora-secreta-the-vault",
-   "titulo": "Cómo desbloquear la emisora secreta The Vault en GTA 6",
-   "formato": "carrusel",
-   "fecha": "2026-12-01 18:00",
-   "redes": [
-    "tiktok"
-   ],
-   "estado": "programada"
-  },
   {
    "id": "S01d-reel-de-gameplay-s01d",
    "titulo": "Huyendo de la policía en GTA 6: la noche más caótica de Vice City",
@@ -104,6 +38,18 @@
    "estado": "programada"
   },
   {
+   "id": "S30e-reel-de-gameplay-s30e",
+   "titulo": "Expectativa vs realidad: mi paseo al atardecer en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-02 11:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
    "id": "H02dic-historia-diccionario-de-leonida",
    "titulo": "Historia diccionario de Leonida",
    "formato": "historia",
@@ -114,12 +60,59 @@
    "estado": "programada"
   },
   {
+   "id": "S02b-reel-de-gameplay-s02b",
+   "titulo": "Puntúo mis maniobras en GTA 6: del 2 al 10",
+   "formato": "reel",
+   "fecha": "2026-12-02 14:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S02c-reel-de-gameplay-s02c",
+   "titulo": "El atajo por el río en moto en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-02 16:30",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
    "id": "G28a-guia-la-pistola-del-barco-espia",
    "titulo": "Dónde está la pistola secreta del barco espía en GTA 6",
-   "formato": "carrusel",
+   "formato": "reel",
    "fecha": "2026-12-02 18:00",
    "redes": [
-    "tiktok"
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S02d-reel-de-gameplay-s02d",
+   "titulo": "Top 3 aterrizajes de mi partida en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-02 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S02e-reel-de-gameplay-s02e",
+   "titulo": "¿Cuánto aguanto en avioneta sin estrellarme en GTA 6?",
+   "formato": "reel",
+   "fecha": "2026-12-02 22:30",
+   "redes": [
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },
@@ -135,6 +128,18 @@
    "estado": "programada"
   },
   {
+   "id": "S03a-reel-de-gameplay-s03a",
+   "titulo": "Top 5 caídas en motocross en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-03 11:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
    "id": "H03dic-historia-cuando-llega-gta-online",
    "titulo": "Historia cuándo llega GTA Online",
    "formato": "historia",
@@ -145,12 +150,59 @@
    "estado": "programada"
   },
   {
+   "id": "S03b-reel-de-gameplay-s03b",
+   "titulo": "Míralo otra vez: el salto que acabó debajo de una grúa en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-03 14:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S03c-reel-de-gameplay-s03c",
+   "titulo": "¿Cuánto duro sin caerme en motocross en GTA 6?",
+   "formato": "reel",
+   "fecha": "2026-12-03 16:30",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
    "id": "G29a-guia-el-skunk-ape-de-leonida",
    "titulo": "Cómo empezar la caza del Skunk Ape (el Bigfoot de Leonida) en GTA 6",
-   "formato": "carrusel",
+   "formato": "reel",
    "fecha": "2026-12-03 18:00",
    "redes": [
-    "tiktok"
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S03d-reel-de-gameplay-s03d",
+   "titulo": "Huyendo de la policía en GTA 6: mi patrulla, un STOP y un camión",
+   "formato": "reel",
+   "fecha": "2026-12-03 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S03e-reel-de-gameplay-s03e",
+   "titulo": "El único que circula bien en Vice City (hasta el bordillo)",
+   "formato": "reel",
+   "fecha": "2026-12-03 22:30",
+   "redes": [
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },
@@ -176,6 +228,17 @@
    "estado": "revisada"
   },
   {
+   "id": "G30a-guia-caza-militar",
+   "titulo": "Cómo conseguir un caza militar en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-04 18:00",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
    "id": "27-tierra-mar-o-aire-como-te-mueves-por-leo",
    "titulo": "Tierra, mar o aire: ¿cómo te mueves por Leonida?",
    "formato": "suelta",
@@ -195,6 +258,17 @@
     "instagram"
    ],
    "estado": "revisada"
+  },
+  {
+   "id": "G31a-guia-encargos-de-shirley",
+   "titulo": "Los encargos de Shirley en GTA 6: la misión que pierdes si avanzas la historia sin hacerla",
+   "formato": "reel",
+   "fecha": "2026-12-05 18:00",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
   },
   {
    "id": "28-reto-foto-del-puente-6-fotos-que-tienes-",

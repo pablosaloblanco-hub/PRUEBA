@@ -1,25 +1,45 @@
 id: S30e-reel-de-gameplay-s30e
-titulo: Reel de gameplay S30e
+titulo: 'Expectativa vs realidad: mi paseo al atardecer en GTA 6'
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: programada
 fecha: 2026-12-02 11:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (pregunta del cierre) y compartir
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Expectativa vs realidad en GTA 6 💀
+
+    Arriba, lo que tenía pensado: un paseo tranquilo al atardecer. Abajo, lo que pasó: rozando a otro coche entre chispas, a los arbustos y, con la policía derrapando detrás, del límite de 40 a la hierba. ¿A ti también te pasa? Comenta 👇 y etiqueta a quien siempre dice «hoy voy tranquilo».
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Expectativa: paseo al atardecer 🌅 Realidad: roce con otro coche, chispas y a la hierba 💀 (solo en el
+    juego, eh). ¿A ti también te pasa? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati
+    · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Expectativa vs realidad en GTA 6 💀 Un paseo tranquilo al atardecer que acaba rozando a otro coche entre chispas, en los arbustos y, con la policía detrás, saliéndose a la hierba. ¿A ti también te pasa? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Expectativa vs realidad en GTA 6 💀 ¿A ti también te pasa?
+medios:
+- S30e-reel-de-gameplay-s30e.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: |-
+  v1 (editor, norma abierta del 30/11). Material: g5_27_1904.mp4 (720p). Formato C (expectativa vs realidad) con pantalla partida, modo llenar, gamma 1,3-1,7. Concepto: arriba «YO DE PASEO AL ATARDECER» con el muscle car azul; abajo el mismo coche rozando a un sedán oscuro entre chispas (el camión cisterna solo pasa al fondo) y metiéndose en los arbustos. Tramos (g5_27_1904): #1 dividido: arriba 15:19.5-15:24.3, abajo 15:33.8-15:38.6 (roce a 1,3 s); #2 15:34.8-15:35.8 a 0,35x («LAS CHISPAS»); #3 15:38.0-15:40.4 («Y SIGO COMO SI NADA»); #4 15:08.2-15:09.0 (coche de policía derrapando detrás); #5 15:09.0-15:10.3 (pasa junto a la señal de «SPEED LIMIT 40», que sigue en pie, y se sale a la hierba) + congelado 0,4 s. Memes: EXPECTATIVA ✨, REALIDAD 💀, YO DE PASEO AL ATARDECER, EL OTRO COCHE: 😐, OTRA VEZ A CÁMARA LENTA, LAS CHISPAS, Y SIGO COMO SI NADA, LA POLICÍA: 🌀, LÍMITE: 40. YO: 🌳; cierre ¿A TI TAMBIÉN TE PASA? 👇. Revisado: sin sangre ni personas heridas o tendidas (se descarta 14:11-14:18, donde se atropella a un motorista que queda en el suelo); policía y estrellas permitidas por la norma del 30/11; HUD recortado (y0 0,11); matrículas ilegibles; sin carteles sexuales; sin audio original. Música propia (musica.py, 130 bpm, tono -3). Duración 15,1 s, 2,44 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg. Minutos usados de g5_27_1904: 15:08.2-15:10.3, 15:19.5-15:24.3, 15:33.8-15:40.4.
+  v2 (tras la revisión): el roce con chispas (15:34.6-15:35.0) es contra un sedán oscuro, no contra el camión cisterna (que solo se ve al fondo): pegatina «EL OTRO COCHE: 😐» (ahora en el roce, 0,8-3,2 s) y textos corregidos; la señal de 40 sigue en pie: «-1 SEÑAL DE 40» pasa a «LÍMITE: 40. YO: 🌳» y se quita de los textos. Mismos tramos y duración (15,1 s, 2,45 MB).
+  v3 (tras la revisión): «EL OTRO COCHE: 😐» pasa a la mitad REALIDAD (pos 0,5-0,68), donde está el roce; se quita «BRO 💀» para que no se solape con la marca de abajo.
 historial:
 - fecha: 2026-11-29 20:42
   estado: idea
@@ -29,3 +49,52 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'Aprobada (29/11: dos días sin Reels, reponer volumen)'
+- fecha: 2026-12-01 01:01
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 01:01
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-12-01 10:33
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: DEVUELTA (textos). 1) El roce de 15:34.6-15:35.0 (1,3-2,4 s, y la cámara lenta 4,8-7,7 s) es contra
+    un sedán oscuro, no contra el camión cisterna (que está al fondo): cambiar la pegatina «EL CAMIÓN CISTERNA:
+    😐» y los textos de IG, TikTok y YouTube. 2) «-1 SEÑAL DE 40» (11,2-12,4 s): el coche pasa al lado de la señal
+    (15:09.2-15:09.3) y se mete en la hierba; la señal no se cae. Cambiar la pegatina (p. ej. «LÍMITE: 40. YO: 🌳»)
+    y quitar «una señal de 40 menos / llevándose una señal / una señal menos» de los textos'
+- fecha: 2026-12-01 10:37
+  estado: redactada
+  quien: Claude
+  nota: 'editor: v2 textos (otro coche, sin señal)'
+- fecha: 2026-12-01 10:37
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v2 pegatinas corregidas'
+- fecha: 2026-12-01 19:55
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA v2. «EL OTRO COCHE: 😐» (pos y 0,36) está en la mitad de EXPECTATIVA, encima de nuestro
+    propio coche, mientras que el roce con el sedán ocurre en la mitad de abajo: hay que bajarla a la mitad de REALIDAD
+    (pos [0.5, 0.68]) y mover «BRO 💀» (p. ej., a y 0,84, o quitarla). «LÍMITE: 40. YO: 🌳» y la salida a la hierba
+    cuadran (la señal se ve en 10,87-11,13 s).'
+- fecha: 2026-12-01 19:58
+  estado: disenada
+  quien: Claude
+  nota: 'editor: correcciones del revisor'
+- fecha: 2026-12-01 19:58
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v3. «EL OTRO COCHE: 😐» va en la mitad de REALIDAD (y 0,68) mientras dura el roce con el sedán
+    (0,8-3,2 s); «BRO» se ha quitado. La señal de 40 y la salida a la hierba cuadran.'
+- fecha: 2026-12-01 19:59
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 20:00
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
+titulo_youtube: 'Expectativa vs realidad en GTA 6: mi paseo al atardecer 💀 #Shorts'

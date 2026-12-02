@@ -1,26 +1,45 @@
 id: S02d-reel-de-gameplay-s02d
-titulo: Reel de gameplay S02d
+titulo: Top 3 aterrizajes de mi partida en GTA 6
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: programada
 fecha: 2026-12-02 20:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (pregunta del cierre) y etiquetar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Top 3 aterrizajes de mi partida en GTA 6 💀
+
+    Puesto 3: la moto contra un bloque de hormigón que nadie había puesto ahí. Puesto 2: aparco el yate… en la arena. Puesto 1: el puente está roto, ¿y qué? Moto al río y yo detrás, 10/10 aterrizaje. ¿Cuál ha sido el peor? Comenta el número 👇 y etiqueta a quien aparca así.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Top 3 aterrizajes de mi partida en GTA 6 💀: un bloque de hormigón, un yate en la arena y una moto que
+    se tira al río desde un puente roto (solo en el juego, eh). ¿Cuál ha sido el peor? Comenta el número 👇 #GTA6
+    #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Top 3 aterrizajes de mi partida en GTA 6 💀 Puesto 3, la moto contra un bloque de hormigón, puesto 2, el yate aparcado en la arena y puesto 1, la moto al río desde un puente roto en Leonida. ¿Cuál ha sido el peor? Comenta el número 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Top 3 aterrizajes de mi partida en GTA 6 💀 ¿Cuál es el peor?
+medios:
+- S02d-reel-de-gameplay-s02d.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: |-
+  v1 (editor, norma abierta del 30/11): formato B (cuenta atrás, top 3) con g5_27_1816 (27/11). Gancho: «¿CUÁL ES EL #1? 👀» desde 0,0 s y el golpe contra el bloque de hormigón a 0,45 s. Tramos (g5_27_1816.mp4): #3 10:43.25-10:45.7 la moto choca con el bloque de hormigón amarillo del aeródromo y tira un cono (10:43.6-10:43.8); #2 15:01.0-15:05.3 el yate encalla en la playa, 1,25x (corta antes de 15:05.5, cuando la cámara entra en la cabina); #1 02:15.0-02:19.0 moto por el puente roto y al río (+ repetición 02:15.4-02:16.6 a 0,4x). Recorte [0.295, 0.11, 0.705, 0.80]: fuera la brújula, el minimapa y la lista de objetivos de la izquierda (02:12-02:19). Comprobado: el fusil que lleva a la espalda en el #1 está permitido por la norma (no apunta ni dispara); sin sangre ni cuerpos tendidos, sin cinemáticas, sin rótulos sexuales. Fuera de la grabación (no se usa): 02:49-02:52 (apunta con la mira a un hombre en una barca), 02:58-04:40 (barca con gente; a 04:30 tira a alguien al agua), 07:58-08:31 (pelea y personas tendidas en la autovía), 09:23-09:32 (menú) y 14:00-14:37 (subida al yate con gente). Memes: ¿CUÁL ES EL #1? 👀, ¿QUIÉN HA PUESTO ESE BLOQUE? 🤨, APARCO EL YATE 🛥️, EN LA ARENA 😎, ¿PUENTE ROTO? ¿Y QUÉ? 🏍️, PLOF 💦, 10/10 ATERRIZAJE 🤡, LA MOTO TAMBIÉN SE BAÑA 🏍️💦; cierre ¿CUÁL HA SIDO EL PEOR? 👇. Música propia (musica.py, 134 bpm, tono -4). Sin audio original. Duración 15,6 s, 2,33 MB, 720x1280. Guion: trabajo/<id>/guion.json; hoja: trabajo/<id>/hoja_final.jpg.
+  v2 (editor, tras la revisión): el #3 es un bloque de hormigón, no una valla (pegatina, textos y notas corregidos); la etiqueta del #1 pasa a «¿PUENTE ROTO? ¿Y QUÉ? 🏍️» en una línea y baja a y 0,36 para no tapar el contador.
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -30,3 +49,37 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 14:52
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 14:52
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-12-01 15:00
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) #3: la moto choca con el bloque amarillo de hormigón y un cono (10:43.6-10:43.8),
+    no con la valla: cambiar la pegatina «¿QUIÉN HA PUESTO ESA VALLA?» y «valla» en los textos de IG, TikTok y YouTube.
+    2) La etiqueta «EL PUENTE ESTÁ ROTO… ¿Y QUÉ? 🏍️» tapa el contador #1 y deja el emoji solo en la segunda línea:
+    acortarla y bajarla. Lo demás está bien: no hay sangre ni personas, no se apunta a nadie, sin audio original
+    y sin solapes con S02e.'
+- fecha: 2026-12-01 15:05
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v2 (cambios del revisor)'
+- fecha: 2026-12-01 19:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2. La pegatina del #3 dice «bloque», igual que los textos (choca a 10:43.6-10:43.8); la etiqueta
+    del #1 cabe en una línea a y 0,36 y no tapa el contador. Lo demás ya estaba bien en la v1.'
+- fecha: 2026-12-01 19:56
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:58
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
+titulo_youtube: 'Top 3 aterrizajes de mi partida en GTA 6 💀 #Shorts'
