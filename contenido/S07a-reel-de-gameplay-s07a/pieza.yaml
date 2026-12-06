@@ -1,0 +1,68 @@
+id: S07a-reel-de-gameplay-s07a
+titulo: Choques que no vi venir en GTA 6
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-07 11:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (el peor choque) y etiquetar
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    Choques que no vi venir en GTA 6 💀
+
+    Un coche que sale dando vueltas, otro que me como de frente, un «aparta que voy» que acaba en la cuneta, un rival contra el muro y, en el número 5, un atajo que no era atajo. ¿Cuál ha sido el peor? Comenta el número 👇 y etiqueta a quien conduce así.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Choques que no vi venir en GTA 6 💀 Espera al atajo del número 5 (solo en el juego, eh). ¿Cuál ha sido
+    el peor? Comenta el número 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Choques que no vi venir en GTA 6 💀 Un coche dando vueltas, un choque de frente, un «aparta que voy», un rival contra el muro y un atajo que no era atajo. ¿Cuál ha sido el peor? Comenta el número 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Choques que no vi venir en GTA 6 💀 ¿Cuál ha sido el peor?
+medios:
+- S07a-reel-de-gameplay-s07a.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'AVISO: v1 provisional. Drive respondía «Quota exceeded» (demasiadas descargas) para las 4 grabaciones, así
+  que los clips de trabajo/<id>/clips/ salen de la copia de revisión p360 escalada a 1280: calidad baja. Hay que
+  re-extraerlos de Drive con los mismos tramos y volver a montar con el mismo guion (los tiempos no cambian). v1
+  (editor, norma abierta del 30/11). Formato A «Recopilatorio de choques», modo cuadrado. Gancho: vuelco del coche
+  verde en el primer fotograma con «ESPERA AL #5 💀». Tramos (g6_01_0449): #1 0:29.48-0:31.70 (el coche verde sale
+  dando vueltas tras el golpe); #2 0:08.25-0:09.95 (choque contra un sedán azul); #3 1:17.30-1:19.05 (empujón a
+  un coche oscuro junto al canal; recorte y1 0,78 por los subtítulos con insultos de abajo); #4 10:03.8-10:06.1
+  (carrera: el rival rosa se va contra el muro); #5 13:18.4-13:21.9 (carrera: atajo por la hierba y contra la valla
+  y el árbol) + repetición 13:18.95-13:20.2 a 0,4x; se corta antes de la cámara de choque en blanco y negro (13:22.5).
+  Sin peatones implicados, sin sangre. Duración 17,0 s, 2,45 MB. Música propia (musica.py del R20nov). Sin audio
+  original. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg (cada 0,5 s). Portada: trabajo/<id>/portada.jpg.'
+historial:
+- fecha: 2026-12-06 17:54
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-06 18:12
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-06 18:12
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-06 18:12
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 provisional (clips de la copia 360p; Drive sin cuota)'
+titulo_youtube: 'Choques que no vi venir en GTA 6 💀 ¿Cuál ha sido el peor? #Shorts'
+portada: portada.jpg

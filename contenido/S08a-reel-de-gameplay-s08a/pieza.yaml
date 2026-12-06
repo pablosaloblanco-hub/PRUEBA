@@ -1,0 +1,69 @@
+id: S08a-reel-de-gameplay-s08a
+titulo: De la moto al agua en GTA 6, desde 3 velocidades
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-08 11:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (a qué velocidad lo has entendido) y etiquetar
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    De la moto al agua en GTA 6 en un segundo 🏍️💦
+
+    Vas por el puente, te cuelas entre la furgoneta y la barrera amarilla… y de ahí, por encima de la barandilla y al agua. Míralo a velocidad normal, a 0,5x y a 0,25x. ¿A qué velocidad lo has entendido? Comenta 👇 y etiqueta a quien conduce así.
+
+    Solo en el juego: en la vida real, casco y cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'De la moto al agua en GTA 6 🏍️💦 La barrera amarilla, la barandilla y… chapuzón. Míralo a 3 velocidades
+    (solo en el juego, eh). ¿A qué velocidad lo has entendido? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
+    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    De la moto al agua en GTA 6 🏍️💦 Me cuelo entre la furgoneta y la barrera amarilla del puente y salgo volando por encima de la barandilla. Normal, a 0,5x y a 0,25x. ¿A qué velocidad lo has entendido? Comenta 👇 Solo en el juego: en la vida real, casco y cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: De la moto al agua en GTA 6 🏍️💦 ¿A qué velocidad lo has entendido?
+medios:
+- S08a-reel-de-gameplay-s08a.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, norma abierta del 30/11). Material: g6_03_2307 (PS5, 30 s; tramo bajado de Drive a 1280x720
+  en trabajo/<id>/clips/m2307_0008.mp4, tiempos del guion relativos al clip = original - 8 s). Formato I (el fail
+  desde 3 velocidades), modo cuadrado, recorte [0.22, 0.08, 0.78, 0.78] (fuera la barra de arriba, el minimapa y
+  los subtítulos con palabrotas de abajo, y ≈ 0,85-0,95). Gancho: 0,7 s del chapuzón con «¿CÓMO HEMOS ACABADO AQUÍ?
+  💦»; después la pasada normal (moto entre la furgoneta blanca y la barrera amarilla de chevrones del puente, golpe
+  en 0:15.6, salen por encima de la barandilla en 0:15.9-0:16.3 y caen al agua en 0:16.4-0:16.8), repetición a 0,5x
+  y a 0,25x con zoom y cierre «¿A QUÉ VELOCIDAD LO HAS ENTENDIDO? 👇». Revisado a 0,1 s a tamaño real: lo que recibe
+  el golpe es la barrera amarilla (atenuador con chevrones) y lo que saltan es la barandilla del puente; sin peatones,
+  sin sangre; los dos ocupantes acaban nadando; sin cinemáticas. Memes: ¿CÓMO HEMOS ACABADO AQUÍ?, VELOCIDAD NORMAL,
+  ESTO VA BIEN, BRO, AL AGUA, MÍRALO OTRA VEZ, LA BARRERA AMARILLA, Y POR ENCIMA DE LA BARANDILLA. Música propia
+  (musica.py, 128 bpm, tono 2). Sin audio original. Duración 15,8 s, 2,27 MB, 720x1280. Portada «MOTO AL AGUA 💦»
+  (t = 10,45 s). Minutos usados de g6_03_2307: 0:13.0-0:17.4.'
+historial:
+- fecha: 2026-12-06 18:04
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-06 18:04
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-06 18:08
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-06 18:08
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (g6_03_2307)'
+titulo_youtube: 'De la moto al agua en GTA 6 🏍️💦 desde 3 velocidades #Shorts'
+portada: portada.jpg

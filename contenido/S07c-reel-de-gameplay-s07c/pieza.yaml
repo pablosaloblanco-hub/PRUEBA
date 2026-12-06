@@ -1,0 +1,56 @@
+id: S07c-reel-de-gameplay-s07c
+titulo: ¿Cuánto duro sin volcar en GTA 6? 2 intentos, la misma curva
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-07 16:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (su récord)
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  tiktok: '¿Cuánto duro sin volcar en GTA 6? ⏱️ Dos intentos, la misma curva y el mismo final 💀 (solo en el juego,
+    eh). ¿Cuánto durarías tú? Comenta tu récord 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati
+    · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Cuánto duro sin volcar en GTA 6? ⏱️ Dos intentos en la misma carrera y la misma curva me la juega las dos veces: a la primera me paso de frenada y a la segunda me toca el coche rosa. ¿Cuánto durarías tú? Comenta tu récord 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Cuánto duro sin volcar en GTA 6? ⏱️ La misma curva, 2 veces 💀
+medios:
+- S07c-reel-de-gameplay-s07c.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'AVISO: v1 provisional. Drive respondía «Quota exceeded» (demasiadas descargas) para las 4 grabaciones, así
+  que los clips de trabajo/<id>/clips/ salen de la copia de revisión p360 escalada a 1280: calidad baja. Hay que
+  re-extraerlos de Drive con los mismos tramos y volver a montar con el mismo guion (los tiempos no cambian). v1
+  (editor). Formato E «Contrarreloj», modo cuadrado. Cronómetro «SIN VOLCAR» que cuenta desde la salida de cada
+  carrera (¡YA! en 7:55.75 y 8:57.4) y se para al volcar: 15,5 s las dos veces. Tramos (g6_01_0449): gancho 9:13.0-9:13.9;
+  intento 1 8:05.0-8:13.0 (vuelca solo en la curva, 8:11.1); intento 2 9:06.0-9:15.0 (el coche rosa le roza en 9:12.3
+  y vuelca en 9:12.75) + repetición 9:12.0-9:14.4 a 0,4x. Cortado antes de la cámara de choque. Duración 26,8 s,
+  2,57 MB. Música propia (musica.py del R20nov). Sin audio original. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg
+  (cada 0,5 s). Portada: trabajo/<id>/portada.jpg.'
+historial:
+- fecha: 2026-12-06 17:54
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-06 18:12
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-06 18:12
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-06 18:12
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 provisional (clips de la copia 360p; Drive sin cuota)'
+titulo_youtube: '¿Cuánto duro sin volcar en GTA 6? ⏱️ #Shorts'
+portada: portada.jpg

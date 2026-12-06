@@ -1,0 +1,57 @@
+id: S07e-reel-de-gameplay-s07e
+titulo: 'Expectativa vs realidad: carreras en GTA 6'
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-07 22:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (¿a ti también te pasa?) y etiquetar
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  tiktok: 'Expectativa vs realidad en las carreras de GTA 6 ✨💀 Yo pensando en una carrera épica de noche… y el coche
+    dando vueltas por el puente (solo en el juego, eh). ¿A ti también te pasa? Comenta 👇 #GTA6 #GTAVI #GTA6Español
+    #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado
+    en PS5 por @gta6espa.'
+  youtube: |-
+    Expectativa vs realidad en las carreras de GTA 6 ✨💀 Arriba, la carrera épica de noche que tenía en la cabeza; abajo, el coche dando vueltas en la primera curva y un rival que no me deja pasar. ¿A ti también te pasa? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Expectativa vs realidad en las carreras de GTA 6 ✨💀
+medios:
+- S07e-reel-de-gameplay-s07e.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'AVISO: v1 provisional. Drive respondía «Quota exceeded» (demasiadas descargas) para las 4 grabaciones, así
+  que los clips de trabajo/<id>/clips/ salen de la copia de revisión p360 escalada a 1280: calidad baja. Hay que
+  re-extraerlos de Drive con los mismos tramos y volver a montar con el mismo guion (los tiempos no cambian). v1
+  (editor). Formato C «Expectativa vs realidad», modo llenar con pantalla partida. Arriba (expectativa): g6_01_0200
+  0:11.0-0:15.0 y 0:40.5-0:43.5 (carrera nocturna, gamma 1,5). Abajo (realidad): g6_01_0449 12:05.3-12:09.3 (vuelco
+  contra el puente) y 10:42.5-10:45.5 (el rival no deja pasar y roce); repetición 12:06.3-12:08.9 a 0,4x, cortada
+  antes de la cámara de choque en blanco y negro. Duración 15,7 s, 2,28 MB. Música propia (musica.py del R20nov).
+  Sin audio original. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg (cada 0,5 s). Portada:
+  trabajo/<id>/portada.jpg.'
+historial:
+- fecha: 2026-12-06 17:54
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-06 18:12
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-06 18:12
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-06 18:12
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 provisional (clips de la copia 360p; Drive sin cuota)'
+titulo_youtube: 'Expectativa vs realidad: carreras en GTA 6 ✨💀 #Shorts'
+portada: portada.jpg
