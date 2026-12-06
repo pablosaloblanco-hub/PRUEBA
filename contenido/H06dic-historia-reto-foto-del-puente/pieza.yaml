@@ -3,7 +3,7 @@ titulo: Historia reto foto del puente
 formato: historia
 redes:
 - instagram
-estado: subida
+estado: programada
 fecha: 2026-12-07 13:00
 tema_hashtag: '#RetoFotoGTA6'
 objetivo: guardar la publicación 28 (visitar el post y apuntarse al reto)
@@ -48,3 +48,7 @@ historial:
   estado: subida
   quien: Claude
   nota: medios en Drive
+- fecha: 2026-12-06 17:36
+  estado: programada
+  quien: Claude
+  nota: Metricool PENDING

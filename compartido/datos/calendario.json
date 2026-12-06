@@ -1,316 +1,28 @@
 {
  "version": 1,
- "generado": "2026-12-01 20:00",
+ "generado": "2026-12-06 17:36",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
-  {
-   "id": "S01d-reel-de-gameplay-s01d",
-   "titulo": "Huyendo de la policía en GTA 6: la noche más caótica de Vice City",
-   "formato": "reel",
-   "fecha": "2026-12-01 20:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S01e-reel-de-gameplay-s01e",
-   "titulo": "POV: te caes del puente y vuelves a casa nadando",
-   "formato": "reel",
-   "fecha": "2026-12-01 22:30",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "24-diccionario-de-leonida-12-nombres-que-va",
-   "titulo": "Diccionario de Leonida: 12 nombres que vas a oír",
-   "formato": "carrusel",
-   "fecha": "2026-12-02 10:00",
-   "redes": [
-    "instagram",
-    "tiktok"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S30e-reel-de-gameplay-s30e",
-   "titulo": "Expectativa vs realidad: mi paseo al atardecer en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-02 11:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "H02dic-historia-diccionario-de-leonida",
-   "titulo": "Historia diccionario de Leonida",
-   "formato": "historia",
-   "fecha": "2026-12-02 13:00",
-   "redes": [
-    "instagram"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S02b-reel-de-gameplay-s02b",
-   "titulo": "Puntúo mis maniobras en GTA 6: del 2 al 10",
-   "formato": "reel",
-   "fecha": "2026-12-02 14:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S02c-reel-de-gameplay-s02c",
-   "titulo": "El atajo por el río en moto en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-02 16:30",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "G28a-guia-la-pistola-del-barco-espia",
-   "titulo": "Dónde está la pistola secreta del barco espía en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-02 18:00",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S02d-reel-de-gameplay-s02d",
-   "titulo": "Top 3 aterrizajes de mi partida en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-02 20:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S02e-reel-de-gameplay-s02e",
-   "titulo": "¿Cuánto aguanto en avioneta sin estrellarme en GTA 6?",
-   "formato": "reel",
-   "fecha": "2026-12-02 22:30",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "25-14-dias-de-gta-6-cuando-llega-gta-online",
-   "titulo": "14 días de GTA 6: ¿cuándo llega GTA Online?",
-   "formato": "suelta",
-   "fecha": "2026-12-03 10:00",
-   "redes": [
-    "instagram",
-    "tiktok"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S03a-reel-de-gameplay-s03a",
-   "titulo": "Top 5 caídas en motocross en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-03 11:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "H03dic-historia-cuando-llega-gta-online",
-   "titulo": "Historia cuándo llega GTA Online",
-   "formato": "historia",
-   "fecha": "2026-12-03 13:00",
-   "redes": [
-    "instagram"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S03b-reel-de-gameplay-s03b",
-   "titulo": "Míralo otra vez: el salto que acabó debajo de una grúa en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-03 14:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S03c-reel-de-gameplay-s03c",
-   "titulo": "¿Cuánto duro sin caerme en motocross en GTA 6?",
-   "formato": "reel",
-   "fecha": "2026-12-03 16:30",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "G29a-guia-el-skunk-ape-de-leonida",
-   "titulo": "Cómo empezar la caza del Skunk Ape (el Bigfoot de Leonida) en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-03 18:00",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S03d-reel-de-gameplay-s03d",
-   "titulo": "Huyendo de la policía en GTA 6: mi patrulla, un STOP y un camión",
-   "formato": "reel",
-   "fecha": "2026-12-03 20:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S03e-reel-de-gameplay-s03e",
-   "titulo": "El único que circula bien en Vice City (hasta el bordillo)",
-   "formato": "reel",
-   "fecha": "2026-12-03 22:30",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "26-3-anos-del-trailer-1-asi-fue-aquel-4-de-",
-   "titulo": "3 años del tráiler 1: así fue aquel 4 de diciembre",
-   "formato": "carrusel",
-   "fecha": "2026-12-04 10:00",
-   "redes": [
-    "instagram",
-    "tiktok"
-   ],
-   "estado": "revisada"
-  },
-  {
-   "id": "H04dic-historia-3-anos-del-trailer-1",
-   "titulo": "Historia 3 años del tráiler 1",
-   "formato": "historia",
-   "fecha": "2026-12-04 13:00",
-   "redes": [
-    "instagram"
-   ],
-   "estado": "revisada"
-  },
-  {
-   "id": "G30a-guia-caza-militar",
-   "titulo": "Cómo conseguir un caza militar en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-04 18:00",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "27-tierra-mar-o-aire-como-te-mueves-por-leo",
-   "titulo": "Tierra, mar o aire: ¿cómo te mueves por Leonida?",
-   "formato": "suelta",
-   "fecha": "2026-12-05 10:00",
-   "redes": [
-    "instagram",
-    "tiktok"
-   ],
-   "estado": "revisada"
-  },
-  {
-   "id": "H05dic-historia-tierra-mar-o-aire",
-   "titulo": "Historia tierra, mar o aire",
-   "formato": "historia",
-   "fecha": "2026-12-05 13:00",
-   "redes": [
-    "instagram"
-   ],
-   "estado": "revisada"
-  },
-  {
-   "id": "G31a-guia-encargos-de-shirley",
-   "titulo": "Los encargos de Shirley en GTA 6: la misión que pierdes si avanzas la historia sin hacerla",
-   "formato": "reel",
-   "fecha": "2026-12-05 18:00",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
   {
    "id": "28-reto-foto-del-puente-6-fotos-que-tienes-",
    "titulo": "Reto foto del puente: 6 fotos que tienes que hacer en Leonida",
    "formato": "carrusel",
-   "fecha": "2026-12-06 10:00",
-   "redes": [
-    "instagram",
-    "tiktok"
-   ],
-   "estado": "revisada"
-  },
-  {
-   "id": "H06dic-historia-reto-foto-del-puente",
-   "titulo": "Historia reto foto del puente",
-   "formato": "historia",
-   "fecha": "2026-12-06 13:00",
-   "redes": [
-    "instagram"
-   ],
-   "estado": "revisada"
-  },
-  {
-   "id": "29-del-1-al-10-cuanto-respetas-las-normas-d",
-   "titulo": "Del 1 al 10: ¿cuánto respetas las normas de tráfico en Vice City?",
-   "formato": "suelta",
    "fecha": "2026-12-07 10:00",
    "redes": [
     "instagram",
     "tiktok"
    ],
-   "estado": "revisada"
+   "estado": "programada"
   },
   {
-   "id": "H07dic-historia-normas-de-trafico-en-vice-city",
-   "titulo": "Historia normas de tráfico en Vice City",
+   "id": "H06dic-historia-reto-foto-del-puente",
+   "titulo": "Historia reto foto del puente",
    "formato": "historia",
    "fecha": "2026-12-07 13:00",
    "redes": [
     "instagram"
    ],
-   "estado": "revisada"
+   "estado": "programada"
   },
   {
    "id": "30-tu-mejor-momento-en-leonida-sin-spoilers",
@@ -370,6 +82,27 @@
    "titulo": "Historia tu juego del año",
    "formato": "historia",
    "fecha": "2026-12-10 13:00",
+   "redes": [
+    "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "29-del-1-al-10-cuanto-respetas-las-normas-d",
+   "titulo": "Del 1 al 10: ¿cuánto respetas las normas de tráfico en Vice City?",
+   "formato": "suelta",
+   "fecha": "2026-12-11 10:00",
+   "redes": [
+    "instagram",
+    "tiktok"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "H07dic-historia-normas-de-trafico-en-vice-city",
+   "titulo": "Historia normas de tráfico en Vice City",
+   "formato": "historia",
+   "fecha": "2026-12-11 13:00",
    "redes": [
     "instagram"
    ],
