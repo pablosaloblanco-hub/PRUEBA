@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: revisada
+estado: programada
 fecha: 2026-12-07 16:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (su récord)
@@ -58,5 +58,13 @@ historial:
   nota: 'revisor: ok. Cronómetro coherente con el reloj de carrera del HUD (15,5 s al volcar en los dos intentos)
     y desaparece antes de la REPETICIÓN; corte antes de la cámara de choque. El roce del rosa queda justo bajo el
     borde inferior del recorte, pero el rosa se ve pegado al coche al empezar el vuelco: no induce a error.'
+- fecha: 2026-12-06 18:22
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 y portada subidos a Drive (v1 provisional)'
+- fecha: 2026-12-06 18:24
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool (v1 provisional; IDs y uuid en privado.yaml para updateScheduledPost)'
 titulo_youtube: '¿Cuánto duro sin volcar en GTA 6? ⏱️ #Shorts'
 portada: portada.jpg
