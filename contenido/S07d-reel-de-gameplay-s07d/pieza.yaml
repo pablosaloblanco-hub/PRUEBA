@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-07 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (la nota que me dan)
@@ -62,5 +62,11 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 provisional (clips de la copia 360p; Drive sin cuota)'
+- fecha: 2026-12-06 18:21
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. ELIMINADO sin cuerpo: el salto 4:43.4-4:45.5 quita la caída y el cuerpo bajo el arbusto (en
+    B/N); en el rótulo rojo solo se ve el arbusto. Avión, roce con el morado, golpe al negro y cono derribado se
+    ven dentro del recorte.'
 titulo_youtube: 'Puntúo mis maniobras en GTA 6 del 1 al 10 📝 #Shorts'
 portada: portada.jpg

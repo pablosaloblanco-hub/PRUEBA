@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-07 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (SÍ o NO antes de verlo)
@@ -62,5 +62,11 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 provisional (clips de la copia 360p; Drive sin cuota)'
+- fecha: 2026-12-06 18:21
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. «1.ª POSICIÓN · GANANCIAS 4 500 $» es real (HUD 1/6 en meta, mismo coche con el morro roto);
+    el coche vuelca y vuelve a caer sobre las ruedas sin restablecer. Subtítulo «Es un golpecito» fuera del recorte.
+    Sin audio original.'
 titulo_youtube: '¿Gana la carrera con el coche así? 🏁🤔 GTA 6 #Shorts'
 portada: portada.jpg

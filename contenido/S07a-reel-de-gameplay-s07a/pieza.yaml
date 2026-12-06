@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-07 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (el peor choque) y etiquetar
@@ -64,5 +64,11 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 provisional (clips de la copia 360p; Drive sin cuota)'
+- fecha: 2026-12-06 18:21
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Revisado a 0,1 s y a 30 fps: subtítulos con insultos del #3 fuera del recorte también con
+    temblor; corte del #2 y del #5 antes de la cámara de choque; la puerta que sale volando en el #1 es del coche
+    plateado, no una persona; el bulto del césped del #5 queda fuera del recorte. Música propia, sin audio original.'
 titulo_youtube: 'Choques que no vi venir en GTA 6 💀 ¿Cuál ha sido el peor? #Shorts'
 portada: portada.jpg
