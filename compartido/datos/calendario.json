@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-06 17:36",
+ "generado": "2026-12-06 18:24",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -15,12 +15,59 @@
    "estado": "programada"
   },
   {
+   "id": "S07a-reel-de-gameplay-s07a",
+   "titulo": "Choques que no vi venir en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-07 11:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
    "id": "H06dic-historia-reto-foto-del-puente",
    "titulo": "Historia reto foto del puente",
    "formato": "historia",
    "fecha": "2026-12-07 13:00",
    "redes": [
     "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S07b-reel-de-gameplay-s07b",
+   "titulo": "¿Gana la carrera con el coche así? GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-07 14:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S07c-reel-de-gameplay-s07c",
+   "titulo": "¿Cuánto duro sin volcar en GTA 6? 2 intentos, la misma curva",
+   "formato": "reel",
+   "fecha": "2026-12-07 16:30",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S07d-reel-de-gameplay-s07d",
+   "titulo": "Puntúo mis maniobras en GTA 6 del 1 al 10",
+   "formato": "reel",
+   "fecha": "2026-12-07 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },

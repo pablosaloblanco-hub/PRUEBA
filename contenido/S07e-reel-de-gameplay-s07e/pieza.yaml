@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-07 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (¿a ti también te pasa?) y etiquetar
@@ -67,5 +67,11 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v2 con las correcciones del revisor (B/N y RESTABLECER fuera, meme del adelantamiento, textos)'
+- fecha: 2026-12-06 18:24
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2. Sin B/N (saturación estable hasta el corte de 3,33 s); «ADELANTAR… A EMPUJONES» cuadra
+    con el roce visible en 4,3-4,8 s y el adelantamiento; sin RESTABLECER bajo el crédito en la repetición ni en
+    el cierre; textos de TikTok y YouTube corregidos. Validar: 0 errores.'
 titulo_youtube: 'Expectativa vs realidad: carreras en GTA 6 ✨💀 #Shorts'
 portada: portada.jpg
