@@ -4,7 +4,7 @@ formato: carrusel
 redes:
 - instagram
 - tiktok
-estado: revisada
+estado: subida
 fecha: 2026-12-07 10:00
 tema_hashtag: '#RetoFotoGTA6'
 objetivo: guardar (la lista de las 6 fotos del reto para hacerlas durante el puente)
@@ -107,3 +107,7 @@ historial:
   estado: revisada
   quien: Claude
   nota: 'revisor: ok'
+- fecha: 2026-12-06 17:35
+  estado: subida
+  quien: Claude
+  nota: medios en Drive
