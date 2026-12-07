@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-08 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (qué nota le das)
@@ -67,5 +67,9 @@ historial:
   estado: subida
   quien: Claude
   nota: 'publicador: MP4 y portada en Drive'
+- fecha: 2026-12-07 07:09
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool, comprobada PENDING'
 titulo_youtube: 'Pongo nota a mis adelantamientos en GTA 6 🏎️ #Shorts'
 portada: portada.jpg

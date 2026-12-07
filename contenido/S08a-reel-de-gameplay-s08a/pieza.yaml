@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-08 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (a qué velocidad lo has entendido) y etiquetar
@@ -74,5 +74,9 @@ historial:
   estado: subida
   quien: Claude
   nota: 'publicador: MP4 y portada en Drive'
+- fecha: 2026-12-07 07:09
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool, comprobada PENDING'
 titulo_youtube: 'De la moto al agua en GTA 6 🏍️💦 desde 3 velocidades #Shorts'
 portada: portada.jpg

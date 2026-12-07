@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-08 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar SÍ o NO antes del final
@@ -73,5 +73,9 @@ historial:
   estado: subida
   quien: Claude
   nota: 'publicador: MP4 y portada en Drive'
+- fecha: 2026-12-07 07:09
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool, comprobada PENDING'
 titulo_youtube: '¿Frena a tiempo? La moto de agua contra el muelle en GTA 6 🛥️ #Shorts'
 portada: portada.jpg

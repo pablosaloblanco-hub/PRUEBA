@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-06 18:25",
+ "generado": "2026-12-07 07:09",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -94,12 +94,58 @@
    "estado": "programada"
   },
   {
+   "id": "S08a-reel-de-gameplay-s08a",
+   "titulo": "De la moto al agua en GTA 6, desde 3 velocidades",
+   "formato": "reel",
+   "fecha": "2026-12-08 11:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
    "id": "H08dic-historia-tu-mejor-momento-en-leonida",
    "titulo": "Historia tu mejor momento en Leonida",
    "formato": "historia",
    "fecha": "2026-12-08 13:00",
    "redes": [
     "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S08c-reel-de-gameplay-s08c",
+   "titulo": "POV: te dejan el lowrider de un colega en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-08 16:30",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S08d-reel-de-gameplay-s08d",
+   "titulo": "¿Lo consigue? La moto de agua contra el muelle en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-08 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S08e-reel-de-gameplay-s08e",
+   "titulo": "Pongo nota a mis adelantamientos en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-08 22:30",
+   "redes": [
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },
