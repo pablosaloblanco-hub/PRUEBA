@@ -61,7 +61,9 @@ notas: 'v3 (editor, norma abierta del 30/11; corrige la segunda devolución del 
   Duración 22,5 s, 2,51 MB (2.505.786 bytes), 720x1280. Portada «TOP 5 SUSTOS 💥» (t = 10,3 s, plano del #2, que
   no cambia). Minutos usados: g6_03_0226 3:42.4-3:50.2; g6_04_1640 0:06.2-0:09.8; g6_01_0142 44:53.5-44:56.9; g6_03_2306
   3:24.3-3:26.0. Textos v3: Instagram dice «un golpe por detrás» en vez de «otra patrulla»; TikTok no nombra la
-  policía y YouTube solo la nombra en el #2 (salida del garaje, pickup de policía reconocible).'
+  policía y YouTube solo la nombra en el #2 (salida del garaje, pickup de policía reconocible). v4 (director, 07/12):
+  «Y CONTRA LA TERRAZA 💀» adelantada a t=2.2 del tramo #1b (15,3-16,1 s, se ven las sillas) y nueva «Y OTRO GOLPE
+  💀» en t=3.0 (16,1-17,1 s, segundo coche oscuro golpea por la derecha). 22,5 s, 2,51 MB.'
 historial:
 - fecha: 2026-12-06 18:04
   estado: idea
@@ -116,5 +118,19 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v3, pegatinas del #1 y de la repetición cambiadas por lo que se ve'
+- fecha: 2026-12-07 07:15
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA v3. Textos bien («un golpe por detrás que me empuja contra la terraza»; la terraza se
+    ve en el #1). «REPETICIÓN» bajo el cierre (20,1-22,5 s) vale: no tapa el rótulo y va sobre el congelado de la
+    repetición. Falla la pegatina «Y CONTRA LA TERRAZA 💀» (#1b t = 3,0, vídeo 16,1-17,1 s): sale después del cambio
+    de cámara, con el coche en la acera y un coche oscuro golpeándole por la derecha; la terraza no se ve. El roce
+    con la terraza (sillas a la izquierda, chispas) es en 15,3-16,0 s (t ≈ 2,2-2,9). Corrección: adelantar la pegatina
+    a t = 2,2, dur 0,8; si se quiere algo en 16,1-17,1, que nombre lo que se ve (p. ej. «Y OTRO GOLPE 💀», sin decir
+    policía)'
+- fecha: 2026-12-07 07:17
+  estado: disenada
+  quien: Claude
+  nota: 'director: v4, pegatina de la terraza en su plano'
 titulo_youtube: 'Top 5 sustos al volante en GTA 6 💥 #Shorts'
 portada: portada.jpg
