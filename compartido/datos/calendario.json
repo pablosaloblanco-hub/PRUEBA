@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-07 07:09",
+ "generado": "2026-12-07 07:52",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -112,6 +112,18 @@
    "fecha": "2026-12-08 13:00",
    "redes": [
     "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S08b-reel-de-gameplay-s08b",
+   "titulo": "Top 5 sustos al volante en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-08 14:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },
