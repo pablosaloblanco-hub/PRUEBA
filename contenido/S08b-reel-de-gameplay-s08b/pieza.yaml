@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: aprobada
 fecha: 2026-12-08 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (el peor susto) y etiquetar
@@ -71,5 +71,14 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 (gameplay 1–4/12 en HD)'
+- fecha: 2026-12-07 07:06
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: DEVUELTA v1. #1 (12,3-17,1 s y repetición 17,1-20,1 s): la patrulla que embiste queda fuera del
+    recorte [0.2,0.11,0.85,0.8] en los dos golpes (3:46.65 abajo al centro y 3:49.15 abajo a la derecha, con matrícula
+    L093947); solo asoma 2-3 fotogramas un capó oscuro en 13,9-14,05 s. Pegatina «LA POLICÍA OTRA VEZ 🚓» y textos
+    «otra patrulla que me empuja» no cuadran con lo que se ve (lección S03d). Abrir el recorte hacia abajo/derecha
+    en esos golpes sin meter subtítulos con palabrotas, o cambiar pegatina y 3 textos. Lo demás bien: peatona sin
+    golpe (30 fps), sin tendidos en #3 ni robo en #4'
 titulo_youtube: 'Top 5 sustos al volante en GTA 6 💥 #Shorts'
 portada: portada.jpg

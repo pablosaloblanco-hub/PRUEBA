@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: subida
 fecha: 2026-12-08 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (a qué velocidad lo has entendido) y etiquetar
@@ -65,5 +65,14 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 (g6_03_2307)'
+- fecha: 2026-12-07 07:06
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Golpe contra la barrera amarilla y salto por la barandilla comprobados a 0,1 s en las 3 velocidades;
+    sin sangre ni personas ajenas; audio solo música y efectos (clip sin pista de audio)'
+- fecha: 2026-12-07 07:08
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 y portada en Drive'
 titulo_youtube: 'De la moto al agua en GTA 6 🏍️💦 desde 3 velocidades #Shorts'
 portada: portada.jpg

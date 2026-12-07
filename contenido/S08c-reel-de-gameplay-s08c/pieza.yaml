@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: disenada
+estado: subida
 fecha: 2026-12-08 16:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (si le dejarías el coche) y etiquetar
@@ -58,5 +58,14 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 (gameplay 1–4/12 en HD)'
+- fecha: 2026-12-07 07:06
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Donuts reales (giro sobre sí mismo y marcas circulares junto al EXIT ONLY del autoservicio),
+    cruce sin contacto, autobús y derrape cuadran; ningún texto habla de hidráulicos; subtítulos fuera'
+- fecha: 2026-12-07 07:08
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 y portada en Drive'
 titulo_youtube: 'POV: te dejan el lowrider de un colega en GTA 6 🚗 #Shorts'
 portada: portada.jpg

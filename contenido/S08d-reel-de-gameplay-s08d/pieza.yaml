@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: subida
 fecha: 2026-12-08 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar SÍ o NO antes del final
@@ -64,5 +64,14 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 (gameplay 1–4/12 en HD)'
+- fecha: 2026-12-07 07:06
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. El desenlace (NO frena: roza la esquina y se empotra contra el muelle, el piloto sale despedido)
+    es el que se ve; lo de 8,8 s es un pelícano; corte antes de la cámara bajo el agua'
+- fecha: 2026-12-07 07:08
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 y portada en Drive'
 titulo_youtube: '¿Frena a tiempo? La moto de agua contra el muelle en GTA 6 🛥️ #Shorts'
 portada: portada.jpg
