@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-10 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar cuál de las 3 caídas ha dolido más
@@ -85,6 +85,10 @@ historial:
   estado: subida
   quien: Claude
   nota: MP4 y portada en Drive (sha256 comprobado por tamaño)
+- fecha: 2026-12-07 21:51
+  estado: programada
+  quien: Claude
+  nota: IG Reel + TikTok + Short 10/12 14:30
 titulo_youtube: '¿Cómo sigue vivo? 3 caídas en GTA 6 😳 #Shorts'
 portada: portada.jpg
 nota_v2: 'v2 (director, devolución del revisor 07/12): quitado el quad (#3, g3_23_1548 09:07) porque la piloto queda
