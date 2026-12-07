@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-07 21:22",
+ "generado": "2026-12-07 21:51",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -122,6 +122,30 @@
    "fecha": "2026-12-10 13:00",
    "redes": [
     "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S10a-reel-de-gameplay-s10a",
+   "titulo": "¿Cómo sigue vivo? 3 caídas en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-10 14:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "subida"
+  },
+  {
+   "id": "S10b-reel-de-gameplay-s10b",
+   "titulo": "El único que conduce bien en GTA 6 (hasta el cruce)",
+   "formato": "reel",
+   "fecha": "2026-12-10 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },

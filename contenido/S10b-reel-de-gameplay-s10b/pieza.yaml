@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-10 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar de quién es la culpa del choque
@@ -74,6 +74,10 @@ historial:
   estado: subida
   quien: Claude
   nota: MP4 y portada en Drive (sha256 comprobado por tamaño)
+- fecha: 2026-12-07 21:51
+  estado: programada
+  quien: Claude
+  nota: IG Reel + TikTok + Short, jueves 10/12 20:30
 titulo_youtube: '¿Quién tenía preferencia? El choque al atardecer en GTA 6 🤔 #Shorts'
 portada: portada.jpg
 nota_v2: 'v2 (director): portada rehecha del original (g3_19_2322 21:45.9, recorte sin subtítulos) con una sola
