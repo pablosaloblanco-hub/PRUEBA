@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-09 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar si superan el récord
@@ -77,6 +77,10 @@ historial:
     peatón de pie al fondo en la salida'
 - fecha: 2026-12-07 15:43
   estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-12-07 15:45
+  estado: programada
   quien: Claude
   nota: ''
 titulo_youtube: '¿Cuánto aguanto sin volcar con la pickup en GTA 6? ⏱️ #Shorts'

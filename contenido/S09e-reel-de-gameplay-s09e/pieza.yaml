@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-09 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar a qué velocidad lo han entendido
@@ -65,6 +65,10 @@ historial:
     fotogramas comunes y con otra acción (salto): vale'
 - fecha: 2026-12-07 15:43
   estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-12-07 15:45
+  estado: programada
   quien: Claude
   nota: ''
 titulo_youtube: 'El salto desde 3 velocidades en GTA 6 🏍️ #Shorts'

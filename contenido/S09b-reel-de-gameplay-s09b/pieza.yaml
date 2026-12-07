@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-09 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar SÍ o NO antes del final
@@ -74,6 +74,10 @@ historial:
     en el MP4; sin personas implicadas; solo música y efectos; tramos sin solapes'
 - fecha: 2026-12-07 15:43
   estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-12-07 15:45
+  estado: programada
   quien: Claude
   nota: ''
 titulo_youtube: '¿Gana la carrera? La remontada en motocross de GTA 6 🏍️ #Shorts'

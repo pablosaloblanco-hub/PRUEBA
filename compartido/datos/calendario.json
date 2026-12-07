@@ -1,64 +1,8 @@
 {
  "version": 1,
- "generado": "2026-12-07 07:52",
+ "generado": "2026-12-07 20:10",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
-  {
-   "id": "28-reto-foto-del-puente-6-fotos-que-tienes-",
-   "titulo": "Reto foto del puente: 6 fotos que tienes que hacer en Leonida",
-   "formato": "carrusel",
-   "fecha": "2026-12-07 10:00",
-   "redes": [
-    "instagram",
-    "tiktok"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S07a-reel-de-gameplay-s07a",
-   "titulo": "Choques que no vi venir en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-07 11:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "H06dic-historia-reto-foto-del-puente",
-   "titulo": "Historia reto foto del puente",
-   "formato": "historia",
-   "fecha": "2026-12-07 13:00",
-   "redes": [
-    "instagram"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S07b-reel-de-gameplay-s07b",
-   "titulo": "¿Gana la carrera con el coche así? GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-07 14:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "S07c-reel-de-gameplay-s07c",
-   "titulo": "¿Cuánto duro sin volcar en GTA 6? 2 intentos, la misma curva",
-   "formato": "reel",
-   "fecha": "2026-12-07 16:30",
-   "redes": [
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
   {
    "id": "S07d-reel-de-gameplay-s07d",
    "titulo": "Puntúo mis maniobras en GTA 6 del 1 al 10",
@@ -173,12 +117,70 @@
    "estado": "programada"
   },
   {
+   "id": "S09a-reel-de-gameplay-s09a",
+   "titulo": "4 momentos absurdos de GTA 6: motocross y pickup",
+   "formato": "reel",
+   "fecha": "2026-12-09 11:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "subida"
+  },
+  {
    "id": "H09dic-historia-9-cosas-para-hacer-en-leonida",
    "titulo": "Historia 9 cosas para hacer en Leonida",
    "formato": "historia",
    "fecha": "2026-12-09 13:00",
    "redes": [
     "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S09b-reel-de-gameplay-s09b",
+   "titulo": "¿Lo consigue? La remontada en la carrera de motocross de GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-09 14:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S09c-reel-de-gameplay-s09c",
+   "titulo": "POV: te apuntas a la carrera de barro de GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-09 16:30",
+   "redes": [
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S09d-reel-de-gameplay-s09d",
+   "titulo": "¿Cuánto aguanto sin volcar con la pickup en GTA 6?",
+   "formato": "reel",
+   "fecha": "2026-12-09 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S09e-reel-de-gameplay-s09e",
+   "titulo": "El salto de motocross desde 3 velocidades en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-09 22:30",
+   "redes": [
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   },
