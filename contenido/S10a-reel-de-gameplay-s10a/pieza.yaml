@@ -21,9 +21,9 @@ textos:
 
     Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
-  tiktok: '¿Cómo sigue vivo? 😳 Un vuelo en un cruce, una bici y un todoterreno: 3 caídas en GTA 6. ¿Cuál ha dolido más? Coméntalo
-    👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar
-    Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  tiktok: '¿Cómo sigue vivo? 😳 Un vuelo en un cruce, una bici y un todoterreno: 3 caídas en GTA 6. ¿Cuál ha dolido
+    más? Coméntalo 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
   youtube: |-
     ¿Cómo sigue vivo? 😳 3 caídas en GTA 6: el vuelo en un cruce, la bici contra la pared y el todoterreno encima de la mediana. ¿Cuál ha dolido más? Coméntalo 👇 Solo en el juego.
 
@@ -66,6 +66,18 @@ historial:
   estado: disenada
   quien: Claude
   nota: MP4 limpio, portada y hoja cada 0,5 s
+- fecha: 2026-12-07 21:49
+  estado: redactada
+  quien: Claude
+  nota: 'revisor v2: vídeo ok (11,4 s aceptado; sin cuerpos tendidos ni quad). Devuelta solo la portada: asoma el
+    icono del GPS con «0.34 millas» arriba a la izquierda; rehacerla con el recorte del tramo #1 (y0 >= 0,11, x
+    0,25-0,56).'
+- fecha: 2026-12-07 21:50
+  estado: disenada
+  quien: Claude
+  nota: 'v3: portada desde g3_19_2322 00:29.1 con y0 0,11 (sin GPS ni iconos)'
 titulo_youtube: '¿Cómo sigue vivo? 3 caídas en GTA 6 😳 #Shorts'
 portada: portada.jpg
-nota_v2: 'v2 (director, devolución del revisor 07/12): quitado el quad (#3, g3_23_1548 09:07) porque la piloto queda en el suelo y el plano no se entendía; textos sin «moto» y con 3 caídas; 11,4 s; portada sacada del original (g3_19_2322 00:29.1) sin HUD ni pegatinas.'
+nota_v2: 'v2 (director, devolución del revisor 07/12): quitado el quad (#3, g3_23_1548 09:07) porque la piloto queda
+  en el suelo y el plano no se entendía; textos sin «moto» y con 3 caídas; 11,4 s; portada sacada del original (g3_19_2322
+  00:29.1) sin HUD ni pegatinas.'
