@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: programada
+estado: descartada
 fecha: 2026-12-08 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (qué nota le das)
@@ -71,5 +71,10 @@ historial:
   estado: programada
   quien: Claude
   nota: 'publicador: programada en Metricool, comprobada PENDING'
+- fecha: 2026-12-07 21:22
+  estado: descartada
+  quien: Claude
+  nota: 'Pasada a borrador en Metricool el 07/12 por decisión de Pablo (calidad antes que cantidad: solo 14:30 y
+    20:30). Se puede recuperar desde el borrador.'
 titulo_youtube: 'Pongo nota a mis adelantamientos en GTA 6 🏎️ #Shorts'
 portada: portada.jpg
