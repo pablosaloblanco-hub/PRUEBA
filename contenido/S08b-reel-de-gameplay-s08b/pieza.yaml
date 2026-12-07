@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-08 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (el peor susto) y etiquetar
@@ -16,7 +16,7 @@ textos:
   instagram: |-
     Top 5 sustos al volante en GTA 6 💥
 
-    Un derrape en el cruce con la furgoneta encima, un atajo por el jardín que acaba en un árbol, un camión cisterna que me pasa rozando en moto, la policía esperándome a la salida del garaje y, en el número 1, otra patrulla que me empuja contra la terraza de una heladería. ¿Cuál ha sido el peor? Comenta el número 👇 y etiqueta a quien conduce así.
+    Un derrape en el cruce con la furgoneta encima, un atajo por el jardín que acaba en un árbol, un camión cisterna que me pasa rozando en moto, la policía esperándome a la salida del garaje y, en el número 1, un golpe por detrás que me empuja contra la terraza de una heladería. ¿Cuál ha sido el peor? Comenta el número 👇 y etiqueta a quien conduce así.
 
     Solo en el juego: en la vida real, despacio y con cabeza.
 
@@ -36,29 +36,32 @@ medios:
 drive: {}
 metricool: {}
 enlaces: {}
-notas: 'v2 (editor, norma abierta del 30/11; corrige la devolución del revisor, opción A). Material en calidad completa
-  bajado de Drive a 1280x720 antes del bloqueo de cuota (trabajo/<id>/clips/; tiempos del guion relativos a cada
-  clip; en v2 no se ha pedido nada a Drive): m03_0226_220 (g6_03_0226 desde 3:40), m04_1640_0 (g6_04_1640), m01_0142_2690
-  (g6_01_0142 desde 44:50) y m03_2306_202 (g6_03_2306 desde 3:22). Formato B (top 5 / cuenta atrás), modo cuadrado,
-  título TOP 5 SUSTOS AL VOLANTE. Gancho: avance del #1 (impacto de la patrulla, g6_03_0226 3:46.2-3:47.2) con «¿CUÁL
-  ES EL #1? 👀», recorte [0.3, 0.2, 1.0, 1.0]. #5 g6_04_1640 0:06.2-0:09.8 (derrape en el cruce; la furgoneta blanca
-  y la amarilla pasan a centímetros, sin contacto). #4 g6_01_0142 44:53.5-44:56.9 (se sale por la valla de un jardín
-  y se para contra un arbolito, 44:56.0; el conductor no llega a bajar). #3 g6_03_2306 3:24.3-3:26.0 (el camión
-  cisterna pasa rozando la moto; se corta antes del menú de 3:26.7 y de 3:27-3:36, donde hay gente tendida en la
-  autopista). #2 g6_03_0226 3:42.4-3:45.0 (sale del garaje y choca con la pickup de policía, 3:43.6). #1 en dos
-  tramos: #1a 3:45.4-3:46.2 con el recorte antiguo [0.2, 0.11, 0.85, 0.8] para dejar fuera el subtítulo con palabrota
-  «¡Para el puto vehículo ya!», que dura hasta 3:45.9; #1b 3:46.2-3:50.2 con el recorte abierto hacia abajo y a
-  la derecha [0.3, 0.2, 1.0, 1.0], para que se vea la patrulla en los dos golpes (capó y barra de luces en 3:46.65-3:46.95;
-  lateral de la patrulla en 3:49.15-3:50) + repetición 3:46.3-3:47.5 a 0,4x con «LA PATRULLA, POR DETRÁS 🚓». Subtítulos
-  que quedan dentro del recorte nuevo, comprobados uno a uno y sin palabrotas: objetivo «Conduce hasta las islas
-  de Rialto.», «¡Detrás!» y «Ah, ¿esa es la salida? ¿El paso elevado?». Revisado a tamaño real: la peatona de la
-  terraza sale corriendo y no recibe ningún golpe; el acompañante que saca el arma por la ventanilla solo aparece
-  desde 3:53, fuera del tramo; 4:22-4:24 (peatón golpeado) descartado; sin sangre. Memes: ¿CUÁL ES EL #1?, DERRAPE
-  EN EL CRUCE, LA FURGONETA, ATAJO POR EL JARDÍN, BRO, YO A MI ROLLO, EL CAMIÓN CISTERNA ME PASA ROZANDO, SALGO
-  DEL GARAJE, LA POLICÍA: HOLA, ¿UN HELADO?, LA POLICÍA OTRA VEZ, Y CONTRA LA TERRAZA, LA PATRULLA POR DETRÁS; cierre
-  ¿CUÁL HA SIDO EL PEOR? 👇. Música propia (musica.py, 120 bpm, tono -2). Sin audio original. Duración 22,5 s, 2,51
-  MB, 720x1280. Portada «TOP 5 SUSTOS 💥» (t = 10,3 s, plano del #2, que no cambia). Minutos usados: g6_03_0226 3:42.4-3:50.2;
-  g6_04_1640 0:06.2-0:09.8; g6_01_0142 44:53.5-44:56.9; g6_03_2306 3:24.3-3:26.0.'
+notas: 'v3 (editor, norma abierta del 30/11; corrige la segunda devolución del revisor con la opción B: el modo
+  cuadrado y el zoom no dejan reconocer la patrulla en el #1, así que ni las pegatinas ni los textos la nombran
+  en ese tramo). Material en calidad completa bajado de Drive a 1280x720 antes del bloqueo de cuota (trabajo/<id>/clips/;
+  tiempos del guion relativos a cada clip; en v2 no se ha pedido nada a Drive): m03_0226_220 (g6_03_0226 desde 3:40),
+  m04_1640_0 (g6_04_1640), m01_0142_2690 (g6_01_0142 desde 44:50) y m03_2306_202 (g6_03_2306 desde 3:22). Formato
+  B (top 5 / cuenta atrás), modo cuadrado, título TOP 5 SUSTOS AL VOLANTE. Gancho: avance del #1 (impacto por detrás,
+  g6_03_0226 3:46.2-3:47.2) con «¿CUÁL ES EL #1? 👀», recorte [0.3, 0.2, 1.0, 1.0]. #5 g6_04_1640 0:06.2-0:09.8 (derrape
+  en el cruce; la furgoneta blanca y la amarilla pasan a centímetros, sin contacto). #4 g6_01_0142 44:53.5-44:56.9
+  (se sale por la valla de un jardín y se para contra un arbolito, 44:56.0; el conductor no llega a bajar). #3 g6_03_2306
+  3:24.3-3:26.0 (el camión cisterna pasa rozando la moto; se corta antes del menú de 3:26.7 y de 3:27-3:36, donde
+  hay gente tendida en la autopista). #2 g6_03_0226 3:42.4-3:45.0 (sale del garaje y choca con la pickup de policía,
+  3:43.6). #1 en dos tramos: #1a 3:45.4-3:46.2 con el recorte antiguo [0.2, 0.11, 0.85, 0.8] para dejar fuera el
+  subtítulo con palabrota «¡Para el puto vehículo ya!», que dura hasta 3:45.9; #1b 3:46.2-3:50.2 con el recorte
+  abierto hacia abajo y a la derecha [0.3, 0.2, 1.0, 1.0], (golpes en 3:46.65 y 3:49.15; el coche que embiste no
+  se reconoce en el MP4 final, por eso no se nombra) + repetición 3:46.3-3:47.5 a 0,4x con «EL GOLPE, A CÁMARA LENTA
+  😵». Subtítulos que quedan dentro del recorte nuevo, comprobados uno a uno y sin palabrotas: objetivo «Conduce
+  hasta las islas de Rialto.», «¡Detrás!» y «Ah, ¿esa es la salida? ¿El paso elevado?». Revisado a tamaño real:
+  la peatona de la terraza sale corriendo y no recibe ningún golpe; el acompañante que saca el arma por la ventanilla
+  solo aparece desde 3:53, fuera del tramo; 4:22-4:24 (peatón golpeado) descartado; sin sangre. Memes: ¿CUÁL ES
+  EL #1?, DERRAPE EN EL CRUCE, LA FURGONETA, ATAJO POR EL JARDÍN, BRO, YO A MI ROLLO, EL CAMIÓN CISTERNA ME PASA
+  ROZANDO, SALGO DEL GARAJE, LA POLICÍA: HOLA, ¿UN HELADO?, ME EMBISTEN POR DETRÁS, Y CONTRA LA TERRAZA, EL GOLPE
+  A CÁMARA LENTA; cierre ¿CUÁL HA SIDO EL PEOR? 👇. Música propia (musica.py, 120 bpm, tono -2). Sin audio original.
+  Duración 22,5 s, 2,51 MB (2.505.786 bytes), 720x1280. Portada «TOP 5 SUSTOS 💥» (t = 10,3 s, plano del #2, que
+  no cambia). Minutos usados: g6_03_0226 3:42.4-3:50.2; g6_04_1640 0:06.2-0:09.8; g6_01_0142 44:53.5-44:56.9; g6_03_2306
+  3:24.3-3:26.0. Textos v3: Instagram dice «un golpe por detrás» en vez de «otra patrulla»; TikTok no nombra la
+  policía y YouTube solo la nombra en el #2 (salida del garaje, pickup de policía reconocible).'
 historial:
 - fecha: 2026-12-06 18:04
   estado: idea
@@ -105,5 +108,13 @@ historial:
     la pegatina «LA PATRULLA, POR DETRÁS» (pos 0,66, abajo a la derecha) tapa justo la zona por donde entra. Recomendado:
     opción B (pegatinas y 3 textos sin nombrar la policía en el #1) o quitar el zoom de 3,75 y comprobar que la
     puerta blanca con rótulo entra en el cuadro'
+- fecha: 2026-12-07 07:14
+  estado: redactada
+  quien: Claude
+  nota: 'editor: v3, opción B (el #1 no nombra la policía)'
+- fecha: 2026-12-07 07:14
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v3, pegatinas del #1 y de la repetición cambiadas por lo que se ve'
 titulo_youtube: 'Top 5 sustos al volante en GTA 6 💥 #Shorts'
 portada: portada.jpg
