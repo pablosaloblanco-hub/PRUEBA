@@ -1,26 +1,59 @@
 id: S08b-reel-de-gameplay-s08b
-titulo: Reel de gameplay S08b
+titulo: Top 5 sustos al volante en GTA 6
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-08 14:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (el peor susto) y etiquetar
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Top 5 sustos al volante en GTA 6 💥
+
+    Un derrape en el cruce con la furgoneta encima, un atajo por el jardín que acaba en un árbol, un camión cisterna que me pasa rozando en moto, la policía esperándome a la salida del garaje y, en el número 1, otra patrulla que me empuja contra la terraza de una heladería. ¿Cuál ha sido el peor? Comenta el número 👇 y etiqueta a quien conduce así.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Top 5 sustos al volante en GTA 6 💥 Espera a la heladería del número 1 (solo en el juego, eh). ¿Cuál ha
+    sido el peor? Comenta el número 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Top 5 sustos al volante en GTA 6 💥 Un derrape, un atajo por el jardín, un camión cisterna, la policía a la salida del garaje y la terraza de una heladería. ¿Cuál ha sido el peor? Comenta el número 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Top 5 sustos al volante en GTA 6 💥 ¿Cuál ha sido el peor?
+medios:
+- S08b-reel-de-gameplay-s08b.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, norma abierta del 30/11). Material en calidad completa bajado de Drive a 1280x720 (trabajo/<id>/clips/;
+  tiempos del guion relativos a cada clip): m03_0226_220 (g6_03_0226 desde 3:40), m04_1640_0 (g6_04_1640), m01_0142_2690
+  (g6_01_0142 desde 44:50) y m03_2306_202 (g6_03_2306 desde 3:22). Formato B (top 5 / cuenta atrás), modo cuadrado,
+  título TOP 5 SUSTOS AL VOLANTE. Gancho: avance del #1 (impacto de la patrulla, g6_03_0226 3:46.2-3:47.2) con «¿CUÁL
+  ES EL #1? 👀». #5 g6_04_1640 0:06.2-0:09.8 (derrape en el cruce; la furgoneta blanca y la amarilla pasan a centímetros,
+  sin contacto). #4 g6_01_0142 44:53.5-44:56.9 (se sale por la valla de un jardín y se para contra un arbolito,
+  44:56.0; el conductor no llega a bajar). #3 g6_03_2306 3:24.3-3:26.0 (el camión cisterna pasa rozando la moto;
+  se corta antes del menú de 3:26.7 y de 3:27-3:36, donde hay gente tendida en la autopista). #2 g6_03_0226 3:42.4-3:45.0
+  (sale del garaje y choca con la pickup de policía, 3:43.6). #1 g6_03_0226 3:45.4-3:50.2 (la patrulla le embiste
+  en 3:46.65 y le empuja contra la terraza de la heladería; segundo golpe en 3:49.15) + repetición 3:46.3-3:47.5
+  a 0,4x. Revisado a tamaño real: la peatona de la terraza sale corriendo y no recibe ningún golpe; el acompañante
+  que saca el arma por la ventanilla solo aparece desde 3:53, fuera del tramo; 4:22-4:24 (peatón golpeado) descartado;
+  subtítulos (con palabrotas) y objetivos fuera con y1 = 0,80; sin sangre. Memes: ¿CUÁL ES EL #1?, DERRAPE EN EL
+  CRUCE, LA FURGONETA, ATAJO POR EL JARDÍN, BRO, YO A MI ROLLO, EL CAMIÓN CISTERNA ME PASA ROZANDO, SALGO DEL GARAJE,
+  LA POLICÍA: HOLA, ¿UN HELADO?, LA POLICÍA OTRA VEZ, Y A LA TERRAZA, MODO KAMIKAZE; cierre ¿CUÁL HA SIDO EL PEOR?
+  👇. Música propia (musica.py, 120 bpm, tono -2). Sin audio original. Duración 22,5 s, 2,47 MB, 720x1280. Portada
+  «TOP 5 SUSTOS 💥» (t = 10,3 s). Minutos usados: g6_03_0226 3:42.4-3:50.2; g6_04_1640 0:06.2-0:09.8; g6_01_0142
+  44:53.5-44:56.9; g6_03_2306 3:24.3-3:26.0.'
 historial:
 - fecha: 2026-12-06 18:04
   estado: idea
@@ -30,3 +63,13 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-07 06:58
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-07 06:58
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (gameplay 1–4/12 en HD)'
+titulo_youtube: 'Top 5 sustos al volante en GTA 6 💥 #Shorts'
+portada: portada.jpg

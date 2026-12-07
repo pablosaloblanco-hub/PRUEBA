@@ -1,26 +1,52 @@
 id: S08d-reel-de-gameplay-s08d
-titulo: Reel de gameplay S08d
+titulo: ¿Lo consigue? La moto de agua contra el muelle en GTA 6
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-08 20:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar SÍ o NO antes del final
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    ¿Frena a tiempo o no? 🛥️🤔
+
+    Moto de agua a toda pastilla por el canal y rumbo al muelle de madera. Comenta SÍ o NO antes de ver el final 👇 y etiqueta a quien aparca así.
+
+    Solo en el juego: en la vida real, despacio cerca del muelle.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Frena a tiempo la moto de agua? 🛥️🤔 Comenta SÍ o NO antes de ver el final 👇 (solo en el juego, eh) #GTA6
+    #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Frena a tiempo la moto de agua? 🛥️🤔 A toda pastilla por el canal y rumbo al muelle de madera de GTA 6. Comenta SÍ o NO antes de ver el final 👇 Solo en el juego: en la vida real, despacio cerca del muelle.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Frena a tiempo la moto de agua? 🛥️🤔 Comenta SÍ o NO
+medios:
+- S08d-reel-de-gameplay-s08d.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, norma abierta del 30/11). Material en calidad completa bajado de Drive a 1280x720: trabajo/<id>/clips/m01_0142_1876.mp4
+  (g6_01_0142 desde 31:16; tiempos del guion relativos al clip). Formato D (¿lo consigue?), modo cuadrado. Tramos
+  (g6_01_0142): 31:18.0-31:27.0 a 1,5x (moto de agua por el canal hacia el muelle; congelado 1,9 s con «¿FRENARÁ
+  A TIEMPO? 🤔» y 3-2-1) y 31:27.0-31:31.5 (golpe contra la esquina del muelle en 31:28.8, se arrastra junto a los
+  pilotes y el piloto acaba saltando al agua en 31:31.2; aviso del juego «ATRACAR» visible) + repetición 31:28.2-31:31.4
+  a 0,5x; gamma 1,4 en el tramo bajo el muelle. Es una misión de la historia (vuelta en moto de agua) sin cinemáticas;
+  se corta antes de 31:31.7 (cámara bajo el agua) y de la escena de 31:32 en adelante. Subtítulos fuera con y1 =
+  0,80. Sin sangre ni peatones. Memes: COMENTA SÍ O NO ANTES DE VERLO, RUMBO AL MUELLE, A TODA PASTILLA, ¿FRENARÁ
+  A TIEMPO?, 3-2-1, SPOILER: NO, EL MUELLE, 0/10 APARCAMIENTO; cierre ¿HABÍAS DICHO SÍ O NO? 👇. Música propia (musica.py,
+  136 bpm, tono 3). Sin audio original. Duración 21,2 s, 2,35 MB, 720x1280. Portada «¿LO CONSIGUE? 🤔» (t = 8,3 s).
+  Minutos usados de g6_01_0142: 31:18.0-31:31.5.'
 historial:
 - fecha: 2026-12-06 18:04
   estado: idea
@@ -30,3 +56,13 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-07 06:58
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-07 06:58
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (gameplay 1–4/12 en HD)'
+titulo_youtube: '¿Frena a tiempo? La moto de agua contra el muelle en GTA 6 🛥️ #Shorts'
+portada: portada.jpg
