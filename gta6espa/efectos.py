@@ -582,7 +582,7 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-def portada(video: Path, texto: str, salida: Path, t: float = 1.0, color: str = "#ffd400") -> Path:
+def portada(video: Path, texto: str, salida: Path, t: float = 1.0, color: str = "#ffd400", zona_juego: bool = True) -> Path:
     """Portada JPG 1080×1920 para el Reel: un fotograma del vídeo y 2–4 palabras enormes.
 
     Va en la cuadrícula de Instagram y como miniatura de YouTube y TikTok (videoThumbnailUrl).
@@ -590,8 +590,12 @@ def portada(video: Path, texto: str, salida: Path, t: float = 1.0, color: str = 
     tmp = Path(tempfile.mkdtemp(prefix="portada_"))
     try:
         foto = tmp / "f.jpg"
+        # zona_juego: del Reel montado solo se coge la zona de juego del modo limpio (fuera el pie «@gta6espa», que si
+        # no sale dos veces). Con zona_juego=False se usa el fotograma entero (p. ej. un recorte limpio del original).
+        zona = (f"crop=iw:ih*{(ZONA_LIMPIO[1] - ZONA_LIMPIO[0]) / ALTO:.4f}:0:ih*{ZONA_LIMPIO[0] / ALTO:.4f},"
+                if zona_juego else "")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
-                        "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", "-q:v", "2",
+                        "-vf", zona + "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", "-q:v", "2",
                         str(foto)], check=True)
         import base64
         b64 = base64.b64encode(foto.read_bytes()).decode()

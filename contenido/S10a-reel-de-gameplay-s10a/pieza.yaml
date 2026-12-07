@@ -1,5 +1,5 @@
 id: S10a-reel-de-gameplay-s10a
-titulo: ¿Cómo sigue vivo? 4 caídas en GTA 6
+titulo: ¿Cómo sigue vivo? 3 caídas en GTA 6
 formato: reel
 redes:
 - instagram
@@ -8,28 +8,28 @@ redes:
 estado: disenada
 fecha: 2026-12-10 14:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: comentar cuál de las 4 caídas ha dolido más
+objetivo: comentar cuál de las 3 caídas ha dolido más
 datos_usados: []
 capturas: []
 textos:
   instagram: |-
     ¿Cómo sigue vivo? 😳
 
-    Volando por encima de la moto en un cruce, la bici contra la pared de la acera, el quad contra un tronco en el bosque y el todoterreno de policía aparcado encima de la mediana. Leonida no perdona.
+    Sale volando en un cruce, la bici contra la pared de la acera y el todoterreno de policía aparcado encima de la mediana. Leonida no perdona.
 
     ¿Cuál ha dolido más? Coméntalo 👇 Solo en el juego.
 
     Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
-  tiktok: '¿Cómo sigue vivo? 😳 Moto, bici, quad y todoterreno: 4 caídas en GTA 6. ¿Cuál ha dolido más? Coméntalo
+  tiktok: '¿Cómo sigue vivo? 😳 Un vuelo en un cruce, una bici y un todoterreno: 3 caídas en GTA 6. ¿Cuál ha dolido más? Coméntalo
     👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar
     Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
   youtube: |-
-    ¿Cómo sigue vivo? 😳 4 caídas en GTA 6: el vuelo por encima de la moto, la bici contra la pared, el quad contra un tronco y el todoterreno encima de la mediana. ¿Cuál ha dolido más? Coméntalo 👇 Solo en el juego.
+    ¿Cómo sigue vivo? 😳 3 caídas en GTA 6: el vuelo en un cruce, la bici contra la pared y el todoterreno encima de la mediana. ¿Cuál ha dolido más? Coméntalo 👇 Solo en el juego.
 
     Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
-titulo_tiktok: ¿Cómo sigue vivo? 😳 4 caídas en GTA 6
+titulo_tiktok: ¿Cómo sigue vivo? 😳 3 caídas en GTA 6
 medios:
 - S10a-reel-de-gameplay-s10a.mp4
 drive: {}
@@ -66,5 +66,6 @@ historial:
   estado: disenada
   quien: Claude
   nota: MP4 limpio, portada y hoja cada 0,5 s
-titulo_youtube: '¿Cómo sigue vivo? 4 caídas en GTA 6 😳 #Shorts'
+titulo_youtube: '¿Cómo sigue vivo? 3 caídas en GTA 6 😳 #Shorts'
 portada: portada.jpg
+nota_v2: 'v2 (director, devolución del revisor 07/12): quitado el quad (#3, g3_23_1548 09:07) porque la piloto queda en el suelo y el plano no se entendía; textos sin «moto» y con 3 caídas; 11,4 s; portada sacada del original (g3_19_2322 00:29.1) sin HUD ni pegatinas.'
