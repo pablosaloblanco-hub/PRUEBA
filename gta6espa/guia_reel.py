@@ -53,7 +53,7 @@ def _e(t: str) -> str:
 
 
 # ---------------------------------------------------------------- capas de texto (HTML → PNG)
-def _capa_html(d: dict, n: int, total: int) -> str:
+def _capa_html(d: dict, n: int, total: int, credito: str = CREDITO) -> str:
     tipo = d.get("tipo", "paso")
     barra = "".join(
         f'<div style="flex:1;height:8px;border-radius:4px;margin:0 3px;background:'
@@ -65,7 +65,7 @@ def _capa_html(d: dict, n: int, total: int) -> str:
               'rgba(11,6,18,0) 24%,rgba(11,6,18,0) 44%,rgba(11,6,18,.88) 72%,rgba(11,6,18,.97) 100%)"></div>')
     pie = (f'<div style="position:absolute;left:0;right:0;bottom:26px;text-align:center;font-family:Inter;'
            f'font-weight:700;font-size:17px;color:rgba(255,255,255,.8);text-shadow:0 2px 4px #000">'
-           f'@gta6espa · {CREDITO}</div>')
+           f'@gta6espa{" · " + credito if credito else ""}</div>')
     titulo_css = (f"font-family:{FUENTE},{EMOJI};text-transform:uppercase;line-height:.95;letter-spacing:-1px;"
                   "color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.55)")
     sub_css = ("font-family:Inter;font-weight:800;font-size:30px;line-height:1.2;color:#fff;margin-top:18px;"
@@ -189,13 +189,16 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
     g = json.loads(Path(ruta_guion).read_text(encoding="utf-8"))
     diap = g["diapositivas"]
     total_n = len(diap)
+    # Si todo el fondo es gameplay de Pablo (vídeo, sin imágenes de Rockstar), el vídeo no lleva crédito (Pablo, 07/12).
+    solo_gameplay = all(d.get("video") and not d.get("imagen") for d in diap)
+    credito = g.get("credito_video", "" if solo_gameplay else CREDITO)
     with tempfile.TemporaryDirectory() as tmp_s:
         tmp = Path(tmp_s)
         duraciones = [float(d.get("dur") or DUR.get(d.get("tipo", "paso"), 3.2)) for d in diap]
         partes = []
         with _Pintor() as pintor:
             for i, d in enumerate(diap):
-                capa = pintor._pinta(_capa_html(d, i, total_n), tmp / f"c{i}.png", None)
+                capa = pintor._pinta(_capa_html(d, i, total_n, credito), tmp / f"c{i}.png", None)
                 mini = None
                 if i + 1 < total_n:
                     sig = diap[i + 1]

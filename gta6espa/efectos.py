@@ -5,8 +5,11 @@ Se describe con un guion JSON (ver `docs/guion-efectos.md`):
 
 {
   "fuente": "trabajo/grabaciones/gta6_20261119_b.mp4",
-  "modo": "cuadrado",                     # cuadrado (fondo desenfocado + título) | llenar (9:16)
-  "titulo": "LOS CHOQUES MÁS TONTOS 💀",  # solo modo cuadrado, arriba todo el vídeo
+  "modo": "limpio",                       # limpio (juego grande 4:5, sin franjas; por defecto desde el 07/12)
+                                          # | cuadrado (fondo desenfocado + título fijo) | llenar (9:16)
+  "titulo": "LOS CHOQUES MÁS TONTOS 💀",  # cuadrado: arriba todo el vídeo; limpio: solo como gancho inicial
+  "gancho": {"texto": "¿SE PUEDE SALTAR ESTO? 🤯", "dur": 2.0},   # texto grande de los primeros segundos
+  "credito_video": "",                    # pie de crédito dentro del vídeo: vacío con gameplay propio de Pablo
   "musica": "trabajo/<id>/musica.m4a", "volumen_musica": 0.45,
   "tramos": [
     {"inicio": 1712.4, "fin": 1716.0, "velocidad": 1.0, "recorte": [0.22, 0, 0.78, 1],
@@ -40,6 +43,7 @@ from .reglas import reglas
 ANCHO, ALTO, FPS = 720, 1280, 30
 SR = 44100
 ZONA_CUADRADO = (290, 1010)
+ZONA_LIMPIO = (190, 1090)               # modo limpio: el juego ocupa 720×900 (4:5) en el centro
 ALTO_FACECAM = 520                    # modo streamer: alto de la franja de la cámara del creador          # franja vertical donde va el vídeo en modo cuadrado
 FUENTE = "'Inter Display Black','Inter Display','Inter',sans-serif"
 EMOJI = "'Noto Color Emoji'"
@@ -182,7 +186,7 @@ TAM_POR_ESTILO = {"meme": 86, "etiqueta": 58, "bocadillo": 46, "emoji": 150, "co
                   "subtitulo": 36}
 
 
-def _marco_html(titulo: str, modo: str) -> str:
+def _marco_html(titulo: str, modo: str, credito: str = "") -> str:
     t = html.escape(titulo)
     arriba, abajo = ZONA_CUADRADO
     franjas = ""
@@ -196,14 +200,22 @@ def _marco_html(titulo: str, modo: str) -> str:
                    f'<div style="font-family:{FUENTE},{EMOJI};font-size:58px;line-height:1.02;color:#fff;'
                    'text-transform:uppercase;letter-spacing:-1px;-webkit-text-stroke:6px #000;paint-order:stroke fill;'
                    f'text-shadow:0 5px 0 #ff2d55">{t}</div></div>')
-    pie_top = abajo + 70 if modo == "cuadrado" else ALTO - 150
-    if modo == "streamer":
-        pie_top = ALTO - 120
+    # Pie: solo la marca, discreta. Con gameplay propio de Pablo no va crédito dentro del vídeo (Pablo, 07/12);
+    # con material de terceros el guion lo pide con «credito_video».
+    if modo == "limpio":
+        pie_top = ZONA_LIMPIO[1] + 34
+    elif modo == "cuadrado":
+        pie_top = abajo + 70
+    elif modo == "streamer":
+        pie_top = ALTO - 110
+    else:
+        pie_top = ALTO - 130
+    linea = (f'<div style="font-family:Inter;font-weight:700;font-size:19px;margin-top:6px;color:rgba(255,255,255,.85);'
+             f'text-shadow:0 2px 4px #000">{html.escape(credito)}</div>') if credito else ""
     pie = (f'<div style="position:absolute;left:0;width:{ANCHO}px;top:{pie_top}px;text-align:center;'
-           f'font-family:{FUENTE};color:#fff">'
-           '<div style="font-size:40px;letter-spacing:1px;-webkit-text-stroke:4px #000;paint-order:stroke fill">@gta6espa</div>'
-           '<div style="font-family:Inter;font-weight:700;font-size:19px;margin-top:8px;color:rgba(255,255,255,.85);'
-           'text-shadow:0 2px 4px #000">Gameplay PS5 · Imágenes: Rockstar Games · Cuenta fan · No oficial</div></div>')
+           f'font-family:{FUENTE};color:rgba(255,255,255,.9)">'
+           '<div style="font-size:30px;letter-spacing:1px;-webkit-text-stroke:3px rgba(0,0,0,.8);paint-order:stroke fill">'
+           f'@gta6espa</div>{linea}</div>')
     return franjas + pie
 
 
@@ -243,9 +255,9 @@ class _Pintor:
                   f'{_css_pegatina(estilo, tam, p.get("color", ""))}">{texto}</div>')
         return self._pinta(f'<div style="padding:24px;display:inline-block" id="caja">{cuerpo}</div>', ruta, "#caja")
 
-    def marco(self, titulo: str, modo: str, ruta: Path) -> Path:
-        return self._pinta(f'<div style="position:relative;width:{ANCHO}px;height:{ALTO}px">{_marco_html(titulo, modo)}</div>',
-                           ruta, None)
+    def marco(self, titulo: str, modo: str, ruta: Path, credito: str = "") -> Path:
+        return self._pinta(f'<div style="position:relative;width:{ANCHO}px;height:{ALTO}px">'
+                           f'{_marco_html(titulo, modo, credito)}</div>', ruta, None)
 
 
 # ---------------------------------------------------------------- vídeo por tramos
@@ -271,6 +283,9 @@ def _filtro_tramo(tr: dict, modo: str, ancho_src: int, alto_src: int) -> str:
     if modo == "llenar":
         lado = 0.69 * alto_src * 9 / 16 / ancho_src
         def_rec = [0.5 - lado / 2, 0.11, 0.5 + lado / 2, 0.80]
+    elif modo == "limpio":
+        lado = 0.69 * alto_src * 0.8 / ancho_src
+        def_rec = [0.5 - lado / 2, 0.11, 0.5 + lado / 2, 0.80]
     else:
         # cuadrado sin la brújula ni la distancia del GPS de arriba (11 %) ni la franja de subtítulos y objetivos de abajo (20 %)
         lado = 0.69 * alto_src / ancho_src
@@ -287,6 +302,9 @@ def _filtro_tramo(tr: dict, modo: str, ancho_src: int, alto_src: int) -> str:
     elif modo == "streamer":
         w, h = ANCHO, ALTO - ALTO_FACECAM
         escala = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
+    elif modo == "limpio":
+        w, h = ANCHO, ZONA_LIMPIO[1] - ZONA_LIMPIO[0]
+        escala = f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}"
     else:
         w = ANCHO
         h = min(_par(ANCHO * ch / cw), ZONA_CUADRADO[1] - ZONA_CUADRADO[0] + 120)
@@ -322,11 +340,12 @@ def _filtro_tramo(tr: dict, modo: str, ancho_src: int, alto_src: int) -> str:
             cara.append(f"tpad=stop_mode=clone:stop_duration={congelar}")
         return (f"[0:v]split[a][b];[a]{contenido}[juego];[b]{','.join(cara)}[cara];"
                 f"[cara][juego]vstack=inputs=2,format=yuv420p[v]")
-    arriba, abajo = ZONA_CUADRADO
+    arriba, abajo = ZONA_LIMPIO if modo == "limpio" else ZONA_CUADRADO
     y = arriba + ((abajo - arriba) - h) // 2
+    oscuro = -0.12 if modo == "limpio" else -0.22
     return (f"[0:v]{contenido},split[c][f];"
-            f"[f]scale={ANCHO}:{ALTO}:force_original_aspect_ratio=increase,crop={ANCHO}:{ALTO},boxblur=22:2,"
-            f"eq=brightness=-0.22:saturation=1.2[fondo];"
+            f"[f]scale={ANCHO}:{ALTO}:force_original_aspect_ratio=increase,crop={ANCHO}:{ALTO},boxblur=30:2,"
+            f"eq=brightness={oscuro}:saturation=1.25[fondo];"
             f"[fondo][c]overlay=0:{y}:shortest=1,format=yuv420p[v]")
 
 
@@ -413,6 +432,8 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
         return (raiz / r) if (raiz / r).exists() else (base_dir / r)
 
     modo = guion.get("modo", "cuadrado")
+    # Gancho: en modo limpio el título no se queda fijo arriba; sale grande solo al principio.
+    gancho = guion.get("gancho") or ({"texto": guion["titulo"], "dur": 2.0} if modo == "limpio" and guion.get("titulo") else None)
     tramos = _expandir(guion)
     tmp = Path(tempfile.mkdtemp(prefix="efectos_"))
     try:
@@ -435,12 +456,19 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
         # pegatinas y marco
         capas = []  # (png, desde, hasta, pos, animar, giro)
         with _Pintor() as pintor:
-            marco = pintor.marco(guion.get("titulo", ""), modo, tmp / "marco.png")
+            marco = pintor.marco(guion.get("titulo", ""), modo, tmp / "marco.png", guion.get("credito_video", ""))
+            if gancho:
+                png = pintor.pegatina({"texto": gancho["texto"], "estilo": gancho.get("estilo", "meme"),
+                                       "tam": int(gancho.get("tam", 74)), "ancho_max": 660,
+                                       "color": gancho.get("color", "#ffd400")}, tmp / "gancho.png")
+                capas.append((png, 0.0, min(float(gancho.get("dur", 2.0)), total), tuple(gancho.get("pos", (0.5, 0.2))),
+                              True, float(gancho.get("giro", -2))))
             for i, tr in enumerate(tramos):
                 fin_tramo = inicios[i + 1] if i + 1 < len(inicios) else total
                 if tr.get("contador"):
                     png = pintor.pegatina({"texto": tr["contador"], "estilo": "contador"}, tmp / f"cont_{i}.png")
-                    y = {"cuadrado": (ZONA_CUADRADO[0] + 46) / ALTO, "streamer": (ALTO_FACECAM + 40) / ALTO}.get(modo, 0.16)
+                    y = {"cuadrado": (ZONA_CUADRADO[0] + 46) / ALTO, "limpio": (ZONA_LIMPIO[0] + 40) / ALTO,
+                         "streamer": (ALTO_FACECAM + 40) / ALTO}.get(modo, 0.16)
                     capas.append((png, inicios[i], fin_tramo, (0.15, y), True, 0))
                 for k, pg in enumerate(tr.get("pegatinas", [])):
                     png = pintor.pegatina(pg, tmp / f"peg_{i}_{k}.png")

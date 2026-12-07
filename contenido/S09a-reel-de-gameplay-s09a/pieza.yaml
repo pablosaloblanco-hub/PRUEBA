@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: subida
+estado: programada
 fecha: 2026-12-09 11:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar cuál ha sido el mejor de los 4
@@ -85,5 +85,9 @@ historial:
   estado: subida
   quien: Claude
   nota: ''
+- fecha: 2026-12-07 20:47
+  estado: programada
+  quien: Claude
+  nota: IG y TikTok programados tras el OK de Pablo (07/12)
 titulo_youtube: '4 momentos absurdos de GTA 6: espera al número 4 💀 #Shorts'
 portada: portada.jpg

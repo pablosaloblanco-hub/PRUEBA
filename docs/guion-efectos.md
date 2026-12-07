@@ -6,7 +6,8 @@ Reels de gameplay con más gancho: recopilatorios de choques y caídas, memes po
 ```json
 {
   "fuente": "trabajo/grabaciones/gta6_20261119_b.mp4",
-  "modo": "cuadrado",
+  "modo": "limpio",
+  "gancho": {"texto": "¿SALE VIVO DE ESTA? 😳", "dur": 2.0},
   "titulo": "LOS CHOQUES MÁS TONTOS DE GTA 6 💀",
   "musica": "trabajo/<id>/musica.m4a",
   "volumen_musica": 0.45,
@@ -27,7 +28,7 @@ Reels de gameplay con más gancho: recopilatorios de choques y caídas, memes po
 ```
 - `inicio` / `fin`: segundos de la grabación. Cada tramo puede llevar su propia `fuente`.
 - Los tiempos dentro del tramo (`t` de zoom, temblor, destello, pegatinas y sonidos) cuentan desde el inicio del tramo **ya montado** (después de la velocidad y sin contar la repetición).
-- `modo`: `cuadrado` pone el vídeo en el centro sobre su propio fondo desenfocado, con el título arriba y la marca abajo; `llenar` es vertical a pantalla completa.
+- `modo`: `limpio` (por defecto desde el 07/12, ver `docs/estilo-reels.md`) pone el juego grande (720×900) en el centro sobre su fondo desenfocado, sin franjas ni título fijo; el `titulo` o el `gancho` salen grandes solo en los primeros 2 s, y el pie solo lleva «@gta6espa» (`credito_video` añade el crédito si hay material de terceros). `cuadrado` pone el vídeo en el centro sobre su propio fondo desenfocado, con el título arriba y la marca abajo; `llenar` es vertical a pantalla completa.
 - `recorte` [x0, y0, x1, y1] en fracciones de la imagen original. Por defecto ya quita la brújula de arriba y la franja de subtítulos y objetivos de abajo. Muévelo en horizontal para seguir el coche.
 - `zoom` [t, duración, factor]: golpe de zoom. `temblor` [t, duración, fuerza en px]. `destello` [t]: flash breve.
 - `gamma`: aclara las sombras (1 = igual; 1,6–2,0 para planos de noche). También vale a nivel de guion para todos los tramos. **Regla del revisor:** un plano en el que no se entiende lo que pasa no vale; aclara o cámbialo.

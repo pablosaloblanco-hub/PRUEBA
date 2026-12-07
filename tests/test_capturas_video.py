@@ -7,6 +7,7 @@ import pytest
 from PIL import Image
 
 from gta6espa import capturas, validar
+from gta6espa.reglas import reglas
 
 
 def test_preparar_filtra_prohibidas(tmp_path):
@@ -40,7 +41,7 @@ def test_reel_vertical_sin_audio_original(tmp_path):
     assert (v["width"], v["height"]) == (720, 1280)
     assert not any(s["codec_type"] == "audio" for s in info["streams"])  # audio original fuera
     assert abs(float(info["format"]["duration"]) - 16) < 0.5
-    assert salida.stat().st_size <= 3_000_000
+    assert salida.stat().st_size <= reglas()["formatos"]["tamano_max_mb"] * 1_000_000
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="sin ffmpeg")
