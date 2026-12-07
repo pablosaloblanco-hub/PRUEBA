@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-08 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (el peor susto) y etiquetar
@@ -132,5 +132,12 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'director: v4, pegatina de la terraza en su plano'
+- fecha: 2026-12-07 07:17
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v4. «Y CONTRA LA TERRAZA» (15,3-16,1 s) sobre el coche contra la esquina de la terraza; «Y
+    OTRO GOLPE» (16,1-17,1 s) sobre el golpe por la derecha; pegatinas sin nombrar la policía en el #1; subtítulos
+    sin palabrotas (la palabrota acaba en 3:45.83, el #1b empieza en 3:46.2); peatona sin golpe; «REPETICIÓN» bajo
+    el cierre sin tapar el rótulo'
 titulo_youtube: 'Top 5 sustos al volante en GTA 6 💥 #Shorts'
 portada: portada.jpg
