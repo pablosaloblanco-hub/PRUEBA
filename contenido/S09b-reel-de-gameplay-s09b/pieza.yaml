@@ -1,0 +1,71 @@
+id: S09b-reel-de-gameplay-s09b
+titulo: ¿Lo consigue? La remontada en la carrera de motocross de GTA 6
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-09 14:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar SÍ o NO antes del final
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    ¿Gana la carrera o no? 🏍️🤔
+
+    Salgo 7.º de 8, bajo a último y empieza la remontada hasta la última vuelta. Comenta SÍ o NO antes de ver el final 👇
+
+    Solo en el juego: en la vida real, casco y circuito.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Gana la carrera? 🏍️🤔 Salgo 7.º, bajo a último y toca remontar. Comenta SÍ o NO antes de ver el final
+    👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar
+    Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Gana la carrera de motocross? 🏍️🤔 Salgo 7.º de 8, bajo a último y toca remontar hasta la última vuelta. Comenta SÍ o NO antes de ver el final 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Gana la carrera? 🏍️🤔 Comenta SÍ o NO antes del final
+medios:
+- S09b-reel-de-gameplay-s09b.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, norma abierta del 30/11). Formato D (¿lo consigue?), modo cuadrado, título ¿GANA LA CARRERA?.
+  Carrera de motocross de 8 pilotos y 2 vueltas. Posiciones comprobadas en el HUD del original (el recorte lo deja
+  fuera): sale 7.º/8 (1:22), baja a 8.º/8 (1:29), remonta a 2.º/8 (1:41-1:42), última vuelta (2:08, rótulo del juego)
+  y gana: rótulo «1.ª POSICIÓN» del juego en 2:28-2:30. Tramos (g5_28_1412): 01:20.4-01:24.0 (cuenta atrás y ¡YA!);
+  01:28.0-01:30.0; 01:38.5-01:42.5 a 1,3x; 02:08.0-02:10.0; 02:19.0-02:26.6 a 1,5x + congelado 1,9 s con «¿LO CONSIGUE?»
+  y 3-2-1; 02:26.6-02:30.4 (meta, 1.ª POSICIÓN y caballito). Memes: COMENTA SÍ O NO ANTES DE VERLO, SALGO 7.º DE
+  8, …Y BAJO A ÚLTIMO, MODO REMONTADA, ÚLTIMA VUELTA, LA META ESTÁ AHÍ, ¿LO CONSIGUE?, 3-2-1, ¡SÍ! 1.º, Y CON CABALLITO
+  DE CELEBRACIÓN; cierre ¿HABÍAS DICHO SÍ O NO? 👇. Revisado: sin caídas con piloto tendido, sin sangre ni personas
+  implicadas. No coincide con los tramos de S03a/b/c. Duración 23,8 s, 2,52 MB, 720x1280. Material: g5_28_1412.mp4
+  (720p60, calidad completa local; sin pedir nada a Drive). Música propia (musica.py del R20nov, 126 bpm, tono -2).
+  Sin audio original. Saturación medida en el MP4 final con signalstats (SATAVG mínimo 11,4; nada en blanco y negro).
+  Pegatinas comprobadas en fotogramas del MP4 final. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg
+  (cada 0,5 s). Portada: trabajo/<id>/portada.jpg. Minutos usados de g5_28_1412: 01:20.4-01:24.0, 01:28.0-01:30.0,
+  01:38.5-01:42.5, 02:08.0-02:10.0, 02:19.0-02:30.4.'
+historial:
+- fecha: 2026-12-07 15:13
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-07 15:30
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay g5 en 720p (27–28/11), tramos sin usar'
+- fecha: 2026-12-07 15:30
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-07 15:30
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (g5_28_1412 en 720p, local)'
+titulo_youtube: '¿Gana la carrera? La remontada en motocross de GTA 6 🏍️ #Shorts'
+portada: portada.jpg

@@ -1,0 +1,61 @@
+id: S09e-reel-de-gameplay-s09e
+titulo: El salto de motocross desde 3 velocidades en GTA 6
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-09 22:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar a qué velocidad lo han entendido
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  tiktok: '¿Cómo he acabado encima de la barrera? 🤨 El salto a velocidad normal, a 0,5x y a 0,25x. Comenta a qué
+    velocidad lo has entendido 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati
+    · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Cómo he acabado encima de la barrera? 🤨 El salto de motocross de GTA 6 a velocidad normal, a 0,5x y a 0,25x: fuera de la carrera y en equilibrio encima. Comenta a qué velocidad lo has entendido 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Cómo he acabado aquí arriba? 🤨 El salto desde 3 velocidades
+medios:
+- S09e-reel-de-gameplay-s09e.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, norma abierta del 30/11). Formato I (el fail desde 3 velocidades), modo cuadrado. Solo TikTok
+  + Short. Gancho: la moto encima de la barrera blanca con «¿CÓMO HE ACABADO AQUÍ ARRIBA?» y scratch. Tramos (g5_28_1412):
+  01:01.0-01:01.8 + congelado 0,6 s; 00:59.5-01:03.4 a 1x (salta desde los monster trucks en 01:00.25 y se queda
+  encima de la barrera en 01:01.0; rótulo del juego «FUERA DE LA CARRERA» desde 01:01.5) + repetición 00:59.9-01:01.9
+  a 0,5x y 01:00.5-01:01.7 a 0,25x con zoom; 01:04.2-01:07.6 (sigue en equilibrio sobre la barrera roja). Empieza
+  justo después del #2 de S09a (00:55.2-00:59.4): mismo sitio, sin tramos comunes. Memes: ¿CÓMO HE ACABADO AQUÍ
+  ARRIBA?, VELOCIDAD NORMAL, ESTE SALTO SALE SEGURO, BRO, FUERA DE LA CARRERA, MÍRALO OTRA VEZ, LA BARRERA, ATERRIZO
+  ENCIMA, Y AQUÍ ME QUEDO, EN EQUILIBRIO; cierre ¿A QUÉ VELOCIDAD LO HAS ENTENDIDO? 👇. Revisado: sin caída del piloto
+  ni nadie herido; rótulo pequeño del juego «LA CARRERA TERMINA EN 1 SEGUNDO» 1 s arriba (sin problema). Duración
+  20,4 s, 2,48 MB, 720x1280. Material: g5_28_1412.mp4 (720p60, calidad completa local; sin pedir nada a Drive).
+  Música propia (musica.py del R20nov, 120 bpm, tono -4). Sin audio original. Saturación medida en el MP4 final
+  con signalstats (SATAVG mínimo 7,0; nada en blanco y negro). Pegatinas comprobadas en fotogramas del MP4 final.
+  Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg (cada 0,5 s). Portada: trabajo/<id>/portada.jpg.
+  Minutos usados de g5_28_1412: 00:59.5-01:03.4, 01:04.2-01:07.6.'
+historial:
+- fecha: 2026-12-07 15:13
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-07 15:30
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay g5 en 720p (27–28/11), tramos sin usar'
+- fecha: 2026-12-07 15:30
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-07 15:30
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (g5_28_1412 en 720p, local)'
+titulo_youtube: 'El salto desde 3 velocidades en GTA 6 🏍️ #Shorts'
+portada: portada.jpg

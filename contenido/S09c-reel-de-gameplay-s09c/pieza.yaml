@@ -1,0 +1,63 @@
+id: S09c-reel-de-gameplay-s09c
+titulo: 'POV: te apuntas a la carrera de barro de GTA 6'
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-09 16:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar si se apuntarían
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  tiktok: 'POV: te apuntas a la carrera de barro de GTA 6 🐷 Sales el último, entras andando, resbalas en la salida…
+    y medalla de oro 🥇 Comenta si te apuntarías 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati
+    · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    POV: te apuntas a la carrera de barro de GTA 6 🐷 Sales el último de 5, adelantas a todos con el barro por la cintura, resbalas en la salida y el juego te avisa de que te descalifica en 2 segundos… y te llevas la medalla de oro 🥇 Comenta si te apuntarías 👇
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'POV: te apuntas a la carrera de barro 🐷'
+medios:
+- S09c-reel-de-gameplay-s09c.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, norma abierta del 30/11). Formato G (POV narrado), modo cuadrado, título POV: TE APUNTAS A UNA
+  CARRERA DE BARRO. Solo TikTok + Short. Prueba de carrera en el barro (actividad del juego, a pie, 5 corredores).
+  HUD comprobado en el original: sale 5.º/5 (27:43), 1.º/5 desde 27:58; rótulo del juego «¡TE HAN DESCALIFICADO
+  EN 2 SEGUNDOS!» en 28:14-28:16 al resbalar en la salida; «MEDALLA DE ORO» en 28:19-28:22. Tramos (g5_28_1412):
+  27:41.8-27:45.5, 27:45.5-27:49.0, 27:50.5-27:55.3 a 1,2x, 28:00.0-28:09.0 a 1,8x, 28:12.5-28:17.6, 28:19.0-28:22.6
+  (cara del protagonista en juego normal con la medalla; permitido). Subtítulos del narrador: POV: te apuntas a
+  la carrera de barro, Y sales el último (5.º de 5), Todos se tiran de cabeza, Tú entras andando, Paso a paso los
+  vas adelantando, Y te pones primero, Con el barro por la cintura, Llegas a la salida y…, …resbalas, Y el juego:
+  «¡te han descalificado en 2 segundos!», Pero te levantas, Medalla de oro, Y sucio para toda la semana. Memes:
+  PLOF, MODO TRACTOR, ESTO VA BIEN; cierre ¿TE APUNTARÍAS? 👇. Revisado: corredores en ropa de deporte o bañador
+  en una prueba de barro (nada sexual); nadie herido; fuera 28:23 en adelante (menú REINTENTAR/SALIR y mapa). Duración
+  27,3 s, 2,54 MB, 720x1280. Material: g5_28_1412.mp4 (720p60, calidad completa local; sin pedir nada a Drive).
+  Música propia (musica.py del R20nov, 104 bpm, tono 1). Sin audio original. Saturación medida en el MP4 final con
+  signalstats (SATAVG mínimo 12,2; nada en blanco y negro). Pegatinas comprobadas en fotogramas del MP4 final. Guion:
+  trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg (cada 0,5 s). Portada: trabajo/<id>/portada.jpg.
+  Minutos usados de g5_28_1412: 27:41.8-27:49.0, 27:50.5-27:55.3, 28:00.0-28:09.0, 28:12.5-28:17.6, 28:19.0-28:22.6.'
+historial:
+- fecha: 2026-12-07 15:13
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-07 15:30
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay g5 en 720p (27–28/11), tramos sin usar'
+- fecha: 2026-12-07 15:30
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-07 15:30
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (g5_28_1412 en 720p, local)'
+titulo_youtube: 'POV: te apuntas a la carrera de barro de GTA 6 🐷 #Shorts'
+portada: portada.jpg
