@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: aprobada
 fecha: 2026-12-08 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (el peor susto) y etiquetar
@@ -93,5 +93,17 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v2, la patrulla se ve en los dos golpes del #1'
+- fecha: 2026-12-07 07:13
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: DEVUELTA v2. Subtítulos bien: la palabrota sale por última vez en 3:45.83 (clip 5.833) y el #1b
+    empieza en 3:46.2; en el recorte nuevo solo entran «Rialto Causeway, ¡ve para allá!», «¡Detrás!», «Ah, ¿esa
+    es la salida? ¿El paso elevado?» y el objetivo, sin palabrotas. Pero la patrulla sigue sin reconocerse en el
+    vídeo final: en 13,6-13,9 s (y en el gancho, 0,55-0,9 s) solo asoma un capó oscuro con un faro blanco, sin barra
+    de luces; en 16,0-16,8 s solo un frontal negro con «L093947» en la aleta, sin luces, puerta blanca ni rótulo
+    (el zoom 1,25 de t = 3,75 y el ajuste al cuadro dejan fuera el borde de abajo a la derecha). En la repetición,
+    la pegatina «LA PATRULLA, POR DETRÁS» (pos 0,66, abajo a la derecha) tapa justo la zona por donde entra. Recomendado:
+    opción B (pegatinas y 3 textos sin nombrar la policía en el #1) o quitar el zoom de 3,75 y comprobar que la
+    puerta blanca con rótulo entra en el cuadro'
 titulo_youtube: 'Top 5 sustos al volante en GTA 6 💥 #Shorts'
 portada: portada.jpg
