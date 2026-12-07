@@ -40,20 +40,22 @@ notas: 'v1 (editor, norma abierta del 30/11). Formato A (recopilatorio), modo cu
   DE GTA 6. Gancho: la pickup dando la vuelta de campana en el primer fotograma con «ESPERA AL #4 💀». Tramos (g5_28_1412):
   gancho 32:18.7-32:19.8 + congelado 0,4 s; #1 16:59.0-17:05.0 a 1,2x (termina la carrera con el rótulo del juego
   «2.ª POSICIÓN» y hace el caballito: «QUEDO 2.º», «Y LO CELEBRO COMO SI FUERA EL 1.º»); #2 00:55.2-00:59.4 (se
-  mete entre las barreras y los monster trucks amarillos, que se ven en todo el tramo); #3 20:00.0-20:02.8 (el buggy
+  mete entre las barreras y los monster trucks amarillos, que se ven en todo el tramo); #3 20:00.0-20:02.2 (el buggy
   morado de colores le embiste por la izquierda en 20:01.6 y le tira de la moto; el buggy se ve entero en el golpe)
-  + repetición 20:01.1-20:02.8 a 0,4x, cortada antes de la cámara de choque en B/N (20:04.75) y antes de que el
+  + repetición 20:01.1-20:02.2 a 0,4x, cortada antes de la cámara de choque en B/N (20:04.75) y antes de que el
   piloto quede en el suelo (20:03); #4 32:13.8-32:21.0 (pickup monte abajo, rebota en el bloque de hormigón y entre
   los arbustos, vuelta de campana en 32:19.0 y cae sobre las ruedas en 32:20.0) + repetición 32:17.8-32:20.3 a 0,5x.
   Memes: ESPERA AL #4, QUEDO 2.º, Y LO CELEBRO COMO SI FUERA EL 1.º, UN ATAJO, LOS MONSTER TRUCKS, ¿Y AHORA POR
   DÓNDE SALGO?, ADELANTANDO AL BUGGY, EL BUGGY: 😐, MÍRALO OTRA VEZ, BAJADA TRANQUILA, ESTO VA BIEN, VUELTA DE CAMPANA,
   …Y CAE DE PIE, 10/10 ATERRIZAJE; cierre ¿CUÁL HA SIDO EL MEJOR? 👇. Revisado: piloto con casco, sin sangre ni nadie
-  tendido en plano; espectadores de pie al fondo en el #2, sin contacto. Duración 32,2 s, 2,71 MB, 720x1280. Material:
+  tendido en plano; espectadores de pie al fondo en el #2, sin contacto. Duración (v1) 32,2 s, 2,71 MB, 720x1280. Material:
   g5_28_1412.mp4 (720p60, calidad completa local; sin pedir nada a Drive). Música propia (musica.py del R20nov,
   132 bpm, tono 4). Sin audio original. Saturación medida en el MP4 final con signalstats (SATAVG mínimo 8,4; nada
   en blanco y negro). Pegatinas comprobadas en fotogramas del MP4 final. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg
   (cada 0,5 s). Portada: trabajo/<id>/portada.jpg. Minutos usados de g5_28_1412: 00:55.2-00:59.4, 16:59.0-17:05.0,
-  20:00.0-20:02.8, 32:13.8-32:21.0.'
+  20:00.0-20:02.2, 32:13.8-32:21.0. v2 (director, devolución del revisor 07/12): #3 recortado a 20:00.0-20:02.2
+  y repetición 20:01.1-20:02.2 a 0,4x, antes de que el piloto toque el suelo (20:02.3); pegatina «EL BUGGY ME ALCANZA
+  👀» en lugar de «ADELANTANDO AL BUGGY». Duración 30,1 s.'
 historial:
 - fecha: 2026-12-07 15:13
   estado: idea

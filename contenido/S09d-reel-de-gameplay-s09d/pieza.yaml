@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-09 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar si superan el récord
@@ -69,5 +69,11 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 (g5_28_1412 en 720p, local)'
+- fecha: 2026-12-07 15:40
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Cronómetro = tiempo real (salida 1775,0, vuelco 1893,3 = 118,3 s); comprobado en el original
+    cada 1 s y a 4 fps en los tramos inclinados: ningún vuelco antes; sin B/N (mín. 8,6); sin personas salvo un
+    peatón de pie al fondo en la salida'
 titulo_youtube: '¿Cuánto aguanto sin volcar con la pickup en GTA 6? ⏱️ #Shorts'
 portada: portada.jpg

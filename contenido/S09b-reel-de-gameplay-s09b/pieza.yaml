@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-09 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar SÍ o NO antes del final
@@ -67,5 +67,10 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'editor: v1 (g5_28_1412 en 720p, local)'
+- fecha: 2026-12-07 15:40
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Sin B/N (SATAVG zona de juego mín. 9,1), HUD: 7/8 → 8/8 (89,9) → 1/8 y rótulo 1.ª POSICIÓN
+    en el MP4; sin personas implicadas; solo música y efectos; tramos sin solapes'
 titulo_youtube: '¿Gana la carrera? La remontada en motocross de GTA 6 🏍️ #Shorts'
 portada: portada.jpg
