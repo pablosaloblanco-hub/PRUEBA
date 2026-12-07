@@ -1,26 +1,54 @@
 id: S10b-reel-de-gameplay-s10b
-titulo: Reel de gameplay S10b
+titulo: El único que conduce bien en GTA 6 (hasta el cruce)
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-10 20:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
+objetivo: comentar de quién es la culpa del choque
 datos_usados: []
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    ¿Quién tenía preferencia? 🤔
+
+    Atardecer, pickup amarilla, conducción de manual… hasta que en una curva una pickup roja me embiste de lado.
+
+    ¿De quién es la culpa? Coméntalo 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Quién tenía preferencia? 🤔 Conducción de manual al atardecer hasta que una pickup roja me embiste de
+    lado. ¿De quién es la culpa? Coméntalo 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+    #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Quién tenía preferencia? 🤔 Conduzco de manual al atardecer en GTA 6 hasta que una pickup roja me embiste de lado en una curva. ¿De quién es la culpa? Coméntalo 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Quién tenía preferencia? 🤔 GTA 6
+medios:
+- S10b-reel-de-gameplay-s10b.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, estilo limpio 07/12). Formato H (ironía: el único que conduce bien), modo limpio sin crédito
+  en pantalla, gancho «¿QUIÉN TENÍA PREFERENCIA? 🤔» (2 s) sobre el golpe a 0,45x desde el primer fotograma → «UNOS
+  SEGUNDOS ANTES ⏪» → conducción tranquila → choque → repetición → cierre. Grabación g3_19_2322 (atardecer, pickup
+  amarilla). Tramos: #1 21:45.3-21:46.3 a 0,45x (la pickup roja embiste de lado a la amarilla); #2 21:38.5-21:40.6
+  (cruce tranquilo); #3 21:42.0-21:44.8 (curva con conos); #4 21:44.8-21:47.3 (choque a velocidad normal) + repetición
+  21:45.3-21:46.5 a 0,4x; #5 21:47.3-21:48.3 + congelado del cierre (las dos pickups encajadas). Recorte x 0,40-0,71
+  en los planos del choque para que entren las dos pickups; y0 0,11 / y1 0,80 quitan la brújula y las estrellas,
+  el minimapa, la tarjeta de la llamada y los subtítulos de la llamada. Es un trayecto con llamada y GPS (permitido
+  por la norma del 30/11): no se ven subtítulos, cinemáticas ni rótulos de la historia; solo asoma el icono pequeño
+  del GPS con la distancia en pies 2-3 s tras el golpe. Sin personas heridas, sin sangre, sin carteles sexuales;
+  matrículas ilegibles. Pegatinas (como mucho 1 a la vez): UNOS SEGUNDOS ANTES ⏪, CONDUCTOR MODELO 😇, TODO BAJO
+  CONTROL 👍, BRO 💀, REPETICIÓN 🔁; cierre ¿DE QUIÉN ES LA CULPA? 👇. Música propia (musica.py del R20nov, 118 bpm,
+  tono -2), sin audio original. Duración 15,6 s, 7,3 MB, 720x1280. Minutos usados: g3_19_2322 21:38.5-21:40.6 y
+  21:42.0-21:48.3.'
 historial:
 - fecha: 2026-12-07 21:23
   estado: idea
@@ -30,3 +58,13 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Primer Reel con el estilo limpio (docs/estilo-reels.md), material local en buena calidad
+- fecha: 2026-12-07 21:39
+  estado: redactada
+  quien: Claude
+  nota: Textos del editor-video (estilo limpio)
+- fecha: 2026-12-07 21:39
+  estado: disenada
+  quien: Claude
+  nota: MP4 limpio, portada y hoja cada 0,5 s
+titulo_youtube: '¿Quién tenía preferencia? El choque al atardecer en GTA 6 🤔 #Shorts'
+portada: portada.jpg
