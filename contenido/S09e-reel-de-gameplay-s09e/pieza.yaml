@@ -4,7 +4,7 @@ formato: reel
 redes:
 - tiktok
 - youtube
-estado: revisada
+estado: subida
 fecha: 2026-12-09 22:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar a qué velocidad lo han entendido
@@ -63,5 +63,9 @@ historial:
   nota: 'revisor: ok. Moto encima de la barrera blanca/roja y FUERA DE LA CARRERA en el MP4; bajada de saturación
     en 1,57 s = paso bajo el monster truck, no B/N; sin caída del piloto; contiguo a S09a #2 (0:59.4/0:59.5) sin
     fotogramas comunes y con otra acción (salto): vale'
+- fecha: 2026-12-07 15:43
+  estado: subida
+  quien: Claude
+  nota: ''
 titulo_youtube: 'El salto desde 3 velocidades en GTA 6 🏍️ #Shorts'
 portada: portada.jpg
