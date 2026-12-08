@@ -58,7 +58,8 @@ def info_para(p: dict, red: str) -> dict:
             info["youtubeData"]["isAiGeneratedContent"] = True
     if formato == "reel":
         portada = p.get("portada")
-        if portada and portada in (p.get("drive") or {}) and red in ("instagram", "youtube"):
+        # YouTube no: el canal no admite miniaturas de Shorts y Metricool marca ERROR (S08b, 08/12)
+        if portada and portada in (p.get("drive") or {}) and red == "instagram":
             info["videoThumbnailUrl"] = url_drive(p["drive"][portada])
         elif red in ("instagram", "tiktok"):
             info["videoCoverMilliseconds"] = 1500

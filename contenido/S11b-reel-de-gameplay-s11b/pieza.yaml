@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: programada
 fecha: 2026-12-11 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar si saltarían
@@ -62,5 +62,19 @@ historial:
   estado: disenada
   quien: Claude
   nota: Montado por editor-video a 1080×1920 (08/12)
+- fecha: 2026-12-08 16:51
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. 10 fps del MP4 final: sin personas aparte del protagonista, sin sangre, sin HUD ni subtítulos,
+    sin cinemáticas; pegatinas una a una y ciertas; audio solo música y efectos; 1080x1920, 6,9 MB; textos sin ubicación
+    de la torre. Portada: el texto roza la coronilla pero no la tapa, se lee a 120 px'
+- fecha: 2026-12-08 16:52
+  estado: subida
+  quien: Claude
+  nota: 'Drive: vídeo 1080p y portada'
+- fecha: 2026-12-08 16:53
+  estado: programada
+  quien: Claude
+  nota: 'Metricool 11/12 20:30 IG+TT+YT (YT sin portada propia: el canal no admite miniaturas de Shorts)'
 titulo_youtube: '¿Se abrirá a tiempo? Salto en paracaídas desde una torre en GTA 6 🪂 #Shorts'
 portada: portada.jpg

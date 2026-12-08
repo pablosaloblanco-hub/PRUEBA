@@ -595,7 +595,7 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
 def portada(video: Path, texto: str, salida: Path, t: float = 1.0, color: str = "#ffd400", zona_juego: bool = True) -> Path:
     """Portada JPG 1080×1920 para el Reel: un fotograma del vídeo y 2–4 palabras enormes.
 
-    Va en la cuadrícula de Instagram y como miniatura de YouTube y TikTok (videoThumbnailUrl).
+    Va en la cuadrícula de Instagram (videoThumbnailUrl). En TikTok se usa el fotograma de 1,5 s y en YouTube la que elige YouTube.
     """
     tmp = Path(tempfile.mkdtemp(prefix="portada_"))
     try:

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-08 16:18",
+ "generado": "2026-12-08 16:54",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -123,6 +123,30 @@
    "fecha": "2026-12-11 13:00",
    "redes": [
     "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S11a-reel-de-gameplay-s11a",
+   "titulo": "¿Cómo acaba este coche? Gana la carrera destrozado en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-11 14:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "S11b-reel-de-gameplay-s11b",
+   "titulo": "¿Se abrirá a tiempo? Salto desde una torre de antenas en GTA 6",
+   "formato": "reel",
+   "fecha": "2026-12-11 20:30",
+   "redes": [
+    "instagram",
+    "tiktok",
+    "youtube"
    ],
    "estado": "programada"
   }
