@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: idea
+estado: aprobada
 fecha: 2026-12-11 14:30
 tema_hashtag: ''
 objetivo: ''
@@ -16,13 +16,30 @@ textos:
   tiktok: ''
   youtube: ''
 titulo_tiktok: ''
-medios: []
+medios:
+- S11a-reel-de-gameplay-s11a.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: 'v1 (editor, estilo limpio 07/12; calidad 08/12). Formato H/D mezclado «cómo acaba el coche»: un solo coche
+  de carrera que llega destrozado a meta. Material: g6_01_0546 (PS5, 1080p60), tramos sacados de Drive a 1920x1080
+  nativo en trabajo/<id>/clips/ (c0546_<inicio>.mp4; tiempos del guion relativos al clip). Tramos: gancho 2:04.7-2:06.0
+  a 0,5x (salta el bordillo del puente y rebota contra el muro, zoom 1,15); salida 1:06.6-1:08.6 («¡YA!» del juego,
+  5/6); puente 2:03.9-2:06.7 (golpe contra el muro, el juego dice «es un golpecito»); bordillo 2:44.5-2:46.7 (se
+  sube a la mediana y se lleva la jardinera, pasa de 1/6 a 4/6) + repetición a 0,4x; adelantamiento final 3:31.2-3:32.3
+  (de 2/6 a 1/6); meta 3:36.0-3:38.6 (rótulo del juego «1.ª POSICIÓN», coche con el morro destrozado). Descartado
+  1:40-1:47 (choque contra la señal: después hay 2 peatones tirados en la acera). Subtítulos con palabrotas fuera
+  del recorte (y1 0,85 deja fuera la franja de subtítulos; revisado). Sin peatones implicados, sin sangre, sin cinemáticas.
+  Memes: UN MINUTO ANTES, COCHE NUEVO, «SOLO ES UN GOLPECITO», OTRA VEZ, ASÍ LLEGA; cierre ¿VALE COMO VICTORIA?.
+  Música propia (musica.py, 128 bpm, tono 1). Sin audio original. Minutos usados de g6_01_0546: 1:06.6-1:08.6, 2:03.9-2:06.7,
+  2:44.5-2:46.7, 3:31.2-3:32.3, 3:36.0-3:38.6.'
 historial:
 - fecha: 2026-12-08 16:18
   estado: idea
   quien: Claude
   nota: creada
+- fecha: 2026-12-08 16:45
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (08/12): gameplay propio 1080p, tramo nuevo, distinto de lo programado 8–10/12'
+portada: portada.jpg
