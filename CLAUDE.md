@@ -71,7 +71,7 @@ Pruebas: `python3 -m pytest -q`.
 
 ## Reglas que no se negocian
 - Instagram: como máximo 1 publicación de feed (carrusel o suelta) y 1 historia al día (el 18/11 Instagram restringió la cuenta por exceso de publicaciones). TikTok, hasta 3.
-- **Calidad antes que cantidad (Pablo, 07/12):** desde el 10/12, 2 Reels de gameplay al día en Instagram + TikTok + Short (14:30 y 20:30) más la guía «dónde encontrar» de las 18:00, aparte del feed. Si no hay material bueno, el hueco se queda vacío. Se montan con las grabaciones de Pablo en PS5, no repiten tramos y siguen **`docs/estilo-reels.md`** (modo `limpio`, gancho fuerte en los 2 primeros segundos, pocas pegatinas, hasta 9 MB). Si Instagram vuelve a avisar de restricción, se bajan los Reels allí y se avisa a Pablo.
+- **Calidad antes que cantidad (Pablo, 07/12):** desde el 10/12, 2 Reels de gameplay al día en Instagram + TikTok + Short (14:30 y 20:30) más la guía «dónde encontrar» de las 18:00, aparte del feed. Si no hay material bueno, el hueco se queda vacío. Se montan con las grabaciones de Pablo en PS5, no repiten tramos y siguen **`docs/estilo-reels.md`** (modo `limpio`, gancho fuerte en los 2 primeros segundos, pocas pegatinas, 1080×1920 y hasta 7,2 MB). Si Instagram vuelve a avisar de restricción, se bajan los Reels allí y se avisa a Pablo.
 - Arranque de la cuenta (Pablo, 19/11; sustituido por «calidad antes que cantidad» el 07/12): no retires ni pases a borrador nada programado sin que Pablo lo pida; si hay riesgo con Instagram, avísale y él decide.
 - Nada de la historia del juego ni spoilers, aunque ya se pueda jugar.
 - Solo datos de «Datos verificados». Un dato nuevo pasa por el `investigador` y se apunta en el LÉEME antes de publicarse.

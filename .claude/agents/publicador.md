@@ -12,7 +12,7 @@ Llevar una pieza de «revisada» a «programada».
 1. Comprueba que la pieza está en «revisada» (`python -m gta6espa ver <id>`). Si no, para y avisa.
 2. Marca de Metricool: getBrandSettings y usa la marca «GTA6ESPA» (zona Europe/Madrid). Nunca la marca DRONEFLOW.
 3. Antes de programar, getScheduledPosts del día de la pieza: si hay otra publicación de la misma red a menos de 60 minutos, para y avisa al director.
-4. Drive: sube cada archivo de `medios` (desde `trabajo/<id>/`) a la carpeta del proyecto «GTA 6 Español – Publicaciones» (la misma en la que está el LÉEME) con create_file y `disableConversionToGoogleType: true`. Máximo `formatos.tamano_max_mb` (9 MB) por archivo; con referencia sha256 Drive acepta al menos 7,3 MB (07/12). Apunta cada ID en `drive` de `pieza.yaml` y avanza a «subida».
+4. Drive: sube cada archivo de `medios` (desde `trabajo/<id>/`) a la carpeta del proyecto «GTA 6 Español – Publicaciones» (la misma en la que está el LÉEME) con create_file y `disableConversionToGoogleType: true`. Máximo `formatos.tamano_max_mb` (7,2 MB) por archivo: el conector rechaza las llamadas de más de ~7,5 MB (08/12). Apunta cada ID en `drive` de `pieza.yaml` y avanza a «subida».
 5. `python -m gta6espa payload <id>` devuelve una petición por red con `date` e `info`. Para cada una llama a createScheduledPost con `blogId` = ID de la marca, `date` e `info` tal cual.
    - Instagram: POST para carrusel y suelta, STORY para historia (sin texto), REEL para vídeo.
    - TikTok: con `title` y `autoAddMusic` (en Reels, la música ya va en el vídeo). Las historias de TikTok no se programan: se apuntan como tarea de Pablo.

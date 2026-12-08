@@ -1,6 +1,6 @@
 """Montaje de Reels/TikToks verticales con ffmpeg.
 
-- Recorta cada clip a 9:16 y lo escala a 720×1280 (los Reels de Claude van en 720p).
+- Recorta cada clip a 9:16 y lo escala al tamaño de `formatos.reel` (1080×1920 desde el 08/12).
 - Quita SIEMPRE el audio original (los tráileres llevan canciones con licencia).
 - Añade la música propia si se indica, con fundido al final.
 - Ajusta la tasa de bits para no pasar del límite de subida a Drive.

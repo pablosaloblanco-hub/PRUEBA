@@ -37,10 +37,10 @@ formatos:
   carrusel: {ancho: 1080, alto: 1350, min: 2, max: 20}
   suelta:   {ancho: 1080, alto: 1350, min: 1, max: 1}
   historia: {ancho: 1080, alto: 1920, min: 1, max: 1}
-  reel:     {ancho: 720,  alto: 1280, duracion_min_s: 8, duracion_max_s: 60, duracion_ideal_s: [15, 40]}
+  reel:     {ancho: 1080, alto: 1920, duracion_min_s: 8, duracion_max_s: 60, duracion_ideal_s: [15, 40]}
   extension_imagen: [".jpg", ".jpeg"]   # TikTok no acepta PNG en carruseles
   extension_video: [".mp4"]
-  tamano_max_mb: 9                      # Reels más nítidos (07/12); si Drive rechaza la subida, volver a 3
+  tamano_max_mb: 7.2                    # 1080×1920 (08/12); el conector de Drive admite ~7,5 MB por archivo
 
 textos:
   credito_completo: "Imágenes: Rockstar Games · Cuenta fan · No oficial"

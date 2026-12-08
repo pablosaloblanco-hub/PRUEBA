@@ -76,7 +76,7 @@ def test_efectos_sonidos_y_filtro():
                                "destello": [1], "congelar": 0.5}, "cuadrado", 1920, 1080)
     assert "zoompan" in f and "tpad" in f and "boxblur" in f and "crop=746:746" in f
     limpio = efectos._filtro_tramo({"inicio": 0, "fin": 3}, "limpio", 1920, 1080)
-    assert "scale=720:900" in limpio and "overlay=0:190" in limpio
+    assert "scale=1080:1350" in limpio and "overlay=0:284" in limpio  # salida 1080×1920 (08/12)
     assert "Rockstar" not in efectos._marco_html("", "limpio") and "@gta6espa" in efectos._marco_html("", "limpio")
 
 

@@ -134,7 +134,11 @@ def validar_video(ruta: Path) -> list[Hallazgo]:
     v = video[0]
     esp = f["reel"]
     if (v["width"], v["height"]) != (esp["ancho"], esp["alto"]):
-        h.append(Hallazgo("ERROR", donde, f"mide {v['width']}×{v['height']}; debe ser {esp['ancho']}×{esp['alto']}"))
+        if (v["width"], v["height"]) == (720, 1280):
+            # formato antiguo: vale, pero se ve blando en el móvil (Pablo, 08/12)
+            h.append(Hallazgo("AVISO", donde, f"mide 720×1280; lo bueno es {esp['ancho']}×{esp['alto']}"))
+        else:
+            h.append(Hallazgo("ERROR", donde, f"mide {v['width']}×{v['height']}; debe ser {esp['ancho']}×{esp['alto']}"))
     dur = float(info["format"].get("duration", 0))
     if not esp["duracion_min_s"] <= dur <= esp["duracion_max_s"]:
         h.append(Hallazgo("ERROR", donde, f"dura {dur:.1f} s; debe durar {esp['duracion_min_s']}–{esp['duracion_max_s']} s"))

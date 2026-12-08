@@ -35,7 +35,7 @@ Pablo quiere vídeos más dinámicos y con más gancho: recopilatorios de choque
 # Cómo montarlo (modo sencillo)
 1. Elige 4–8 momentos de 2–5 s: el más espectacular primero (gancho en el primer segundo).
 2. Escribe `trabajo/<id>/clips.json` con `[{"ruta": "...", "inicio": s, "fin": s}, ...]`.
-3. `python -m gta6espa reel trabajo/<id>/clips.json trabajo/<id>/<id>.mp4 --musica <pista>`. El montaje recorta a 9:16, escala a 720×1280, quita el audio original y ajusta el peso por debajo de `formatos.tamano_max_mb` (9 MB desde el 07/12).
+3. `python -m gta6espa reel trabajo/<id>/clips.json trabajo/<id>/<id>.mp4 --musica <pista>`. El montaje recorta a 9:16, escala a `formatos.reel` (1080×1920 desde el 08/12), quita el audio original y ajusta el peso por debajo de `formatos.tamano_max_mb` (7,2 MB: límite del conector de Drive). Monta siempre desde la grabación original a 1080p, nunca desde copias 720p (ver «Calidad de imagen» en `docs/estilo-reels.md`).
 4. Portada: genera un fotograma JPG o una portada con `single()` de la plantilla.
 5. Apunta el MP4 en `medios` de `pieza.yaml`.
 

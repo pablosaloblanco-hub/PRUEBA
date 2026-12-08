@@ -8,11 +8,13 @@ Pablo pidió: «hazlos más visuales y atractivos, mejora el gancho del principi
 - Si no hay un momento bueno para un hueco, **el hueco se deja vacío**. Mejor 1 Reel bueno que 2 flojos.
 
 ## Cómo se ven
-- **Modo `limpio`** (`"modo": "limpio"` en `guion.json`): el juego ocupa 720×900 en el centro, con fondo desenfocado del mismo plano. No hay franjas oscuras ni título fijo arriba.
+- **Modo `limpio`** (`"modo": "limpio"` en `guion.json`): el juego ocupa 1080×1350 en el centro, con fondo desenfocado del mismo plano. No hay franjas oscuras ni título fijo arriba.
 - **El pie solo lleva la marca**: «@gta6espa», pequeña. El crédito «Imágenes: Rockstar Games · Cuenta fan · No oficial» ya no va dentro del vídeo cuando todo es gameplay de Pablo.
   - Sigue en el texto de la publicación.
   - Si hay material de terceros (vídeos de Rockstar o clips de creadores), el guion lo añade con `"credito_video"`.
-- **Calidad de imagen**: hasta 9 MB por Reel (`formatos.tamano_max_mb`). Drive lo acepta, comprobado con 7,3 MB.
+- **Calidad de imagen (Pablo, 08/12: «se ven a una calidad muy baja»)**: salida 1080×1920 (antes 720×1280), escalado lanczos con un toque de nitidez, x264 `slow` a CRF 18 con techo de bitrate y audio a 160 kbps. Tope 7,2 MB por Reel (`formatos.tamano_max_mb`): el conector de Drive no admite más de ~7,5 MB por archivo (13 MB rechazado el 08/12).
+- **Material de origen**: trabaja siempre con la grabación original a 1080p (las g3, g4 y g6 lo son). Nunca con las copias 720p de `p720/` ni con clips reescalados a 1280: sirven para buscar tramos, no para montar. Si hay que sacar un tramo de Drive, a resolución nativa y comprobando que dura lo que debe (Drive a veces corta la descarga). Las g5 son 720p a 1–3 Mbps: evítalas o úsalas sin zoom.
+- **Zoom con cabeza**: cada zoom amplía píxeles. Con fuentes 720p, sin zoom; con 1080p, como mucho 1,2×.
 - **Pocas pegatinas**: como máximo 1 en pantalla a la vez y unas 4–6 en todo el Reel.
   - Ninguna puede tapar lo que pasa.
   - Fuera las que solo repiten lo que ya se ve.

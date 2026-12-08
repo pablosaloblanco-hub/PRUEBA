@@ -40,7 +40,9 @@ import numpy as np
 
 from .reglas import reglas
 
-ANCHO, ALTO, FPS = 720, 1280, 30
+ANCHO, ALTO, FPS = 720, 1280, 30        # unidades de maquetación (posiciones, tamaños de letra)
+ESC = 1.5                              # salida real: 1080×1920 (Pablo, 08/12: «se ven a muy baja calidad»)
+VANCHO, VALTO = int(ANCHO * ESC), int(ALTO * ESC)
 SR = 44100
 ZONA_CUADRADO = (290, 1010)
 ZONA_LIMPIO = (190, 1090)               # modo limpio: el juego ocupa 720×900 (4:5) en el centro
@@ -220,7 +222,12 @@ def _marco_html(titulo: str, modo: str, credito: str = "") -> str:
 
 
 class _Pintor:
-    """Renderiza pegatinas y marcos a PNG transparente con Chromium (emojis en color)."""
+    """Renderiza pegatinas y marcos a PNG transparente con Chromium (emojis en color).
+
+    Se maqueta en 720×1280 y se pinta con `escala` (1,5 → PNG nítidos para la salida 1080×1920)."""
+
+    def __init__(self, escala: float = 1.0):
+        self.escala = escala
 
     def __enter__(self):
         from playwright.sync_api import sync_playwright
@@ -230,7 +237,7 @@ class _Pintor:
         if exe and os.path.isdir(exe):
             exe = next((str(x) for x in Path(exe).rglob("chrome") if x.is_file()), None)
         self._nav = self._pw.chromium.launch(executable_path=exe, args=["--no-sandbox"]) if exe else self._pw.chromium.launch()
-        self._pag = self._nav.new_page(viewport={"width": ANCHO, "height": ALTO}, device_scale_factor=1)
+        self._pag = self._nav.new_page(viewport={"width": ANCHO, "height": ALTO}, device_scale_factor=self.escala)
         return self
 
     def __exit__(self, *exc):
@@ -295,20 +302,19 @@ def _filtro_tramo(tr: dict, modo: str, ancho_src: int, alto_src: int) -> str:
     cx, cy = int(x0 * ancho_src), int(y0 * alto_src)
     if modo == "llenar":
         w, h = ANCHO, ALTO
-        escala = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
     elif modo == "mitad":
         w, h = ANCHO, ALTO // 2
-        escala = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
     elif modo == "streamer":
         w, h = ANCHO, ALTO - ALTO_FACECAM
-        escala = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
     elif modo == "limpio":
         w, h = ANCHO, ZONA_LIMPIO[1] - ZONA_LIMPIO[0]
-        escala = f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}"
     else:
         w = ANCHO
         h = min(_par(ANCHO * ch / cw), ZONA_CUADRADO[1] - ZONA_CUADRADO[0] + 120)
-        escala = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
+    w, h = _par(w * ESC), _par(h * ESC)
+    # lanczos + un toque de nitidez: el juego se amplía y sin esto queda blando
+    escala = (f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},"
+              "unsharp=5:5:0.55:5:5:0.0")
     cadena = [f"crop={cw}:{ch}:{cx}:{cy}", f"setpts=(PTS-STARTPTS)/{vel}", f"fps={FPS}", escala, "setsar=1"]
 
     zooms = tr.get("zoom") or []
@@ -318,7 +324,9 @@ def _filtro_tramo(tr: dict, modo: str, ancho_src: int, alto_src: int) -> str:
     temblores = tr.get("temblor") or []
     if temblores:
         env = "+".join(f"{a}*between(t,{t},{t}+{d})*(1-(t-{t})/{d})" for t, d, a in temblores)
-        margen = max(a for _, _, a in temblores) * 2 + 4
+        temblores = [(t, d, a * ESC) for t, d, a in temblores]
+        env = "+".join(f"{a}*between(t,{t},{t}+{d})*(1-(t-{t})/{d})" for t, d, a in temblores)
+        margen = int(max(a for _, _, a in temblores) * 2 + 4)
         cadena.append(f"scale={w + margen}:{_par(h * (w + margen) / w)}")
         cadena.append(f"crop={w}:{h}:x='(iw-ow)/2+({env})*sin(t*53)':y='(ih-oh)/2+({env})*cos(t*41)'")
     brillo = "+".join(f"0.32*exp(-pow((t-{t})*10,2))" for t in (tr.get("destello") or [])) or "0"
@@ -334,17 +342,17 @@ def _filtro_tramo(tr: dict, modo: str, ancho_src: int, alto_src: int) -> str:
         fx0, fy0, fx1, fy1 = tr.get("facecam") or [0.0, 0.0, 0.3, 0.3]
         fw, fh = _par((fx1 - fx0) * ancho_src), _par((fy1 - fy0) * alto_src)
         cara = [f"crop={fw}:{fh}:{int(fx0 * ancho_src)}:{int(fy0 * alto_src)}", f"setpts=(PTS-STARTPTS)/{vel}",
-                f"fps={FPS}", f"scale={ANCHO}:{ALTO_FACECAM}:force_original_aspect_ratio=increase",
-                f"crop={ANCHO}:{ALTO_FACECAM}", "setsar=1", "eq=saturation=1.1:contrast=1.04"]
+                f"fps={FPS}", f"scale={VANCHO}:{int(ALTO_FACECAM * ESC)}:force_original_aspect_ratio=increase:flags=lanczos",
+                f"crop={VANCHO}:{int(ALTO_FACECAM * ESC)}", "setsar=1", "eq=saturation=1.1:contrast=1.04"]
         if congelar > 0:
             cara.append(f"tpad=stop_mode=clone:stop_duration={congelar}")
         return (f"[0:v]split[a][b];[a]{contenido}[juego];[b]{','.join(cara)}[cara];"
                 f"[cara][juego]vstack=inputs=2,format=yuv420p[v]")
     arriba, abajo = ZONA_LIMPIO if modo == "limpio" else ZONA_CUADRADO
-    y = arriba + ((abajo - arriba) - h) // 2
+    y = _par(arriba * ESC + ((abajo - arriba) * ESC - h) / 2)
     oscuro = -0.12 if modo == "limpio" else -0.22
     return (f"[0:v]{contenido},split[c][f];"
-            f"[f]scale={ANCHO}:{ALTO}:force_original_aspect_ratio=increase,crop={ANCHO}:{ALTO},boxblur=30:2,"
+            f"[f]scale={VANCHO}:{VALTO}:force_original_aspect_ratio=increase,crop={VANCHO}:{VALTO},boxblur=45:2,"
             f"eq=brightness={oscuro}:saturation=1.25[fondo];"
             f"[fondo][c]overlay=0:{y}:shortest=1,format=yuv420p[v]")
 
@@ -455,7 +463,7 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
 
         # pegatinas y marco
         capas = []  # (png, desde, hasta, pos, animar, giro)
-        with _Pintor() as pintor:
+        with _Pintor(ESC) as pintor:
             marco = pintor.marco(guion.get("titulo", ""), modo, tmp / "marco.png", guion.get("credito_video", ""))
             if gancho:
                 png = pintor.pegatina({"texto": gancho["texto"], "estilo": gancho.get("estilo", "meme"),
@@ -513,8 +521,8 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
             v = f"(min(t\\,{b:.3f})-{a:.3f}+{float(c.get('valor_inicial', 0)):.3f})"
             texto = (f"{c.get('etiqueta', 'SIN CHOCAR')}\\: %{{eif\\:{v}\\:d}}.%{{eif\\:mod({v}*10\\,10)\\:d}} s")
             y = float(c.get("y", 0.18))
-            filtros.append(f"[{ultimo}]drawtext=fontfile={fuente_crono}:text='{texto}':fontsize={int(c.get('tam', 54))}:"
-                           f"fontcolor={c.get('color', '#ffd400')}:borderw=6:bordercolor=black:x=(w-text_w)/2:y=h*{y}:"
+            filtros.append(f"[{ultimo}]drawtext=fontfile={fuente_crono}:text='{texto}':fontsize={int(c.get('tam', 54) * ESC)}:"
+                           f"fontcolor={c.get('color', '#ffd400')}:borderw={int(6 * ESC)}:bordercolor=black:x=(w-text_w)/2:y=h*{y}:"
                            f"enable='between(t\\,{a:.3f}\\,{fin_vis:.3f})'[cr{i}]")
             ultimo = f"cr{i}"
 
@@ -557,8 +565,8 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
         if pistas:
             filtros.append("".join(pistas) + f"amix=inputs={len(pistas)}:normalize=0:duration=longest,"
                            f"atrim=0:{total:.3f},alimiter=limit=0.9[a]")
-            mapas += ["-map", "[a]", "-c:a", "aac", "-b:a", "96k"]
-            audio_kbps = 96
+            mapas += ["-map", "[a]", "-c:a", "aac", "-b:a", "160k"]
+            audio_kbps = 160
         f = reglas()["formatos"]
         limite_bits = f["tamano_max_mb"] * 8_000_000 * 0.93
         salida = Path(salida)
@@ -569,8 +577,10 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
             kbps = max(int(limite_bits / max(total, 1) / 1000 * factor) - audio_kbps, 300)
             cmd = (["ffmpeg", "-y", "-loglevel", "error"] + entradas +
                    ["-filter_complex_script", str(script)] + mapas +
-                   ["-c:v", "libx264", "-preset", "medium", "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k",
-                    "-bufsize", f"{kbps * 2}k", "-pix_fmt", "yuv420p", "-r", str(FPS), "-t", f"{total:.3f}",
+                   # calidad constante (CRF 18) con techo de bitrate para no pasar de tamano_max_mb
+                   ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-crf", "18",
+                    "-maxrate", f"{kbps}k", "-bufsize", f"{kbps * 2}k", "-x264-params", "aq-mode=3",
+                    "-pix_fmt", "yuv420p", "-r", str(FPS), "-t", f"{total:.3f}",
                     "-movflags", "+faststart", str(salida)])
             subprocess.run(cmd, check=True)
             if salida.stat().st_size <= f["tamano_max_mb"] * 1_000_000:
