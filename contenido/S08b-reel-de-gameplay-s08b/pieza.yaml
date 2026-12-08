@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: programada
+estado: publicada
 fecha: 2026-12-08 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar (el peor susto) y etiquetar
@@ -35,7 +35,10 @@ medios:
 - S08b-reel-de-gameplay-s08b.mp4
 drive: {}
 metricool: {}
-enlaces: {}
+enlaces:
+  instagram: https://www.instagram.com/reel/DgsHcxxh6st/
+  tiktok: https://www.tiktok.com/@gta6espa/video/7716925221827054887
+  youtube: https://www.youtube.com/shorts/HbNeELPCeHI
 notas: 'v3 (editor, norma abierta del 30/11; corrige la segunda devolución del revisor con la opción B: el modo
   cuadrado y el zoom no dejan reconocer la patrulla en el #1, así que ni las pegatinas ni los textos la nombran
   en ese tramo). Material en calidad completa bajado de Drive a 1280x720 antes del bloqueo de cuota (trabajo/<id>/clips/;
@@ -147,5 +150,10 @@ historial:
   estado: programada
   quien: Claude
   nota: 'director: IG+TT+YT 8/12 14:30 PENDING'
+- fecha: 2026-12-08 16:18
+  estado: publicada
+  quien: analista
+  nota: 'analista 08/12 17:18: IG PUBLISHED (reel DgsHcxxh6st), TT PUBLISHED (7716925221827054887), YT Short publicado
+    (HbNeELPCeHI) con aviso de Metricool: no se pudo subir la miniatura; estado ERROR solo por la portada'
 titulo_youtube: 'Top 5 sustos al volante en GTA 6 💥 #Shorts'
 portada: portada.jpg
