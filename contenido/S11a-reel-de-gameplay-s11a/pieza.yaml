@@ -1,21 +1,36 @@
 id: S11a-reel-de-gameplay-s11a
-titulo: Reel de gameplay S11a
+titulo: ¿Cómo acaba este coche? Gana la carrera destrozado en GTA 6
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-11 14:30
-tema_hashtag: ''
-objetivo: ''
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar si vale como victoria
 datos_usados: []
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
+  instagram: |-
+    ¿Cómo acaba este coche? 😳
+
+    Coche nuevo y carrera por la ciudad: primero el muro del puente, luego un bordillo y una jardinera. Llega a la meta con el morro destrozado… y en 1.ª posición 🏁
+
+    ¿Vale como victoria? Comenta SÍ o NO 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Cómo acaba este coche? 😳 El muro del puente, un bordillo y una jardinera… y aun así llega a la meta
+    en 1.ª posición 🏁 ¿Vale como victoria? Comenta SÍ o NO 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity
+    #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5
+    por @gta6espa.'
+  youtube: |-
+    ¿Cómo acaba este coche? 😳 Carrera por la ciudad en GTA 6: el muro del puente, un bordillo, una jardinera… y llega a la meta con el morro destrozado en 1.ª posición 🏁 ¿Vale como victoria? Comenta SÍ o NO 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Cómo acaba este coche? 😳 Gana en GTA 6 con el morro destrozado
 medios:
 - S11a-reel-de-gameplay-s11a.mp4
 drive: {}
@@ -42,4 +57,14 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'Aprobada por el director (08/12): gameplay propio 1080p, tramo nuevo, distinto de lo programado 8–10/12'
+- fecha: 2026-12-08 16:46
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos IG/TikTok/Short v1; solo lo que se ve (muro del puente, bordillo, jardinera, 1.ª POSICIÓN);
+    «Solo en el juego»'
+- fecha: 2026-12-08 16:47
+  estado: disenada
+  quien: Claude
+  nota: Montado por editor-video a 1080×1920 (08/12)
+titulo_youtube: '¿Cómo acaba este coche? Gana con el morro destrozado en GTA 6 😳 #Shorts'
 portada: portada.jpg

@@ -1,21 +1,35 @@
 id: S11b-reel-de-gameplay-s11b
-titulo: Reel de gameplay S11b
+titulo: ¿Se abrirá a tiempo? Salto desde una torre de antenas en GTA 6
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: disenada
 fecha: 2026-12-11 20:30
-tema_hashtag: ''
-objetivo: ''
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar si saltarían
 datos_usados: []
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
+  instagram: |-
+    ¿Se abrirá a tiempo? 😳
+
+    Subo a lo alto de una torre de antenas, arriba hay un paracaídas para cogerlo y salto en caída libre. Lo abro a tiempo y a planear 🪂
+
+    ¿Tú saltarías? Coméntalo 👇
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Se abrirá a tiempo? 😳 Subo a una torre de antenas, cojo el paracaídas que hay arriba y salto en caída
+    libre 🪂 ¿Tú saltarías? Coméntalo 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Se abrirá a tiempo? 😳 Subo a lo alto de una torre de antenas en GTA 6, cojo el paracaídas que hay arriba y salto en caída libre 🪂 ¿Tú saltarías? Coméntalo 👇
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Se abrirá a tiempo? 😳 Salto desde una torre en GTA 6
 medios:
 - S11b-reel-de-gameplay-s11b.mp4
 drive: {}
@@ -39,4 +53,14 @@ historial:
   estado: aprobada
   quien: Claude
   nota: 'Aprobada por el director (08/12): gameplay propio 1080p, tramo nuevo, distinto de lo programado 8–10/12'
+- fecha: 2026-12-08 16:46
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos IG/TikTok/Short v1; solo lo que se ve (torre de antenas, + Paracaídas, caída libre); sin
+    ubicación de la torre'
+- fecha: 2026-12-08 16:47
+  estado: disenada
+  quien: Claude
+  nota: Montado por editor-video a 1080×1920 (08/12)
+titulo_youtube: '¿Se abrirá a tiempo? Salto en paracaídas desde una torre en GTA 6 🪂 #Shorts'
 portada: portada.jpg
