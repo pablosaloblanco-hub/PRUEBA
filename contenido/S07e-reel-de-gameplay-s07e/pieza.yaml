@@ -1,0 +1,85 @@
+id: S07e-reel-de-gameplay-s07e
+titulo: 'Expectativa vs realidad: carreras en GTA 6'
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-12-07 22:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (¿a ti también te pasa?) y etiquetar
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  tiktok: 'Expectativa vs realidad en las carreras de GTA 6 ✨💀 Yo pensando en una carrera épica de noche… y el coche
+    dando vueltas junto al puente (solo en el juego, eh). ¿A ti también te pasa? Comenta 👇 #GTA6 #GTAVI #GTA6Español
+    #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado
+    en PS5 por @gta6espa.'
+  youtube: |-
+    Expectativa vs realidad en las carreras de GTA 6 ✨💀 Arriba, la carrera épica de noche que tenía en la cabeza; abajo, el coche dando vueltas junto al puente y un adelantamiento a empujones. ¿A ti también te pasa? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Expectativa vs realidad en las carreras de GTA 6 ✨💀
+medios:
+- S07e-reel-de-gameplay-s07e.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'AVISO: v1 provisional. Drive respondía «Quota exceeded» (demasiadas descargas) para las 4 grabaciones, así
+  que los clips de trabajo/<id>/clips/ salen de la copia de revisión p360 escalada a 1280: calidad baja. Hay que
+  re-extraerlos de Drive con los mismos tramos y volver a montar con el mismo guion (los tiempos no cambian). v2
+  (editor, correcciones del revisor: fin del vuelco antes del blanco y negro y del aviso «RESTABLECER» (aparece
+  en 12:08.7 del original), meme del adelantamiento y textos). Formato C «Expectativa vs realidad», modo llenar
+  con pantalla partida. Arriba (expectativa): g6_01_0200 0:11.0-0:14.3 y 0:40.5-0:43.5 (carrera nocturna, gamma
+  1,5). Abajo (realidad): g6_01_0449 12:05.3-12:08.6 (vuelco junto al puente) y 10:42.5-10:45.5 (adelanta al coche
+  rosa a empujones, de 2/6 a 1/6); repetición 12:06.3-12:08.6 a 0,35x, cortada antes de la cámara de choque en blanco
+  y negro. Duración 15,2 s, 2,25 MB. Música propia (musica.py del R20nov). Sin audio original. Guion: trabajo/<id>/guion.json.
+  Hoja: trabajo/<id>/hoja_fotogramas.jpg (cada 0,5 s). Portada: trabajo/<id>/portada.jpg.'
+historial:
+- fecha: 2026-12-06 17:54
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-06 18:12
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-06 18:12
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-06 18:12
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 provisional (clips de la copia 360p; Drive sin cuota)'
+- fecha: 2026-12-06 18:21
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) 3,80-3,97 s: 5 fotogramas de la cámara de choque en B/N al final del tramo de abajo
+    (clip 0449_0724 fin 5.3; el B/N empieza en 5.13): fin ≤ 5.05. 2) Meme «EL RIVAL: AQUÍ NO PASA NADIE 😐» (5,6-7,0
+    s) y texto de YouTube «un rival que no me deja pasar»: en ese plano le adelantas (HUD 2/6 → 1/6) y el rosa se
+    queda atrás. 3) YouTube «en la primera curva»: es el segundo 27 de la carrera (20 % de progreso), no se puede
+    afirmar; TikTok «dando vueltas por el puente»: vuelca contra el muro junto al paso elevado. 4) Recomendado:
+    en la repetición, el aviso RESTABLECER del juego asoma cortado bajo el crédito (13,0-15,7 s).'
+- fecha: 2026-12-06 18:24
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v2 con las correcciones del revisor (B/N y RESTABLECER fuera, meme del adelantamiento, textos)'
+- fecha: 2026-12-06 18:24
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2. Sin B/N (saturación estable hasta el corte de 3,33 s); «ADELANTAR… A EMPUJONES» cuadra
+    con el roce visible en 4,3-4,8 s y el adelantamiento; sin RESTABLECER bajo el crédito en la repetición ni en
+    el cierre; textos de TikTok y YouTube corregidos. Validar: 0 errores.'
+- fecha: 2026-12-06 18:25
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 y portada subidos a Drive (v2)'
+- fecha: 2026-12-06 18:25
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool (v2; IDs y uuid en privado.yaml)'
+titulo_youtube: 'Expectativa vs realidad: carreras en GTA 6 ✨💀 #Shorts'
+portada: portada.jpg

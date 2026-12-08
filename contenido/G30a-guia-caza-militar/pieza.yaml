@@ -1,0 +1,83 @@
+id: G30a-guia-caza-militar
+titulo: Cómo conseguir un caza militar en GTA 6
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-12-04 18:00
+tema_hashtag: '#GTA6Guia'
+objetivo: guardar (📌) y comentar qué vehículo quieren ahora
+datos_usados:
+- 'Guía G30a, solo pasos V (investigador, 01/12; GamesRadar, PC Gamer y Kotaku): Mile Zero Air Station en Goose
+  Key (Mariana County, suroeste del mapa); se llega en coche hacia el oeste por Abismo Key y Southwind; se entra
+  saltando la valla en coche; en la pista están los cazas P-996 Lazer; se puede coger y despegar; al entrar te ponen
+  nivel de búsqueda; lleva un coche que no sea el tuyo porque se queda allí'
+capturas:
+- Places/Leonida Keys/Leonida_Keys_06.jpg
+- Places/Leonida Keys/Leonida_Keys_01.jpg
+- Places/Ambrosia/Ambrosia_02.jpg
+- Places/Vice City/Vice_City_08.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_04.jpg
+- Places/Vice City/Vice_City_03.jpg
+textos:
+  tiktok: 'Así se consigue un CAZA MILITAR en GTA 6 ✈️ Dónde está la base y cómo entrar, paso a paso. GUÁRDALO 📌
+    para cuando juegues y comenta qué vehículo quieres ahora 👇 Fuentes: GamesRadar, PC Gamer y Kotaku. Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia #parati'
+  youtube: |-
+    Así se consigue un CAZA MILITAR en GTA 6 ✈️ Dónde está la base y cómo entrar, paso a paso. Guárdalo para cuando juegues 👇
+
+    Fuentes: GamesRadar, PC Gamer y Kotaku.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+titulo_tiktok: Cómo conseguir un caza militar en GTA 6 ✈️ (paso a paso)
+medios:
+- G30a-reel.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'Formato M (vídeo), Reel-guía diario a las 18:00 en TikTok + Short (Pablo, 01/12). Motor: python -m gta6espa
+  guia-reel trabajo/G30a-guia-caza-militar/guion_reel.json. Solo pasos V del investigador (01/12). Etiquetas de
+  zona: solo la carpeta de la captura y solo si no engaña; si no, sin zona. Capturas de Places permitidas. Sin capítulos
+  ni nada de la historia.'
+historial:
+- fecha: 2026-12-01 15:00
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-01 15:02
+  estado: aprobada
+  quien: Claude
+  nota: 'director: guía con pasos V (investigador 01/12), Reel-guía diario'
+- fecha: 2026-12-01 15:02
+  estado: redactada
+  quien: Claude
+  nota: textos del director con plantilla de guía
+- fecha: 2026-12-01 15:02
+  estado: disenada
+  quien: Claude
+  nota: guia-reel; hoja_reel.jpg
+- fecha: 2026-12-01 15:06
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: devuelta v1. Portada con reactor privado (Vice_City_01) bajo CAZA MILITAR; helicóptero (Vice_City_11)
+    bajo SUBE Y DESPEGA; AHÍ ESTÁN sin cazas en la foto; nivel de búsqueda es al entrar, no en cuanto te ven; repetición
+    Port_Gellhorn_06 (G29a) y cierre Vice_City_03 (= G31a)'
+- fecha: 2026-12-01 19:55
+  estado: disenada
+  quien: Claude
+  nota: guia-reel v2 con los cambios del revisor; hoja_reel.jpg
+- fecha: 2026-12-01 19:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (portada sin aviones, nivel de búsqueda al entrar, sin deícticos, solo pasos V; LÉEME 01/12)'
+- fecha: 2026-12-01 19:58
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:59
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
+titulo_youtube: 'Cómo conseguir un CAZA MILITAR en GTA 6 ✈️ #Shorts'

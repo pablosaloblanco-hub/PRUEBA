@@ -1,24 +1,34 @@
 id: S03c-reel-de-gameplay-s03c
-titulo: Reel de gameplay S03c
+titulo: ¿Cuánto duro sin caerme en motocross en GTA 6?
 formato: reel
 redes:
 - tiktok
 - youtube
-estado: aprobada
+estado: programada
 fecha: 2026-12-03 16:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (superar el récord) y compartir
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  tiktok: '¿Cuánto duro sin caerme en motocross en GTA 6? 🏍️ Récord: 13,8 segundos, y todo por un caballito de celebración
+    (solo en el juego, eh). ¿Lo superas? Comenta tu tiempo 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+    #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Cuánto duro sin caerme en motocross en GTA 6? 🏍️ Cronómetro en marcha desde que vuelvo a la pista: 13,8 segundos hasta que un caballito de celebración acaba conmigo en el suelo. ¿Lo superas? Comenta tu tiempo 👇 Solo en el juego: en la vida real, casco y cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: '¿Cuánto duro sin caerme en motocross en GTA 6? 🏍️ Récord: 13,8 s'
+medios:
+- S03c-reel-de-gameplay-s03c.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: |-
+  v1 (editor, norma abierta del 30/11). Material: g5_28_1412.mp4 (720p, carrera de motocross de día). Formato E (contrarreloj: ¿cuánto duro sin caerme?), modo cuadrado. Solo TikTok + Short. Concepto: cronómetro «SIN CAERME» desde la vuelta a la pista hasta la caída, que se para en 13,8 s; la caída llega al hacer un caballito de celebración. Gancho: «RÉCORD A BATIR: ¿10 SEGUNDOS? 🤔» con el contador en marcha desde el fotograma 0. Tramos (g5_28_1412): 11:55.3-12:09.8 a 1x (caída a 12:09.1) + repetición 12:08.6-12:09.6 a 0,4x. Memes: RÉCORD A BATIR: ¿10 SEGUNDOS?, ESTO VA BIEN, 10 SEGUNDOS ✅, CABALLITO DE CELEBRACIÓN, BRO, LA CELEBRACIÓN DURÓ POCO; cierre RÉCORD: 13,8 S. ¿LO SUPERAS? 👇. Revisado: piloto con casco, sin sangre; se corta en 12:09.8 y la imagen congelada final (12:09.6) es la moto en el aire, antes de que el piloto quede en el suelo y de la cámara de choque en blanco y negro (12:12); subtítulos de diálogo con palabrota recortados (y1 0,82); y0 0,17 para quitar también el tiempo de vuelta de la carrera y que no se confunda con el cronómetro; marcas rosas = puntos de control de la carrera; sin audio original. No coincide con los tramos de S03a (00:24-00:27, 05:17-05:21.5, 08:32-08:35, 14:20-14:23.5, 18:02-18:05) ni de S03b (11:48-11:52.2). Música propia (musica.py, 126 bpm, tono 7). Duración 19,2 s, 2,49 MB, 720x1280. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg. Minutos usados de g5_28_1412: 11:55.3-12:09.8.
+  v2 (tras la revisión): el cronómetro desaparece antes de «REPETICIÓN» (visible_hasta 13,0); texto de YouTube: «desde que vuelvo a la pista».
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -28,3 +38,37 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 15:01
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 15:01
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1'
+- fecha: 2026-12-01 19:55
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) El cronómetro «SIN CAERME» (y 0,255) sigue en pantalla hasta 16,0 s y solapa con
+    la etiqueta REPETICIÓN de 14,5 a 16,0 s: poner cronometro.visible_hasta 13.0 (desaparece a 14,5 s) o bajar la
+    etiqueta. 2) YouTube: «Cronómetro en marcha desde la salida» → «desde que vuelvo a la pista» (11:55.3 es después
+    de restablecer, no la salida de la carrera). El cronómetro cuadra: 13,8 s (de 11:55.3 a 12:09.1, cuando la moto
+    se va en el caballito). Contenido OK.'
+- fecha: 2026-12-01 19:58
+  estado: disenada
+  quien: Claude
+  nota: 'editor: correcciones del revisor'
+- fecha: 2026-12-01 19:58
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2. El cronómetro desaparece al empezar la REPETICIÓN (14,5 s) y ya no se solapa con ella;
+    YouTube dice «desde que vuelvo a la pista». El cronómetro cuadra: 13,8 s (de 11:55.3 a 12:09.1).'
+- fecha: 2026-12-01 19:59
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 20:00
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
+titulo_youtube: '¿Cuánto duro sin caerme en motocross en GTA 6? 🏍️ Récord: 13,8 s #Shorts'

@@ -1,0 +1,80 @@
+id: S08c-reel-de-gameplay-s08c
+titulo: 'POV: te dejan el lowrider de un colega en GTA 6'
+formato: reel
+redes:
+- tiktok
+- youtube
+estado: descartada
+fecha: 2026-12-08 16:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (si le dejarías el coche) y etiquetar
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  tiktok: 'POV: te dejan el lowrider de un colega en GTA 6 🚗 Donuts en el autoservicio, un cruce «bajo control»,
+    un autobús que no vi y un derrape para aparcar 💨 (solo en el juego, eh). ¿Me dejarías tu coche? Comenta 👇 #GTA6
+    #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    POV: te dejan el lowrider de un colega en GTA 6 🚗 Donuts en el autoservicio, un cruce por los pelos, un autobús de lado y un derrape para aparcar. ¿Me dejarías tu coche? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'POV: te dejan el lowrider de un colega en GTA 6 🚗 ¿Me dejarías tu coche?'
+medios:
+- S08c-reel-de-gameplay-s08c.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, norma abierta del 30/11). Material en calidad completa bajado de Drive a 1280x720: trabajo/<id>/clips/m01_0142_1592.mp4
+  (g6_01_0142 desde 26:32; tiempos del guion relativos al clip). Formato G (POV narrado), modo cuadrado, título
+  POV: TE DEJAN UN LOWRIDER. Tramos (g6_01_0142): 26:34.0-26:40.0 a 1,25x (donuts con el lowrider en el aparcamiento
+  de un autoservicio; el aviso del juego «Acércate al interfono… para pedir en el autoservicio» queda fuera con
+  x0 = 0,22), 26:42.5-26:46.5 (cruce: una pickup oscura y un coche blanco pasan pegados, sin contacto), 27:03.5-27:08.5
+  (el autobús se cruza y el lowrider se queda de lado junto a él) y 27:19.0-27:23.0 (derrape con freno de mano sobre
+  las vías junto a una pickup) + repetición 27:19.6-27:22.0 a 0,5x. Ojo: no son hidráulicos, el coche va inclinado
+  por el derrape; los textos no los nombran. Es una misión de la historia (GPS rosa y diálogos), sin cinemáticas:
+  se descarta 25:56-26:06 (escena en la ventanilla) y los subtítulos (con palabrotas en 27:19-27:22) quedan fuera
+  con y1 = 0,80. Sin peatones implicados, sin sangre. Subtítulos del narrador debajo del vídeo (y = 0,76). Memes:
+  POV: te dejan el lowrider de un colega, DONUTS EN EL AUTOSERVICIO, CASI, DE LADO…, EL AUTOBÚS, DERRAPE 10/10,
+  MI COLEGA VIENDO SU COCHE; cierre ¿ME DEJARÍAS TU COCHE? 👇. Música propia (musica.py, 100 bpm, tono 0). Sin audio
+  original. Duración 25,0 s, 2,51 MB, 720x1280. Portada «DONUTS EN LOWRIDER 🍩» (t = 1,2 s). Minutos usados de g6_01_0142:
+  26:34.0-26:40.0, 26:42.5-26:46.5, 27:03.5-27:08.5, 27:19.0-27:23.0.'
+historial:
+- fecha: 2026-12-06 18:04
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-06 18:04
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-07 06:58
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-07 06:58
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (gameplay 1–4/12 en HD)'
+- fecha: 2026-12-07 07:06
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Donuts reales (giro sobre sí mismo y marcas circulares junto al EXIT ONLY del autoservicio),
+    cruce sin contacto, autobús y derrape cuadran; ningún texto habla de hidráulicos; subtítulos fuera'
+- fecha: 2026-12-07 07:08
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 y portada en Drive'
+- fecha: 2026-12-07 07:09
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool, comprobada PENDING'
+- fecha: 2026-12-07 21:22
+  estado: descartada
+  quien: Claude
+  nota: 'Pasada a borrador en Metricool el 07/12 por decisión de Pablo (calidad antes que cantidad: solo 14:30 y
+    20:30). Se puede recuperar desde el borrador.'
+titulo_youtube: 'POV: te dejan el lowrider de un colega en GTA 6 🚗 #Shorts'
+portada: portada.jpg

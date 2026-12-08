@@ -3,8 +3,8 @@ titulo: Historia normas de tráfico en Vice City
 formato: historia
 redes:
 - instagram
-estado: revisada
-fecha: 2026-12-07 13:00
+estado: programada
+fecha: 2026-12-11 13:00
 tema_hashtag: '#HumorGamer'
 objetivo: comentar (deslizador de la historia y llevar a la publicación 29)
 datos_usados: []
@@ -44,3 +44,11 @@ historial:
   estado: revisada
   quien: Claude
   nota: 'revisor: ok'
+- fecha: 2026-12-06 17:35
+  estado: subida
+  quien: Claude
+  nota: medios en Drive
+- fecha: 2026-12-06 17:36
+  estado: programada
+  quien: Claude
+  nota: Metricool PENDING

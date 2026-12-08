@@ -1,0 +1,98 @@
+id: S09a-reel-de-gameplay-s09a
+titulo: '4 momentos absurdos de GTA 6: motocross y pickup'
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: descartada
+fecha: 2026-12-09 11:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar cuál ha sido el mejor de los 4
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    El número 4 es la vuelta de campana más elegante de GTA 6 💀
+
+    Quedo 2.º y lo celebro como si hubiera ganado, me meto entre los monster trucks, el buggy me tira de la moto y la pickup da la vuelta de campana… y cae de pie.
+
+    Comenta cuál ha sido el mejor 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Espera al número 4 💀 Motocross, monster trucks, un buggy y una pickup que da la vuelta de campana y cae
+    de pie. Comenta cuál ha sido el mejor 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+    #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Espera al número 4 💀 Quedo 2.º y lo celebro como si fuera el 1.º, me meto entre los monster trucks, el buggy me tira de la moto y la pickup da la vuelta de campana y cae de pie. Comenta cuál ha sido el mejor 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Espera al número 4 💀 4 momentos absurdos de GTA 6
+medios:
+- S09a-reel-de-gameplay-s09a.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, norma abierta del 30/11). Formato A (recopilatorio), modo cuadrado, título 4 MOMENTOS ABSURDOS
+  DE GTA 6. Gancho: la pickup dando la vuelta de campana en el primer fotograma con «ESPERA AL #4 💀». Tramos (g5_28_1412):
+  gancho 32:18.7-32:19.8 + congelado 0,4 s; #1 16:59.0-17:05.0 a 1,2x (termina la carrera con el rótulo del juego
+  «2.ª POSICIÓN» y hace el caballito: «QUEDO 2.º», «Y LO CELEBRO COMO SI FUERA EL 1.º»); #2 00:55.2-00:59.4 (se
+  mete entre las barreras y los monster trucks amarillos, que se ven en todo el tramo); #3 20:00.0-20:02.2 (el buggy
+  morado de colores le embiste por la izquierda en 20:01.6 y le tira de la moto; el buggy se ve entero en el golpe)
+  + repetición 20:01.1-20:02.2 a 0,4x, cortada antes de la cámara de choque en B/N (20:04.75) y antes de que el
+  piloto quede en el suelo (v1: 20:03; dato corregido en la v2); #4 32:13.8-32:21.0 (pickup monte abajo, rebota
+  en el bloque de hormigón y entre los arbustos, vuelta de campana en 32:19.0 y cae sobre las ruedas en 32:20.0)
+  + repetición 32:17.8-32:20.3 a 0,5x. Memes: ESPERA AL #4, QUEDO 2.º, Y LO CELEBRO COMO SI FUERA EL 1.º, UN ATAJO,
+  LOS MONSTER TRUCKS, ¿Y AHORA POR DÓNDE SALGO?, ADELANTANDO AL BUGGY, EL BUGGY: 😐, MÍRALO OTRA VEZ, BAJADA TRANQUILA,
+  ESTO VA BIEN, VUELTA DE CAMPANA, …Y CAE DE PIE, 10/10 ATERRIZAJE; cierre ¿CUÁL HA SIDO EL MEJOR? 👇. Revisado:
+  piloto con casco, sin sangre ni nadie tendido en plano; espectadores de pie al fondo en el #2, sin contacto. Duración
+  (v1) 32,2 s, 2,71 MB, 720x1280. Material: g5_28_1412.mp4 (720p60, calidad completa local; sin pedir nada a Drive).
+  Música propia (musica.py del R20nov, 132 bpm, tono 4). Sin audio original. Saturación medida en el MP4 final con
+  signalstats (SATAVG mínimo 8,4; nada en blanco y negro). Pegatinas comprobadas en fotogramas del MP4 final. Guion:
+  trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg (cada 0,5 s). Portada: trabajo/<id>/portada.jpg.
+  Minutos usados de g5_28_1412: 00:55.2-00:59.4, 16:59.0-17:05.0, 20:00.0-20:02.2, 32:13.8-32:21.0. v2 (director,
+  devolución del revisor 07/12): #3 recortado a 20:00.0-20:02.2 y repetición 20:01.1-20:02.2 a 0,4x, antes de que
+  el piloto toque el suelo (20:02.3); pegatina «EL BUGGY ME ALCANZA 👀» en lugar de «ADELANTANDO AL BUGGY». Duración
+  30,1 s.'
+historial:
+- fecha: 2026-12-07 15:13
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-07 15:30
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay g5 en 720p (27–28/11), tramos sin usar'
+- fecha: 2026-12-07 15:30
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-07 15:30
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (g5_28_1412 en 720p, local)'
+- fecha: 2026-12-07 15:43
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2. #3 revisado a 10 fps (10,7-15,67 s) y a 30 fps en los finales del tramo (12,6-12,9) y de
+    la repeticion (15,4-15,67): el piloto cae con la moto pero no aparece tendido en el suelo. EL BUGGY ME ALCANZA
+    cuadra (el buggy entra por detras a la izquierda y se pone a su altura). SATAVG minimo 7,35 en la zona de juego
+    (22,6 s, #4), sin B/N. Validar: 0 errores, 0 avisos.'
+- fecha: 2026-12-07 15:46
+  estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-12-07 20:47
+  estado: programada
+  quien: Claude
+  nota: IG y TikTok programados tras el OK de Pablo (07/12)
+- fecha: 2026-12-07 21:22
+  estado: descartada
+  quien: Claude
+  nota: 'Pasada a borrador en Metricool el 07/12 por decisión de Pablo (calidad antes que cantidad: solo 14:30 y
+    20:30). Se puede recuperar desde el borrador.'
+titulo_youtube: '4 momentos absurdos de GTA 6: espera al número 4 💀 #Shorts'
+portada: portada.jpg

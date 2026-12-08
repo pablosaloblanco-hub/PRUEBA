@@ -9,6 +9,7 @@
   capturas    prepara el pack oficial             reel       monta un Reel con ffmpeg
   tablero     resumen de todo el contenido
   exportar    datos públicos para la web y la app (compartido/datos/)
+  guia-reel   Reel-guía animado (formato M en vídeo)
 """
 from __future__ import annotations
 
@@ -192,6 +193,11 @@ def cmd_tablero(a):
         print(f"  · {p['id']} [{p['estado']}] {p.get('fecha') or 'sin fecha'}")
 
 
+def cmd_guia_reel(a):
+    from .guia_reel import montar as montar_guia
+    print(montar_guia(Path(a.guion), Path(a.salida)))
+
+
 def cmd_exportar(a):
     from .exportar import exportar
     for r in exportar():
@@ -238,6 +244,8 @@ def main(argv=None):
     s.add_argument("--musica"); s.add_argument("--max", type=float)
     s = sub.add_parser("tablero"); s.set_defaults(f=cmd_tablero)
     s = sub.add_parser("exportar", help="datos públicos para la web y la app"); s.set_defaults(f=cmd_exportar)
+    s = sub.add_parser("guia-reel", help="Reel-guía con pasos animados sobre capturas o gameplay"); s.set_defaults(f=cmd_guia_reel)
+    s.add_argument("guion"); s.add_argument("salida")
 
     a = ap.parse_args(argv)
     try:

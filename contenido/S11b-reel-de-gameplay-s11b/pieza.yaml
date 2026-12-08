@@ -1,0 +1,80 @@
+id: S11b-reel-de-gameplay-s11b
+titulo: ¿Se abrirá a tiempo? Salto desde una torre de antenas en GTA 6
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-12-11 20:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar si saltarían
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    ¿Se abrirá a tiempo? 😳
+
+    Subo a lo alto de una torre de antenas, arriba hay un paracaídas para cogerlo y salto en caída libre. Lo abro a tiempo y a planear 🪂
+
+    ¿Tú saltarías? Coméntalo 👇
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Se abrirá a tiempo? 😳 Subo a una torre de antenas, cojo el paracaídas que hay arriba y salto en caída
+    libre 🪂 ¿Tú saltarías? Coméntalo 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Se abrirá a tiempo? 😳 Subo a lo alto de una torre de antenas en GTA 6, cojo el paracaídas que hay arriba y salto en caída libre 🪂 ¿Tú saltarías? Coméntalo 👇
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Se abrirá a tiempo? 😳 Salto desde una torre en GTA 6
+medios:
+- S11b-reel-de-gameplay-s11b.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, estilo limpio 07/12; calidad 08/12). Formato L/D «¿se abrirá a tiempo?»: sube a una torre de
+  antenas, coge el paracaídas de arriba y salta. Material: g6_01_0142 (PS5, 1080p60), tramos sacados de Drive a
+  1920x1080 nativo en trabajo/<id>/clips/ (c0142_<inicio>.mp4; tiempos relativos al clip). Tramos: gancho 12:21.2-12:22.6
+  a 0,6x (caída libre junto a la torre); subida 11:39.3-11:42.3 a 1,5x; pájaros en la plataforma 11:56.6-11:58.0;
+  recoge el paracaídas 12:02.4-12:04.8 (aviso del juego «+ Paracaídas»); al borde y salto 12:15.4-12:18.4; caída
+  libre 12:18.4-12:22.8 a 1,25x; se abre 12:22.8-12:25.0; planeo 12:25.0-12:27.35 (cortado antes de tocar el suelo).
+  Sin HUD de misión, sin personas aparte del protagonista, sin sangre ni cinemáticas. Memes: UN POCO ANTES, MI ÚNICO
+  PÚBLICO, + PARACAÍDAS, ALLÁ VOY, SÍ SE ABRE; cierre ¿TÚ SALTARÍAS?. Música propia (musica.py, 108 bpm, tono -2).
+  Sin audio original. Minutos usados de g6_01_0142: 11:39.3-11:42.3, 11:56.6-11:58.0, 12:02.4-12:04.8, 12:15.4-12:27.35.'
+historial:
+- fecha: 2026-12-08 16:18
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-08 16:45
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (08/12): gameplay propio 1080p, tramo nuevo, distinto de lo programado 8–10/12'
+- fecha: 2026-12-08 16:46
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos IG/TikTok/Short v1; solo lo que se ve (torre de antenas, + Paracaídas, caída libre); sin
+    ubicación de la torre'
+- fecha: 2026-12-08 16:47
+  estado: disenada
+  quien: Claude
+  nota: Montado por editor-video a 1080×1920 (08/12)
+- fecha: 2026-12-08 16:51
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. 10 fps del MP4 final: sin personas aparte del protagonista, sin sangre, sin HUD ni subtítulos,
+    sin cinemáticas; pegatinas una a una y ciertas; audio solo música y efectos; 1080x1920, 6,9 MB; textos sin ubicación
+    de la torre. Portada: el texto roza la coronilla pero no la tapa, se lee a 120 px'
+- fecha: 2026-12-08 16:52
+  estado: subida
+  quien: Claude
+  nota: 'Drive: vídeo 1080p y portada'
+- fecha: 2026-12-08 16:53
+  estado: programada
+  quien: Claude
+  nota: 'Metricool 11/12 20:30 IG+TT+YT (YT sin portada propia: el canal no admite miniaturas de Shorts)'
+titulo_youtube: '¿Se abrirá a tiempo? Salto en paracaídas desde una torre en GTA 6 🪂 #Shorts'
+portada: portada.jpg

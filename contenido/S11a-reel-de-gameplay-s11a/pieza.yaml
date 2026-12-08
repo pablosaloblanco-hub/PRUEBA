@@ -1,0 +1,98 @@
+id: S11a-reel-de-gameplay-s11a
+titulo: ¿Cómo acaba este coche? Gana la carrera destrozado en GTA 6
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-12-11 14:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar si vale como victoria
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    ¿Cómo acaba este coche? 😳
+
+    Coche nuevo y carrera por la ciudad: el muro del puente, luego se sube a la mediana y se come una palmera. Llega a la meta con el morro destrozado… y en 1.ª posición 🏁
+
+    ¿Vale como victoria? Comenta SÍ o NO 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Cómo acaba este coche? 😳 El muro del puente, la mediana y una palmera… y aun así llega a la meta en
+    1.ª posición 🏁 ¿Vale como victoria? Comenta SÍ o NO 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity
+    #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5
+    por @gta6espa.'
+  youtube: |-
+    ¿Cómo acaba este coche? 😳 Carrera por la ciudad en GTA 6: el muro del puente, la mediana, una palmera… y llega a la meta con el morro destrozado en 1.ª posición 🏁 ¿Vale como victoria? Comenta SÍ o NO 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: ¿Cómo acaba este coche? 😳 Gana en GTA 6 con el morro destrozado
+medios:
+- S11a-reel-de-gameplay-s11a.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, estilo limpio 07/12; calidad 08/12). Formato H/D mezclado «cómo acaba el coche»: un solo coche
+  de carrera que llega destrozado a meta. Material: g6_01_0546 (PS5, 1080p60), tramos sacados de Drive a 1920x1080
+  nativo en trabajo/<id>/clips/ (c0546_<inicio>.mp4; tiempos del guion relativos al clip). Tramos: gancho 2:04.7-2:06.0
+  a 0,5x (salta el bordillo del puente y rebota contra el muro, zoom 1,15); salida 1:06.6-1:08.6 («¡YA!» del juego,
+  5/6); puente 2:03.9-2:06.7 (golpe contra el muro, el juego dice «es un golpecito»); bordillo 2:44.5-2:46.7 (se
+  sube a la mediana, cruza el seto y golpea una palmera, pasa de 1/6 a 4/6) + repetición a 0,4x; adelantamiento
+  final 3:11.2-3:12.3 (de 2/6 a 1/6); meta 3:16.0-3:18.6 (rótulo del juego «1.ª POSICIÓN», coche con el morro destrozado).
+  Descartado 1:40-1:47 (choque contra la señal: después hay 2 peatones tirados en la acera). Subtítulos con palabrotas
+  fuera del recorte (y1 0,85 deja fuera la franja de subtítulos; revisado). Sin peatones implicados, sin sangre,
+  sin cinemáticas. Memes: UN MINUTO ANTES, COCHE NUEVO, «SOLO ES UN GOLPECITO», OTRA VEZ, ASÍ LLEGA; cierre ¿VALE
+  COMO VICTORIA?. Música propia (musica.py, 128 bpm, tono 1). Sin audio original. Minutos usados de g6_01_0546:
+  1:06.6-1:08.6, 2:03.9-2:06.7, 2:44.5-2:46.7, 3:11.2-3:12.3, 3:16.0-3:18.6.'
+historial:
+- fecha: 2026-12-08 16:18
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-08 16:45
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (08/12): gameplay propio 1080p, tramo nuevo, distinto de lo programado 8–10/12'
+- fecha: 2026-12-08 16:46
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos IG/TikTok/Short v1; solo lo que se ve (muro del puente, bordillo, jardinera, 1.ª POSICIÓN);
+    «Solo en el juego»'
+- fecha: 2026-12-08 16:47
+  estado: disenada
+  quien: Claude
+  nota: Montado por editor-video a 1080×1920 (08/12)
+- fecha: 2026-12-08 16:51
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: devuelta al redactor. Vídeo OK (sin peatones tirados, el choque de 1:40-1:47 no aparece, sin sangre
+    ni subtítulos, pegatinas ciertas, portada OK). Cambiar en los 3 textos «un bordillo y una jardinera» (es el
+    bordillo de la mediana, el seto y una palmera) y quitar «primero» (hubo un golpe antes en la carrera). Corregir
+    en notas 3:31.2-3:32.3 y 3:36.0-3:38.6 → 3:11.2-3:12.3 y 3:16.0-3:18.6'
+- fecha: 2026-12-08 16:52
+  estado: redactada
+  quien: Claude
+  nota: 'director: textos corregidos según el revisor (mediana y palmera; sin «primero»; minutos de notas)'
+- fecha: 2026-12-08 16:52
+  estado: disenada
+  quien: Claude
+  nota: vídeo sin cambios
+- fecha: 2026-12-08 16:52
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (2.ª revisión). Textos IG/TikTok/YT y títulos cuadran con el vídeo: muro del puente, mediana
+    y palmera, morro destrozado, 1.ª POSICIÓN; sin «primero»; minutos de notas corregidos. validar 0/0'
+- fecha: 2026-12-08 16:53
+  estado: subida
+  quien: Claude
+  nota: 'Drive: vídeo 1080p y portada'
+- fecha: 2026-12-08 16:54
+  estado: programada
+  quien: Claude
+  nota: Metricool 11/12 14:30 IG+TT+YT (YT sin portada propia)
+titulo_youtube: '¿Cómo acaba este coche? Gana con el morro destrozado en GTA 6 😳 #Shorts'
+portada: portada.jpg

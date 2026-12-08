@@ -1,26 +1,44 @@
 id: S03d-reel-de-gameplay-s03d
-titulo: Reel de gameplay S03d
+titulo: 'Huyendo de la policía en GTA 6: mi patrulla, un STOP y un camión'
 formato: reel
 redes:
 - instagram
 - tiktok
 - youtube
-estado: aprobada
+estado: programada
 fecha: 2026-12-03 20:30
 tema_hashtag: '#GTA6Gameplay'
-objetivo: ''
-datos_usados: []
+objetivo: comentar (pregunta del cierre) y compartir
+datos_usados:
+- Plataformas
 capturas: []
 textos:
-  instagram: ''
-  tiktok: ''
-  youtube: ''
-titulo_tiktok: ''
-medios: []
+  instagram: |-
+    Huyendo de la policía en GTA 6 🚨
+
+    Con tres estrellas y a los mandos de un coche patrulla: atravieso el control policial y la patrulla acaba destrozada, después me como un STOP con un coche nuevo y, para rematar, un camión en pleno cruce. ¿Cuál ha sido el peor? Comenta el número 👇 y etiqueta a quien conduce así.
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Huyendo de la policía en GTA 6 🚨 Mi patrulla destrozada en el control, un STOP y un camión (solo en el
+    juego, eh). ¿Cuál ha sido el peor? Comenta el número 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+    #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Huyendo de la policía en GTA 6 🚨 Atravieso un control policial con un coche patrulla que acaba destrozado, me como un STOP y acabo contra un camión en pleno cruce de Vice City. ¿Cuál ha sido el peor? Comenta el número 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Huyendo de la policía en GTA 6 🚨 ¿Cuál ha sido el peor?
+medios:
+- S03d-reel-de-gameplay-s03d.mp4
 drive: {}
 metricool: {}
 enlaces: {}
-notas: ''
+notas: |-
+  v1 (editor, grabación g5_27_2019.mp4 a 720p, norma abierta del 30/11): formato A, recopilatorio de una huida con estrellas de búsqueda. Gancho: el coche patrulla atraviesa el control policial en el primer fotograma (golpe a 0,05 s, cámara de choque del juego a 0,7 s) con «ESPERA AL #3 💀»; repetición a 0,35x; cierre ¿CUÁL HA SIDO EL PEOR? 👇. Tramos (g5_27_2019.mp4): #1 2:12.55-2:16.30 control policial y choque con otra patrulla (empieza en 2:12.55 y recorte x0=0,35 para dejar fuera a los agentes de pie a la izquierda del control) + repetición 2:12.55-2:13.20 a 0,35x; #2 3:25.30-3:29.00 el sedán plateado se come el STOP y la esquina de una tienda; #3 3:35.00-3:37.90 choque contra un camión en el cruce (corta antes de que se baje nadie). Fuera: 1:04-1:12 (persona tendida junto a la patrulla), 1:58 (agente apuntando), 2:21-2:30 (detención y «ELIMINADO»), el robo del sedán (3:06-3:14) y los subtítulos con insultos de 3:36 (fuera del recorte por abajo). La viñeta roja de vida baja del juego en el #1 queda casi entera fuera del recorte. Sin sangre, sin personas heridas ni tendidas, sin disparos ni armas apuntando. Memes: ESPERA AL #3 💀, EL CONTROL POLICIAL: 🚧, YO: 🏎️💨, -1 PATRULLA 🚓, ATRAVESAR UN CONTROL: ✅, STOP ✋, ¿STOP? NO ME SUENA 🤷, EL CAMIÓN: 🚚, BRO 💀, MI SEGURO VIENDO ESTO 😭. Música propia (musica.py, 136 bpm, tono 5). Sin audio original. Duración 15,0 s, 2,41 MB, 720x1280. Minutos usados de g5_27_2019: 2:12.55-2:16.30, 3:25.30-3:29.00 y 3:35.00-3:37.90.
+  v2 (editor, opción B del revisor): la patrulla 237 es la del jugador y la que golpea (447) queda fuera del recorte, así que la pegatina pasa a «MI PATRULLA: 💀» y la de la repetición a «EL CONTROL: NI ME HA VISTO 😎»; textos de IG, TikTok y YouTube y título reescritos (atraviesa el control y su patrulla acaba destrozada). #3 con recorte [0.27,0.11,0.73,0.78]: ya no asoma el subtítulo con la palabrota (revisado a 30 fps de 9,4 a 12,7 s). Duración 15,0 s, 2,41 MB.
 historial:
 - fecha: 2026-12-01 00:28
   estado: idea
@@ -30,3 +48,37 @@ historial:
   estado: aprobada
   quien: Claude
   nota: Aprobada (gameplay nuevo del 27-28/11)
+- fecha: 2026-12-01 14:54
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-01 14:54
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (g5_27_2019, norma abierta)'
+- fecha: 2026-12-01 15:05
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) «-1 PATRULLA» y «otra patrulla por delante»: la 447 golpeada queda fuera del recorte
+    x0=0,35 en la cámara de choque (2:13.20-2:15.60); partir el #1 y abrir el recorte solo ahí (sin personas) o
+    cambiar pegatina y textos; no abrir en 2:15.6-2:16.3 (agente junto a la 447 a x≈0,17). 2) #3: y1 0,80 a 0,78
+    (medio subtítulo con insulto en 10,43 s). Resto ok: agentes fuera, sin sangre ni tendidos, STOP y camión cuadran'
+- fecha: 2026-12-01 19:54
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v2 (opción B: mi patrulla, recorte #3 y1 0,78)'
+- fecha: 2026-12-01 19:55
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (opción B: «MI PATRULLA: 💀» sobre el 237 del jugador; «EL CONTROL: NI ME HA VISTO» como
+    chiste de velocidad en la repetición; #3 con y1 0,78, sin subtítulo en el borde a 30 fps; textos coherentes;
+    0 errores)'
+- fecha: 2026-12-01 19:58
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 subido a Drive'
+- fecha: 2026-12-01 19:59
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool'
+titulo_youtube: 'Huyendo de la policía en GTA 6: mi patrulla, un STOP y un camión 🚨 #Shorts'

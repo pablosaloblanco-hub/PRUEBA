@@ -4,8 +4,8 @@ formato: suelta
 redes:
 - instagram
 - tiktok
-estado: revisada
-fecha: 2026-12-07 10:00
+estado: programada
+fecha: 2026-12-11 10:00
 tema_hashtag: '#HumorGamer'
 objetivo: comentar (un número del 1 al 10)
 datos_usados:
@@ -70,3 +70,11 @@ historial:
   estado: revisada
   quien: Claude
   nota: 'revisor: ok'
+- fecha: 2026-12-06 17:35
+  estado: subida
+  quien: Claude
+  nota: medios en Drive
+- fecha: 2026-12-06 17:36
+  estado: programada
+  quien: Claude
+  nota: Metricool PENDING

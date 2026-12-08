@@ -1,0 +1,87 @@
+id: S09d-reel-de-gameplay-s09d
+titulo: ¿Cuánto aguanto sin volcar con la pickup en GTA 6?
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-12-09 20:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar si superan el récord
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    Récord: 118,3 segundos sin volcar ⏱️💀
+
+    Pickup monte arriba, cuestas de lado, escaleras de madera… y en una curva de tierra se acaba todo. El cronómetro cuenta el tiempo real desde la salida.
+
+    ¿Lo superas? Comenta tu récord 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Cuánto aguanto sin volcar con la pickup? ⏱️ Récord: 118,3 s. ¿Lo superas? Comenta tu récord 👇 (solo
+    en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar Games ·
+    Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Cuánto aguanto sin volcar con la pickup en GTA 6? ⏱️ Monte arriba, cuestas de lado y escaleras de madera hasta la curva donde vuelca: 118,3 segundos desde la salida. ¿Lo superas? Comenta tu récord 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: '¿Cuánto aguanto sin volcar? ⏱️ Récord: 118,3 s'
+medios:
+- S09d-reel-de-gameplay-s09d.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, norma abierta del 30/11). Formato E (contrarreloj: ¿cuánto aguanto sin volcar?), modo cuadrado.
+  El cronómetro «SIN VOLCAR» cuenta el tiempo real desde la salida de la pickup (29:35.0; valor_inicial = segundos
+  transcurridos en la grabación) y se para en el vuelco (31:33.3 → 118,3 s). Gancho: el vuelco en el primer fotograma
+  con «¿CUÁNTO AGUANTÉ?» y «REBOBINAMOS». Tramos (g5_28_1412): 31:33.0-31:34.6 (gancho) + congelado 0,5 s; 29:35.0-29:37.6
+  (salida); 29:54.5-29:58.5 (monte arriba); 30:05.0-30:09.0 (de lado en la cuesta); 31:00.0-31:03.5 (escaleras de
+  madera); 31:29.0-31:35.8 (vuelco en la curva de tierra en 31:33.4-31:35.5) + repetición 31:32.8-31:35.8 a 0,4x
+  con «RÉCORD: 118,3 s». El cronómetro no se solapa con la etiqueta REPETICIÓN (visible_hasta + 1,5 s acaba antes).
+  Memes: ¿CUÁNTO AGUANTÉ?, REBOBINAMOS, SALIDA, MONTE ARRIBA, DE LADO…, AGUANTA, ESCALERAS DE MADERA, ESTO VA BIEN,
+  HASTA QUE…, VOLCADA, RÉCORD: 118,3 s; cierre ¿LO SUPERAS? 👇. Revisado: sin personas en los tramos (el conductor
+  solo se ve subiendo a la pickup antes de 29:35, fuera); el aviso del juego de la izquierda (29:35-29:38) queda
+  fuera con x0 0,25; sin cámara de choque en B/N. Duración 32,7 s, 2,58 MB, 720x1280. Material: g5_28_1412.mp4 (720p60,
+  calidad completa local; sin pedir nada a Drive). Música propia (musica.py del R20nov, 128 bpm, tono 6). Sin audio
+  original. Saturación medida en el MP4 final con signalstats (SATAVG mínimo 9,4; nada en blanco y negro). Pegatinas
+  comprobadas en fotogramas del MP4 final. Guion: trabajo/<id>/guion.json. Hoja: trabajo/<id>/hoja_fotogramas.jpg
+  (cada 0,5 s). Portada: trabajo/<id>/portada.jpg. Minutos usados de g5_28_1412: 29:35.0-29:37.6, 29:54.5-29:58.5,
+  30:05.0-30:09.0, 31:00.0-31:03.5, 31:29.0-31:35.8.'
+historial:
+- fecha: 2026-12-07 15:13
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-07 15:30
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay g5 en 720p (27–28/11), tramos sin usar'
+- fecha: 2026-12-07 15:30
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-07 15:30
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 (g5_28_1412 en 720p, local)'
+- fecha: 2026-12-07 15:40
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Cronómetro = tiempo real (salida 1775,0, vuelco 1893,3 = 118,3 s); comprobado en el original
+    cada 1 s y a 4 fps en los tramos inclinados: ningún vuelco antes; sin B/N (mín. 8,6); sin personas salvo un
+    peatón de pie al fondo en la salida'
+- fecha: 2026-12-07 15:43
+  estado: subida
+  quien: Claude
+  nota: ''
+- fecha: 2026-12-07 15:45
+  estado: programada
+  quien: Claude
+  nota: ''
+titulo_youtube: '¿Cuánto aguanto sin volcar con la pickup en GTA 6? ⏱️ #Shorts'
+portada: portada.jpg

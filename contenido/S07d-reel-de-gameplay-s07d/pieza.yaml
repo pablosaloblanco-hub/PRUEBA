@@ -1,0 +1,80 @@
+id: S07d-reel-de-gameplay-s07d
+titulo: Puntúo mis maniobras en GTA 6 del 1 al 10
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-12-07 20:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar (la nota que me dan)
+datos_usados:
+- Plataformas
+capturas: []
+textos:
+  instagram: |-
+    Puntúo mis maniobras en GTA 6 📝
+
+    Pasar por debajo de un avión (9/10), un adelantamiento «limpio» (2/10), un slalom de conos (4/10), un derrape (8/10)… y cuando bajo del coche, el parkour: 10/10 el vuelo, 0/10 el aterrizaje 🤡 ¿Qué nota me das tú? Comenta 👇
+
+    Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Puntúo mis maniobras en GTA 6 📝 Del avión al parkour: 10/10 el vuelo, 0/10 el aterrizaje 🤡 (solo en el
+    juego, eh). ¿Qué nota me das tú? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati
+    · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Puntúo mis maniobras en GTA 6 📝 Por debajo de un avión, un adelantamiento «limpio», conos, un derrape y un parkour que acaba en el suelo: 10/10 el vuelo, 0/10 el aterrizaje 🤡 ¿Qué nota me das tú? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Puntúo mis maniobras en GTA 6 📝 ¿Qué nota me das?
+medios:
+- S07d-reel-de-gameplay-s07d.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'AVISO: v1 provisional. Drive respondía «Quota exceeded» (demasiadas descargas) para las 4 grabaciones, así
+  que los clips de trabajo/<id>/clips/ salen de la copia de revisión p360 escalada a 1280: calidad baja. Hay que
+  re-extraerlos de Drive con los mismos tramos y volver a montar con el mismo guion (los tiempos no cambian). v1
+  (editor). Formato F «Nota del 1 al 10», modo cuadrado. Tramos: g6_01_0449 14:09.4-14:10.7 (por debajo del avión
+  y roce con el coche morado, 9/10); 13:55.6-13:57.6 (adelantamiento que acaba en golpe con el coche negro, 2/10);
+  11:14.9-11:16.5 (se lleva un cono, 4/10); 12:43.5-12:45.9 (derrape, 8/10); g6_01_0142 4:38.6-4:43.35 a 1,3x (escalada
+  por la estructura y salto) y 4:45.5-4:46.6 (rótulo ELIMINADO del juego, sin cuerpo a la vista: se salta 4:43.4-4:45.5).
+  Duración 16,0 s, 2,76 MB. Música propia (musica.py del R20nov). Sin audio original. Guion: trabajo/<id>/guion.json.
+  Hoja: trabajo/<id>/hoja_fotogramas.jpg (cada 0,5 s). Portada: trabajo/<id>/portada.jpg.'
+historial:
+- fecha: 2026-12-06 17:54
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-06 18:12
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director: gameplay nuevo 1–4/12'
+- fecha: 2026-12-06 18:12
+  estado: redactada
+  quien: Claude
+  nota: 'editor: textos v1'
+- fecha: 2026-12-06 18:12
+  estado: disenada
+  quien: Claude
+  nota: 'editor: v1 provisional (clips de la copia 360p; Drive sin cuota)'
+- fecha: 2026-12-06 18:21
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. ELIMINADO sin cuerpo: el salto 4:43.4-4:45.5 quita la caída y el cuerpo bajo el arbusto (en
+    B/N); en el rótulo rojo solo se ve el arbusto. Avión, roce con el morado, golpe al negro y cono derribado se
+    ven dentro del recorte.'
+- fecha: 2026-12-06 18:22
+  estado: subida
+  quien: Claude
+  nota: 'publicador: MP4 y portada subidos a Drive (v1 provisional)'
+- fecha: 2026-12-06 18:24
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programado en Metricool (v1 provisional; IDs y uuid en privado.yaml para updateScheduledPost)'
+titulo_youtube: 'Puntúo mis maniobras en GTA 6 del 1 al 10 📝 #Shorts'
+portada: portada.jpg
