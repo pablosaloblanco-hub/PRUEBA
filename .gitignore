@@ -24,3 +24,6 @@ local.properties
 *.jks
 .dev.vars
 .wrangler/
+
+# Imágenes de Rockstar para la web: se generan desde trabajo/capturas y nunca se suben (repo público)
+web/medios/
