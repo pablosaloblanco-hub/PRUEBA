@@ -20,6 +20,26 @@ La vista de desarrollo lo compila y sirve en `http://127.0.0.1:4173/#explorar`,
 con SQLite y los adjuntos en memoria. Reinicia `npm run dev` al cambiar fuentes.
 Puedes elegir otro puerto con `npm run dev -- --port 4174`.
 
+`npm run comprobar` recorre con Playwright (Chromium) la portada, el mapa, las
+fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
+390×844. Arranca sus propias vistas locales en los puertos 4176 y 4177 y guarda
+las capturas en la carpeta indicada en `CAPTURAS` (por defecto, en el
+directorio temporal del sistema). Termina con código 1 si falla alguna
+comprobación.
+
+### Vistas (versión 2)
+
+- `/` o `#inicio`: portada narrativa que avanza con el scroll (`portada.js`,
+  `portada.css`). Con «reducir movimiento» se muestra estática.
+- `#explorar`: mapa a pantalla completa con panel lateral plegable; en móvil el
+  panel es una hoja inferior deslizable.
+- El resto de enlaces (`#regiones`, `#rutas`, `#guias`, `#mi-partida`…) abre
+  las secciones como página. `vista.js` elige la vista antes de pintar.
+
+La cartografía de Leonida (`mapa.js`) es un SVG esquemático de diseño propio
+que usan el mapa y la portada. Sigue el espacio de coordenadas de las fichas y
+no reproduce el mapa oficial.
+
 Con la vista local en ejecución, estas peticiones comprueban las rutas de
 arranque y asociación. El fragmento `#explorar` se comprueba en el navegador.
 

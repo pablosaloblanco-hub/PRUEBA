@@ -5,6 +5,7 @@ import {cleanRoutes, cleanSavedRoutes, escapeText, routeLimit, stopLimit} from '
 import {setupCommunity} from './community.js';
 import { mapRaster, radioStations } from './atlas-update.js';
 import { evidenceLabels } from './research.js';
+import { leonidaSvg, regionLabels } from './mapa.js';
 
 const icons = {
   phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -43,7 +44,8 @@ const icons = {
   instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
   tiktok:'<path d="M14 3v13a4.5 4.5 0 1 1-4-4.5M14 3c1 3.5 3 5 6 5"/>',
   youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
-  twitch:'<path d="M4 3h17v10l-5 5h-4l-3 3v-3H4zm7 4v5m5-5v5"/>'
+  twitch:'<path d="M4 3h17v10l-5 5h-4l-3 3v-3H4zm7 4v5m5-5v5"/>',
+  panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'
 };
 
 const el = (selector) => document.querySelector(selector);
@@ -93,7 +95,10 @@ let cameraFrame;
 let showCode = false;
 let pendingSharedId;
 let activeRoute;
-let mobileFiltersOpen = false;
+let sheetState = 'peek';
+let panelOpen = true;
+let detailAt;
+let mapClickStart;
 let progressState;
 let routeState;
 let myRoutesOnly = false;
@@ -188,17 +193,31 @@ function markControls() {
   map.classList.toggle('map-contrast',!night);
 }
 
+const categoryGroups = [
+  ['Ubicaciones',['place','activity']],
+  ['Botín y secretos',['safe','weapon','vehicle','collectible']],
+  ['Comunidad',['community']]
+];
+
 function renderFilters(facets) {
   const categoryCounts = byGroup(facets);
   const categories = el('#categories');
-  categories.innerHTML = Object.entries(groups).filter(([key]) => key !== 'community' || entries.some((entry) => entry.type === key)).map(([key, group]) => `
-    <button type="button" class="category" data-type="${key}" aria-pressed="${active.has(key)}" style="--accent:${group.color}">
-      <span class="category-icon">${icon(group.icon)}</span><span class="category-name">${group.label}</span><span class="category-number">${categoryCounts[key]}</span>
-    </button>`).join('');
+  categories.innerHTML = categoryGroups.map(([title,types]) => {
+    const shown = types.filter((key) => key !== 'community' || entries.some((entry) => entry.type === key));
+    if (!shown.length) return '';
+    return `<fieldset class="category-group"><legend>${title}</legend>${shown.map((key) => {
+      const group = groups[key];
+      return `<label class="category" style="--accent:${group.color}">
+        <input type="checkbox" data-type="${key}" ${active.has(key) ? 'checked' : ''}>
+        <span class="category-icon">${icon(group.icon)}</span><span class="category-name">${group.label}</span><span class="category-number">${categoryCounts[key]}</span>
+      </label>`;
+    }).join('')}</fieldset>`;
+  }).join('');
   el('#reset-filters').hidden = !hasMapFilters();
-  el('#toggle-all').textContent = active.size ? 'Ocultar todas' : 'Mostrar todas';
-  el('#saved-toggle').setAttribute('aria-pressed',String(onlySaved));
-  el('#visited-toggle').setAttribute('aria-pressed',String(onlyUnvisited));
+  el('#show-all').disabled = active.size === Object.keys(groups).length;
+  el('#hide-all').disabled = !active.size;
+  el('#saved-toggle').checked = onlySaved;
+  el('#visited-toggle').checked = onlyUnvisited;
   el('#saved-count').textContent = entries.filter((entry) => bookmarked.has(entry.id) && spoilerVisible(entry)).length;
 }
 
@@ -243,7 +262,7 @@ function renderList() {
   el('#result-title').textContent = onlySaved ? 'Tus guardados' : 'En el mapa';
   el('#result-total').textContent = filtered.length;
   const visitedVisible = filtered.filter((entry) => opened.has(entry.id)).length;
-  el('#map-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'ficha visible' : 'fichas visibles'} · ${visitedVisible} ${visitedVisible === 1 ? 'visitada' : 'visitadas'}`;
+  el('#map-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'ficha visible' : 'fichas visibles'} · ${visitedVisible} ${visitedVisible === 1 ? 'encontrada' : 'encontradas'}`;
   const scrollTop = results.scrollTop;
   results.innerHTML = filtered.length ? filtered.map((entry) => {
     const group = groups[entry.type];
@@ -312,12 +331,12 @@ function zoom(factor, x = camera.width/2, y = camera.height/2) {
   draw();
 }
 
-function centerOn(x,y,nextZoom,panelSpace = 0) {
+function centerOn(x,y,nextZoom,panelSpace = 0,drop = 0) {
   stopCamera();
   const start = {x:camera.x,y:camera.y,z:camera.z};
   const end = {
     x: (camera.width - panelSpace)/2 - (x - worldLeft)*nextZoom,
-    y: camera.height / 2 - (y - worldTop)*nextZoom,
+    y: camera.height / 2 + drop - (y - worldTop)*nextZoom,
     z: nextZoom
   };
   const started = performance.now();
@@ -363,7 +382,7 @@ function renderMarkers() {
     const group = groups[entry.type];
     const isCluster = point.entries.length > 1;
     button.type = 'button';
-    button.className = `map-point${isCluster ? ' cluster' : ''}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}`;
+    button.className = `map-point${isCluster ? ' cluster' : ' pin'}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}`;
     const mixed = [...new Set(point.entries.map((item) => item.type))];
     const colors = mixed.map((type) => groups[type].color);
     button.style.setProperty('--accent',isCluster ? colors[0] : group.color);
@@ -376,7 +395,7 @@ function renderMarkers() {
     else button.setAttribute('aria-current',String(entry === selected));
     const markerContent = isCluster ? String(point.entries.length) : step ? String(step) : icon(group.icon);
     if (button.dataset.content !== markerContent) {
-      button.innerHTML = markerContent;
+      button.innerHTML = isCluster ? markerContent : pinShape + `<span class="pin-glyph">${markerContent}</span>`;
       button.dataset.content = markerContent;
     }
     button.classList.toggle('route-stop-marker',Boolean(step));
@@ -402,10 +421,9 @@ function renderMarkers() {
   previous.forEach((button) => button.remove());
 }
 
-const labelPoints = [
-  ['MOUNT KALAGA',348,222],['PORT GELLHORN',160,390],['AMBROSIA',410,417],
-  ['VICE CITY',666,572],['GRASSRIVERS',293,777],['LEONIDA KEYS',364,1096]
-];
+const labelPoints = regionLabels;
+const pinShape = '<svg class="pin-shape" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 36.5S2.5 23.2 2.5 14a12.5 12.5 0 0 1 25 0c0 9.2-12.5 22.5-12.5 22.5Z"/></svg>';
+world.innerHTML = leonidaSvg({id:'atlas-mapa'});
 el('#map-labels').innerHTML = labelPoints.map(([label]) => `<span class="map-label">${label}</span>`).join('');
 const labels = [...el('#map-labels').children];
 
@@ -438,14 +456,17 @@ function draw() {
   el('#zoom-out').disabled = ratio <= minZoom + .001;
   el('#scale').textContent = `${Math.round(ratio*100)} % · Arrastra para explorar`;
   if (previewAt) positionPreview();
+  positionDetail();
 }
 
 function positionPreview() {
+  const point = previewAt;
   const [x,y] = fromWorld(previewAt.x,previewAt.y);
   const width = preview.offsetWidth;
   const height = preview.offsetHeight;
   preview.style.left = `${Math.max(7,Math.min(camera.width - width - 7,x-width/2))}px`;
-  preview.style.top = `${y-height > 12 ? y-height-20 : y+20}px`;
+  const lift = point.entries.length > 1 ? 20 : 44;
+  preview.style.top = `${y-height-lift > 8 ? y-height-lift : y+16}px`;
 }
 
 function hidePreview() {
@@ -492,6 +513,8 @@ function sourcesMarkup(entry) {
 }
 
 function showCluster(point,trigger) {
+  detailAt = {x:point.x,y:point.y,cluster:true};
+  if (mobileLayout.matches) setSheet('peek');
   selected = undefined;
   selectedCluster = point.entries;
   focusedFrom = trigger;
@@ -521,6 +544,7 @@ function renderDetail() {
       <button class="icon-button" type="button" data-action="close" aria-label="Cerrar marcadores próximos">${icon('x')}</button></div>
       <div class="cluster-entries">${selectedCluster.map((entry) => `<button type="button" class="minor" data-action="cluster-entry" data-id="${entry.id}">${icon(groups[entry.type].icon)} ${entry.title}</button>`).join('')}</div>`;
     detail.hidden = false;
+    positionDetail();
     return;
   }
   if (!selected) {
@@ -530,20 +554,53 @@ function renderDetail() {
   const group = groups[selected.type];
   const saved = bookmarked.has(selected.id);
   const visited = opened.has(selected.id);
+  const kind = `${group.one}${selected.subtype && selected.subtype !== group.one ? ' · ' + selected.subtype : ''}${selected.chapter ? ' · Capítulo ' + selected.chapter : ''}`;
   detail.style.setProperty('--accent',group.color);
-  detail.innerHTML = `<div class="detail-head"><div><div class="detail-type">${selected.subtype ?? group.one}${selected.chapter ? ' · Capítulo '+selected.chapter : ''}</div><h3>${selected.title}</h3></div>
-    <button class="icon-button" type="button" data-action="close" aria-label="Cerrar detalle">${icon('x')}</button></div>
-    <div class="evidence-line">${evidenceBadge(selected)}<span>${selected.region} · ${referenceText(selected)}</span></div>
+  detail.innerHTML = `<div class="detail-head"><span class="detail-icon">${icon(group.icon)}</span><div><div class="detail-type">${kind}</div><h3>${selected.title}</h3>
+    <div class="detail-area">${selected.region} · ${referenceText(selected)}</div></div>
+    <button class="icon-button" type="button" data-action="close" aria-label="Cerrar ficha">${icon('x')}</button></div>
+    <div class="evidence-line">${evidenceBadge(selected)}</div>
     <p class="detail-copy">${selected.body}</p>${codeMarkup(selected,'detail')}
+    <button type="button" class="found-button" data-action="visit" aria-pressed="${visited}">${icon('check')} ${visited ? 'Encontrado' : 'Marcar como encontrado'}</button>
     <div class="detail-actions">
       <button type="button" class="minor" data-action="save" aria-pressed="${saved}">${icon('bookmark')} ${saved ? 'Guardado' : 'Guardar'}</button>
-      <button type="button" class="minor" data-action="visit" aria-pressed="${visited}">${icon('check')} ${visited ? 'Completado' : 'Marcar completado'}</button>
-      <button type="button" class="minor" data-action="share">${icon('link')} Enlace privado</button>
       <button type="button" class="minor" data-action="route">${icon('route')} Añadir a ruta</button>
+      <button type="button" class="minor" data-action="share">${icon('link')} Enlace</button>
       <button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>
-    </div>${relatedMarkup(selected)}${sourcesMarkup(selected)}
+    </div>${relatedMarkup(selected)}<div class="detail-sources"><span>Fuente</span>${sourcesMarkup(selected)}</div>
     ${selected.reviewedAt ? `<p class="source-date">Revisión editorial · ${selected.reviewedAt}</p>` : ''}`;
   detail.hidden = false;
+  positionDetail();
+}
+
+// Ficha emergente: en escritorio se ancla sobre el pin; en móvil es una tarjeta inferior.
+function positionDetail() {
+  if (detail.hidden || !detailAt) return;
+  if (mobileLayout.matches || !camera.width) {
+    detail.style.left = detail.style.top = '';
+    detail.removeAttribute('data-placement');
+    return;
+  }
+  const [x,y] = fromWorld(detailAt.x,detailAt.y);
+  const lift = detailAt.cluster ? 22 : 44;
+  const width = detail.offsetWidth;
+  const height = detail.offsetHeight;
+  let left = Math.max(10,Math.min(camera.width - width - 10,x - width / 2));
+  let top;
+  let placement = 'top';
+  if (y - lift - height >= 10) top = y - lift - height;
+  else if (y + 14 + height <= camera.height - 10) {
+    top = y + 14;
+    placement = 'bottom';
+  } else {
+    placement = 'side';
+    top = Math.max(10,Math.min(camera.height - height - 10,y - height / 2 - 18));
+    left = x + 26 + width <= camera.width - 10 ? x + 26 : Math.max(10,x - width - 26);
+  }
+  detail.style.left = `${left}px`;
+  detail.style.top = `${top}px`;
+  detail.dataset.placement = placement;
+  detail.style.setProperty('--arrow-x',`${Math.max(18,Math.min(width - 18,x - left))}px`);
 }
 
 function closeDetail(restore) {
@@ -566,6 +623,8 @@ function closeDetail(restore) {
 function selectEntry(entry, trigger, center = true) {
   selectedCluster = undefined;
   selected = entry;
+  detailAt = {x:entry.x,y:entry.y};
+  if (mobileLayout.matches) setSheet('peek');
   focusedFrom = trigger;
   showCode = false;
   hidePreview();
@@ -574,7 +633,7 @@ function selectEntry(entry, trigger, center = true) {
   renderList();
   clusterZoom = undefined;
   draw();
-  if (center) centerOn(entry.x,entry.y,Math.max(camera.z,camera.base*2.05),camera.width < 540 ? 0 : 195);
+  if (center) centerOn(entry.x,entry.y,Math.max(camera.z,camera.base*2.05),0,mobileLayout.matches ? -camera.height * .2 : camera.height * .2);
   detail.focus({preventScroll:true});
 }
 
@@ -588,18 +647,35 @@ function resetMapFilters() {
   region.value = '';
 }
 
+const viewFor = (hash) => ['', '#', '#inicio'].includes(hash) ? 'home' : hash === '#explorar' ? 'map' : 'page';
+
+function setView(view) {
+  const root = document.documentElement;
+  if (root.dataset.view === view) return false;
+  root.dataset.view = view;
+  if (view === 'map') {
+    scrollTo(0,0);
+    displayCamera();
+  }
+  dispatchEvent(new CustomEvent('atlas:view',{detail:view}));
+  return true;
+}
+
+// Abre el mapa a pantalla completa y deja la cámara lista antes de centrar nada.
 function scrollToMap() {
-  const destination = mobileLayout.matches ? map : el('#explorar');
-  destination.scrollIntoView({block:'start',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+  if (location.hash !== '#explorar') history.pushState(null,'','#explorar');
+  setView('map');
+  updateNavigation();
+  displayCamera();
 }
 
 function openOnMap(id,trigger,scroll = true) {
   const entry = index.get(id);
   if (!entry || !spoilerVisible(entry)) return;
   if (activeRoute && !activeRoute.stops.includes(id)) activeRoute = undefined;
+  if (scroll) scrollToMap();
   resetMapFilters();
   refresh();
-  if (scroll) scrollToMap();
   selectEntry(entry,trigger);
 }
 
@@ -729,10 +805,11 @@ for (const name of ['pointerup','pointercancel','lostpointercapture']) map.addEv
   map.classList.toggle('dragging',pointers.size > 0);
 });
 map.addEventListener('wheel',(event) => {
-  if (event.target.closest('.detail') || (!event.ctrlKey && !el('#explorar').classList.contains('expanded'))) return;
+  if (event.target.closest('.detail,.map-preview')) return;
   event.preventDefault();
   const box = map.getBoundingClientRect();
-  zoom(event.deltaY < 0 ? 1.2 : 1/1.2,event.clientX-box.left,event.clientY-box.top);
+  const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
+  zoom(Math.min(1.25,Math.max(.8,Math.pow(1.0018,-delta))),event.clientX-box.left,event.clientY-box.top);
 },{passive:false});
 map.addEventListener('keydown',(event) => {
   if (event.target !== map) return;
@@ -762,22 +839,26 @@ el('#layer').onclick = () => {
   write('night',night);
   markControls();
 };
-el('#categories').onclick = (event) => {
-  const button = event.target.closest('[data-type]');
-  if (!button) return;
-  const type = button.dataset.type;
-  if (active.has(type)) active.delete(type);
-  else active.add(type);
+el('#categories').onchange = (event) => {
+  const type = event.target.dataset.type;
+  if (!type) return;
+  if (event.target.checked) active.add(type);
+  else active.delete(type);
   refresh();
-  el(`#categories [data-type="${type}"]`).focus({preventScroll:true});
+  el(`#categories [data-type="${type}"]`)?.focus({preventScroll:true});
 };
-el('#toggle-all').onclick = () => {
-  if (active.size) active.clear();
-  else Object.keys(groups).forEach((type) => active.add(type));
+el('#show-all').onclick = () => {
+  Object.keys(groups).forEach((type) => active.add(type));
   refresh();
+  el('#hide-all').focus({preventScroll:true});
 };
-el('#saved-toggle').onclick = () => { onlySaved = !onlySaved; refresh(); };
-el('#visited-toggle').onclick = () => { onlyUnvisited = !onlyUnvisited; refresh(); };
+el('#hide-all').onclick = () => {
+  active.clear();
+  refresh();
+  el('#show-all').focus({preventScroll:true});
+};
+el('#saved-toggle').onchange = (event) => { onlySaved = event.target.checked; refresh(); };
+el('#visited-toggle').onchange = (event) => { onlyUnvisited = event.target.checked; refresh(); };
 officialOnly.onchange = refresh;
 mapEvidence.onchange = refresh;
 el('#reset-filters').onclick = () => {
@@ -800,7 +881,6 @@ results.onclick = (event) => {
   const button = event.target.closest('[data-id]');
   if (!button) return;
   selectEntry(index.get(button.dataset.id),button);
-  if (mobileLayout.matches) scrollToMap();
 };
 detail.onclick = async (event) => {
   const button = event.target.closest('[data-action]');
@@ -859,7 +939,7 @@ function toggleProgressMark(id, save = false) {
   const persisted = write('progress',currentProgress());
   const message = save
     ? (wasMarked ? 'Ficha eliminada de guardados.' : 'Ficha guardada.')
-    : (wasMarked ? 'Ficha marcada como pendiente.' : 'Ficha marcada como completada.');
+    : (wasMarked ? 'Ficha marcada como pendiente.' : 'Ficha marcada como encontrada.');
   toast(persisted ? message : 'Cambio aplicado temporalmente. Exporta tu progreso para conservarlo.');
   refresh();
 }
@@ -913,6 +993,7 @@ document.addEventListener('keydown',(event) => {
   }
 });
 function showRegion(name, pending = false) {
+  scrollToMap();
   resetMapFilters();
   activeRoute = undefined;
   region.value = name;
@@ -920,7 +1001,6 @@ function showRegion(name, pending = false) {
   if (pending) active.delete('community');
   closeDetail(false);
   region.onchange();
-  scrollToMap();
   map.focus({preventScroll:true});
 }
 
@@ -938,6 +1018,7 @@ function centerRoute() {
 }
 
 function setRoute(id, scroll = true) {
+  if (scroll) scrollToMap();
   resetMapFilters();
   activeRoute = routeIndex.get(id);
   closeDetail(false);
@@ -945,10 +1026,7 @@ function setRoute(id, scroll = true) {
   displayCamera();
   if (activeRoute) centerRoute();
   else resetCamera();
-  if (scroll) {
-    scrollToMap();
-    map.focus({preventScroll:true});
-  }
+  if (scroll) map.focus({preventScroll:true});
 }
 
 function buildRouteIndex() {
@@ -1151,9 +1229,12 @@ function renderProgress() {
   const percent = Math.round(visitedCount * 100 / visible.length);
   el('#progress-overview').innerHTML = `
     <div class="progress-dial" style="--percent:${percent}%"><strong>${percent}%</strong></div>
-    <div><h3>Exploración del atlas</h3><p>${visitedCount} de ${visible.length} fichas completadas</p>
+    <div><h3>Exploración del atlas</h3><p>${visitedCount} de ${visible.length} fichas encontradas</p>
     <p>${saved.length} ${saved.length === 1 ? 'ubicación guardada' : 'ubicaciones guardadas'}${safeMode ? ' · Modo sin spoilers' : ''}</p></div>
     <button class="outline" type="button" data-map-pending>${icon('pin')} Ver pendientes</button>`;
+  el('#progress-global').innerHTML = `<div class="progress-global-text"><strong>${visitedCount} de ${visible.length}</strong> encontrados <span>${percent} %</span></div>
+    <progress max="${visible.length}" value="${visitedCount}" aria-label="Progreso global: ${visitedCount} de ${visible.length} encontrados"></progress>`;
+  renderPortada(visible);
   el('#progress-groups').innerHTML = Object.entries(groups)
     .filter(([type]) => visible.some((entry) => entry.type === type))
     .map(([type, group]) => {
@@ -1212,10 +1293,125 @@ function regionBreakdown(name, group, pending) {
 
 el('#progress-filter').onchange = renderBreakdown;
 
-function updateMobileFilters() {
-  const expanded = !mobileLayout.matches || mobileFiltersOpen;
-  el('#filter-options').hidden = !expanded;
-  el('#mobile-filters').setAttribute('aria-expanded',String(expanded));
+// Hoja inferior del panel en móvil: «peek» muestra buscador y progreso,
+// «half» y «full» abren los filtros. Se arrastra desde el asa o se pulsa.
+const panel = el('#map-panel');
+const sheetStates = ['peek','half','full'];
+
+function sheetHeights() {
+  const total = panel.parentElement.clientHeight;
+  return {peek:Math.min(166,total * .4),half:Math.round(total * .55),full:total - 8};
+}
+
+function setSheet(state, focus = false) {
+  sheetState = state;
+  updateSheet();
+  if (focus && state !== 'peek') el('#search').focus({preventScroll:true});
+}
+
+function updateSheet(offset) {
+  const button = el('#mobile-filters');
+  if (!mobileLayout.matches) {
+    panel.style.removeProperty('--sheet-offset');
+    panel.removeAttribute('data-sheet');
+    button.setAttribute('aria-expanded','true');
+    el('#explorar').style.removeProperty('--sheet-visible');
+    return;
+  }
+  const heights = sheetHeights();
+  const visible = offset ?? heights[sheetState];
+  panel.dataset.sheet = sheetState;
+  panel.style.setProperty('--sheet-offset',`${heights.full - visible}px`);
+  el('#explorar').style.setProperty('--sheet-visible',`${Math.min(visible,heights.half)}px`);
+  button.setAttribute('aria-expanded',String(sheetState !== 'peek'));
+  el('#sheet-label').textContent = sheetState === 'peek' ? 'Abrir filtros y progreso' : 'Cerrar filtros';
+  requestAnimationFrame(positionDetail);
+}
+
+let sheetDrag;
+el('.sheet-handle').addEventListener('pointerdown',(event) => {
+  if (!mobileLayout.matches) return;
+  const heights = sheetHeights();
+  sheetDrag = {y:event.clientY,start:heights[sheetState],moved:false,pointer:event.pointerId};
+});
+el('.sheet-handle').addEventListener('pointermove',(event) => {
+  if (!sheetDrag) return;
+  const heights = sheetHeights();
+  const dy = sheetDrag.y - event.clientY;
+  if (!sheetDrag.moved && Math.abs(dy) > 6) {
+    sheetDrag.moved = true;
+    event.currentTarget.setPointerCapture(sheetDrag.pointer);
+  }
+  if (!sheetDrag.moved) return;
+  panel.classList.add('dragging');
+  updateSheet(Math.max(heights.peek,Math.min(heights.full,sheetDrag.start + dy)));
+});
+el('.sheet-handle').addEventListener('pointerup',(event) => {
+  if (!sheetDrag) return;
+  const drag = sheetDrag;
+  sheetDrag = undefined;
+  panel.classList.remove('dragging');
+  if (!drag.moved) return;
+  const heights = sheetHeights();
+  const visible = drag.start + drag.y - event.clientY;
+  sheetState = sheetStates.reduce((best,state) => Math.abs(heights[state] - visible) < Math.abs(heights[best] - visible) ? state : best,'peek');
+  updateSheet();
+  el('#mobile-filters').dataset.skipClick = '1';
+  setTimeout(() => delete el('#mobile-filters').dataset.skipClick,400);
+});
+el('.sheet-handle').addEventListener('pointercancel',() => {
+  sheetDrag = undefined;
+  panel.classList.remove('dragging');
+  updateSheet();
+});
+el('#mobile-filters').onclick = (event) => {
+  if (event.currentTarget.dataset.skipClick) {
+    delete event.currentTarget.dataset.skipClick;
+    return;
+  }
+  setSheet(sheetState === 'peek' ? 'half' : 'peek');
+};
+el('#panel-body').addEventListener('focusin',(event) => {
+  if (mobileLayout.matches && sheetState === 'peek' && !event.target.closest('.search')) setSheet('full');
+});
+el('#search').addEventListener('focus',() => {
+  if (mobileLayout.matches && sheetState === 'peek') setSheet('half');
+});
+
+// Panel lateral plegable en escritorio.
+function updatePanel() {
+  const open = mobileLayout.matches || panelOpen;
+  el('#explorar').classList.toggle('panel-closed',!open);
+  const button = el('#panel-toggle');
+  button.setAttribute('aria-expanded',String(open));
+  button.innerHTML = icon('panel') + (open ? 'Ocultar panel' : 'Mostrar panel');
+}
+el('#panel-toggle').onclick = () => {
+  panelOpen = !panelOpen;
+  write('panel',panelOpen);
+  updatePanel();
+  if (panelOpen) el('#search').focus({preventScroll:true});
+};
+panelOpen = read('panel',true) !== false;
+mobileLayout.addEventListener('change',() => {
+  updateSheet();
+  updatePanel();
+});
+
+// Recuento real de la portada «Lo que encontrarás».
+const portadaTypes = ['safe','weapon','vehicle','collectible','activity','community'];
+let portadaState;
+function renderPortada(visible) {
+  const counts = byGroup(entries.filter(spoilerVisible));
+  const state = JSON.stringify([counts,visible.length]);
+  if (state === portadaState) return;
+  portadaState = state;
+  el('#portada-total').textContent = entries.filter(spoilerVisible).length;
+  el('#portada-categories').innerHTML = portadaTypes.map((type,i) => {
+    const group = groups[type];
+    return `<li style="--i:${i};--accent:${group.color}"><button type="button" class="ring-item" data-portada-type="${type}">
+      <span class="ring-icon">${icon(group.icon)}</span><strong>${counts[type]}</strong><span>${group.label}</span></button></li>`;
+  }).join('');
 }
 
 function renderEditorial() {
@@ -1249,8 +1445,19 @@ function renderEditorial() {
 document.addEventListener('click',(event) => {
   const button = event.target.closest('button');
   if (!button) return;
-  const {district, route, point, routeSave, routeEdit, progressRegion} = button.dataset;
+  const {district, route, point, routeSave, routeEdit, progressRegion, portadaType} = button.dataset;
   if (district) showRegion(index.get(district).region);
+  else if (portadaType) {
+    scrollToMap();
+    activeRoute = undefined;
+    resetMapFilters();
+    active.clear();
+    active.add(portadaType);
+    closeDetail(false);
+    refresh();
+    resetCamera();
+    map.focus({preventScroll:true});
+  }
   else if (progressRegion) showRegion(progressRegion,true);
   else if (route) setRoute(route);
   else if (routeSave) toggleSavedRoute(routeSave);
@@ -1263,20 +1470,15 @@ document.addEventListener('click',(event) => {
     map.focus({preventScroll:true});
   }
   else if (button.hasAttribute('data-map-pending')) {
+    scrollToMap();
     resetMapFilters();
     activeRoute = undefined;
     onlyUnvisited = true;
     refresh();
     resetCamera();
-    scrollToMap();
     map.focus({preventScroll:true});
   }
 });
-el('#mobile-filters').onclick = () => {
-  mobileFiltersOpen = !mobileFiltersOpen;
-  updateMobileFilters();
-};
-mobileLayout.addEventListener('change',updateMobileFilters);
 
 const backupInput = el('#backup-file');
 const backupStatus = el('#backup-status');
@@ -1327,19 +1529,27 @@ backupInput.onchange = async () => {
 const menuLinks = [...document.querySelectorAll('.navigation a,.mobile-dock a')];
 function updateNavigation() {
   for (const link of menuLinks) {
-    const current = link.hash === (location.hash || '#explorar');
+    const current = link.hash === location.hash;
     link.classList.toggle('current',current);
     if (current) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
 }
-addEventListener('hashchange',updateNavigation);
+addEventListener('hashchange',() => {
+  const view = viewFor(location.hash);
+  const changed = setView(view);
+  updateNavigation();
+  if (!changed) return;
+  if (view === 'home') scrollTo(0,0);
+  else if (view === 'page') document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'});
+});
 updateNavigation();
 document.querySelectorAll('[data-icon]').forEach((node) => node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon)));
 for (const name of regions) region.add(new Option(name,name));
 renderEditorial();
 buildRouteIndex();
-updateMobileFilters();
+updateSheet();
+updatePanel();
 el('#featured').innerHTML = featuredGuides.map(([type,title,copy]) => `
   <button type="button" class="guide-card" data-guide="${type}" aria-expanded="false" aria-controls="guide-database" style="--accent:${groups[type].color}">
     <span><span class="guide-symbol">${icon(groups[type].icon)}</span><h3>${title}</h3><p>${copy}</p></span>
@@ -1391,6 +1601,13 @@ map.addEventListener('keydown',(event) => {
   else toast('Centra la cartografía antes de seleccionar un punto.');
 });
 el('#cancel-pick').onclick = () => finishCommunityPick();
+map.addEventListener('pointerdown',(event) => { mapClickStart = {x:event.clientX,y:event.clientY}; });
+map.addEventListener('click',(event) => {
+  if (!mapClickStart || pickCommunityPoint || !(selected || selectedCluster)) return;
+  if (event.target.closest('button,a,input,select,.map-ui,.map-point')) return;
+  if (Math.hypot(event.clientX - mapClickStart.x,event.clientY - mapClickStart.y) > 5) return;
+  closeDetail(false);
+});
 
 function hydrateFinds(rows) {
   const selectedId = selected?.id;

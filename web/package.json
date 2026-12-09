@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/preview.mjs",
+    "comprobar": "node scripts/comprobar.mjs",
     "publicaciones:importar": "node scripts/importar-publicaciones.mjs"
   }
 }
