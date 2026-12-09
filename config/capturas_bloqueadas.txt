@@ -38,3 +38,12 @@ People/Raul Bautista/Raul_Bautista_02.jpg # pistola en la mano (diseñador, 29/1
 People/Boobie Ike/Boobie_Ike_01.jpg # posible pistola en la mesa (diseñador, 29/11)
 Places/Vice City/Vice_City_16.jpg # coche ardiendo (diseñador, 29/11)
 Places/Vice City/Vice_City_21.jpg # posible arma en la mano (diseñador, 29/11)
+# Revisión para la web del Atlas (agente web y director, 09/12)
+Places/Port Gellhorn/Port_Gellhorn_02.jpg # plantas que parecen marihuana y bate al hombro
+Places/Port Gellhorn/Port_Gellhorn_03.jpg # entrega de una bolsa de pastillas (drogas)
+Places/Port Gellhorn/Port_Gellhorn_05.jpg # pareja en bañador abrazada, sugerente
+Places/Vice City/Vice_City_01.jpg # rótulo gigante «VICE CITY» que puede pasar por logo oficial
+Places/Vice City/Vice_City_02.jpg # posado íntimo de pareja en bañador
+People/Real Dimez/Real_Dimez_01.jpg # atuendo muy revelador
+Places/Ambrosia/Ambrosia_06.jpg # lata de cerveza en primer plano y bikinis (alcohol, todos los públicos)
+Places/Leonida Keys/Leonida_Keys_05.jpg # fiesta en barcos con bikinis y gente tumbada (sugerente)

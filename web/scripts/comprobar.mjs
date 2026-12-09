@@ -5,7 +5,7 @@
 // directorio temporal del sistema). Uso: npm run comprobar
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -21,29 +21,40 @@ function check(condition, message) {
   console.log(`${condition ? 'OK ' : 'ERR'} ${message}`);
 }
 
-function serve(port, moderator = false) {
+// Las capturas oficiales solo existen si se ha ejecutado `npm run imagenes`.
+const withMedia = existsSync(new URL('../dist/medios/medios.json',import.meta.url));
+const people = ['Real Dimez','DreQuan Priest','Raul Bautista','Boobie Ike','Brian Heder','Cal Hampton'];
+const credit = 'Imagen: Rockstar Games';
+const notice = 'Imágenes: Rockstar Games · Cuenta fan · No oficial';
+
+function serve(port, moderator = false, noMedia = false) {
   return new Promise((resolve,reject) => {
     const child = spawn(process.execPath,['scripts/preview.mjs','--port',String(port)],{
-      cwd:new URL('..',import.meta.url),env:{...process.env,ATLAS_PREVIEW_MODERATOR:moderator ? '1' : ''},stdio:['ignore','pipe','inherit']
+      cwd:new URL('..',import.meta.url),env:{...process.env,ATLAS_PREVIEW_MODERATOR:moderator ? '1' : '',ATLAS_SIN_MEDIOS:noMedia ? '1' : ''},stdio:['ignore','pipe','inherit']
     });
     child.stdout.on('data',(data) => { if (String(data).includes('Atlas local')) resolve(child); });
     child.on('exit',(code) => reject(new Error('La vista local terminó con código ' + code)));
   });
 }
 
-// Registra errores de consola; el 401 de la comunidad sin sesión es esperado.
+// Registra errores de consola; el 401 de la comunidad sin sesión es esperado,
+// y el 404 de /medios/ también cuando la copia no tiene capturas.
 function watch(page, label) {
   const errors = [];
   let expected401 = 0;
+  let expected404 = 0;
   page.on('response',(response) => {
-    if (response.status() === 401 && new URL(response.url()).pathname.startsWith('/api/community')) expected401++;
+    const path = new URL(response.url()).pathname;
+    if (response.status() === 401 && path.startsWith('/api/community')) expected401++;
+    if (response.status() === 404 && path.startsWith('/medios/')) expected404++;
   });
   page.on('console',(message) => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('pageerror',(error) => errors.push('pageerror: ' + error.message));
   return () => {
-    const unexpected = errors.filter((text) => !/status of 401/.test(text));
-    const count401 = errors.length - unexpected.length;
-    check(!unexpected.length && count401 <= expected401,`${label}: sin errores de consola salvo el 401 de la sesión de comunidad${unexpected.length ? ' → ' + unexpected.join(' | ') : ''}`);
+    const unexpected = errors.filter((text) => !/status of (401|404)/.test(text));
+    const count401 = errors.filter((text) => /status of 401/.test(text)).length;
+    const count404 = errors.filter((text) => /status of 404/.test(text)).length;
+    check(!unexpected.length && count401 <= expected401 && count404 <= expected404,`${label}: sin errores de consola salvo el 401 de la sesión de comunidad${expected404 ? ' y el 404 de /medios/' : ''}${unexpected.length ? ' → ' + unexpected.join(' | ') : ''}`);
   };
 }
 
@@ -52,11 +63,12 @@ async function story(page, mobile) {
   await page.waitForSelector('.story-stop',{state:'attached'});
   check(await page.evaluate(() => document.documentElement.dataset.view) === 'home','portada: / abre la portada narrativa');
   const total = await page.evaluate(() => document.querySelector('#story').offsetHeight - innerHeight);
-  const points = mobile ? [[.4,'movil-portada.png']] : [[0,'portada-1.png'],[.2,'portada-2.png'],[.4,'portada-3.png'],[.97,'portada-4.png']];
+  const points = mobile ? [[.47,'movil-portada.png']] : [[0,'portada-1.png'],[.1,'portada-2.png'],[.2,'portada-3.png'],[.38,'portada-4.png'],[.97,'portada-5.png']];
   for (const [fraction,file] of points) {
     await page.evaluate((y) => scrollTo(0,y),Math.round(total * fraction));
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(fraction ? 1100 : 1500);
     await page.screenshot({path:shot(file)});
+    if (!mobile && fraction === .38) check(await page.locator('.story-stop.is-active').count() === 1,'portada: hay una parada de región activa al bajar');
   }
   if (!mobile) {
     check(await page.locator('.story-stage.overview').count() === 1,'portada: la vista general muestra las postales clavadas');
@@ -80,7 +92,9 @@ async function mapFlow(page, mobile) {
   await page.waitForTimeout(500);
   check(await page.evaluate(() => document.documentElement.dataset.view) === 'map' && await page.locator('#viewport').isVisible(),`${label}: /#explorar arranca en el mapa a pantalla completa`);
   check(await page.locator('.map-art .lm-land').count() > 0,`${label}: el mapa dibuja la silueta de Leonida`);
-  await page.screenshot({path:shot(mobile ? 'movil-mapa.png' : 'escritorio-mapa.png')});
+  await page.waitForTimeout(600);
+  check(await page.locator('#world.terrain-ready canvas.map-terrain').count() === 1,`${label}: el relieve se pinta una vez en un canvas bajo carreteras y etiquetas`);
+  await page.screenshot({path:shot(mobile ? 'movil-mapa.png' : 'mapa.png')});
 
   if (mobile) {
     await page.locator('#mobile-filters').click();
@@ -120,7 +134,7 @@ async function mapFlow(page, mobile) {
   check(text.includes('Vice Beach') && text.includes('Vice City') && text.includes('Fuente'),`${label}: la ficha muestra título, región y fuente`);
   check(await page.locator('#detail [data-action="save"]').count() === 1 && await page.locator('#detail [data-action="route"]').count() === 1,`${label}: la ficha tiene «Guardar» y «Añadir a ruta»`);
   await page.locator('#detail [data-action="visit"]').click();
-  if (!mobile) await page.screenshot({path:shot('escritorio-ficha.png')});
+  if (!mobile) await page.screenshot({path:shot('ficha.png')});
   await page.reload();
   await page.waitForSelector('.map-point');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('gta6espa-atlas:progress')));
@@ -191,6 +205,128 @@ async function overflow(browser, viewport, label) {
   await context.close();
 }
 
+// Peso de la primera carga (sin caché): documento, código, datos e imágenes.
+async function firstLoad(browser, path) {
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  const page = await context.newPage();
+  await page.goto(base + path,{waitUntil:'load'});
+  await page.waitForTimeout(2500);
+  const bytes = await page.evaluate(() => performance.getEntriesByType('navigation').concat(performance.getEntriesByType('resource'))
+    .reduce((sum,entry) => sum + (entry.transferSize || entry.encodedBodySize || 0),0));
+  check(bytes <= 2.5 * 1024 * 1024,`peso: la primera carga de ${path} pesa ${(bytes / 1024 / 1024).toFixed(2)} MB (≤ 2,5 MB)`);
+  await context.close();
+}
+
+// Con capturas: fotos reales, crédito visible, personas y galería de región.
+async function photos(browser, mobile) {
+  const label = mobile ? 'fotos móvil' : 'fotos';
+  const context = await browser.newContext(mobile ? {viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2} : {viewport:{width:1440,height:900}});
+  const page = await context.newPage();
+  const done = watch(page,label);
+  const loaded = (selector) => page.waitForFunction((css) => [...document.querySelectorAll(css)].some((img) => img.complete && img.naturalWidth > 0),selector,{timeout:8000}).then(() => true,() => false);
+  await page.goto(base + '/');
+  check(await loaded('#story-hero img'),`${label}: la portada carga la foto de Vice City detrás del mapa de papel`);
+  const storyCredit = page.locator('#story-credit');
+  check(await storyCredit.isVisible() && (await storyCredit.textContent()).includes(notice),`${label}: la portada muestra «${notice}»`);
+  const markup = await page.locator('#story-hero img').evaluate((img) => ({srcset:img.getAttribute('srcset'),w:img.getAttribute('width'),h:img.getAttribute('height')}));
+  check(/800w/.test(markup.srcset) && /1600w/.test(markup.srcset) && markup.w && markup.h,`${label}: las fotos usan srcset 800/1600 con ancho y alto`);
+  if (!mobile) {
+    const gente = page.locator('#gente');
+    await gente.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    const names = await page.locator('#gente-track .persona h3').allTextContents();
+    check(JSON.stringify(names) === JSON.stringify(people),`${label}: «La gente de Leonida» muestra las 6 personas (${names.join(', ')})`);
+    const text = await gente.textContent();
+    const sources = await page.locator('#gente img').evaluateAll((imgs) => imgs.map((img) => img.src + ' ' + img.alt).join(' '));
+    check(!/lucia|jason/i.test(text + sources),`${label}: la sección de personas no incluye a Lucia ni a Jason`);
+    check((text.match(/Personaje presentado por Rockstar Games/g) ?? []).length === 6,`${label}: cada persona lleva solo «Personaje presentado por Rockstar Games»`);
+    check(await loaded('#gente-track .persona img'),`${label}: las personas cargan su foto`);
+    const credited = await page.locator('#gente .persona-foto.foto').evaluateAll((nodes) => nodes.length > 0 && nodes.every((node) => node.querySelector('.foto-credito')?.textContent === 'Imagen: Rockstar Games'));
+    check(credited,`${label}: cada foto de persona lleva «${credit}»`);
+    await page.evaluate(() => document.querySelector('#gente').scrollIntoView({block:'start',behavior:'instant'}));
+    await page.waitForTimeout(500);
+    await page.screenshot({path:shot('gente.png')});
+    await page.locator('#gente-next').click();
+    await page.waitForTimeout(700);
+    check(await page.locator('#gente-track').evaluate((node) => node.scrollLeft > 0),`${label}: el carrusel avanza con su botón`);
+  }
+  await page.goto(base + '/#regiones');
+  await page.reload();
+  await page.locator('#districts').scrollIntoViewIfNeeded();
+  check(await loaded('#districts .district-photo img'),`${label}: las regiones muestran foto`);
+  const allCredited = await page.evaluate(() => [...document.querySelectorAll('img[src^="/medios/"]')].every((img) => img.closest('.foto,.postal-photo')?.querySelector('.foto-credito')));
+  check(allCredited,`${label}: todas las fotos de la página llevan su crédito`);
+  check(await page.locator('#footer-credit').isVisible() && (await page.locator('#footer-credit').textContent()).includes(notice),`${label}: el pie lleva «${notice}»`);
+  await page.locator('#districts [data-region-page="vice-city"]').click();
+  await page.waitForSelector('#region-page:not([hidden])');
+  check(await page.evaluate(() => location.hash === '#region-vice-city' && document.activeElement?.id === 'region-page'),`${label}: «Ver región» abre la página de Vice City y le pasa el foco`);
+  check(await loaded('#region-page .region-hero img'),`${label}: la página de región tiene foto de cabecera`);
+  const stats = await page.locator('#region-page .region-stat').count();
+  const thumbs = await page.locator('#region-page .gallery-item').count();
+  check(stats >= 3 && thumbs >= 3,`${label}: la región muestra recuentos por categoría (${stats}) y galería (${thumbs})`);
+  check(await page.locator('#region-page [data-district="vice-city"]').count() === 1,`${label}: la región tiene «Ver en el mapa»`);
+  await page.waitForTimeout(500);
+  await page.screenshot({path:shot(mobile ? 'movil-region.png' : 'region.png')});
+  const first = page.locator('#region-page .gallery-item').first();
+  await first.scrollIntoViewIfNeeded();
+  await first.click();
+  await page.waitForSelector('#lightbox[open]');
+  check(await loaded('#lightbox-image') && (await page.locator('#lightbox figcaption').textContent()).includes(credit),`${label}: la galería abre el visor con la foto y su crédito`);
+  await page.keyboard.press('ArrowRight');
+  check((await page.locator('#lightbox-count').textContent()).startsWith('2 de'),`${label}: el visor pasa de foto con las flechas`);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  check(await page.evaluate(() => !document.querySelector('#lightbox').open && document.activeElement?.dataset.gallery === '0'),`${label}: Escape cierra el visor y devuelve el foco a la miniatura`);
+  await page.locator('#region-page [data-district="vice-city"]').click();
+  await page.waitForTimeout(600);
+  check(await page.evaluate(() => location.hash === '#explorar' && document.querySelector('#region').value === 'Vice City'),`${label}: «Ver en el mapa» centra el mapa en la región`);
+  if (!mobile) {
+    await page.locator('#search').fill('Vice City');
+    await page.locator('#results [data-id="vice-city"]').click();
+    await page.waitForSelector('#detail:not([hidden])');
+    check(await loaded('#detail .detail-cover img'),`${label}: la ficha de un lugar lleva la foto de su región`);
+    await page.goto(base + '/#mi-partida');
+    await page.reload();
+    await page.waitForTimeout(700);
+    const rings = await page.locator('#progress-groups .progress-ring').count();
+    const regions = await page.locator('#progress-regions .progress-region').count();
+    check(rings >= 5 && regions >= 6,`${label}: Mi partida muestra anillos por categoría (${rings}) y % por región (${regions})`);
+    await page.evaluate(() => document.querySelector('#mi-partida').scrollIntoView({block:'start',behavior:'instant'}));
+    await page.waitForTimeout(400);
+    await page.screenshot({path:shot('mi-partida.png')});
+  }
+  done();
+  await context.close();
+}
+
+// Sin capturas (clon público): postales SVG propias y nada roto.
+async function fallback(browser) {
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  const page = await context.newPage();
+  const done = watch(page,'sin fotos');
+  await page.goto(fallbackBase + '/');
+  await page.waitForTimeout(1200);
+  check(await page.locator('img[src^="/medios/"]').count() === 0,'sin fotos: la portada no pide capturas que no existen');
+  check(await page.locator('.story-card .postal svg').count() >= 6 && await page.locator('#story-credit').isHidden(),'sin fotos: la portada usa las postales SVG y no muestra el crédito de imágenes');
+  const names = await page.locator('#gente-track .persona h3').allTextContents();
+  check(JSON.stringify(names) === JSON.stringify(people) && await page.locator('#gente .persona-sustituto').count() === 6,'sin fotos: las personas se muestran con iniciales');
+  check(!/lucia|jason/i.test(await page.locator('#gente').textContent()),'sin fotos: la sección de personas no incluye a Lucia ni a Jason');
+  await page.goto(fallbackBase + '/#regiones');
+  await page.reload();
+  await page.waitForTimeout(500);
+  check(await page.locator('#districts .region-scene svg').count() >= 6 && await page.locator('#footer-credit').isHidden(),'sin fotos: las regiones usan escenas SVG propias');
+  await page.locator('#districts [data-region-page="vice-city"]').click();
+  await page.waitForSelector('#region-page:not([hidden])');
+  check(await page.locator('#region-page .empty-state').isVisible() && await page.locator('#region-page .region-stat').count() >= 3,'sin fotos: la página de región muestra recuentos y un estado vacío en la galería');
+  await page.goto(fallbackBase + '/#explorar');
+  await page.reload();
+  await page.waitForSelector('.map-point');
+  check(await page.locator('.map-point').count() > 0,'sin fotos: el mapa funciona igual');
+  await page.screenshot({path:shot('sin-fotos-mapa.png')});
+  done();
+  await context.close();
+}
+
 async function community(browser) {
   const context = await browser.newContext({viewport:{width:1440,height:900}});
   const page = await context.newPage();
@@ -233,8 +369,10 @@ async function reducedMotion(browser) {
 
 const servers = [await serve(4176)];
 servers.push(await serve(4177,true));
+servers.push(await serve(4178,false,true));
 const base = 'http://127.0.0.1:4176';
 const moderatorBase = 'http://127.0.0.1:4177';
+const fallbackBase = 'http://127.0.0.1:4178';
 const browser = await chromium.launch();
 try {
   for (const [mobile,viewport] of [[false,{width:1440,height:900}],[true,{width:390,height:844}]]) {
@@ -251,6 +389,13 @@ try {
     await overflow(browser,viewport,label);
   }
   await reducedMotion(browser);
+  if (withMedia) {
+    await photos(browser,false);
+    await photos(browser,true);
+  } else console.log('AVISO sin dist/medios: se omiten las pruebas de fotos reales (ejecuta `npm run imagenes` y `npm run build`)');
+  await fallback(browser);
+  await firstLoad(browser,'/');
+  await firstLoad(browser,'/#explorar');
   await community(browser);
 } catch (error) {
   check(false,'error inesperado: ' + error.message);

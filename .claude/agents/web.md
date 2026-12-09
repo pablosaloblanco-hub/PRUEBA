@@ -18,7 +18,7 @@ Desarrollas la web de la cuenta fan GTA 6 Español. Trabajas solo en `web/`, sal
 
 # Reglas que no se negocian
 - El repositorio es público. Nunca subas claves, tokens ni `.env`, ni IDs de Drive o Metricool, ni datos personales de Pablo o de los seguidores. Los secretos van en el gestor de secretos del alojamiento (por ejemplo, los del Worker), nunca en el código.
-- Imágenes: solo diseños propios. Nada de capturas, vídeos ni logotipos de Rockstar (opción B de Pablo, 30/11). Las publicaciones se muestran con enlaces o con los reproductores oficiales, usando `enlaces` de `compartido/datos/`.
+- Imágenes (Pablo, 09/12): capturas oficiales de Places y People permitidas por `python3 -m gta6espa capturas` (respeta `config/capturas_bloqueadas.txt`), generadas con `npm run imagenes` en `web/medios/` (fuera de git) y con el crédito «Imagen: Rockstar Games». Sin `web/medios/` la web usa sus diseños propios. Nunca logotipos ni vídeos de Rockstar, ni Lucia ni Jason. Las publicaciones se muestran con enlaces o con los reproductores oficiales, usando `enlaces` de `compartido/datos/`.
 - Pon el aviso «Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive». No imites la marca de Rockstar ni la de la web oficial de GTA VI.
 - Los datos de GTA VI salen solo de `compartido/datos/`. Nada de spoilers.
 - El formulario de aportaciones explica qué se hace con lo que se envía. Ningún contenido de seguidores se publica en redes sin pasar por Pablo y por el revisor de contenido.

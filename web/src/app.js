@@ -5,7 +5,9 @@ import {cleanRoutes, cleanSavedRoutes, escapeText, routeLimit, stopLimit} from '
 import {setupCommunity} from './community.js';
 import { mapRaster, radioStations } from './atlas-update.js';
 import { evidenceLabels } from './research.js';
-import { leonidaSvg, regionLabels } from './mapa.js';
+import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
+import { avisoImagenes, cargarMedios, destacadas, foto } from './medios.js';
+import { escenaRegion, scene } from './postales.js';
 
 const icons = {
   phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -45,7 +47,10 @@ const icons = {
   tiktok:'<path d="M14 3v13a4.5 4.5 0 1 1-4-4.5M14 3c1 3.5 3 5 6 5"/>',
   youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
   twitch:'<path d="M4 3h17v10l-5 5h-4l-3 3v-3H4zm7 4v5m5-5v5"/>',
-  panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'
+  panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+  'chevron-left':'<path d="m15 6-6 6 6 6"/>',
+  'chevron-right':'<path d="m9 6 6 6-6 6"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>'
 };
 
 const el = (selector) => document.querySelector(selector);
@@ -191,6 +196,7 @@ function markControls() {
   el('#layer').setAttribute('aria-pressed',String(!night));
   el('#layer').innerHTML = icon('layers') + (night ? 'Vista clara' : 'Vista nocturna');
   map.classList.toggle('map-contrast',!night);
+  ensureTerrain();
 }
 
 const categoryGroups = [
@@ -270,7 +276,7 @@ function renderList() {
     return `<button type="button" class="result" data-id="${entry.id}" aria-current="${selected === entry}" style="--accent:${group.color}">
       <span class="result-icon">${icon(group.icon)}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${evidenceLabels[entry.trust][0]}</span></span><span class="status-icon">${status}</span>
     </button>`;
-  }).join('') : '<p class="empty">No hay resultados con estos filtros.</p>';
+  }).join('') : `<div class="empty empty-state">${icon('search')}<p>No hay resultados con estos filtros.</p><p class="empty-hint">Prueba con otra palabra o pulsa «Mostrar todo» en las categorías.</p></div>`;
   results.scrollTop = scrollTop;
 }
 
@@ -286,6 +292,7 @@ function displayCamera() {
   if (!ready) {
     ready = true;
     resetCamera();
+    (window.requestIdleCallback ?? setTimeout)(ensureTerrain);
     return;
   }
   camera.z = ratio * camera.base;
@@ -423,7 +430,21 @@ function renderMarkers() {
 
 const labelPoints = regionLabels;
 const pinShape = '<svg class="pin-shape" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 36.5S2.5 23.2 2.5 14a12.5 12.5 0 0 1 25 0c0 9.2-12.5 22.5-12.5 22.5Z"/></svg>';
-world.innerHTML = leonidaSvg({id:'atlas-mapa'});
+world.innerHTML = leonidaSvg({id:'atlas-base',layers:'base'}) + leonidaSvg({id:'atlas-mapa',layers:'top'});
+let medios = null;
+
+// Relieve rasterizado una vez por paleta: el zoom solo escala un mapa de bits.
+const terrains = new Map();
+async function ensureTerrain() {
+  if (!ready) return;
+  const palette = night ? 'noche' : 'clara';
+  if (!terrains.has(palette)) terrains.set(palette,rasterTerrain(palette,matchMedia('(pointer: coarse)').matches ? 1.75 : 2.5));
+  const canvas = await terrains.get(palette);
+  if (!canvas || (night ? 'noche' : 'clara') !== palette) return;
+  world.querySelector('.map-terrain')?.remove();
+  world.querySelector('.layers-base').after(canvas);
+  world.classList.add('terrain-ready');
+}
 el('#map-labels').innerHTML = labelPoints.map(([label]) => `<span class="map-label">${label}</span>`).join('');
 const labels = [...el('#map-labels').children];
 
@@ -539,6 +560,7 @@ function codeMarkup(entry, mode) {
 
 function renderDetail() {
   if (selectedCluster) {
+    detail.classList.remove('has-cover');
     detail.style.setProperty('--accent','#65efda');
     detail.innerHTML = `<div class="detail-head"><div><div class="detail-type">Marcadores próximos</div><h3>${selectedCluster.length} fichas en esta zona</h3></div>
       <button class="icon-button" type="button" data-action="close" aria-label="Cerrar marcadores próximos">${icon('x')}</button></div>
@@ -556,7 +578,9 @@ function renderDetail() {
   const visited = opened.has(selected.id);
   const kind = `${group.one}${selected.subtype && selected.subtype !== group.one ? ' · ' + selected.subtype : ''}${selected.chapter ? ' · Capítulo ' + selected.chapter : ''}`;
   detail.style.setProperty('--accent',group.color);
-  detail.innerHTML = `<div class="detail-head"><span class="detail-icon">${icon(group.icon)}</span><div><div class="detail-type">${kind}</div><h3>${selected.title}</h3>
+  const cover = selected.type === 'place' ? medios?.fondo(selected.region) : null;
+  detail.classList.toggle('has-cover',Boolean(cover));
+  detail.innerHTML = `${cover ? foto(cover,{sizes:'340px',className:'detail-cover',alt:''}) : ''}<div class="detail-head"><span class="detail-icon">${icon(group.icon)}</span><div><div class="detail-type">${kind}</div><h3>${selected.title}</h3>
     <div class="detail-area">${selected.region} · ${referenceText(selected)}</div></div>
     <button class="icon-button" type="button" data-action="close" aria-label="Cerrar ficha">${icon('x')}</button></div>
     <div class="evidence-line">${evidenceBadge(selected)}</div>
@@ -1240,11 +1264,23 @@ function renderProgress() {
     .map(([type, group]) => {
       const available = visible.filter((entry) => entry.type === type);
       const visited = available.filter((entry) => opened.has(entry.id)).length;
-      return `<div class="progress-item" style="--accent:${group.color}">
-        <span>${icon(group.icon)} ${group.label}</span><strong>${visited} / ${available.length}</strong>
+      const share = Math.round(visited * 100 / available.length);
+      return `<div class="progress-item" style="--accent:${group.color};--percent:${share}%">
+        <span class="progress-ring" aria-hidden="true">${icon(group.icon)}</span>
+        <span>${group.label}</span><strong>${visited} / ${available.length}</strong>
         <progress max="${available.length}" value="${visited}" aria-label="Progreso en ${group.label.toLowerCase()}"></progress>
       </div>`;
     }).join('');
+  el('#progress-regions').innerHTML = districts.map(([name,id]) => {
+    const available = visible.filter((entry) => entry.region === name);
+    if (!available.length) return '';
+    const visited = available.filter((entry) => opened.has(entry.id)).length;
+    const share = Math.round(visited * 100 / available.length);
+    const image = medios?.fondo(name);
+    return `<li><button type="button" class="progress-region" data-region-page="${id}" style="--percent:${share}%" aria-label="${name}: ${share} % explorado, ${visited} de ${available.length}. Ver región">
+      ${image ? foto(image,{sizes:"(max-width: 760px) 46vw, 220px",alt:"",tag:"span"}) : `<span class="progress-region-art" aria-hidden="true">${scene(escenaRegion[name] ?? 'vice',`pr-${id}`)}</span>`}
+      <span class="progress-region-copy"><strong>${share} %</strong><span>${name}</span><span class="progress-region-bar"><span></span></span></span></button></li>`;
+  }).join('');
   el('#progress-saved').innerHTML = saved.length ? `<ul>${saved.map((entry) =>
     `<li><button class="minor" type="button" data-point="${entry.id}">${icon('bookmark')} ${entry.title}</button></li>`).join('')}</ul>`
     : '<p>Guarda una ubicación desde su ficha y aparecerá aquí.</p>';
@@ -1415,15 +1451,109 @@ function renderPortada(visible) {
   }).join('');
 }
 
-function renderEditorial() {
+function regionArt(name, id, {sizes = '(max-width: 760px) 92vw, 25vw',hero = false} = {}) {
+  const image = medios?.fondo(name);
+  return image ? foto(image,{sizes,alt:'',loading:hero ? 'eager' : 'lazy',priority:hero})
+    : `<div class="region-scene" aria-hidden="true">${scene(escenaRegion[name] ?? 'vice',`${hero ? 'rp' : 'd'}-${id}`)}</div>`;
+}
+
+function renderDistricts() {
   el('#districts').innerHTML = districts.map(([name,id,label,body]) => {
     const places = entries.filter((entry) => entry.type === 'place' && entry.region === name).length;
+    const photos = medios?.porRegion.get(name)?.length ?? 0;
     return `<article class="district-card">
-      <div class="district-photo"><span>${label}</span></div>
+      <div class="district-photo">${regionArt(name,id)}<span class="district-label">${label}</span>${photos ? `<span class="district-count">${icon('image')} ${photos}</span>` : ''}</div>
       <div class="editorial-card-body"><h3>${name}</h3><p>${body}</p>
-        <button class="outline" type="button" data-district="${id}" aria-label="Explorar ${name} (${places} ${places === 1 ? 'lugar' : 'lugares'})">${icon('pin')} Explorar zona</button>
+        <div class="district-actions">
+          <button class="primary" type="button" data-region-page="${id}" aria-label="Ver la página de ${name}">${icon('image')} Ver región</button>
+          <button class="outline" type="button" data-district="${id}" aria-label="Explorar ${name} en el mapa (${places} ${places === 1 ? 'lugar' : 'lugares'})">${icon('pin')} Mapa</button>
+        </div>
       </div></article>`;
   }).join('');
+}
+
+// Página de región: cabecera con foto, recuento por categoría y galería con visor.
+let regionPageId;
+let gallery = [];
+let galleryIndex = 0;
+let galleryTrigger;
+
+function renderRegionPage() {
+  const page = el('#region-page');
+  const district = districts.find(([,id]) => id === regionPageId);
+  if (!district) {
+    page.hidden = true;
+    return;
+  }
+  const [name,id,label,body] = district;
+  const visible = entries.filter((entry) => entry.region === name && spoilerVisible(entry));
+  const found = visible.filter((entry) => opened.has(entry.id)).length;
+  const counts = byGroup(visible);
+  gallery = medios?.porRegion.get(name) ?? [];
+  page.innerHTML = `<header class="region-hero">${regionArt(name,id,{sizes:'100vw',hero:true})}
+      <div class="region-hero-copy"><p class="region-kicker">${label}</p><h2 id="region-page-title">${name}</h2><p>${body}</p>
+        <div class="region-hero-actions"><button class="primary" type="button" data-district="${id}">${icon('map')} Ver en el mapa</button>
+        <button class="outline" type="button" data-region-close>${icon('x')} Cerrar región</button></div></div></header>
+    <div class="region-stats" aria-label="Fichas de ${name} por categoría">
+      <div class="region-stat region-stat-total"><strong>${visible.length}</strong><span>fichas · ${found} encontradas</span></div>
+      ${Object.entries(groups).filter(([type]) => counts[type]).map(([type,group]) => `<div class="region-stat" style="--accent:${group.color}"><span class="region-stat-icon">${icon(group.icon)}</span><strong>${counts[type]}</strong><span>${group.label}</span></div>`).join('')}
+    </div>
+    <section class="region-gallery" aria-labelledby="region-gallery-title"><h3 id="region-gallery-title">Galería de ${name}</h3>
+      ${gallery.length ? `<ul class="gallery-grid">${gallery.map((image,i) => `<li><button type="button" class="gallery-item" data-gallery="${i}" aria-label="Ampliar foto: ${escapeText(image.alt)}">${foto(image,{sizes:'(max-width: 760px) 46vw, 300px',tag:'span'})}</button></li>`).join('')}</ul>`
+        : medios ? `<div class="empty-state">${icon('image')}<p>Todavía no hay fotos de ${name} en el Atlas.</p><p class="empty-hint">Usa «Ver en el mapa» para recorrer sus fichas.</p></div>`
+        : `<div class="empty-state">${icon('image')}<p>Esta copia del Atlas no incluye fotos.</p><p class="empty-hint">Las capturas se preparan con <code>npm run imagenes</code> y no se publican en el repositorio.</p></div>`}
+    </section>`;
+  page.hidden = false;
+}
+
+function openRegionPage(id, focus = true) {
+  if (!districts.some(([,district]) => district === id)) return;
+  regionPageId = id;
+  renderRegionPage();
+  const page = el('#region-page');
+  page.scrollIntoView({block:'start',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+  if (focus) page.focus({preventScroll:true});
+}
+
+function showGallery(i) {
+  const image = gallery[i];
+  if (!image) return;
+  galleryIndex = i;
+  const img = el('#lightbox-image');
+  img.src = image.src[1600];
+  img.width = image.ancho;
+  img.height = image.alto;
+  img.alt = image.alt;
+  el('#lightbox-caption').textContent = image.alt;
+  el('#lightbox-count').textContent = `${i + 1} de ${gallery.length}`;
+  el('#lightbox-prev').disabled = i === 0;
+  el('#lightbox-next').disabled = i === gallery.length - 1;
+}
+
+const lightbox = el('#lightbox');
+el('#lightbox-prev').onclick = () => showGallery(galleryIndex - 1);
+el('#lightbox-next').onclick = () => showGallery(galleryIndex + 1);
+lightbox.addEventListener('keydown',(event) => {
+  if (event.key === 'ArrowLeft') showGallery(galleryIndex - 1);
+  if (event.key === 'ArrowRight') showGallery(galleryIndex + 1);
+});
+lightbox.addEventListener('click',(event) => { if (event.target === lightbox) lightbox.close(); });
+lightbox.addEventListener('close',() => galleryTrigger?.focus({preventScroll:true}));
+
+function renderFeatured() {
+  el('#featured').innerHTML = featuredGuides.map(([type,title,copy]) => {
+    const image = medios?.get(destacadas.guias[type]);
+    return `<button type="button" class="guide-card${image ? ' has-photo' : ''}" data-guide="${type}" aria-expanded="${guide === type}" aria-controls="guide-database" style="--accent:${groups[type].color}">
+      ${image ? foto(image,{sizes:'(max-width: 760px) 50vw, 33vw',alt:'',tag:'span'}) : ''}
+      <span class="guide-card-body"><span class="guide-symbol">${icon(groups[type].icon)}</span><h3>${title}</h3><p>${copy}</p>
+      <span class="guide-count">${entries.filter((entry) => entry.type === type && spoilerVisible(entry)).length} fichas</span></span>
+    </button>`;
+  }).join('');
+  if (guide) guideButton = el(`[data-guide="${guide}"]`);
+}
+
+function renderEditorial() {
+  renderDistricts();
   el('#characters').innerHTML = characters.map(([name,role,bio,id]) => `
     <article class="profile-card"><span class="profile-role">${role}</span><h3>${name}</h3><p>${bio}</p>
       ${id ? `<button type="button" class="quiet" data-point="${id}" aria-label="Ver región de ${name} en el mapa">${icon('pin')} Ver región</button>` : ''}
@@ -1446,8 +1576,25 @@ function renderEditorial() {
 document.addEventListener('click',(event) => {
   const button = event.target.closest('button');
   if (!button) return;
-  const {district, route, point, routeSave, routeEdit, progressRegion, portadaType} = button.dataset;
-  if (district) showRegion(index.get(district).region);
+  const {district, route, point, routeSave, routeEdit, progressRegion, portadaType, regionPage} = button.dataset;
+  if (regionPage) {
+    if (location.hash !== '#region-' + regionPage) history.pushState(null,'','#region-' + regionPage);
+    openRegionPage(regionPage);
+  }
+  else if (button.hasAttribute('data-region-close')) {
+    regionPageId = undefined;
+    el('#region-page').hidden = true;
+    history.pushState(null,'','#regiones');
+    el(`[data-region-page]`)?.closest('.district-grid')?.scrollIntoView({block:'start'});
+    el('#districts [data-region-page]')?.focus({preventScroll:true});
+  }
+  else if (button.dataset.gallery !== undefined) {
+    galleryTrigger = button;
+    showGallery(Number(button.dataset.gallery));
+    lightbox.showModal();
+    el('#lightbox-next').disabled ? el('#lightbox-prev').focus() : el('#lightbox-next').focus();
+  }
+  else if (district) showRegion(index.get(district).region);
   else if (portadaType) {
     scrollToMap();
     activeRoute = undefined;
@@ -1530,16 +1677,27 @@ backupInput.onchange = async () => {
 const menuLinks = [...document.querySelectorAll('.navigation a,.mobile-dock a')];
 function updateNavigation() {
   for (const link of menuLinks) {
-    const current = link.hash === location.hash;
+    const current = link.hash === location.hash || (link.hash === '#regiones' && location.hash.startsWith('#region-'));
     link.classList.toggle('current',current);
     if (current) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
 }
+function regionFromHash() {
+  const match = /^#region-([a-z0-9-]+)$/.exec(location.hash);
+  if (match) openRegionPage(match[1],false);
+  else if (regionPageId) {
+    regionPageId = undefined;
+    el('#region-page').hidden = true;
+  }
+  return Boolean(match);
+}
+
 addEventListener('hashchange',() => {
   const view = viewFor(location.hash);
   const changed = setView(view);
   updateNavigation();
+  if (regionFromHash()) return;
   if (!changed) return;
   if (view === 'home') scrollTo(0,0);
   else if (view === 'page') document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'});
@@ -1551,10 +1709,7 @@ renderEditorial();
 buildRouteIndex();
 updateSheet();
 updatePanel();
-el('#featured').innerHTML = featuredGuides.map(([type,title,copy]) => `
-  <button type="button" class="guide-card" data-guide="${type}" aria-expanded="false" aria-controls="guide-database" style="--accent:${groups[type].color}">
-    <span><span class="guide-symbol">${icon(groups[type].icon)}</span><h3>${title}</h3><p>${copy}</p></span>
-  </button>`).join('');
+renderFeatured();
 el('#news').innerHTML = news.map(([date,title,copy,url]) => `<a class="news-card" href="${url}" target="_blank" rel="noopener">
   <small>${date}</small><h3>${title}</h3><p>${copy}</p></a>`).join('');
 el('#socials').innerHTML = socials.map(([name,symbol,url,handle]) => `<a class="social" aria-label="${name} ${handle}" href="${url}" target="_blank" rel="noopener">${icon(symbol)} ${name}</a>`).join('');
@@ -1651,6 +1806,21 @@ function showSharedPoint(id) {
   } else openOnMap(id,undefined);
 }
 showSharedPoint(sharedId);
+regionFromHash();
+// Fotos del pack oficial: solo si esta copia tiene medios/ (no están en el repositorio).
+cargarMedios().then((loaded) => {
+  if (!loaded) return;
+  medios = loaded;
+  document.documentElement.classList.add('has-photos');
+  el('#footer-credit').hidden = false;
+  el('.panel-notice').textContent += ` ${avisoImagenes.split(' · ')[0]}.`;
+  renderDistricts();
+  renderFeatured();
+  progressState = undefined;
+  renderProgress();
+  if (selected) renderDetail();
+  if (regionPageId) renderRegionPage();
+});
 communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
   hydrate:hydrateFinds,canOpen:(id) => index.has(id) && spoilerVisible(index.get(id))

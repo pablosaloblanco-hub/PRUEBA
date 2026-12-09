@@ -22,7 +22,11 @@ Puedes elegir otro puerto con `npm run dev -- --port 4174`.
 
 `npm run comprobar` recorre con Playwright (Chromium) la portada, el mapa, las
 fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
-390×844. Arranca sus propias vistas locales en los puertos 4176 y 4177 y guarda
+390×844, sin desbordamiento en 360×800. Con capturas en `dist/medios` prueba
+las fotos reales, el crédito, «La gente de Leonida», la galería de región y el
+visor; con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
+SVG, y mide el peso de la primera carga (≤ 2,5 MB). Arranca sus propias vistas
+locales en los puertos 4176, 4177 y 4178 y guarda
 las capturas en la carpeta indicada en `CAPTURAS` (por defecto, en el
 directorio temporal del sistema). Termina con código 1 si falla alguna
 comprobación.
@@ -38,7 +42,27 @@ comprobación.
 
 La cartografía de Leonida (`mapa.js`) es un SVG esquemático de diseño propio
 que usan el mapa y la portada. Sigue el espacio de coordenadas de las fichas y
-no reproduce el mapa oficial.
+no reproduce el mapa oficial. El relieve, las playas, los arrecifes y las
+marismas se dibujan una sola vez en un `canvas` (`rasterTerrain`) bajo las
+carreteras y las etiquetas, para que el zoom siga siendo rápido.
+
+### Fotos del pack oficial de Rockstar (versión 3)
+
+```bash
+npm run imagenes   # WebP de 1600 y 800 px en web/medios/ + medios.json
+npm run build      # copia web/medios a dist/medios si existe
+```
+
+`scripts/imagenes.mjs` usa solo la lista de `python3 -m gta6espa capturas`
+(carpetas `Places` y `People` de `trabajo/capturas/`, ya sin las bloqueadas) y
+quita además las descartadas en la revisión visual (`descartadas`). Nunca entran
+Lucia ni Jason. `web/medios/` está en `.gitignore`: el repositorio es público y
+las capturas no se suben. Las fotos no van dentro del Worker; la vista local las
+sirve desde `dist/medios`. Cada foto lleva «Imagen: Rockstar Games» y, con
+fotos, la portada y el pie muestran «Imágenes: Rockstar Games · Cuenta fan · No
+oficial». Sin `medios/` (un clon del repositorio) la web usa las postales y
+escenas SVG propias; `ATLAS_SIN_MEDIOS=1 npm run dev` simula ese caso.
+Las fotos elegidas para cada región, persona y guía están en `src/medios.js`.
 
 Con la vista local en ejecución, estas peticiones comprueban las rutas de
 arranque y asociación. El fragmento `#explorar` se comprueba en el navegador.

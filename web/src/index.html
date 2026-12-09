@@ -46,8 +46,10 @@
     <section class="portada" id="inicio" aria-labelledby="portada-title">
       <div class="story" id="story">
         <div class="story-stage">
+          <div class="story-hero" id="story-hero" aria-hidden="true"></div>
           <div class="story-paper" id="story-paper" aria-hidden="true"></div>
           <div class="story-world" aria-hidden="true"><div class="story-plane" id="story-plane"></div></div>
+          <div class="story-backdrops" id="story-backdrops" aria-hidden="true"></div>
           <div class="story-intro">
             <h1 id="portada-title" class="story-title"><small>Atlas de</small> LEONIDA</h1>
             <div class="story-emblem" id="story-emblem"></div>
@@ -57,8 +59,16 @@
           <div class="story-overview"><h2>Elige tu próxima parada</h2><p>Toca una postal para abrir el mapa en esa región.</p></div>
           <div class="story-pins" id="story-pins" role="group" aria-label="Abrir el mapa por región"></div>
           <p class="story-hint" aria-hidden="true">Desliza para desplegar el mapa</p>
+          <p class="story-credit" id="story-credit" hidden>Imágenes: Rockstar Games · Cuenta fan · No oficial</p>
         </div>
       </div>
+      <section class="gente" id="gente" aria-labelledby="gente-title">
+        <div class="gente-head">
+          <div><p class="gente-kicker">Presentados por Rockstar Games</p><h2 id="gente-title">La gente de Leonida</h2></div>
+          <div class="gente-controls"><button type="button" class="round-button" id="gente-prev" aria-label="Personas anteriores" data-icon="chevron-left"></button><button type="button" class="round-button" id="gente-next" aria-label="Personas siguientes" data-icon="chevron-right"></button></div>
+        </div>
+        <ul class="gente-track" id="gente-track" tabindex="0" aria-label="Carrusel de personas de Leonida. Usa las flechas para desplazarte."></ul>
+      </section>
       <section class="encontraras" aria-labelledby="encontraras-title">
         <div class="ring" id="portada-ring">
           <div class="ring-center"><h2 id="encontraras-title">Lo que encontrarás</h2><p><strong id="portada-total">0</strong> fichas en el Atlas</p></div>
@@ -143,6 +153,7 @@
         <button type="button" class="outline" data-map-all data-icon="map">Ver todo Leonida</button>
       </div>
       <div class="district-grid" id="districts"></div>
+      <article class="region-page" id="region-page" tabindex="-1" aria-labelledby="region-page-title" hidden></article>
     </section>
 
     <section class="section frame" id="rutas" aria-labelledby="routes-title">
@@ -215,6 +226,7 @@
       <div class="progress-panel">
         <div class="progress-overview" id="progress-overview"></div>
         <div class="progress-groups" id="progress-groups"></div>
+        <div class="progress-regions"><h3>Progreso por región</h3><ul class="progress-region-grid" id="progress-regions"></ul></div>
         <div class="progress-breakdown">
           <div class="progress-breakdown-heading"><div><h3>Progreso por zona y actividad</h3><p>Cuenta las fichas del atlas visibles con tu configuración de spoilers.</p></div>
           <label class="region"><select id="progress-filter" aria-label="Filtrar desglose de progreso"><option value="region">Regiones</option><option value="collectible">Colecciones</option></select><span data-icon="chevron"></span></label></div>
@@ -270,8 +282,11 @@
       </div>
       <p class="dialog-status" id="find-feedback" role="status"></p>
       <section class="community-box" id="find-personal" aria-label="Mis aportaciones" hidden></section>
-      <div class="find-grid" id="find-list">
-        <p class="community-box" role="status">Cargando aportaciones…</p>
+      <div class="find-grid" id="find-list" aria-busy="true">
+        <p class="visually-hidden" role="status">Cargando aportaciones…</p>
+        <div class="find-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-image"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
+        <div class="find-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-image"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
+        <div class="find-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-image"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
       </div>
     </section>
 
@@ -280,7 +295,7 @@
       <div id="socials" class="socials"></div>
     </section>
   </main>
-  <footer class="footer frame"><span>Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive</span><nav aria-label="Enlaces del pie de página"><a href="#enciclopedia">Personajes</a><a href="#multimedia">Multimedia</a><a href="#ayuda">Ayuda</a><a href="/privacidad.html">Privacidad</a><a href="#inicio">Volver al inicio</a></nav></footer>
+  <footer class="footer frame"><span>Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive<span class="footer-credit" id="footer-credit" hidden><br>Imágenes: Rockstar Games · Cuenta fan · No oficial</span></span><nav aria-label="Enlaces del pie de página"><a href="#enciclopedia">Personajes</a><a href="#multimedia">Multimedia</a><a href="#ayuda">Ayuda</a><a href="/privacidad.html">Privacidad</a><a href="#inicio">Volver al inicio</a></nav></footer>
   <nav class="mobile-dock" aria-label="Navegación móvil">
     <a href="#explorar" data-icon="map">Mapa</a>
     <a href="#rutas" data-icon="route">Rutas</a>
@@ -367,6 +382,13 @@
       <div class="dialog-actions"><button class="primary" type="submit">Enviar aviso</button></div>
     </form>
     <p class="dialog-status" id="report-status" role="status"></p>
+  </dialog>
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <h2 class="visually-hidden" id="lightbox-title">Galería de fotos</h2>
+    <figure class="lightbox-figure"><img id="lightbox-image" alt=""><figcaption><span id="lightbox-caption"></span> <span class="lightbox-credit">Imagen: Rockstar Games</span> <span id="lightbox-count"></span></figcaption></figure>
+    <button type="button" class="round-button lightbox-prev" id="lightbox-prev" aria-label="Foto anterior" data-icon="chevron-left"></button>
+    <button type="button" class="round-button lightbox-next" id="lightbox-next" aria-label="Foto siguiente" data-icon="chevron-right"></button>
+    <button type="button" class="round-button lightbox-close" data-close-dialog aria-label="Cerrar galería" data-icon="x"></button>
   </dialog>
   <div id="toast" class="toast" role="status"></div>
 </body>

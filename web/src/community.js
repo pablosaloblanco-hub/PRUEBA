@@ -83,6 +83,7 @@ export function setupCommunity({regions,isSpoilerFree,pickPoint,hydrate,canOpen}
   function render() {
     const visible = rows.filter((row) => !blockedAuthors.has(row.author_tag) && (!isSpoilerFree() || !row.spoiler));
     clearBlocks.hidden = !blockedAuthors.size;
+    list.removeAttribute('aria-busy');
     list.innerHTML = visible.length ? visible.map((row) => findCard(row,{
       reference: row.reference_id && canOpen(row.reference_id) ? row.reference_id : null
     })).join('') : `<p class="community-box">${rows.length ? 'No hay hallazgos visibles con tus preferencias actuales.' : 'Todavía no hay hallazgos publicados.'}</p>`;
@@ -106,6 +107,7 @@ export function setupCommunity({regions,isSpoilerFree,pickPoint,hydrate,canOpen}
       updateVisibleFinds();
     } catch (error) {
       list.replaceChildren();
+      list.removeAttribute('aria-busy');
       const message = document.createElement('p');
       message.className = 'community-box';
       message.textContent = error.message;

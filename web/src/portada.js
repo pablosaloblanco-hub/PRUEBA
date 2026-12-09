@@ -2,7 +2,9 @@
 // Leonida, se inclina y la cámara visita cada región. Todo es diseño propio
 // (SVG, CSS y degradados). Con «reducir movimiento» se muestra estática.
 import { entries } from './data.js';
-import { leonidaSvg, worldBox } from './mapa.js';
+import { leonidaSvg, rasterTerrain, worldBox } from './mapa.js';
+import { avisoImagenes, cargarMedios, foto } from './medios.js';
+import { postal } from './postales.js';
 
 const el = (selector) => document.querySelector(selector);
 const story = el('#story');
@@ -20,45 +22,18 @@ const stops = [
   {id:'grassrivers',title:'GRASSRIVERS',scene:'grassrivers',focus:[405,790]},
   {id:'port-gellhorn',title:'PORT GELLHORN',scene:'port',focus:[252,420]},
   {id:'leonida-keys',title:'LEONIDA KEYS',scene:'keys',focus:[380,1028]}
-].map((stop) => ({...stop,place:byId.get(stop.id)})).filter((stop) => stop.place);
+].map((stop) => ({...stop,place:byId.get(stop.id)})).filter((stop) => stop.place).map((stop) => ({...stop,region:stop.place.region}));
 
-// Escenas de postal propias: atardeceres, playa, montaña y puerto con degradados.
-function scene(kind, uid) {
-  const sky = {
-    vice:['#ff5fa8','#ff9a5c','#ffd36b'], kalaga:['#6a3df0','#d65db1','#ffb38a'], ambrosia:['#ff8a4c','#ffc15e','#ffe7a3'],
-    grassrivers:['#2c6b8f','#e0729a','#ffc78a'], port:['#3a2a7a','#ff6f61','#ffb36b'], keys:['#1fb5ff','#7fe3ff','#ffe9b5']
-  }[kind];
-  const defs = `<defs><linearGradient id="${uid}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".6" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient>
-    <linearGradient id="${uid}-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e7bff"/><stop offset="1" stop-color="#0b3a8c"/></linearGradient></defs>`;
-  const palm = (x,y,s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" class="palm"><path d="M0 0c2-14 3-26 8-38" fill="none" stroke="#2a1440" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M8-38c-8-4-16-2-21 4 7-2 13-2 21-4Zm0 0c7-6 16-6 22 0-8-1-14-1-22 0Zm0 0c-3-8-1-15 5-19-1 7-3 12-5 19Zm0 0c-9 1-14 7-15 14 4-6 9-10 15-14Zm0 0c8 2 13 8 13 15-3-6-8-11-13-15Z" fill="#2a1440"/></g>`;
-  const body = {
-    vice:`<circle cx="112" cy="58" r="20" fill="#fff3b0" opacity=".95"/><path d="M0 74h160v36H0z" fill="url(#${uid}-sea)"/>
-      <path d="M8 74V50h10v-8h6v32h6V40h12v34h5V54h9v20h6V30l7-6 7 6v44h6V46h11v28h8V58h10v16h8V36h9v38h12V62h10v12" fill="#3b1850"/>
-      <path d="M20 84h40M70 92h50M30 100h70M100 84h40" stroke="#ffd3a1" stroke-width="2" opacity=".55"/>${palm(14,78,1.05)}${palm(146,80,.9)}`,
-    kalaga:`<circle cx="44" cy="44" r="14" fill="#ffe0b5" opacity=".9"/><path d="M0 76 30 40l18 18 26-34 30 38 18-18 38 32v34H0z" fill="#4a2c7a"/>
-      <path d="M0 88 26 66l22 14 30-24 30 22 24-16 28 22v26H0z" fill="#2c4f6b"/><path d="M0 98h160v12H0z" fill="#1d6b55"/>
-      <path d="M18 100l6-16 6 16zm16 2 5-13 5 13zm86-2 6-16 6 16zm16 2 5-12 5 12z" fill="#0f3a2e"/>`,
-    ambrosia:`<circle cx="120" cy="40" r="16" fill="#fff6d0"/><path d="M0 70h160v40H0z" fill="#e0a64e"/>
-      <path d="M0 70c30-6 60-6 80 0s60 6 80 0v8H0z" fill="#5fbf9a"/><ellipse cx="54" cy="84" rx="40" ry="7" fill="#1e7bff"/>
-      <path d="M0 96h160M0 103h160" stroke="#c4802e" stroke-width="2"/><path d="M110 70V44h10v26zm14 0V50h8v20zm-30 0V58h10v12z" fill="#6b2f3a"/>
-      <path d="M115 44a5 5 0 0 1 10 0z" fill="#6b2f3a"/>`,
-    grassrivers:`<circle cx="80" cy="64" r="18" fill="#ffd9a8" opacity=".85"/><path d="M0 70h160v40H0z" fill="#245e6e"/>
-      <path d="M10 70c0-20 4-34 10-40 6 6 10 20 10 40zm110 0c0-16 3-28 8-34 5 6 8 18 8 34z" fill="#173a3a"/>
-      <path d="M0 86h160" stroke="#ffc78a" stroke-width="1.5" opacity=".6"/>
-      <path d="M40 110V84m4 26V80m4 30V86m60 24V82m4 28V78m4 32V86m30 24V88m4 22V84" stroke="#123a2a" stroke-width="2" stroke-linecap="round"/>`,
-    port:`<circle cx="36" cy="52" r="15" fill="#ffd0a0"/><path d="M0 80h160v30H0z" fill="url(#${uid}-sea)"/>
-      <path d="M70 80V30h4v50zm4-46h40v4H74zm30 4v18" stroke="#2a1440" stroke-width="3" fill="none"/><path d="M118 80V40h4v40zm4-36h30v4h-30z" fill="#2a1440"/>
-      <path d="M78 80h16v-9H78zm18 0h16v-9H96zm-9-10h16v-9H87z" fill="#ff5fa8"/><path d="M114 80h14v-8h-14zm16 0h14v-8h-14z" fill="#38d6c4"/>
-      <path d="M10 92h30M50 100h40M110 94h40" stroke="#ffd3a1" stroke-width="2" opacity=".5"/>`,
-    keys:`<circle cx="128" cy="26" r="12" fill="#fff6c0"/><path d="M0 62h160v48H0z" fill="#2ad1d8"/><path d="M0 62h160v8H0z" fill="#1e7bff" opacity=".45"/>
-      <path d="M0 96c40-10 90-12 160-4v18H0z" fill="#ffe2a8"/><path d="M60 62c10-16 40-16 50 0" fill="none" stroke="#fff" stroke-width="2.5"/>
-      <path d="M64 62v-6m10 3v-9m10 9v-11m10 11v-9m10 6v-6" stroke="#fff" stroke-width="1.5"/>${palm(26,100,1.1)}${palm(140,102,.8)}`
-  }[kind];
-  return `<svg viewBox="0 0 160 110" aria-hidden="true" focusable="false">${defs}<rect width="160" height="110" fill="url(#${uid}-sky)"/>${body}</svg>`;
-}
-
-const postcard = (stop, uid, tag = 'figure') => `<${tag} class="postal">${scene(stop.scene,uid)}<span class="postal-caption">Saludos desde ${stop.place.title}</span></${tag}>`;
+// «La gente de Leonida»: solo nombre y una línea neutra, nunca Lucia ni Jason.
+export const personas = ['Real Dimez','DreQuan Priest','Raul Bautista','Boobie Ike','Brian Heder','Cal Hampton'];
+// Punto de interés horizontal de cada foto para el recorte vertical de la tarjeta.
+const encuadre = {'Real Dimez':'30%','DreQuan Priest':'50%','Raul Bautista':'80%','Brian Heder':'26%','Cal Hampton':'56%'};
+let medios = null;
+const loadedStops = new Set();
+let pinsLoaded = false;
+const caption = (stop) => `Saludos desde ${stop.place.title}`;
+// Fondos a pantalla completa: en vertical la foto se recorta y necesita más ancho.
+const cover = '(max-aspect-ratio: 16/9) calc(100vh * 1.78), 100vw';
 
 function emblem() {
   return `<svg viewBox="0 0 200 200" role="img" aria-label="Emblema de GTA 6 Español, Atlas de Leonida">
@@ -77,23 +52,112 @@ const paperStyle = `<style>.lm-shallow,.lm-coast,.lm-river,.lm-road,.lm-road-cas
 .lm-forest{fill:#d9d6a6;opacity:.6}.lm-marsh{fill:#cfd9b0;opacity:.6}.lm-marsh-texture{opacity:.5}.lm-marsh-mark{stroke:#8ea27a;stroke-width:1}
 .lm-relief{stroke:#b9a27a;stroke-width:1}.lm-urban{fill:#e9cfb2;opacity:.8}.lm-water{fill:#bcd6dc}.lm-river{stroke:#9cc3cf;stroke-width:1.6}
 .lm-road-casing{stroke:#f1e4c4;stroke-width:4}.lm-road{stroke:#c8694a;stroke-width:2}.lm-road-minor{stroke:#b08a6a;stroke-width:1;stroke-dasharray:4 3}
-.lm-runway{stroke:#9a8a70;stroke-width:2.5}.lm-shield rect{fill:#fff;stroke:#c8694a}.lm-shield text{font:700 8px sans-serif;text-anchor:middle;fill:#7a3a2a}
+.lm-runway{stroke:#9a8a70;stroke-width:2.5}.lm-block{fill:#dcbf9e}.lm-block-core{fill:#cfa983}.lm-shield rect{fill:#fff;stroke:#c8694a}.lm-shield text{font:700 8px sans-serif;text-anchor:middle;fill:#7a3a2a}
 .lm-sea{font:700 13px sans-serif;letter-spacing:5px;fill:#7fa6b0;text-anchor:middle}.lm-lake{font:italic 7px sans-serif;fill:#6f97a3;text-anchor:middle}</style>`;
 const paperImage = 'data:image/svg+xml,' + encodeURIComponent(leonidaSvg({id:'papel',className:'papel'}).replace(/(<svg[^>]*>)/,`$1${paperStyle}`));
 
 function build() {
-  plane.innerHTML = leonidaSvg({id:'portada-mapa',className:'story-map',labels:true,grid:true}) +
+  plane.innerHTML = leonidaSvg({id:'portada-base',className:'story-map',layers:'base',grid:true}) +
+    leonidaSvg({id:'portada-mapa',className:'story-map story-top',labels:true,layers:'top'}) +
     stops.map((stop,i) => `<button type="button" class="story-pin" data-district="${stop.id}" style="--x:${stop.focus[0] - worldBox.left};--y:${stop.focus[1] - worldBox.top};--r:${(i % 2 ? 4 : -5)}deg"
-      aria-label="Abrir el mapa en ${stop.place.title}" tabindex="-1">${postcard(stop,`pin-${i}`,'span')}</button>`).join('');
+      aria-label="Abrir el mapa en ${stop.place.title}" tabindex="-1">${postal({region:stop.region,caption:caption(stop),uid:`pin-${i}`,tag:'span'})}</button>`).join('');
   paper.innerHTML = Array.from({length:4},(_,i) => `<div class="paper-panel" style="--i:${i};background-image:url(&quot;${paperImage}&quot;)"></div>`).join('');
   el('#story-emblem').innerHTML = emblem();
+  el('#story-backdrops').innerHTML = stops.map((_,i) => `<div class="story-backdrop" data-backdrop="${i}"></div>`).join('');
   el('#story-stops').innerHTML = stops.map((stop,i) => `<li class="story-stop" data-stop="${i}">
-    <div class="story-card" style="--r:${i % 2 ? 3 : -4}deg">${postcard(stop,`stop-${i}`)}</div>
-    <div class="story-copy"><h2>${stop.title}</h2><p>${stop.place.body}</p>
+    <div class="story-card" style="--r:${i % 2 ? 3 : -4}deg">${postal({region:stop.region,caption:caption(stop),uid:`stop-${i}`})}</div>
+    <div class="story-copy"><p class="story-kicker"><span>${String(i + 1).padStart(2,'0')} / ${String(stops.length).padStart(2,'0')}</span> Leonida</p><h2>${stop.title}</h2><p>${stop.place.body}</p>
     <button type="button" class="pill pill-outline" data-district="${stop.id}">Ver ${stop.place.title} en el mapa</button></div></li>`).join('');
   el('#story-pins').innerHTML = stops.map((stop) => `<button type="button" class="pill pill-outline" data-district="${stop.id}">${stop.place.title}</button>`).join('');
-  el('#cierre-collage').innerHTML = stops.map((stop,i) => `<div class="collage-card" style="--i:${i - (stops.length - 1) / 2}">${postcard(stop,`cierre-${i}`)}</div>`).join('');
+  renderCollage();
+  renderPeople();
 }
+
+function renderCollage() {
+  el('#cierre-collage').innerHTML = stops.map((stop,i) => `<div class="collage-card" style="--i:${i - (stops.length - 1) / 2}">${postal({region:stop.region,caption:caption(stop),uid:`cierre-${i}`,image:medios?.postal(stop.region)})}</div>`).join('');
+}
+
+function initials(name) {
+  return name.split(' ').map((part) => part[0]).join('');
+}
+
+function renderPeople() {
+  el('#gente-track').innerHTML = personas.map((name,i) => {
+    const image = medios?.persona(name);
+    const art = image ? foto(image,{sizes:'(max-width: 760px) 78vw, 380px',className:'persona-foto'})
+      : `<div class="persona-foto persona-sustituto" aria-hidden="true"><span>${initials(name)}</span></div>`;
+    return `<li class="persona" style="--i:${i};--fx:${encuadre[name] ?? '50%'}">${art}<div class="persona-texto"><h3>${name}</h3><p>Personaje presentado por Rockstar Games</p></div></li>`;
+  }).join('');
+  updateCarousel();
+}
+
+// Carga diferida: el fondo y la postal de cada parada se piden al acercarse.
+function loadStop(i) {
+  if (!medios || loadedStops.has(i) || !stops[i]) return;
+  loadedStops.add(i);
+  const stop = stops[i];
+  const background = medios.fondo(stop.region);
+  if (background && animated) el(`[data-backdrop="${i}"]`).innerHTML = foto(background,{sizes:cover,loading:'eager',alt:''});
+  const card = story.querySelector(`.story-stop[data-stop="${i}"] .story-card`);
+  card.innerHTML = postal({region:stop.region,caption:caption(stop),uid:`stop-${i}`,image:medios.postal(stop.region),loading:animated ? 'eager' : 'lazy'});
+}
+
+function loadPins() {
+  if (!medios || pinsLoaded) return;
+  pinsLoaded = true;
+  plane.querySelectorAll('.story-pin').forEach((pin,i) => {
+    const stop = stops[i];
+    pin.innerHTML = postal({region:stop.region,caption:caption(stop),uid:`pin-${i}`,tag:'span',image:medios.postal(stop.region),loading:'eager'});
+  });
+}
+
+function applyMedia() {
+  if (!medios) return;
+  story.classList.add('has-photos');
+  el('#story-credit').hidden = false;
+  const hero = medios.get('vice-city-27') ?? medios.fondo('Vice City');
+  // Fuera de la portada (mapa o páginas) la foto espera a que #inicio se muestre.
+  const home = document.documentElement.dataset.view === 'home';
+  if (hero) el('#story-hero').innerHTML = foto(hero,{sizes:cover,loading:home ? 'eager' : 'lazy',priority:home,alt:''});
+  el('.cierre-notice').textContent = `${avisoImagenes} · Sin relación con Rockstar Games`;
+  renderCollage();
+  renderPeople();
+  if (!animated) stops.forEach((_,i) => loadStop(i));
+  else schedule();
+}
+
+// Relieve rasterizado para el plano de la portada (una sola vez por tamaño).
+let terrainScale;
+async function paintTerrain() {
+  const scale = Math.min(2,Math.max(1,layout?.base ?? 1.2));
+  if (terrainScale && Math.abs(terrainScale - scale) < .2) return;
+  terrainScale = scale;
+  const canvas = await rasterTerrain('portada',scale);
+  if (!canvas) return;
+  plane.querySelector('.map-terrain')?.remove();
+  plane.querySelector('.layers-base').after(canvas);
+  plane.classList.add('terrain-ready');
+}
+
+const track = el('#gente-track');
+function updateCarousel() {
+  const max = track.scrollWidth - track.clientWidth - 2;
+  el('#gente-prev').disabled = track.scrollLeft <= 2;
+  el('#gente-next').disabled = track.scrollLeft >= max;
+}
+function moveCarousel(direction) {
+  const card = track.querySelector('.persona');
+  track.scrollBy({left:direction * ((card?.offsetWidth ?? 300) + 18),behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+}
+el('#gente-prev').onclick = () => moveCarousel(-1);
+el('#gente-next').onclick = () => moveCarousel(1);
+track.addEventListener('scroll',() => requestAnimationFrame(updateCarousel),{passive:true});
+track.addEventListener('keydown',(event) => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    moveCarousel(event.key === 'ArrowRight' ? 1 : -1);
+  }
+});
 
 const clamp = (value, min = 0, max = 1) => Math.min(max,Math.max(min,value));
 const ease = (t) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -167,6 +231,22 @@ function apply(p) {
   }
   const overview = p > .9;
   if (stage.classList.contains('overview') !== overview) stage.classList.toggle('overview',overview);
+  stops.forEach((_,i) => {
+    const local = (p - (stopStart + i * stopLength)) / stopLength;
+    if (local > -.7 && local < 1.2) loadStop(i);
+    const node = stage.querySelector(`[data-backdrop="${i}"]`);
+    const visible = step(.18,.36,local) * (1 - step(.84,.98,local));
+    if (node) {
+      node.style.opacity = visible.toFixed(3);
+      node.style.setProperty('--q',clamp(local).toFixed(3));
+    }
+  });
+  stage.style.setProperty('--photo',Math.max(...stops.map((_,i) => {
+    const local = (p - (stopStart + i * stopLength)) / stopLength;
+    return step(.18,.36,local) * (1 - step(.84,.98,local));
+  })).toFixed(3));
+  stage.style.setProperty('--hero-p',clamp(p / .17).toFixed(3));
+  if (p > .8) loadPins();
 }
 
 function update() {
@@ -182,6 +262,7 @@ function schedule() {
 
 function setMode() {
   animated = !reduceMotion.matches;
+  loadedStops.clear();
   story.classList.toggle('is-static',!animated);
   story.classList.toggle('is-animated',animated);
   if (!animated) {
@@ -191,6 +272,7 @@ function setMode() {
   }
   measure();
   update();
+  paintTerrain();
 }
 
 // Teclado: la barra de regiones está siempre en el orden de tabulación. Al
@@ -217,6 +299,11 @@ el('#portada-categories').addEventListener('focusin',(event) => {
 
 build();
 setMode();
+cargarMedios().then((loaded) => {
+  medios = loaded;
+  applyMedia();
+});
+if (!animated) paintTerrain();
 addEventListener('scroll',schedule,{passive:true});
 addEventListener('resize',() => { if (animated) { measure(); schedule(); } });
 addEventListener('atlas:view',() => { if (animated) { measure(); schedule(); } });

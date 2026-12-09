@@ -114,28 +114,45 @@ export const regionLabels = [
 ];
 
 const path = (cls,d) => `<path class="${cls}" d="${d}"/>`;
+const landPath = () => [smooth(mainland),...islands.map((points) => smooth(points))].join('');
+const islandsPath = () => islands.map((points) => smooth(points)).join('');
 
-export function leonidaSvg({id = 'leonida',className = 'map-art',labels = false,grid = false} = {}) {
+// Núcleos con manzanas densas: centro de Vice City y Port Gellhorn.
+const cores = [[600,628,40,32],[262,425,20,15],[574,590,24,18]].map(ellipse);
+
+// layers: «all» (todo vectorial), «base» (tierra y agua, sustituto del relieve)
+// o «top» (costa, manzanas, carreteras y rótulos, que deben verse nítidos).
+export function leonidaSvg({id = 'leonida',className = 'map-art',labels = false,grid = false,layers = 'all'} = {}) {
   const {left,top,width,height} = worldBox;
-  const land = [smooth(mainland),...islands.map((points) => smooth(points))].join('');
+  const land = landPath();
+  const base = layers !== 'top';
+  const upper = layers !== 'base';
   const shieldMarkup = shields.map(([text,x,y]) => {
     const w = text.length * 5.6 + 8;
     return `<g class="lm-shield" transform="translate(${x} ${y})"><rect x="${-w/2}" y="-6.5" width="${w}" height="13" rx="3.5"/><text y="3.2">${text}</text></g>`;
   }).join('');
   const labelMarkup = labels ? regionLabels.map(([text,x,y]) => `<text class="lm-region" x="${x}" y="${y}">${text}</text>`).join('') : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="leonida ${className}" viewBox="${left} ${top} ${width} ${height}" width="${width}" height="${height}" aria-hidden="true" focusable="false">
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="leonida ${className} layers-${layers}" viewBox="${left} ${top} ${width} ${height}" width="${width}" height="${height}" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="${id}-marsh" width="12" height="8" patternUnits="userSpaceOnUse"><path class="lm-marsh-mark" d="M1 6h4M7 2h4"/></pattern>
     <pattern id="${id}-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path class="lm-grid-line" d="M50 0H0V50"/></pattern>
+    <pattern id="${id}-blocks" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(9)"><rect class="lm-block" x=".7" y=".7" width="4.6" height="4.6" rx=".5"/></pattern>
+    <pattern id="${id}-core" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(9)"><rect class="lm-block lm-block-core" x=".45" y=".45" width="2.5" height="2.5" rx=".3"/></pattern>
   </defs>
   ${grid ? `<rect class="lm-grid" x="${left}" y="${top}" width="${width}" height="${height}" fill="url(#${id}-grid)"/>` : ''}
-  ${path('lm-shallow lm-shallow-out',land)}${path('lm-shallow',land)}${path('lm-coast',land)}${path('lm-land',land)}
+  ${base ? `<g class="lm-base">
+  ${path('lm-shallow lm-shallow-out',land)}${path('lm-shallow',land)}${path('lm-land',land)}
   ${path('lm-forest',smooth(forest))}
   <path class="lm-marsh" d="${smooth(marsh)}"/><path d="${smooth(marsh)}" fill="url(#${id}-marsh)" class="lm-marsh-texture"/>
   ${relief.map((points) => path('lm-relief',smooth(points))).join('')}
-  ${urban.map((points) => path('lm-urban',smooth(points))).join('')}
   ${lakes.map((points) => path('lm-water',smooth(points))).join('')}
   ${rivers.map((points) => path('lm-river',smooth(points,false))).join('')}
+  </g>` : ''}
+  ${upper ? `<g class="lm-top">
+  ${path('lm-coast',land)}
+  ${urban.map((points) => path('lm-urban',smooth(points))).join('')}
+  ${urban.map((points) => `<path class="lm-blocks" d="${smooth(points)}" fill="url(#${id}-blocks)"/>`).join('')}
+  ${cores.map((points) => `<path class="lm-blocks lm-blocks-core" d="${smooth(points)}" fill="url(#${id}-core)"/>`).join('')}
   <path class="lm-runway" d="M470 678 515 690M478 698 512 672M232 1030 272 1040M228 450 246 458"/>
   ${roads.minor.map((points) => path('lm-road-minor',smooth(points,false))).join('')}
   ${roads.major.map((points) => path('lm-road-casing',smooth(points,false))).join('')}
@@ -145,5 +162,96 @@ export function leonidaSvg({id = 'leonida',className = 'map-art',labels = false,
   <text class="lm-sea" x="800" y="250" transform="rotate(90 800 250)">OCÉANO ATLÁNTICO</text>
   <text class="lm-lake" x="531" y="381">Lago Leonida</text>
   ${labelMarkup}
+  </g>` : ''}
 </svg>`;
+}
+
+// Paletas del relieve rasterizado (noche, vista clara y portada).
+export const terrainPalettes = {
+  noche:{reef:'#1c6f86',shallow:'#1a5a78',beach:'#c9b27a',land:'#1f3d3a',forest:'#1d5a3e',canopy:'#123d2b',marsh:'#28594b',pool:'#174a5e',water:'#0f3150',shore:'#2f7a9c',river:'#2c759b',shade:'#020a0c',light:'#d8fff0',lit:.26,dark:.7},
+  clara:{reef:'#7fd8d6',shallow:'#a5e3e6',beach:'#f3e2b0',land:'#ece4c8',forest:'#c6dba2',canopy:'#9fc07e',marsh:'#bcd8b4',pool:'#8fc3d8',water:'#8fc3d8',shore:'#4f8ea3',river:'#5d9fba',shade:'#3a3424',light:'#ffffff',lit:.35,dark:.32},
+  portada:{reef:'#3fe0d8',shallow:'#5cc8ff',beach:'#ffe7a8',land:'#2fae86',forest:'#1f8f6a',canopy:'#13704f',marsh:'#3fc2a6',pool:'#1e7bff',water:'#1e7bff',shore:'#9ad6ff',river:'#3d9bff',shade:'#06301f',light:'#f4fff6',lit:.3,dark:.5}
+};
+
+// Relieve con filtros SVG (feTurbulence y feDiffuseLighting), playas, arrecifes,
+// bosque y pantano. Se dibuja una sola vez en un <canvas> porque los filtros
+// son caros: así el zoom solo escala un mapa de bits.
+export function terrainSvg(palette, scale = 2) {
+  const {left,top,width,height} = worldBox;
+  const p = terrainPalettes[palette] ?? terrainPalettes.noche;
+  const land = landPath();
+  const box = `x="${left}" y="${top}" width="${width}" height="${height}"`;
+  const user = `filterUnits="userSpaceOnUse" ${box}`;
+  const keysShallow = [[380,1035,190,48],[540,930,40,40],[730,580,40,120],[208,368,30,34],[500,150,70,25]].map(ellipse);
+  const heights = [...rings(432,272,[30,46,62]),...rings(343,354,[16,26]),...rings(600,318,[12,20]),...rings(470,205,[18])];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left} ${top} ${width} ${height}" width="${Math.round(width * scale)}" height="${Math.round(height * scale)}">
+  <defs>
+    <clipPath id="t-land"><path d="${land}"/></clipPath>
+    <clipPath id="t-east"><rect x="610" y="${top}" width="300" height="${height}"/><path d="${islandsPath()}"/></clipPath>
+    <filter id="t-soft" ${user}><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="t-hill" ${user} color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .7 0 0 0 0" result="noiseAlpha"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="mountains"/>
+      <feComposite in="noiseAlpha" in2="mountains" operator="arithmetic" k2=".45" k3="1" result="height"/>
+      <feDiffuseLighting in="height" surfaceScale="20" diffuseConstant="1.18" lighting-color="#fff" result="light"><feDistantLight azimuth="235" elevation="40"/></feDiffuseLighting>
+      <feColorMatrix in="light" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.5 0 0 0 1.08" result="shadeAlpha"/>
+      <feFlood flood-color="${p.shade}" flood-opacity="${p.dark}"/><feComposite in2="shadeAlpha" operator="in" result="shade"/>
+      <feColorMatrix in="light" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.8 0 0 0 -1.42" result="litAlpha"/>
+      <feFlood flood-color="${p.light}" flood-opacity="${p.lit}"/><feComposite in2="litAlpha" operator="in" result="lit"/>
+      <feMerge><feMergeNode in="shade"/><feMergeNode in="lit"/></feMerge>
+    </filter>
+    <filter id="t-canopy" ${user}>
+      <feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="2" seed="11" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -1.35" result="spots"/>
+      <feFlood flood-color="${p.canopy}" flood-opacity=".85"/><feComposite in2="spots" operator="in"/><feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="t-swamp" ${user}>
+      <feTurbulence type="fractalNoise" baseFrequency=".07 .11" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -2.15" result="pools"/>
+      <feFlood flood-color="${p.pool}" flood-opacity=".8"/><feComposite in2="pools" operator="in"/><feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="t-reef" ${user}>
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="21" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -1.45" result="spots"/>
+      <feFlood flood-color="${p.reef}" flood-opacity=".75"/><feComposite in2="spots" operator="in"/><feComposite in2="SourceAlpha" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#t-soft)" opacity=".9">
+    <path d="${land}" fill="none" stroke="${p.shallow}" stroke-width="30" opacity=".35"/>
+    ${keysShallow.map((points) => `<path d="${smooth(points)}" fill="${p.reef}" opacity=".35"/>`).join('')}
+  </g>
+  <path d="${land}" fill="none" stroke="${p.shallow}" stroke-width="12" opacity=".7"/>
+  <path d="${land}" fill="none" stroke="${p.reef}" stroke-width="5" opacity=".8"/>
+  <g filter="url(#t-reef)">${keysShallow.map((points) => `<path d="${smooth(points)}" fill="#fff"/>`).join('')}</g>
+  <path d="${land}" fill="none" stroke="${p.beach}" stroke-width="3" clip-path="url(#t-east)"/>
+  <path d="${land}" fill="${p.land}"/>
+  <g clip-path="url(#t-land)">
+    <path d="${smooth(forest)}" fill="${p.forest}" opacity=".85"/>
+    <path d="${smooth(forest)}" fill="#fff" filter="url(#t-canopy)"/>
+    <path d="${smooth(marsh)}" fill="${p.marsh}" opacity=".8"/>
+    <path d="${smooth(marsh)}" fill="#fff" filter="url(#t-swamp)"/>
+    <g filter="url(#t-hill)"><rect ${box} fill="#fff" fill-opacity=".12"/>${heights.map((points,i) => `<path d="${smooth(points)}" fill="#fff" fill-opacity="${.3 + (i % 3) * .2}"/>`).join('')}</g>
+  </g>
+  ${lakes.map((points) => `<path d="${smooth(points)}" fill="${p.water}" stroke="${p.shore}" stroke-width="1.2"/>`).join('')}
+  ${rivers.map((points) => `<path d="${smooth(points,false)}" fill="none" stroke="${p.river}" stroke-width="1.8" stroke-linecap="round"/>`).join('')}
+</svg>`;
+}
+
+// Dibuja el relieve en un canvas una sola vez. Devuelve null si el navegador no puede.
+export async function rasterTerrain(palette, scale = 2) {
+  try {
+    const image = new Image();
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(terrainSvg(palette,scale));
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(worldBox.width * scale);
+    canvas.height = Math.round(worldBox.height * scale);
+    canvas.className = 'map-terrain';
+    canvas.setAttribute('aria-hidden','true');
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    return canvas;
+  } catch {
+    return null;
+  }
 }
