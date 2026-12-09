@@ -61,7 +61,7 @@ La web y la app no inventan datos de GTA VI: muestran los de `compartido/datos/`
 3. **Imágenes.**
    - **Web y app (decisión de Pablo, 09/12; sustituye a la opción B del 30/11):** se pueden usar las capturas oficiales del pack de Rockstar (solo Places y People, con las mismas exclusiones que en redes: `config/capturas_bloqueadas.txt`, nunca Lucia ni Jason). Cada foto lleva «Imagen: Rockstar Games». Se generan con `npm run imagenes` en `web/medios/`, que está en `.gitignore`: nunca entran en el repositorio y se suben solo al alojamiento. Sin `web/medios/` la web funciona con diseños propios. No se usan logotipos oficiales ni vídeos de Rockstar. El contenido de redes se muestra con enlaces o con los reproductores oficiales, a partir de `enlaces` en `compartido/datos/`.
    - **Redes sociales:** solo capturas oficiales de Places y People (sin Lucia ni Jason, sin contenido sexual, sin armas: ver `config/capturas_bloqueadas.txt`), o gameplay de Pablo. Ninguna se guarda en el repositorio.
-4. **Sin spoilers.** Nada de la historia de GTA VI ni de lo que pide pasar del capítulo 1.
+4. **Sin spoilers.** En redes, nada de la historia de GTA VI ni de lo que pide pasar del capítulo 1. En la guía de la web y la app (Pablo, 09/12) entran fichas de todos los capítulos y contenido +18, marcadas y ocultas por defecto con «Sin spoilers» y «+18» (ver CLAUDE.md).
 5. **Solo datos verificados.** Las cifras, fechas y pasos de guías salen de `compartido/datos/`. Los datos nuevos los verifica el investigador del sistema de contenido.
 6. **Las cuentas de redes las lleva solo el sistema de contenido.**
    - La web y la app no publican ni programan en Instagram, TikTok ni YouTube, y no usan Metricool.
