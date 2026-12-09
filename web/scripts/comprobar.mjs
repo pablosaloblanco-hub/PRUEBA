@@ -75,7 +75,8 @@ async function story(page, mobile) {
     check(await page.evaluate(() => document.querySelector('.story-stop.is-active') === null),'portada: ninguna parada activa en la vista general');
   } else check(await page.locator('.story-stop.is-active').count() === 1,'portada: hay una parada de región activa al bajar');
   const counts = await page.locator('#portada-categories strong').allTextContents();
-  check(counts.length === 6 && counts.slice(0,5).every((n) => Number(n) > 0),'portada: «Lo que encontrarás» muestra el recuento real de las categorías');
+  const ringLabels = await page.locator('#portada-categories .ring-item span:last-child').allTextContents();
+  check(counts.length === 7 && counts.slice(0,6).every((n) => Number(n) > 0) && ringLabels.includes('Secretos y encargos'),'portada: «Lo que encontrarás» muestra el recuento real de las 7 categorías, con «Secretos y encargos»');
   check((await page.locator('.cierre-notice').textContent()).includes('Cuenta fan · No oficial'),'portada: el cierre lleva el aviso de cuenta fan');
   await page.evaluate((y) => scrollTo(0,y),Math.round(total * .97));
   await page.waitForTimeout(800);
@@ -487,6 +488,121 @@ async function community(browser) {
   await context.close();
 }
 
+// Ampliación del 9 dic: datos, posiciones sobre la silueta, categoría «secret»,
+// búsquedas, progreso y correcciones de fichas antiguas.
+async function ampliacion(browser) {
+  const {entries, sources, groups} = await import('../src/data.js');
+  const {ampliacion: filas, correcciones} = await import('../src/atlas-ampliacion.js');
+  const nuevas = new Set(filas.map(([id]) => id));
+  const byId = new Map(entries.map((entry) => [entry.id,entry]));
+  const fichas = [...nuevas].map((id) => byId.get(id));
+  const total = (type) => entries.filter((entry) => entry.type === type).length;
+  check(entries.length === 258 && fichas.length === 85 && byId.has('farm-fix') && new Set(entries.map((entry) => entry.id)).size === entries.length,
+    `ampliación: 85 fichas nuevas sin ids repetidos y ninguna antigua borrada (${entries.length} en total)`);
+  check(fichas.every((entry) => entry.trust === 'reported' && entry.approx && !entry.mapped),'ampliación: todas las fichas nuevas quedan «Por contrastar» y como zona aproximada');
+  const fuentes = fichas.filter((entry) => {
+    const refs = [entry.source,...(entry.evidence ?? [])].map((key) => sources[key]);
+    return refs.length < 2 || refs.some((ref) => !ref || (ref[1] !== null && !ref[1].startsWith('https://'))) || !refs.some((ref) => ref[1]);
+  }).map((entry) => entry.id);
+  check(!fuentes.length,`ampliación: cada ficha nueva lleva 2 fuentes con nombre y al menos un enlace https${fuentes.length ? ' → ' + fuentes.join(', ') : ''}`);
+  const texto = fichas.map((entry) => entry.title + ' ' + entry.body).join(' ');
+  // «St. Lucia» es el faro de Little Hardin Island, no la protagonista.
+  check(!/(?<!St\. )lucia|jason|marihuana|droga|metanfetamina|dispar/i.test(texto),'ampliación: los textos nuevos no nombran a Lucia ni a Jason, ni drogas ni disparos');
+  check(fichas.filter((entry) => entry.title.startsWith('Top Fun Drones')).every((entry) => entry.body.includes('Pendiente de confirmar en partida')),'ampliación: las furgonetas de Top Fun Drones avisan de que están pendientes de confirmar');
+  const juntas = fichas.filter((entry) => entries.some((other) => other !== entry && Math.hypot(other.x - entry.x,other.y - entry.y) < 2)).map((entry) => entry.id);
+  check(!juntas.length,`ampliación: ninguna ficha nueva cae encima de otra (≥ 2 unidades)${juntas.length ? ' → ' + juntas.join(', ') : ''}`);
+  const fix = (id) => byId.get(id);
+  check(fix('thirsty-wolf-safe').code === '1982' && fix('thirsty-wolf-safe').trust !== 'disputed' && fix('applesauce-bobcat').code === '360782','correcciones: Thirsty Wolf lleva 1982 y el Applesauce Bobcat, 360782');
+  check(fix('key-phoenix').x === 680 && fix('key-phoenix').y === 584 && fix('key-phoenix').body.includes('más adelante en la historia')
+    && fix('casa-guardia').x === 575 && fix('casa-guardia').approx && fix('jason-refugio').body.includes('se cierra al terminar el capítulo 1'),'correcciones: Penumbra FF en Vespucci Island con aviso, Casa Guardia junto a Little Cuba y aviso en la casa de Key Lento');
+  check(['leaf-links','mount-hailes'].every((id) => fix(id).body.includes('golf de 18 hoyos')) && ['sahara-arena','fleeca-field','howe-dairy'].every((id) => fix(id).body.includes('WAiNK'))
+    && Object.keys(correcciones).every((id) => byId.has(id)),'correcciones: golf de 18 hoyos en Leaf Links y Mount Hailes, y WAiNK en Sahara Arena, Fleeca Field y Howe Dairy');
+
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  const page = await context.newPage();
+  const done = watch(page,'ampliación');
+  await page.goto(base + '/#explorar');
+  await page.reload();
+  await page.waitForSelector('.map-point');
+  // Sobre la silueta de mapa.js: en tierra o junto a la costa (≤ 4 unidades).
+  // El perro de la moto de agua está mar adentro a propósito.
+  const agua = await page.evaluate(async (points) => {
+    const {leonidaSvg} = await import('/mapa.js');
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-9999px;top:0';
+    holder.innerHTML = leonidaSvg({id:'prueba-costa'});
+    document.body.append(holder);
+    const svg = holder.querySelector('svg');
+    const land = svg.querySelector('.lm-land');
+    const lakes = [...svg.querySelectorAll('.lm-water')];
+    const point = svg.createSVGPoint();
+    const inside = (node,x,y) => { point.x = x; point.y = y; return node.isPointInFill(point); };
+    const onLand = (x,y) => inside(land,x,y) && !lakes.some((lake) => inside(lake,x,y));
+    const coast = ([id,x,y]) => {
+      for (let r = 0; r <= 20; r += .5) for (let a = 0; a < 360; a += 10) if (onLand(x + r * Math.cos(a * Math.PI / 180),y + r * Math.sin(a * Math.PI / 180))) return [id,r];
+      return [id,99];
+    };
+    const far = points.map(coast).filter(([id,r]) => r > (id === 'cool-dog' ? 15 : 4));
+    holder.remove();
+    return far;
+  },fichas.map((entry) => [entry.id,entry.x,entry.y]));
+  check(!agua.length,`ampliación: las fichas nuevas caen en tierra o junto a la costa de la silueta${agua.length ? ' → ' + agua.map(([id,r]) => id + ' a ' + r).join(', ') : ''}`);
+
+  const panel = await page.locator('#categories fieldset').filter({hasText:'Botín y secretos'}).locator('input[data-type="secret"]').count();
+  await page.locator('#hide-all').click();
+  await page.locator('#categories input[data-type="secret"]').check();
+  const secretos = Number(await page.locator('#result-total').textContent());
+  const ajenas = await page.evaluate((color) => [...document.querySelectorAll('#results .result')].filter((node) => !node.getAttribute('style').includes(color)).length,groups.secret.color);
+  const numero = await page.locator('#categories label:has(input[data-type="secret"]) .category-number').textContent();
+  check(panel === 1 && secretos === total('secret') && secretos > 0 && !ajenas && Number(numero) === secretos,`ampliación: el filtro «Secretos y encargos» del grupo «Botín y secretos» deja solo sus ${secretos} fichas`);
+  await page.locator('#show-all').click();
+  for (const [query,id,count] of [['Shirley','shirley-errands',2],['Love Fist','love-fist-shamal',2],['Top Fun','drones-tisha-wocka',11]]) {
+    await page.locator('#search').fill(query);
+    await page.waitForTimeout(150);
+    const ids = await page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id));
+    check(ids.includes(id) && ids.length === count,`ampliación: buscar «${query}» encuentra ${ids.length} fichas (${ids.slice(0,3).join(', ')}…)`);
+  }
+  await page.locator('#search').fill('Shirley');
+  await page.locator('#results [data-id="shirley-errands"]').click();
+  await page.waitForSelector('#detail:not([hidden])');
+  const ficha = page.locator('#detail');
+  const linked = await ficha.locator('.entry-sources a.source').evaluateAll((nodes) => nodes.map((node) => node.href));
+  check((await ficha.textContent()).includes('Secreto · Encargos · Capítulo 1') && (await ficha.locator('.trust-badge').textContent()) === 'Por contrastar'
+    && (await ficha.textContent()).includes('Zona aproximada') && linked.length >= 1 && linked.every((href) => href.startsWith('https://'))
+    && await ficha.locator('.entry-sources span.source').count() === 1,'ampliación: la ficha de Shirley es «Secreto», está «Por contrastar» y nombra sus fuentes');
+  await ficha.locator('[data-action="visit"]').click();
+  await page.waitForTimeout(200);
+  const progreso = await page.locator('#progress-groups .progress-item').filter({hasText:'Secretos y encargos'}).textContent();
+  check(progreso.includes(`1 / ${total('secret')}`),`ampliación: «Mi partida» cuenta los secretos encontrados (${progreso.trim().replace(/\s+/g,' ')})`);
+  await page.locator('#search').fill('Top Fun Drones Tisha');
+  await page.locator('#results [data-id="drones-tisha-wocka"]').click();
+  const drones = await ficha.locator('.entry-sources a.source').evaluateAll((nodes) => nodes.map((node) => node.href));
+  check(drones.length === 2 && drones.every((href) => href.startsWith('https://')) && (await ficha.textContent()).includes('Pendiente de confirmar en partida'),'ampliación: una furgoneta de drones enlaza sus 2 fuentes https y avisa de que falta confirmarla');
+  await page.locator('#search').fill('Thirsty Wolf caja');
+  await page.locator('#results [data-id="thirsty-wolf-safe"]').click();
+  const reveal = ficha.locator('[data-action="code"]',{hasText:'Mostrar código'});
+  if (await reveal.count()) await reveal.click();
+  check((await ficha.locator('.code').textContent()) === '1982','correcciones: la ficha de Thirsty Wolf ya enseña la combinación 1982');
+  await page.locator('#search').fill('Final Flush');
+  await page.locator('#results [data-id="final-flush"]').click();
+  if (await reveal.count()) await reveal.click();
+  check((await ficha.locator('.code-wrap').textContent()).includes('Respuesta') && (await ficha.locator('.code').textContent()) === '00-00-02','ampliación: The Final Flush muestra «Respuesta 00-00-02» en lugar de «Combinación»');
+  await page.locator('#search').fill('');
+  await page.locator('[data-action="close"]').first().click();
+  await page.locator('#reset-map').click();
+  await page.waitForTimeout(2800);
+  await page.screenshot({path:shot('mapa-ampliado.png')});
+  await page.goto(base + '/#regiones');
+  await page.reload();
+  await page.locator('#districts [data-region-page="leonida-keys"]').click();
+  await page.waitForSelector('#region-page:not([hidden])');
+  const region = await page.locator('#region-page .region-stat').filter({hasText:'Secretos y encargos'}).textContent();
+  const enCayos = entries.filter((entry) => entry.region === 'Leonida Keys' && entry.type === 'secret').length;
+  check(region.includes(String(enCayos)),`ampliación: la página de Leonida Keys cuenta sus ${enCayos} secretos`);
+  done();
+  await context.close();
+}
+
 async function reducedMotion(browser) {
   const context = await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page = await context.newPage();
@@ -518,6 +634,7 @@ try {
     await overflow(browser,viewport,label);
   }
   await reducedMotion(browser);
+  await ampliacion(browser);
   if (withMedia) {
     await photos(browser,false);
     await photos(browser,true);

@@ -134,6 +134,7 @@ h1,h2,h3,p{margin:0}
 .detail-copy{font-size:.86rem;line-height:1.55;margin-top:7px;color:#e3e7f1}
 .detail a.source,.db-result a.source{display:inline-flex;align-items:center;gap:4px;color:#b6c9e3;font-size:.75rem;text-decoration:underline;text-underline-offset:2px;margin-top:10px}
 .detail a.source .icon,.db-result a.source .icon{width:.83rem;height:.83rem}
+.detail span.source,.db-result span.source{display:inline-flex;color:#b6c9e3;font-size:.75rem;margin-top:10px}
 .entry-sources{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
 .cluster-entries{display:grid;gap:5px;margin-top:10px}
 .cluster-entries .minor{justify-content:flex-start;white-space:normal;text-align:left;min-height:39px}
@@ -648,7 +649,7 @@ html[data-view="map"] .atlas{position:fixed;top:var(--top-h);left:0;right:0;bott
 .detail-actions{margin-top:8px}
 .detail-sources{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:10px;padding-top:8px;border-top:1px solid #2c3346}
 .detail-sources>span{color:#9aa3b6;font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.08em}
-.detail-sources .entry-sources a.source{margin-top:0}
+.detail-sources .entry-sources .source{margin-top:0}
 
 @media(max-width:1050px){.atlas .atlas-grid{grid-template-columns:280px minmax(0,1fr)}}
 @media(max-width:760px){

@@ -112,6 +112,22 @@ desbloqueos de capítulos posteriores al primero. Algunas rutas se adaptaron
 a las fichas conservadas. Los datos locales siguen admitiendo identificadores
 antiguos en rutas, favoritos y copias. Las fichas retiradas dejan de aparecer.
 
+### Ampliación del 9 de diciembre
+
+`src/atlas-ampliacion.js` añade 85 fichas de las tablas de los investigadores
+(57 de lugares, actividades y coleccionables, y 28 de cajas, armas, vehículos
+y secretos). Ninguna es oficial: todas salen «Por contrastar», como zona
+aproximada y con sus dos fuentes. Las posiciones van en unidades del atlas,
+en tierra o junto a la costa de la silueta de `src/mapa.js`, y separadas de
+las demás fichas. El mismo archivo trae `correcciones`, que retoca fichas
+antiguas sin borrar ninguna: códigos, posiciones y avisos. Los easter eggs y
+los encargos opcionales tienen categoría propia, `secret` («Secretos y
+encargos»), en el grupo «Botín y secretos» del panel y en el anillo de la
+portada. Solo cuentan dónde empieza cada cosa, sin destripar la historia. Las
+fuentes sin dirección pública (medios que el LÉEME cita sin enlace) aparecen
+como texto junto a la fuente enlazada. `npm run comprobar` revisa los datos,
+la posición sobre la silueta, el filtro, las búsquedas y el progreso.
+
 Los fondos del Atlas son diseños propios. El esquema interactivo conserva las
 posiciones aproximadas y ofrece un enlace al mapa oficial externo. Los iconos
 de la PWA usan la brújula de la app. Inter y Space Grotesk se distribuyen con

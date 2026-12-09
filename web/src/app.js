@@ -28,6 +28,7 @@ const icons = {
   target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
   car:'<path d="M5 17v2m14-2v2M5 11l2-5h10l2 5m-14 6h14a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2Zm2-3h1m8 0h1"/>',
   gem:'<path d="m3 9 4-5h10l4 5-9 11Zm0 0h18M10 4 8 9l4 11 4-11-2-5"/>',
+  keyhole:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.5"/><path d="m11 12.3-1 4.7h4l-1-4.7"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
   chevron:'<path d="m7 10 5 5 5-5"/>',
   bookmark:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4z"/>',
@@ -201,7 +202,7 @@ function markControls() {
 
 const categoryGroups = [
   ['Ubicaciones',['place','activity']],
-  ['Botín y secretos',['safe','weapon','vehicle','collectible']],
+  ['Botín y secretos',['safe','weapon','vehicle','collectible','secret']],
   ['Comunidad',['community']]
 ];
 
@@ -508,6 +509,8 @@ function showPreview(point) {
 
 function sourceLink(source) {
   const [text,href] = sources[source];
+  // Medios citados sin dirección pública: se nombran junto a la fuente enlazada.
+  if (!href) return `<span class="source">${text}</span>`;
   return `<a class="source" href="${href}" target="_blank" rel="noopener">${text} ${icon('external')}</a>`;
 }
 
@@ -555,7 +558,7 @@ function codeMarkup(entry, mode) {
   }
   const copy = mode === 'detail' ? '<button class="quiet" type="button" data-action="copy-code">Copiar</button>' : '';
   const hide = mode === 'detail' && safeMode ? '<button class="quiet" type="button" data-action="code">Ocultar</button>' : '';
-  return `<div class="code-wrap"><span>Combinación</span><strong class="code">${entry.code}</strong>${copy}${hide}</div>`;
+  return `<div class="code-wrap"><span>${entry.codeLabel ?? 'Combinación'}</span><strong class="code">${entry.code}</strong>${copy}${hide}</div>`;
 }
 
 function renderDetail() {
@@ -1442,7 +1445,7 @@ mobileLayout.addEventListener('change',() => {
 });
 
 // Recuento real de la portada «Lo que encontrarás».
-const portadaTypes = ['safe','weapon','vehicle','collectible','activity','community'];
+const portadaTypes = ['safe','weapon','vehicle','collectible','secret','activity','community'];
 let portadaState;
 function renderPortada(visible) {
   const counts = byGroup(entries.filter(spoilerVisible));
@@ -1450,6 +1453,7 @@ function renderPortada(visible) {
   if (state === portadaState) return;
   portadaState = state;
   el('#portada-total').textContent = entries.filter(spoilerVisible).length;
+  el('#portada-categories').style.setProperty('--n',portadaTypes.length);
   el('#portada-categories').innerHTML = portadaTypes.map((type,i) => {
     const group = groups[type];
     return `<li style="--i:${i};--accent:${group.color}"><button type="button" class="ring-item" data-portada-type="${type}">
