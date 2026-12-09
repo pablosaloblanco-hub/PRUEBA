@@ -47,3 +47,8 @@ Places/Vice City/Vice_City_02.jpg # posado íntimo de pareja en bañador
 People/Real Dimez/Real_Dimez_01.jpg # atuendo muy revelador
 Places/Ambrosia/Ambrosia_06.jpg # lata de cerveza en primer plano y bikinis (alcohol, todos los públicos)
 Places/Leonida Keys/Leonida_Keys_05.jpg # fiesta en barcos con bikinis y gente tumbada (sugerente)
+Places/Vice City/Vice_City_20.jpg # subfusil dorado en la mano del hombre del sillón (armas; revisor-web, 09/12)
+Places/Leonida Keys/Leonida_Keys_03.jpg # borracho sobre una mesa con botellas de cerveza en primer plano (alcohol; revisor-web, 09/12)
+People/Brian Heder/Brian_Heder_02.jpg # posible Jason al fondo y latas en primer plano (precaución; revisor-web, 09/12)
+People/DreQuan Priest/DreQuan_Priest_02.jpg # fiesta en piscina con bikinis al fondo (sugerente; revisor-web, 09/12)
+People/Cal Hampton/Cal_Hampton_03.jpg # sin camiseta en flotador con latas que pueden ser de cerveza (precaución, 09/12)
