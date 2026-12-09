@@ -23,8 +23,8 @@ Puedes elegir otro puerto con `npm run dev -- --port 4174`.
 `npm run comprobar` recorre con Playwright (Chromium) la portada, el mapa, las
 fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
 390×844, sin desbordamiento en 360×800. Con capturas en `dist/medios` prueba
-las fotos reales, el crédito, «La gente de Leonida», la galería de región y el
-visor; con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
+las fotos reales, el crédito (y su contraste), «La gente de Leonida», la galería
+de región, el visor y un `medios.json` con datos no válidos; con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
 SVG, y mide el peso de la primera carga (≤ 2,5 MB). Arranca sus propias vistas
 locales en los puertos 4176, 4177 y 4178 y guarda
 las capturas en la carpeta indicada en `CAPTURAS` (por defecto, en el
@@ -54,9 +54,12 @@ npm run build      # copia web/medios a dist/medios si existe
 ```
 
 `scripts/imagenes.mjs` usa solo la lista de `python3 -m gta6espa capturas`
-(carpetas `Places` y `People` de `trabajo/capturas/`, ya sin las bloqueadas) y
-quita además las descartadas en la revisión visual (`descartadas`). Nunca entran
-Lucia ni Jason. `web/medios/` está en `.gitignore`: el repositorio es público y
+(carpetas `Places` y `People` de `trabajo/capturas/`). La única fuente de
+verdad de lo que no se usa es `config/capturas_bloqueadas.txt`: al volver a
+ejecutar `npm run imagenes` se borran de `web/medios/` las que se hayan
+bloqueado. Nunca entran Lucia ni Jason. Si falta una foto destacada, la web usa
+otra de la misma región o el sustituto SVG (en personas, las iniciales).
+`web/medios/` está en `.gitignore`: el repositorio es público y
 las capturas no se suben. Las fotos no van dentro del Worker; la vista local las
 sirve desde `dist/medios`. Cada foto lleva «Imagen: Rockstar Games» y, con
 fotos, la portada y el pie muestran «Imágenes: Rockstar Games · Cuenta fan · No

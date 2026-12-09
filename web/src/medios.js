@@ -10,7 +10,9 @@ export const avisoImagenes = 'Imágenes: Rockstar Games · Cuenta fan · No ofic
 // Carpeta del pack → región del Atlas.
 const regionDelPack = {'Mount Kalaga National Park':'Mount Kalaga'};
 
-// Fotos elegidas tras revisarlas una a una (hoja de contacto del 09/12).
+// Fotos elegidas tras revisarlas una a una (hoja de contacto del 09/12). Si una
+// deja de existir (porque se bloquea), se usa otra de la región o el sustituto
+// SVG; en personas, las iniciales. Boobie Ike y Brian Heder no tienen foto permitida.
 export const destacadas = {
   hero:'vice-city-27',
   regiones:{
@@ -23,7 +25,7 @@ export const destacadas = {
   },
   personas:{
     'Real Dimez':'real-dimez-04','DreQuan Priest':'drequan-priest-03','Raul Bautista':'raul-bautista-03',
-    'Boobie Ike':null,'Brian Heder':'brian-heder-02','Cal Hampton':'cal-hampton-01'
+    'Boobie Ike':null,'Brian Heder':null,'Cal Hampton':'cal-hampton-01'
   },
   guias:{
     safe:'vice-city-09',weapon:'port-gellhorn-01',vehicle:'mount-kalaga-national-park-01',
@@ -36,15 +38,24 @@ let promise;
 export function cargarMedios() {
   promise ??= fetch('/medios/medios.json')
     .then((response) => response.ok ? response.json() : null)
-    .then((data) => Array.isArray(data?.imagenes) && data.imagenes.length ? indexar(data) : null)
+    .then((data) => Array.isArray(data?.imagenes) ? indexar(data.imagenes.filter(valida)) : null)
     .catch(() => null);
   return promise;
 }
 
-function indexar(data) {
-  const byId = new Map(data.imagenes.map((image) => [image.id,image]));
+// Solo se aceptan rutas propias de /medios/ y tamaños numéricos.
+const ruta = /^\/medios\/[a-z0-9-]+-(800|1600)\.webp$/;
+function valida(image) {
+  return Boolean(image) && typeof image.id === 'string' && ['lugar','persona'].includes(image.tipo)
+    && typeof image.alt === 'string' && [image.ancho,image.alto].every((value) => Number.isFinite(value) && value > 0)
+    && [800,1600].every((width) => ruta.exec(image.src?.[width] ?? '')?.[1] === String(width));
+}
+
+function indexar(imagenes) {
+  if (!imagenes.length) return null;
+  const byId = new Map(imagenes.map((image) => [image.id,image]));
   const porRegion = new Map();
-  for (const image of data.imagenes) {
+  for (const image of imagenes) {
     if (image.tipo !== 'lugar') continue;
     const region = regionDelPack[image.region] ?? image.region;
     if (!porRegion.has(region)) porRegion.set(region,[]);
@@ -66,6 +77,13 @@ export function foto(image, {sizes = '100vw',className = '',loading = 'lazy',pri
   const text = escapeText(alt ?? image.alt);
   return `<${tag} class="foto ${className}"><img src="${image.src[800]}" srcset="${image.src[800]} 800w, ${image.src[1600]} 1600w" sizes="${sizes}"
     width="${image.ancho}" height="${image.alto}" alt="${text}" loading="${loading}" decoding="async"${priority ? ' fetchpriority="high"' : ''}>${credit ? `<span class="foto-credito">${credito}</span>` : ''}</${tag}>`;
+}
+
+// Las fotos que ya están en caché se muestran sin fundido.
+export function marcarCargadas(root) {
+  for (const img of root.querySelectorAll('.foto img')) {
+    if (img.complete && img.naturalWidth > 0) img.closest('.foto').classList.add('is-loaded');
+  }
 }
 
 // Marca las fotos como cargadas para retirar el esqueleto de carga.

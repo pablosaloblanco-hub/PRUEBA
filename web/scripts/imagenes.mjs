@@ -16,22 +16,9 @@ const output = fileURLToPath(new URL('../medios/', import.meta.url));
 const widths = [1600, 800];
 const quality = 78;
 
-// Revisión visual propia (además de la lista negra): no se usan en la web.
-export const descartadas = {
-  'Places/Port Gellhorn/Port_Gellhorn_02.jpg': 'plantas que parecen marihuana y un bate al hombro',
-  'Places/Port Gellhorn/Port_Gellhorn_03.jpg': 'entrega de una bolsa de pastillas (drogas)',
-  'Places/Port Gellhorn/Port_Gellhorn_05.jpg': 'pareja en bañador abrazada en una fiesta (sugerente para todos los públicos)',
-  'Places/Vice City/Vice_City_02.jpg': 'posado íntimo de pareja en bañador',
-  'Places/Vice City/Vice_City_01.jpg': 'rótulo gigante «VICE CITY» que puede confundirse con la marca oficial',
-  'People/Real Dimez/Real_Dimez_01.jpg': 'atuendo muy revelador'
-};
-
 // Texto alternativo neutro de cada captura (sin trama).
 const alt = {
-  Brian_Heder_02:'Brian Heder en la barra de un bar de playa por la noche',
   Cal_Hampton_01:'Cal Hampton con un palo de golf en un minigolf',
-  Cal_Hampton_03:'Cal Hampton flotando en una piscina sobre un flamenco hinchable',
-  DreQuan_Priest_02:'DreQuan Priest en una fiesta junto a una piscina',
   DreQuan_Priest_03:'DreQuan Priest en un club iluminado en violeta',
   DreQuan_Priest_04:'DreQuan Priest en un estudio de grabación',
   Raul_Bautista_01:'Raul Bautista hablando por teléfono',
@@ -42,14 +29,11 @@ const alt = {
   Ambrosia_01:'Moteros por una carretera comercial de Ambrosia',
   Ambrosia_02:'Vista nocturna de la zona industrial de Ambrosia',
   Ambrosia_04:'Atardecer sobre los tendidos eléctricos de Ambrosia',
-  Ambrosia_06:'Fiesta en el barro en Ambrosia',
   Grassrivers_02:'Casas sobre pilotes y embarcadero en Grassrivers',
   Grassrivers_05:'Manglares de Grassrivers con la silueta de Vice City al fondo',
   Leonida_Keys_01:'Vista aérea de los cayos y su puente con una avioneta',
   Leonida_Keys_02:'Calle de los cayos con una iguana en primer plano',
-  Leonida_Keys_03:'Terraza del bar The Rusty Anchor en los cayos',
   Leonida_Keys_04:'Buceadores y una tortuga en un arrecife de los cayos',
-  Leonida_Keys_05:'Barcos y motos de agua en una cala de los cayos',
   Leonida_Keys_06:'Iguana sobre una roca frente a un islote',
   Leonida_Keys_07:'Buceador en una cueva submarina con un pez león',
   Mount_Kalaga_National_Park_01:'Motos de cross junto a unos silos en Mount Kalaga',
@@ -58,7 +42,6 @@ const alt = {
   Mount_Kalaga_National_Park_05:'Fauna junto a un arroyo en el bosque de Mount Kalaga',
   Mount_Kalaga_National_Park_06:'Kayak bajo un puente de hierro en Mount Kalaga',
   Port_Gellhorn_01:'Motel Starlet de noche en Port Gellhorn',
-  Port_Gellhorn_05:'Fiesta nocturna junto a una hoguera en Port Gellhorn',
   Port_Gellhorn_06:'Atardecer sobre Port Gellhorn a vista de pájaro',
   Vice_City_03:'Vista aérea de los edificios y las pistas de Vice City',
   Vice_City_04:'Dos vecinos de Vice City posando ante la cámara',
@@ -69,7 +52,6 @@ const alt = {
   Vice_City_13:'Discoteca abarrotada en Vice City',
   Vice_City_15:'Puerto deportivo con el skyline de Vice City',
   Vice_City_19:'Vecino de Vice City con su perro',
-  Vice_City_20:'Peluquería y salón de tatuajes en Vice City',
   Vice_City_22:'Gasolinera de neón al anochecer en Vice City',
   Vice_City_26:'Piscina de un hotel de Vice City vista desde arriba',
   Vice_City_27:'Skyline de Vice City de noche'
@@ -93,12 +75,11 @@ const list = stdout.split('\n').map((line) => line.trim()).filter((line) => /^(P
 if (!list.length) throw new Error('No hay capturas permitidas. Comprueba trabajo/capturas/.');
 await mkdir(output,{recursive:true});
 
-const jobs = list.filter((file) => !descartadas[file]);
 const images = [];
 let next = 0;
 async function worker() {
-  while (next < jobs.length) {
-    const file = jobs[next++];
+  while (next < list.length) {
+    const file = list[next++];
     const [kind,group,name] = file.split('/');
     const base = name.replace(/\.[^.]+$/,'');
     const id = slug(base);
@@ -139,4 +120,4 @@ await writeFile(output + 'medios.json',JSON.stringify({
   aviso: 'Imágenes: Rockstar Games · Cuenta fan · No oficial',
   imagenes: images
 },null,2) + '\n');
-console.log(`${images.length} imágenes preparadas en web/medios/ (${Object.keys(descartadas).length} descartadas por revisión visual).`);
+console.log(`${images.length} imágenes preparadas en web/medios/ a partir de la lista de \`python3 -m gta6espa capturas\` (sin las de config/capturas_bloqueadas.txt).`);

@@ -702,7 +702,9 @@ html[data-view="map"] .atlas{position:fixed;top:var(--top-h);left:0;right:0;bott
 .foto img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .foto.is-loaded img{opacity:1}
 .foto.is-broken img{visibility:hidden}
-.foto-credito{position:absolute;right:6px;bottom:6px;z-index:2;padding:2px 6px;border-radius:4px;background:#0b0d16d9;color:#f4f2fb;font:600 .62rem/1.35 Inter,sans-serif;letter-spacing:.01em;white-space:nowrap;pointer-events:none}
+/* Apilado: la foto no crea contexto propio (z-index:auto), el degradado va en 1,
+   el texto en 2 y el crédito en 3, siempre legible sobre un fondo casi opaco. */
+.foto-credito{position:absolute;right:6px;bottom:6px;z-index:3;padding:2px 6px;border-radius:4px;background:#0b0d16eb;color:#f4f2fb;font:600 .62rem/1.35 Inter,sans-serif;letter-spacing:.01em;white-space:nowrap;pointer-events:none}
 .region-scene{display:block}
 .region-scene svg{display:block;width:100%;height:100%}
 
@@ -747,7 +749,7 @@ html[data-view="map"] .atlas{position:fixed;top:var(--top-h);left:0;right:0;bott
 .detail-cover img{transform:scale(1.02)}
 
 /* Regiones con foto */
-.district-photo>.foto,.district-photo>.region-scene{position:absolute;inset:0;z-index:0}
+.district-photo>.foto,.district-photo>.region-scene{position:absolute;inset:0;z-index:auto}
 .district-photo::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#10121cc4,transparent 55%);pointer-events:none}
 .district-card:hover .district-photo img{transform:scale(1.06)}
 .district-count{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:#10121cc4;border:1px solid #ffffff33;color:#fff;font-size:.72rem;font-weight:700;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -762,10 +764,10 @@ html[data-view="map"] .atlas{position:fixed;top:var(--top-h);left:0;right:0;bott
 .region-page:focus{outline:none}
 .region-page:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 .region-hero{position:relative;display:flex;align-items:flex-end;min-height:clamp(300px,40vw,470px);isolation:isolate}
-.region-hero>.foto,.region-hero>.region-scene{position:absolute;inset:0;z-index:-2}
+.region-hero>.foto,.region-hero>.region-scene{position:absolute;inset:0;z-index:auto}
 .region-hero>.foto .foto-credito{top:10px;bottom:auto;right:10px}
-.region-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#10121c 0%,#10121ce6 30%,#10121c99 60%,#10121c1a 92%),linear-gradient(90deg,#10121ca6 0%,#10121c4d 45%,#10121c00 75%),linear-gradient(100deg,#5a1fb459 0%,transparent 55%)}
-.region-hero-copy{max-width:740px;padding:clamp(16px,4vw,40px)}
+.region-hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#10121c 0%,#10121ce6 30%,#10121c99 60%,#10121c1a 92%),linear-gradient(90deg,#10121ca6 0%,#10121c4d 45%,#10121c00 75%),linear-gradient(100deg,#5a1fb459 0%,transparent 55%)}
+.region-hero-copy{position:relative;z-index:2;max-width:740px;padding:clamp(16px,4vw,40px)}
 .region-kicker{display:inline-block;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#ff5fa8,#ff9a5c);color:#200d22;font:800 .72rem/1.2 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .region-hero h2{margin:12px 0 8px;font:700 clamp(2.3rem,7vw,5.2rem)/.92 var(--title);letter-spacing:-.01em;text-shadow:0 4px 30px #000c}
 .region-hero p{max-width:58ch;color:#eef0fa;font-size:.98rem;line-height:1.55;text-shadow:0 1px 10px #000c}
@@ -802,11 +804,11 @@ html[data-view="map"] .atlas{position:fixed;top:var(--top-h);left:0;right:0;bott
 .lightbox-close{top:12px;right:12px}
 
 /* Guías destacadas con foto */
-.guide-card>.foto{position:absolute;inset:0;z-index:-2;border-radius:inherit}
+.guide-card>.foto{position:absolute;inset:0;z-index:auto;border-radius:inherit}
 .guide-card>.foto .foto-credito{top:8px;bottom:auto}
-.guide-card.has-photo::before{background:linear-gradient(0deg,#10121c 4%,#10121ce0 36%,#10121c33 78%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,transparent),transparent 60%);opacity:1}
+.guide-card.has-photo::before{z-index:1;background:linear-gradient(0deg,#10121c 4%,#10121ce0 36%,#10121c33 78%),linear-gradient(135deg,color-mix(in srgb,var(--accent) 30%,transparent),transparent 60%);opacity:1}
 .guide-card.has-photo:hover>.foto img,.guide-card.has-photo[aria-expanded="true"]>.foto img{transform:scale(1.06)}
-.guide-card-body{display:block}
+.guide-card-body{position:relative;z-index:2;display:block}
 .guide-count{display:inline-block;margin-top:8px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 22%,#10121c);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:#fff;font-size:.72rem;font-weight:700}
 .guide-card{transition:border-color .2s,transform .25s ease,box-shadow .25s}
 .guide-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0007}
@@ -822,10 +824,10 @@ html[data-view="map"] .atlas{position:fixed;top:var(--top-h);left:0;right:0;bott
 .progress-region-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
 .progress-region{position:relative;display:flex;align-items:flex-end;width:100%;min-height:104px;padding:0;overflow:hidden;isolation:isolate;border:1px solid #3a435b;border-radius:10px;background:#171b29;color:#fff;text-align:left;transition:border-color .2s,transform .25s}
 .progress-region:hover{border-color:var(--pink);transform:translateY(-2px)}
-.progress-region>.foto,.progress-region-art{position:absolute;inset:0;z-index:-2}
+.progress-region>.foto,.progress-region-art{position:absolute;inset:0;z-index:auto}
 .progress-region>.foto .foto-credito{top:5px;bottom:auto;right:5px;font-size:.56rem}
-.progress-region::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0d1019f0 12%,#0d101980 62%,#0d101926)}
-.progress-region-copy{display:grid;gap:2px;width:100%;padding:8px 10px}
+.progress-region::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#0d1019f0 12%,#0d101980 62%,#0d101926)}
+.progress-region-copy{position:relative;z-index:2;display:grid;gap:2px;width:100%;padding:8px 10px}
 .progress-region-copy strong{font:700 1.25rem/1 var(--title);color:#ffd36b}
 .progress-region-copy>span:not(.progress-region-bar){font-size:.8rem;font-weight:650}
 .progress-region-bar{display:block;height:5px;margin-top:4px;overflow:hidden;border-radius:5px;background:#ffffff33}

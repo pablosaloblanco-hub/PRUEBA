@@ -6,7 +6,7 @@ import {setupCommunity} from './community.js';
 import { mapRaster, radioStations } from './atlas-update.js';
 import { evidenceLabels } from './research.js';
 import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
-import { avisoImagenes, cargarMedios, destacadas, foto } from './medios.js';
+import { avisoImagenes, cargarMedios, destacadas, foto, marcarCargadas } from './medios.js';
 import { escenaRegion, scene } from './postales.js';
 
 const icons = {
@@ -579,8 +579,12 @@ function renderDetail() {
   const kind = `${group.one}${selected.subtype && selected.subtype !== group.one ? ' · ' + selected.subtype : ''}${selected.chapter ? ' · Capítulo ' + selected.chapter : ''}`;
   detail.style.setProperty('--accent',group.color);
   const cover = selected.type === 'place' ? medios?.fondo(selected.region) : null;
+  // La foto de cabecera se conserva al rehacer la ficha (guardar, encontrado…)
+  // para que no vuelva a negro ni repita el fundido.
+  const previous = detail.querySelector('.detail-cover');
+  const kept = cover && previous?.querySelector('img')?.getAttribute('src') === cover.src[800] ? previous : null;
   detail.classList.toggle('has-cover',Boolean(cover));
-  detail.innerHTML = `${cover ? foto(cover,{sizes:'340px',className:'detail-cover',alt:''}) : ''}<div class="detail-head"><span class="detail-icon">${icon(group.icon)}</span><div><div class="detail-type">${kind}</div><h3>${selected.title}</h3>
+  detail.innerHTML = `${cover && !kept ? foto(cover,{sizes:'340px',className:'detail-cover',alt:''}) : ''}<div class="detail-head"><span class="detail-icon">${icon(group.icon)}</span><div><div class="detail-type">${kind}</div><h3>${selected.title}</h3>
     <div class="detail-area">${selected.region} · ${referenceText(selected)}</div></div>
     <button class="icon-button" type="button" data-action="close" aria-label="Cerrar ficha">${icon('x')}</button></div>
     <div class="evidence-line">${evidenceBadge(selected)}</div>
@@ -593,6 +597,8 @@ function renderDetail() {
       <button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>
     </div>${relatedMarkup(selected)}<div class="detail-sources"><span>Fuente</span>${sourcesMarkup(selected)}</div>
     ${selected.reviewedAt ? `<p class="source-date">Revisión editorial · ${selected.reviewedAt}</p>` : ''}`;
+  if (kept) detail.prepend(kept);
+  else marcarCargadas(detail);
   detail.hidden = false;
   positionDetail();
 }
@@ -1474,6 +1480,8 @@ function renderDistricts() {
 
 // Página de región: cabecera con foto, recuento por categoría y galería con visor.
 let regionPageId;
+let regionOpener;
+let regionReturn = '#regiones';
 let gallery = [];
 let galleryIndex = 0;
 let galleryTrigger;
@@ -1526,8 +1534,16 @@ function showGallery(i) {
   img.alt = image.alt;
   el('#lightbox-caption').textContent = image.alt;
   el('#lightbox-count').textContent = `${i + 1} de ${gallery.length}`;
+  const focused = document.activeElement;
   el('#lightbox-prev').disabled = i === 0;
   el('#lightbox-next').disabled = i === gallery.length - 1;
+  // Si el botón con el foco se desactiva (primera o última foto), el foco pasa a uno activo.
+  if (lightbox.open && (focused?.disabled || !lightbox.contains(document.activeElement))) focusGallery();
+}
+
+function focusGallery() {
+  const target = ['#lightbox-next','#lightbox-prev'].map(el).find((button) => !button.disabled) ?? lightbox.querySelector('[data-close-dialog]');
+  target.focus();
 }
 
 const lightbox = el('#lightbox');
@@ -1578,21 +1594,28 @@ document.addEventListener('click',(event) => {
   if (!button) return;
   const {district, route, point, routeSave, routeEdit, progressRegion, portadaType, regionPage} = button.dataset;
   if (regionPage) {
+    // Se recuerda el botón y la sección de origen para volver a ellos al cerrar.
+    regionOpener = button;
+    if (!location.hash.startsWith('#region-')) regionReturn = location.hash || '#regiones';
     if (location.hash !== '#region-' + regionPage) history.pushState(null,'','#region-' + regionPage);
     openRegionPage(regionPage);
   }
   else if (button.hasAttribute('data-region-close')) {
+    const id = regionPageId;
     regionPageId = undefined;
     el('#region-page').hidden = true;
-    history.pushState(null,'','#regiones');
-    el(`[data-region-page]`)?.closest('.district-grid')?.scrollIntoView({block:'start'});
-    el('#districts [data-region-page]')?.focus({preventScroll:true});
+    history.pushState(null,'',regionReturn);
+    updateNavigation();
+    const opener = regionOpener?.isConnected && !regionOpener.closest('[hidden]') ? regionOpener
+      : document.getElementById(regionReturn.slice(1))?.querySelector(`[data-region-page="${id}"]`) ?? el(`#districts [data-region-page="${id}"]`);
+    opener?.scrollIntoView({block:'center',behavior:'instant'});
+    opener?.focus({preventScroll:true});
   }
   else if (button.dataset.gallery !== undefined) {
     galleryTrigger = button;
     showGallery(Number(button.dataset.gallery));
     lightbox.showModal();
-    el('#lightbox-next').disabled ? el('#lightbox-prev').focus() : el('#lightbox-next').focus();
+    focusGallery();
   }
   else if (district) showRegion(index.get(district).region);
   else if (portadaType) {

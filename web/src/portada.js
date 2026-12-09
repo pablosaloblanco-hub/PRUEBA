@@ -3,7 +3,7 @@
 // (SVG, CSS y degradados). Con «reducir movimiento» se muestra estática.
 import { entries } from './data.js';
 import { leonidaSvg, rasterTerrain, worldBox } from './mapa.js';
-import { avisoImagenes, cargarMedios, foto } from './medios.js';
+import { avisoImagenes, cargarMedios, destacadas, foto } from './medios.js';
 import { postal } from './postales.js';
 
 const el = (selector) => document.querySelector(selector);
@@ -27,7 +27,8 @@ const stops = [
 // «La gente de Leonida»: solo nombre y una línea neutra, nunca Lucia ni Jason.
 export const personas = ['Real Dimez','DreQuan Priest','Raul Bautista','Boobie Ike','Brian Heder','Cal Hampton'];
 // Punto de interés horizontal de cada foto para el recorte vertical de la tarjeta.
-const encuadre = {'Real Dimez':'30%','DreQuan Priest':'50%','Raul Bautista':'80%','Brian Heder':'26%','Cal Hampton':'56%'};
+// Boobie Ike y Brian Heder no tienen foto permitida y usan iniciales.
+const encuadre = {'Real Dimez':'22%','DreQuan Priest':'50%','Raul Bautista':'80%','Cal Hampton':'84%'};
 let medios = null;
 const loadedStops = new Set();
 let pinsLoaded = false;
@@ -115,7 +116,7 @@ function applyMedia() {
   if (!medios) return;
   story.classList.add('has-photos');
   el('#story-credit').hidden = false;
-  const hero = medios.get('vice-city-27') ?? medios.fondo('Vice City');
+  const hero = medios.get(destacadas.hero) ?? medios.fondo('Vice City');
   // Fuera de la portada (mapa o páginas) la foto espera a que #inicio se muestre.
   const home = document.documentElement.dataset.view === 'home';
   if (hero) el('#story-hero').innerHTML = foto(hero,{sizes:cover,loading:home ? 'eager' : 'lazy',priority:home,alt:''});
@@ -123,7 +124,10 @@ function applyMedia() {
   renderCollage();
   renderPeople();
   if (!animated) stops.forEach((_,i) => loadStop(i));
-  else schedule();
+  else {
+    measure();
+    schedule();
+  }
 }
 
 // Relieve rasterizado para el plano de la portada (una sola vez por tamaño).
@@ -187,7 +191,9 @@ function measure() {
   const fit = Math.min(width / worldBox.width,height / worldBox.height) * (compact.matches ? .92 : .86);
   const {keys,zoom} = keyframes();
   const base = fit * zoom;
-  layout = {width,height,fit,base,keys,tilt:compact.matches ? 32 : 44};
+  const credit = el('#story-credit');
+  layout = {width,height,fit,base,keys,tilt:compact.matches ? 32 : 44,
+    creditTop:credit.hidden ? Infinity : credit.offsetTop,topH:el('.top').offsetHeight};
   plane.style.width = `${worldBox.width * base}px`;
   plane.style.height = `${worldBox.height * base}px`;
   plane.style.setProperty('--plane-scale',base);
@@ -252,8 +258,13 @@ function apply(p) {
 function update() {
   frame = undefined;
   if (!animated || document.documentElement.dataset.view !== 'home') return;
+  const rect = story.getBoundingClientRect();
   const total = story.offsetHeight - innerHeight;
-  apply(clamp(-story.getBoundingClientRect().top / (total || 1)));
+  apply(clamp(-rect.top / (total || 1)));
+  // Al salir de la portada el escenario sube: el crédito se oculta antes de
+  // pasar por debajo de la cabecera.
+  const creditTop = Math.min(0,rect.bottom - layout.height) + layout.creditTop;
+  stage.classList.toggle('credit-off',creditTop < layout.topH + 4);
 }
 
 function schedule() {
@@ -268,6 +279,7 @@ function setMode() {
   if (!animated) {
     plane.style.cssText = '';
     stage.removeAttribute('style');
+    stage.classList.remove('credit-off');
     return;
   }
   measure();

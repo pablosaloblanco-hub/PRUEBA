@@ -217,19 +217,71 @@ async function firstLoad(browser, path) {
   await context.close();
 }
 
+// Contraste del crédito medido en píxeles: texto más claro frente al fondo
+// mediano de su caja. Si un degradado lo tapara, el texto saldría apagado.
+async function contrast(locator) {
+  const png = await locator.screenshot();
+  return locator.page().evaluate(async (data) => {
+    const bytes = Uint8Array.from(atob(data),(char) => char.charCodeAt(0));
+    const bitmap = await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+    const canvas = new OffscreenCanvas(bitmap.width,bitmap.height);
+    const context = canvas.getContext('2d');
+    context.drawImage(bitmap,0,0);
+    const pixels = context.getImageData(0,0,bitmap.width,bitmap.height).data;
+    const channel = (value) => (value /= 255) <= .03928 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+    const light = [];
+    for (let i = 0; i < pixels.length; i += 4) light.push(.2126 * channel(pixels[i]) + .7152 * channel(pixels[i + 1]) + .0722 * channel(pixels[i + 2]));
+    light.sort((a,b) => a - b);
+    return (light[Math.floor(light.length * .99)] + .05) / (light[Math.floor(light.length / 2)] + .05);
+  },png.toString('base64'));
+}
+
+// Al salir de la portada, el crédito no puede verse por encima de la cabecera.
+async function creditLeaving(page, label) {
+  const {end,height} = await page.evaluate(() => {
+    const story = document.querySelector('#story');
+    return {end:story.offsetTop + story.offsetHeight - innerHeight,height:innerHeight};
+  });
+  const overlaps = [];
+  for (let y = end - 30; y < end + height; y += Math.round(height / 18)) {
+    await page.evaluate((top) => scrollTo({top,behavior:'instant'}),y);
+    await page.waitForTimeout(280);
+    const box = await page.evaluate(() => {
+      const credit = document.querySelector('#story-credit');
+      const rect = credit.getBoundingClientRect();
+      return {top:rect.top,bottom:rect.bottom,header:document.querySelector('.top').getBoundingClientRect().bottom,opacity:Number(getComputedStyle(credit).opacity)};
+    });
+    if (box.bottom > 0 && box.top < box.header && box.opacity > .05) overlaps.push(y);
+  }
+  check(!overlaps.length,`${label}: al salir de la portada el crédito no se superpone a la cabecera${overlaps.length ? ' → en ' + overlaps.join(', ') : ''}`);
+}
+
 // Con capturas: fotos reales, crédito visible, personas y galería de región.
 async function photos(browser, mobile) {
   const label = mobile ? 'fotos móvil' : 'fotos';
   const context = await browser.newContext(mobile ? {viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2} : {viewport:{width:1440,height:900}});
   const page = await context.newPage();
   const done = watch(page,label);
-  const loaded = (selector) => page.waitForFunction((css) => [...document.querySelectorAll(css)].some((img) => img.complete && img.naturalWidth > 0),selector,{timeout:8000}).then(() => true,() => false);
+  // Cargada y visible: descargada, con tamaño real y ya sin el fundido (opacidad 1).
+  const loaded = (selector) => page.waitForFunction((css) => [...document.querySelectorAll(css)].some((img) => img.complete && img.naturalWidth > 0
+    && Number(getComputedStyle(img).opacity) >= .99),selector,{timeout:8000}).then(() => true,() => false);
   await page.goto(base + '/');
   check(await loaded('#story-hero img'),`${label}: la portada carga la foto de Vice City detrás del mapa de papel`);
   const storyCredit = page.locator('#story-credit');
   check(await storyCredit.isVisible() && (await storyCredit.textContent()).includes(notice),`${label}: la portada muestra «${notice}»`);
   const markup = await page.locator('#story-hero img').evaluate((img) => ({srcset:img.getAttribute('srcset'),w:img.getAttribute('width'),h:img.getAttribute('height')}));
   check(/800w/.test(markup.srcset) && /1600w/.test(markup.srcset) && markup.w && markup.h,`${label}: las fotos usan srcset 800/1600 con ancho y alto`);
+  if (!mobile) {
+    const missing = await page.evaluate(async () => {
+      const {destacadas} = await import('/medios.js');
+      const ids = new Set((await (await fetch('/medios/medios.json')).json()).imagenes.map((image) => image.id));
+      const refs = [destacadas.hero,...Object.values(destacadas.regiones).flatMap((region) => [region.fondo,region.postal]),
+        ...Object.values(destacadas.personas),...Object.values(destacadas.guias)].filter(Boolean);
+      return refs.filter((id) => !ids.has(id));
+    });
+    check(!missing.length,`${label}: todas las fotos destacadas existen en medios.json${missing.length ? ' → faltan ' + missing.join(', ') : ''}`);
+  }
+  await creditLeaving(page,label);
   if (!mobile) {
     const gente = page.locator('#gente');
     await gente.scrollIntoViewIfNeeded();
@@ -243,6 +295,10 @@ async function photos(browser, mobile) {
     check(await loaded('#gente-track .persona img'),`${label}: las personas cargan su foto`);
     const credited = await page.locator('#gente .persona-foto.foto').evaluateAll((nodes) => nodes.length > 0 && nodes.every((node) => node.querySelector('.foto-credito')?.textContent === 'Imagen: Rockstar Games'));
     check(credited,`${label}: cada foto de persona lleva «${credit}»`);
+    const initials = await page.locator('#gente .persona:has(.persona-sustituto) h3').allTextContents();
+    check(JSON.stringify(initials) === JSON.stringify(['Boobie Ike','Brian Heder']),`${label}: sin foto permitida, Boobie Ike y Brian Heder salen con iniciales (${initials.join(', ')})`);
+    const personaContrast = await contrast(page.locator('#gente .persona .foto-credito').first());
+    check(personaContrast >= 4.5,`${label}: el crédito de las personas se lee (contraste ${personaContrast.toFixed(1)}:1)`);
     await page.evaluate(() => document.querySelector('#gente').scrollIntoView({block:'start',behavior:'instant'}));
     await page.waitForTimeout(500);
     await page.screenshot({path:shot('gente.png')});
@@ -254,6 +310,9 @@ async function photos(browser, mobile) {
   await page.reload();
   await page.locator('#districts').scrollIntoViewIfNeeded();
   check(await loaded('#districts .district-photo img'),`${label}: las regiones muestran foto`);
+  const districtContrast = await contrast(page.locator('#districts .district-photo .foto-credito').first());
+  check(districtContrast >= 4.5,`${label}: el crédito de las tarjetas de región queda encima del degradado (contraste ${districtContrast.toFixed(1)}:1)`);
+  check(await page.locator('.foto.is-broken').count() === 0,`${label}: ninguna foto rota`);
   const allCredited = await page.evaluate(() => [...document.querySelectorAll('img[src^="/medios/"]')].every((img) => img.closest('.foto,.postal-photo')?.querySelector('.foto-credito')));
   check(allCredited,`${label}: todas las fotos de la página llevan su crédito`);
   check(await page.locator('#footer-credit').isVisible() && (await page.locator('#footer-credit').textContent()).includes(notice),`${label}: el pie lleva «${notice}»`);
@@ -277,6 +336,22 @@ async function photos(browser, mobile) {
   await page.keyboard.press('Escape');
   await page.waitForTimeout(200);
   check(await page.evaluate(() => !document.querySelector('#lightbox').open && document.activeElement?.dataset.gallery === '0'),`${label}: Escape cierra el visor y devuelve el foco a la miniatura`);
+  const penultimate = page.locator('#region-page .gallery-item').nth(thumbs - 2);
+  await penultimate.scrollIntoViewIfNeeded();
+  await penultimate.click();
+  await page.waitForSelector('#lightbox[open]');
+  await page.keyboard.press('Enter');
+  const last = await page.evaluate(() => ({count:document.querySelector('#lightbox-count').textContent,id:document.activeElement?.id,disabled:document.activeElement?.disabled}));
+  check(last.count.startsWith(`${thumbs} de`) && last.id === 'lightbox-prev' && !last.disabled,`${label}: en la última foto el foco pasa a un botón activo (${last.id})`);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  await page.locator('#region-page [data-region-close]').click();
+  await page.waitForTimeout(200);
+  const closed = await page.evaluate(() => ({hidden:document.querySelector('#region-page').hidden,hash:location.hash,
+    focus:document.activeElement?.matches('#districts [data-region-page="vice-city"]')}));
+  check(closed.hidden && closed.hash === '#regiones' && closed.focus,`${label}: «Cerrar región» devuelve el foco al botón que la abrió`);
+  await page.locator('#districts [data-region-page="vice-city"]').click();
+  await page.waitForSelector('#region-page:not([hidden])');
   await page.locator('#region-page [data-district="vice-city"]').click();
   await page.waitForTimeout(600);
   check(await page.evaluate(() => location.hash === '#explorar' && document.querySelector('#region').value === 'Vice City'),`${label}: «Ver en el mapa» centra el mapa en la región`);
@@ -285,6 +360,18 @@ async function photos(browser, mobile) {
     await page.locator('#results [data-id="vice-city"]').click();
     await page.waitForSelector('#detail:not([hidden])');
     check(await loaded('#detail .detail-cover img'),`${label}: la ficha de un lugar lleva la foto de su región`);
+    await page.evaluate(() => { window.comprobarPortada = document.querySelector('#detail .detail-cover img'); });
+    await page.locator('#detail [data-action="save"]').click();
+    const saved = await page.evaluate(() => {
+      const img = document.querySelector('#detail .detail-cover img');
+      return {same:img === window.comprobarPortada,opacity:getComputedStyle(img).opacity};
+    });
+    check(saved.same && saved.opacity === '1',`${label}: al guardar, la foto de la ficha no vuelve a negro ni repite el fundido (opacidad ${saved.opacity})`);
+    await page.locator('#search').fill('Vice Beach');
+    await page.locator('#results [data-id="vice-beach"]').click();
+    await page.waitForSelector('#detail:not([hidden])');
+    const other = await page.evaluate(() => getComputedStyle(document.querySelector('#detail .detail-cover img')).opacity);
+    check(other === '1',`${label}: otra ficha de la misma región muestra la foto al momento (opacidad ${other})`);
     await page.goto(base + '/#mi-partida');
     await page.reload();
     await page.waitForTimeout(700);
@@ -294,7 +381,49 @@ async function photos(browser, mobile) {
     await page.evaluate(() => document.querySelector('#mi-partida').scrollIntoView({block:'start',behavior:'instant'}));
     await page.waitForTimeout(400);
     await page.screenshot({path:shot('mi-partida.png')});
+    check(await loaded('#progress-regions .progress-region img'),`${label}: las tarjetas de Mi partida cargan su foto`);
+    const progressContrast = await contrast(page.locator('#progress-regions .foto-credito').first());
+    check(progressContrast >= 4.5,`${label}: el crédito de Mi partida queda encima del degradado (contraste ${progressContrast.toFixed(1)}:1)`);
+    await page.locator('#progress-regions [data-region-page="leonida-keys"]').click();
+    await page.waitForSelector('#region-page:not([hidden])');
+    await page.locator('#region-page [data-region-close]').click();
+    await page.waitForTimeout(200);
+    const back = await page.evaluate(() => ({hash:location.hash,focus:document.activeElement?.matches('#progress-regions [data-region-page="leonida-keys"]')}));
+    check(back.hash === '#mi-partida' && back.focus,`${label}: al cerrar una región abierta desde Mi partida se vuelve a su tarjeta`);
   }
+  done();
+  await context.close();
+}
+
+// medios.json con fotos que faltan o con datos no válidos: se descartan y se usa
+// el sustituto (otra foto de la región, iniciales o degradado).
+async function alteredMedia(browser) {
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  await context.route('**/medios/medios.json',async (route) => {
+    const data = await (await route.fetch()).json();
+    const find = (id) => data.imagenes.find((image) => image.id === id);
+    find('vice-city-27').src[800] = 'https://example.com/vice-city-27-800.webp';
+    find('real-dimez-04').ancho = 'grande';
+    data.imagenes = data.imagenes.filter((image) => image.id !== 'vice-city-09');
+    data.imagenes.push({id:'falsa',tipo:'lugar',region:'Vice City',alt:'x',ancho:1600,alto:900,src:{800:'/medios/../falsa-800.webp',1600:'/medios/falsa-1600.webp'}});
+    await route.fulfill({json:data});
+  });
+  const page = await context.newPage();
+  const done = watch(page,'medios no válidos');
+  await page.goto(base + '/');
+  await page.waitForSelector('#story-hero img');
+  await page.waitForTimeout(800);
+  const sources = await page.evaluate(() => [...document.querySelectorAll('img')].map((img) => img.getAttribute('src')).filter(Boolean));
+  check(sources.every((src) => /^\/medios\/[a-z0-9-]+-(800|1600)\.webp$/.test(src) || !src.includes('medios')) && !sources.some((src) => /example\.com|\.\./.test(src)),'medios no válidos: se descartan rutas ajenas a /medios/ y tamaños que no son números');
+  check(/\/medios\/vice-city-\d+-800\.webp$/.test(await page.locator('#story-hero img').getAttribute('src')),'medios no válidos: sin la foto de portada se usa otra de Vice City');
+  const dimez = page.locator('#gente .persona').filter({has:page.locator('h3',{hasText:/^Real Dimez$/})});
+  check(await dimez.locator('.persona-sustituto').count() === 1,'medios no válidos: sin foto válida, Real Dimez pasa a iniciales');
+  await page.goto(base + '/#guias');
+  await page.reload();
+  await page.waitForTimeout(800);
+  const safe = await page.locator('#featured [data-guide="safe"]').evaluate((node) => ({photo:node.classList.contains('has-photo'),images:node.querySelectorAll('img').length}));
+  const others = await page.locator('#featured .guide-card.has-photo').count();
+  check(!safe.photo && !safe.images && others >= 4,`medios no válidos: la guía sin foto usa su degradado y el resto mantiene la suya (${others})`);
   done();
   await context.close();
 }
@@ -393,6 +522,7 @@ try {
     await photos(browser,false);
     await photos(browser,true);
   } else console.log('AVISO sin dist/medios: se omiten las pruebas de fotos reales (ejecuta `npm run imagenes` y `npm run build`)');
+  if (withMedia) await alteredMedia(browser);
   await fallback(browser);
   await firstLoad(browser,'/');
   await firstLoad(browser,'/#explorar');
