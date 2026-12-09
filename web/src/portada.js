@@ -15,7 +15,7 @@ const byId = new Map(entries.map((entry) => [entry.id,entry]));
 
 const stops = [
   {id:'vice-city',title:'VICE CITY',scene:'vice',focus:[628,600]},
-  {id:'mount-kalaga',title:'MONTE KALAGA',scene:'kalaga',focus:[432,272]},
+  {id:'mount-kalaga',title:'MOUNT KALAGA',scene:'kalaga',focus:[432,272]},
   {id:'ambrosia',title:'AMBROSIA',scene:'ambrosia',focus:[505,405]},
   {id:'grassrivers',title:'GRASSRIVERS',scene:'grassrivers',focus:[405,790]},
   {id:'port-gellhorn',title:'PORT GELLHORN',scene:'port',focus:[252,420]},
@@ -192,6 +192,28 @@ function setMode() {
   measure();
   update();
 }
+
+// Teclado: la barra de regiones está siempre en el orden de tabulación. Al
+// recibir el foco, la portada salta a la vista general para que se vea.
+// Las paradas ocultas usan visibility:hidden y no reciben el foco.
+function storyTop() {
+  return story.getBoundingClientRect().top + scrollY;
+}
+
+el('#story-pins').addEventListener('focusin',() => {
+  if (!animated) return;
+  const total = story.offsetHeight - innerHeight;
+  const progress = (scrollY - storyTop()) / (total || 1);
+  if (progress > .9 && progress <= 1) return;
+  scrollTo({top:Math.round(storyTop() + total * .96),behavior:'instant'});
+  update();
+});
+
+// Las tarjetas de «Lo que encontrarás» se centran en pantalla al enfocarlas.
+el('#portada-categories').addEventListener('focusin',(event) => {
+  const item = event.target.closest('.ring-item');
+  if (item) item.scrollIntoView({block:'center',inline:'nearest',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+});
 
 build();
 setMode();

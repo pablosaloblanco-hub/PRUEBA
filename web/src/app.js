@@ -1305,6 +1305,7 @@ function sheetHeights() {
 
 function setSheet(state, focus = false) {
   sheetState = state;
+  if (state === 'peek') el('#panel-body').scrollTop = 0;
   updateSheet();
   if (focus && state !== 'peek') el('#search').focus({preventScroll:true});
 }

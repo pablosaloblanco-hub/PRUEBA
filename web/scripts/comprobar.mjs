@@ -86,6 +86,18 @@ async function mapFlow(page, mobile) {
     await page.locator('#mobile-filters').click();
     await page.waitForTimeout(400);
     check(await page.locator('#mobile-filters').getAttribute('aria-expanded') === 'true','móvil: la hoja inferior se abre');
+    const heights = await page.locator('.category-bulk .quiet').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
+    check(heights.length === 2 && heights.every((height) => height >= 40),`móvil: «Mostrar todo» y «Ocultar todo» miden al menos 40 px de alto (${heights.map(Math.round).join(', ')})`);
+    const hideFound = await page.evaluate(() => {
+      const body = document.querySelector('#panel-body');
+      body.scrollTop = body.scrollHeight;
+      const option = document.querySelector('#visited-toggle').closest('label').getBoundingClientRect();
+      const dock = document.querySelector('.mobile-dock').getBoundingClientRect();
+      const reachable = option.bottom <= dock.top;
+      body.scrollTop = 0;
+      return reachable;
+    });
+    check(hideFound,'móvil: «Ocultar encontrados» se puede ver por encima de la barra inferior');
   }
   const before = Number(await page.locator('#result-total').textContent());
   await page.locator('#categories input[data-type="safe"]').uncheck();
@@ -100,6 +112,10 @@ async function mapFlow(page, mobile) {
   await page.locator('#results [data-id="vice-beach"]').click();
   await page.waitForSelector('#detail:not([hidden])');
   await page.waitForTimeout(400);
+  if (mobile) {
+    const sheet = await page.evaluate(() => [document.querySelector('#map-panel').dataset.sheet,document.querySelector('#panel-body').scrollTop]);
+    check(sheet[0] === 'peek' && sheet[1] === 0,'móvil: al abrir una ficha la hoja baja a «peek» con el buscador y el progreso a la vista');
+  }
   const text = await page.locator('#detail').textContent();
   check(text.includes('Vice Beach') && text.includes('Vice City') && text.includes('Fuente'),`${label}: la ficha muestra título, región y fuente`);
   check(await page.locator('#detail [data-action="save"]').count() === 1 && await page.locator('#detail [data-action="route"]').count() === 1,`${label}: la ficha tiene «Guardar» y «Añadir a ruta»`);
@@ -131,6 +147,48 @@ async function mapFlow(page, mobile) {
   const links = await guides.locator('.publication-links a').evaluateAll((nodes) => nodes.map((node) => node.href));
   check(links.length > 0 && links.every((href) => href.startsWith('https://')),`${label}: #guias enlaza las publicaciones (${links.length})`);
   check(await page.locator('#explorar').isHidden() && await page.locator('#inicio').isHidden(),`${label}: #guias se muestra como página, sin mapa ni portada`);
+}
+
+async function keyboard(page) {
+  await page.goto(base + '/');
+  await page.reload();
+  await page.waitForSelector('.story-stop',{state:'attached'});
+  await page.locator('.top-pills .pill-pink').focus();
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(600);
+  const first = await page.evaluate(() => {
+    const node = document.activeElement;
+    const box = node.getBoundingClientRect();
+    return {inPins:Boolean(node.closest('#story-pins')),inStop:Boolean(node.closest('.story-stop')),
+      visible:Number(getComputedStyle(node.closest('#story-pins') ?? node).opacity) > .9 && box.top >= 0 && box.bottom <= innerHeight};
+  });
+  check(first.inPins && !first.inStop && first.visible,'teclado: tras la cabecera el foco llega a la barra de regiones y se ve');
+  let ring;
+  for (let i = 0; i < 8 && !ring; i++) {
+    await page.keyboard.press('Tab');
+    ring = await page.evaluate(() => document.activeElement.classList.contains('ring-item'));
+  }
+  await page.waitForTimeout(900);
+  const shown = await page.evaluate(() => {
+    const box = document.activeElement.getBoundingClientRect();
+    return document.activeElement.classList.contains('ring-item') && box.top >= 0 && box.bottom <= innerHeight;
+  });
+  check(ring && shown,'teclado: las tarjetas de «Lo que encontrarás» entran en pantalla al enfocarlas');
+  const hiddenStops = await page.evaluate(() => [...document.querySelectorAll('.story-stop:not(.is-active) button')].every((node) => getComputedStyle(node).visibility === 'hidden'));
+  check(hiddenStops,'teclado: las paradas ocultas no pueden recibir el foco');
+}
+
+async function overflow(browser, viewport, label) {
+  const context = await browser.newContext({viewport});
+  const page = await context.newPage();
+  for (const path of ['/','/#explorar','/#guias']) {
+    await page.goto(base + path);
+    await page.reload();
+    await page.waitForTimeout(500);
+    const [scroll,width] = await page.evaluate(() => [document.documentElement.scrollWidth,innerWidth]);
+    check(scroll <= width,`${label}: sin desbordamiento horizontal en ${path} (${scroll} ≤ ${width})`);
+  }
+  await context.close();
 }
 
 async function community(browser) {
@@ -184,9 +242,13 @@ try {
     const page = await context.newPage();
     const done = watch(page,mobile ? 'móvil' : 'escritorio');
     await story(page,mobile);
+    if (!mobile) await keyboard(page);
     await mapFlow(page,mobile);
     done();
     await context.close();
+  }
+  for (const [viewport,label] of [[{width:1440,height:900},'1440×900'],[{width:390,height:844},'390×844'],[{width:360,height:800},'360×800']]) {
+    await overflow(browser,viewport,label);
   }
   await reducedMotion(browser);
   await community(browser);

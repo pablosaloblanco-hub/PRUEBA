@@ -73,9 +73,12 @@
 .story-overview{position:absolute;left:0;right:0;top:calc(var(--top-h) + 4vh);text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
 .story-overview h2{font:700 clamp(1.8rem,4vw,3.2rem)/1 var(--title);text-shadow:0 4px 24px #06134a}
 .story-overview p{margin-top:8px;color:#e8eeff}
-.story-pins{position:absolute;left:0;right:0;bottom:5vh;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 4vw;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.story-pins{position:absolute;left:0;right:0;bottom:5vh;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 4vw;opacity:0;pointer-events:none;transition:opacity .4s}
 .story-pins .pill{min-height:36px;font-size:.8rem;background:#06134a88}
-.overview .story-overview,.overview .story-pins{opacity:1;visibility:visible}
+.overview .story-overview,.overview .story-pins,.story-pins:focus-within{opacity:1}
+.overview .story-pins,.story-pins:focus-within{pointer-events:auto}
+.story-pins .pill:focus-visible{outline:3px solid #64e4d5;outline-offset:3px}
+.portada :is(button,a){scroll-margin:calc(var(--top-h) + 16px) 0 calc(var(--dock-h) + 16px)}
 .story-pin{position:absolute;left:calc(var(--x) * var(--plane-scale) * 1px);top:calc(var(--y) * var(--plane-scale) * 1px);width:var(--pin-size);padding:0;border:0;background:none;transform-origin:50% 100%;transform:translate(-50%,-100%) rotateX(var(--tilt,0deg)) rotate(var(--r));opacity:0;pointer-events:none;transition:opacity .4s}
 .story-pin::before{content:'';position:absolute;z-index:1;left:50%;top:calc(var(--pin-size) * -.05);width:calc(var(--pin-size) * .12);aspect-ratio:1;border-radius:50%;background:#ff3d8b;box-shadow:0 2px 4px #0006;transform:translateX(-50%)}
 .story-pin .postal{padding:5%;box-shadow:0 10px 26px #06134a99}
