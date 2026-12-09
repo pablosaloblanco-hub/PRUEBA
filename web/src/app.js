@@ -1,10 +1,9 @@
-import { groups, regions, entries as catalog, sources, featuredGuides, news, socials, directories } from './data.js';
+import { groups, regions, entries as catalog, sources, featuredGuides, news, socials, directories, trustLabels } from './data.js';
 import { districts, itineraries, characters, editionGuide, media, questions } from './editorial.js';
 import { backupLimit, createBackup, mergeBackup, readBackup } from './progress.js';
 import {cleanRoutes, cleanSavedRoutes, escapeText, routeLimit, stopLimit} from './routes.js';
 import {setupCommunity} from './community.js';
 import { mapRaster, radioStations } from './atlas-update.js';
-import { evidenceLabels } from './research.js';
 import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
 import { avisoImagenes, cargarMedios, destacadas, foto, marcarCargadas } from './medios.js';
 import { escenaRegion, scene } from './postales.js';
@@ -167,6 +166,10 @@ addEventListener('storage', (event) => {
   if (event.key === 'gta6espa-atlas:progress' || event.key === null) applyProgress(readProgress());
 });
 let safeMode = read('hideSpoilers', true);
+// «+18»: desactivado por defecto; la confirmación se pide la primera vez.
+let adultMode = read('adult', false) === true;
+let adultConfirmed = read('adultConfirmed', false) === true;
+let adultTrigger;
 let night = read('night', true);
 
 function normalize(text) {
@@ -194,6 +197,10 @@ function toast(message) {
 function markControls() {
   el('#spoiler').setAttribute('aria-pressed',String(safeMode));
   el('#spoiler').innerHTML = icon(safeMode ? 'eye-off' : 'eye') + (safeMode ? 'Sin spoilers' : 'Spoilers visibles');
+  el('#adult').setAttribute('aria-pressed',String(adultMode));
+  el('#adult').innerHTML = icon(adultMode ? 'eye' : 'eye-off') + '+18';
+  el('#spoiler-toggle').checked = safeMode;
+  el('#adult-toggle').checked = adultMode;
   el('#layer').setAttribute('aria-pressed',String(!night));
   el('#layer').innerHTML = icon('layers') + (night ? 'Vista clara' : 'Vista nocturna');
   map.classList.toggle('map-contrast',!night);
@@ -225,11 +232,27 @@ function renderFilters(facets) {
   el('#hide-all').disabled = !active.size;
   el('#saved-toggle').checked = onlySaved;
   el('#visited-toggle').checked = onlyUnvisited;
-  el('#saved-count').textContent = entries.filter((entry) => bookmarked.has(entry.id) && spoilerVisible(entry)).length;
+  el('#saved-count').textContent = entries.filter((entry) => bookmarked.has(entry.id) && contentVisible(entry)).length;
 }
 
-function spoilerVisible(entry) {
-  return !safeMode || !entry.spoiler;
+// Lo visible con los filtros de contenido: «Sin spoilers» oculta las fichas
+// de capítulo 2 en adelante (y las aportaciones con spoilers) y las fichas
+// para adultos solo salen con «+18».
+function contentVisible(entry) {
+  return (!safeMode || (!entry.spoiler && (entry.capitulo ?? 1) <= 1)) && (adultMode || !entry.adulto);
+}
+
+function contentNote(entry) {
+  return `${(entry.capitulo ?? 1) > 1 ? ` · Capítulo ${entry.capitulo} · contiene spoilers` : ''}${entry.adulto ? ' · +18' : ''}`;
+}
+
+function contentBadges(entry) {
+  return `${(entry.capitulo ?? 1) > 1 ? `<span class="content-badge" data-content="spoiler">Capítulo ${entry.capitulo} · contiene spoilers</span>` : ''}${
+    entry.adulto ? '<span class="content-badge" data-content="adult">+18</span>' : ''}`;
+}
+
+function chapterText(entry) {
+  return entry.chapter && (entry.capitulo ?? 1) <= 1 ? ' · Capítulo ' + entry.chapter : '';
 }
 
 function evidenceMatches(entry, value) {
@@ -244,7 +267,7 @@ function hasMapFilters() {
 
 function refresh() {
   const scope = activeRoute?.points ?? entries;
-  const facets = scope.filter((entry) => spoilerVisible(entry) && (!region.value || entry.region === region.value) &&
+  const facets = scope.filter((entry) => contentVisible(entry) && (!region.value || entry.region === region.value) &&
     (!onlySaved || bookmarked.has(entry.id)) && (!onlyUnvisited || !opened.has(entry.id)) &&
     (!officialOnly.checked || entry.mapped) && evidenceMatches(entry,mapEvidence.value) && matching(entry,input.value));
   filtered = facets.filter((entry) => active.has(entry.type));
@@ -275,7 +298,7 @@ function renderList() {
     const group = groups[entry.type];
     const status = opened.has(entry.id) ? icon('check') : bookmarked.has(entry.id) ? icon('bookmark') : '';
     return `<button type="button" class="result" data-id="${entry.id}" aria-current="${selected === entry}" style="--accent:${group.color}">
-      <span class="result-icon">${icon(group.icon)}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${evidenceLabels[entry.trust][0]}</span></span><span class="status-icon">${status}</span>
+      <span class="result-icon">${icon(group.icon)}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${trustLabels[entry.trust][0]}${contentNote(entry)}</span></span><span class="status-icon">${status}</span>
     </button>`;
   }).join('') : `<div class="empty empty-state">${icon('search')}<p>No hay resultados con estos filtros.</p><p class="empty-hint">Prueba con otra palabra o pulsa «Mostrar todo» en las categorías.</p></div>`;
   results.scrollTop = scrollTop;
@@ -453,7 +476,7 @@ function draw() {
   if (!ready) return;
   world.style.transform = `translate3d(${camera.x}px,${camera.y}px,0) scale(${camera.z})`;
   if (activeRoute) {
-    routeLine.setAttribute('points',activeRoute.points.filter(spoilerVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
+    routeLine.setAttribute('points',activeRoute.points.filter(contentVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
   }
   const ratio = camera.z/camera.base;
   const bucket = Math.round(ratio*10);
@@ -501,7 +524,7 @@ function showPreview(point) {
   const [entry] = point.entries;
   previewAt = point;
   preview.innerHTML = point.entries.length === 1 ?
-    `<strong>${entry.title}</strong><small>${groups[entry.type].one} · ${entry.region}<br>${evidenceLabels[entry.trust][0]} · ${referenceText(entry)}</small>` :
+    `<strong>${entry.title}</strong><small>${groups[entry.type].one} · ${entry.region}<br>${trustLabels[entry.trust][0]} · ${referenceText(entry)}${contentNote(entry)}</small>` :
     `<strong>${point.entries.length} ubicaciones</strong><small>${point.entries.slice(0,3).map((item) => item.title).join(' · ')}${point.entries.length > 3 ? '…' : ''}</small>`;
   preview.hidden = false;
   positionPreview();
@@ -521,12 +544,12 @@ function referenceText(entry) {
 }
 
 function evidenceBadge(entry) {
-  const [label, explanation] = evidenceLabels[entry.trust];
+  const [label, explanation] = trustLabels[entry.trust];
   return `<span class="trust-badge" data-trust="${entry.trust}" title="${explanation}">${label}</span>`;
 }
 
 function relatedMarkup(entry) {
-  const related = (entry.related ?? []).map((id) => index.get(id)).filter((item) => item && spoilerVisible(item));
+  const related = (entry.related ?? []).map((id) => index.get(id)).filter((item) => item && contentVisible(item));
   if (!related.length) return '';
   return `<div class="related-entries"><h4>Fichas relacionadas</h4><div>${related.map((item) =>
     `<button type="button" class="minor" data-point="${item.id}">${icon(groups[item.type].icon)} ${item.title}</button>`).join('')}</div></div>`;
@@ -579,7 +602,7 @@ function renderDetail() {
   const group = groups[selected.type];
   const saved = bookmarked.has(selected.id);
   const visited = opened.has(selected.id);
-  const kind = `${group.one}${selected.subtype && selected.subtype !== group.one ? ' · ' + selected.subtype : ''}${selected.chapter ? ' · Capítulo ' + selected.chapter : ''}`;
+  const kind = `${group.one}${selected.subtype && selected.subtype !== group.one ? ' · ' + selected.subtype : ''}${chapterText(selected)}`;
   detail.style.setProperty('--accent',group.color);
   const cover = selected.type === 'place' ? medios?.fondo(selected.region) : null;
   // La foto de cabecera se conserva al rehacer la ficha (guardar, encontrado…)
@@ -590,7 +613,7 @@ function renderDetail() {
   detail.innerHTML = `${cover && !kept ? foto(cover,{sizes:'340px',className:'detail-cover',alt:''}) : ''}<div class="detail-head"><span class="detail-icon">${icon(group.icon)}</span><div><div class="detail-type">${kind}</div><h3>${selected.title}</h3>
     <div class="detail-area">${selected.region} · ${referenceText(selected)}</div></div>
     <button class="icon-button" type="button" data-action="close" aria-label="Cerrar ficha">${icon('x')}</button></div>
-    <div class="evidence-line">${evidenceBadge(selected)}</div>
+    <div class="evidence-line">${evidenceBadge(selected)}${contentBadges(selected)}</div>
     <p class="detail-copy">${selected.body}</p>${codeMarkup(selected,'detail')}
     <button type="button" class="found-button" data-action="visit" aria-pressed="${visited}">${icon('check')} ${visited ? 'Encontrado' : 'Marcar como encontrado'}</button>
     <div class="detail-actions">
@@ -704,7 +727,7 @@ function scrollToMap() {
 
 function openOnMap(id,trigger,scroll = true) {
   const entry = index.get(id);
-  if (!entry || !spoilerVisible(entry)) return;
+  if (!entry || !contentVisible(entry)) return;
   if (activeRoute && !activeRoute.stops.includes(id)) activeRoute = undefined;
   if (scroll) scrollToMap();
   resetMapFilters();
@@ -757,7 +780,7 @@ function renderGuide() {
   const subtype = guideSubtype.value;
   const trust = guideEvidence.value;
   const available = entries.filter((entry) => (
-    entry.type === guide && spoilerVisible(entry) && evidenceMatches(entry,trust) &&
+    entry.type === guide && contentVisible(entry) && evidenceMatches(entry,trust) &&
     (guide !== 'safe' || !codeType || (codeType === 'disputed' ? entry.trust === 'disputed' :
       codeType === 'variable' ? entry.code === 'Variable' : Boolean(entry.code && entry.code !== 'Variable'))) &&
     (!subtype || entry.subtype === subtype) &&
@@ -765,7 +788,7 @@ function renderGuide() {
   ));
   el('#db-results').innerHTML = available.length ? available.map((entry) => `<article class="db-result" style="--accent:${group.color}">
     <div class="evidence-line">${evidenceBadge(entry)}<span>${referenceText(entry)}</span></div>
-    <div class="entry-flags">${entry.region} · ${entry.subtype ?? group.one}${entry.chapter ? ' · Capítulo '+entry.chapter : ''}</div>
+    <div class="entry-flags">${entry.region} · ${entry.subtype ?? group.one}${chapterText(entry)}${contentNote(entry)}</div>
     <h4>${entry.title}</h4><p>${entry.body}</p>${codeMarkup(entry,'guide')}
     ${sourcesMarkup(entry)}<button type="button" class="minor" data-action="open" data-id="${entry.id}">${icon('pin')} Ver en el mapa</button></article>`).join('') :
     '<p class="empty">No hay fichas que coincidan con tu búsqueda.</p>';
@@ -776,14 +799,33 @@ function changeSpoilers(value) {
   showCode = false;
   write('hideSpoilers',safeMode);
   markControls();
+  contentChanged(el('#spoiler'));
+}
+
+function changeAdult(value, trigger) {
+  if (value && !adultConfirmed) {
+    adultTrigger = trigger;
+    markControls();
+    el('#adult-dialog').showModal();
+    return;
+  }
+  adultMode = value;
+  write('adult',adultMode);
+  markControls();
+  contentChanged(trigger);
+}
+
+// Recuentos, listas y fichas tras cambiar «Sin spoilers» o «+18».
+function contentChanged(trigger) {
   refresh();
   renderDetail();
   renderGuide();
+  updateContentCounts();
   communityApp?.render();
-  if (!safeMode && pendingSharedId) {
-    const id = pendingSharedId;
+  const pending = pendingSharedId && index.get(pendingSharedId);
+  if (pending && contentVisible(pending)) {
     pendingSharedId = undefined;
-    openOnMap(id,el('#spoiler'));
+    openOnMap(pending.id,trigger);
   }
 }
 
@@ -867,6 +909,16 @@ el('#zoom-out').onclick = () => zoom(1/1.32);
 el('#reset-map').onclick = () => activeRoute ? centerRoute() : resetCamera();
 el('#expand-map').onclick = toggleExpand;
 el('#spoiler').onclick = () => changeSpoilers(!safeMode);
+el('#spoiler-toggle').onchange = (event) => changeSpoilers(event.target.checked);
+el('#adult').onclick = (event) => changeAdult(!adultMode,event.currentTarget);
+el('#adult-toggle').onchange = (event) => changeAdult(event.target.checked,event.target);
+el('#adult-confirm').onclick = () => {
+  adultConfirmed = true;
+  write('adultConfirmed',true);
+  el('#adult-dialog').close();
+  changeAdult(true,adultTrigger);
+};
+el('#adult-dialog').addEventListener('close',() => adultTrigger?.focus({preventScroll:true}));
 el('#layer').onclick = () => {
   night = !night;
   write('night',night);
@@ -1038,7 +1090,7 @@ function showRegion(name, pending = false) {
 }
 
 function centerRoute() {
-  const points = activeRoute.points.filter(spoilerVisible);
+  const points = activeRoute.points.filter(contentVisible);
   if (!points.length) return;
   const xs = points.map((entry) => entry.x);
   const ys = points.map((entry) => entry.y);
@@ -1103,7 +1155,7 @@ function toggleSavedRoute(id) {
 }
 
 function renderRoutes() {
-  const state = JSON.stringify([activeRoute?.id,safeMode,myRoutesOnly,[...opened],[...savedRoutes],personalRoutes]);
+  const state = JSON.stringify([activeRoute?.id,safeMode,adultMode,myRoutesOnly,[...opened],[...savedRoutes],personalRoutes]);
   if (routeState === state) return;
   routeState = state;
   const cards = [...routeIndex.values()].filter((route) =>
@@ -1112,7 +1164,7 @@ function renderRoutes() {
   el('#my-itineraries').setAttribute('aria-pressed',String(myRoutesOnly));
   el('#my-route-count').textContent = [...routeIndex.values()].filter((route) => route.personal || savedRoutes.has(route.id)).length;
   el('#itineraries').innerHTML = cards.length ? cards.map((route) => {
-    const visible = route.points.filter(spoilerVisible);
+    const visible = route.points.filter(contentVisible);
     const visited = visible.filter((entry) => opened.has(entry.id)).length;
     const omitted = route.stops.length - visible.length;
     const saved = savedRoutes.has(route.id);
@@ -1141,7 +1193,7 @@ function renderRoutes() {
   const dockFocused = routeDock.contains(document.activeElement) ? document.activeElement.dataset : null;
   routeDock.style.setProperty('--route',activeRoute.color);
   routeOverlay.style.setProperty('--route',activeRoute.color);
-  const stops = activeRoute.points.filter(spoilerVisible);
+  const stops = activeRoute.points.filter(contentVisible);
   const nextStop = stops.find((entry) => !opened.has(entry.id));
   routeDock.innerHTML = `
     <div class="route-dock-head"><strong>${icon('route')} ${escapeText(activeRoute.title)}</strong><button type="button" class="quiet" data-route-clear>Cerrar ruta</button></div>
@@ -1169,13 +1221,13 @@ function editRoute(id,firstStop) {
 function renderRouteDraft() {
   const query = el('#route-search').value;
   const suggestions = entries.filter((entry) =>
-    !draftStops.includes(entry.id) && spoilerVisible(entry) && (query ? matching(entry,query) : bookmarked.has(entry.id))).slice(0,8);
+    !draftStops.includes(entry.id) && contentVisible(entry) && (query ? matching(entry,query) : bookmarked.has(entry.id))).slice(0,8);
   el('#route-suggestions').innerHTML = suggestions.length ? suggestions.map((entry) =>
     `<button type="button" class="minor" data-draft-add="${entry.id}">${icon('plus')} ${entry.title} <small>${entry.region}</small></button>`
   ).join('') : `<p>${query ? 'No hay coincidencias entre las paradas disponibles.' : 'Busca una ubicación o añade una desde tus favoritos.'}</p>`;
   el('#route-stops-edit').innerHTML = draftStops.length ? draftStops.map((id,i) => {
     const entry = index.get(id);
-    const title = entry && spoilerVisible(entry) ? entry.title : 'Parada oculta o fuera del catálogo';
+    const title = entry && contentVisible(entry) ? entry.title : 'Parada oculta o fuera del catálogo';
     return `<li><span>${title}</span><div>
       <button class="minor" type="button" data-draft="up" data-order="${i}" aria-label="Subir parada ${i+1}" ${i ? '' : 'disabled'}>Subir</button>
       <button class="minor" type="button" data-draft="down" data-order="${i}" aria-label="Bajar parada ${i+1}" ${i+1 < draftStops.length ? '' : 'disabled'}>Bajar</button>
@@ -1253,17 +1305,17 @@ el('#route-delete').onclick = (event) => {
 };
 
 function renderProgress() {
-  const state = JSON.stringify([safeMode,[...opened],[...bookmarked],entries.length]);
+  const state = JSON.stringify([safeMode,adultMode,[...opened],[...bookmarked],entries.length]);
   if (progressState === state) return;
   progressState = state;
-  const visible = catalog.filter(spoilerVisible);
+  const visible = catalog.filter(contentVisible);
   const visitedCount = visible.filter((entry) => opened.has(entry.id)).length;
-  const saved = entries.filter((entry) => spoilerVisible(entry) && bookmarked.has(entry.id));
+  const saved = entries.filter((entry) => contentVisible(entry) && bookmarked.has(entry.id));
   const percent = Math.round(visitedCount * 100 / visible.length);
   el('#progress-overview').innerHTML = `
     <div class="progress-dial" style="--percent:${percent}%"><strong>${percent}%</strong></div>
     <div><h3>Exploración del atlas</h3><p>${visitedCount} de ${visible.length} fichas encontradas</p>
-    <p>${saved.length} ${saved.length === 1 ? 'ubicación guardada' : 'ubicaciones guardadas'}${safeMode ? ' · Modo sin spoilers' : ''}</p></div>
+    <p>${saved.length} ${saved.length === 1 ? 'ubicación guardada' : 'ubicaciones guardadas'}${safeMode ? ' · Modo sin spoilers' : ''}${adultMode ? ' · +18 visible' : ''}</p></div>
     <button class="outline" type="button" data-map-pending>${icon('pin')} Ver pendientes</button>`;
   el('#progress-global').innerHTML = `<div class="progress-global-text"><strong>${visitedCount} de ${visible.length}</strong> encontrados <span>${percent} %</span></div>
     <progress max="${visible.length}" value="${visitedCount}" aria-label="Progreso global: ${visitedCount} de ${visible.length} encontrados"></progress>`;
@@ -1302,7 +1354,7 @@ function renderBreakdown() {
   const expanded = new Set([...rows.querySelectorAll('details[open]')].map((node) => node.dataset.progress));
   const collections = new Map();
   for (const entry of catalog) {
-    if (!spoilerVisible(entry)) continue;
+    if (!contentVisible(entry)) continue;
     if (selection === 'collectible' && entry.type !== 'collectible') continue;
     const name = selection === 'region' ? entry.region : entry.subtype ?? 'Otros coleccionables';
     if (!collections.has(name)) collections.set(name,[]);
@@ -1448,11 +1500,11 @@ mobileLayout.addEventListener('change',() => {
 const portadaTypes = ['safe','weapon','vehicle','collectible','secret','activity','community'];
 let portadaState;
 function renderPortada(visible) {
-  const counts = byGroup(entries.filter(spoilerVisible));
+  const counts = byGroup(entries.filter(contentVisible));
   const state = JSON.stringify([counts,visible.length]);
   if (state === portadaState) return;
   portadaState = state;
-  el('#portada-total').textContent = entries.filter(spoilerVisible).length;
+  el('#portada-total').textContent = entries.filter(contentVisible).length;
   el('#portada-categories').style.setProperty('--n',portadaTypes.length);
   el('#portada-categories').innerHTML = portadaTypes.map((type,i) => {
     const group = groups[type];
@@ -1469,14 +1521,14 @@ function regionArt(name, id, {sizes = '(max-width: 760px) 92vw, 25vw',hero = fal
 
 function renderDistricts() {
   el('#districts').innerHTML = districts.map(([name,id,label,body]) => {
-    const places = entries.filter((entry) => entry.type === 'place' && entry.region === name).length;
+    const places = visiblePlaces(name);
     const photos = medios?.porRegion.get(name)?.length ?? 0;
     return `<article class="district-card">
       <div class="district-photo">${regionArt(name,id)}<span class="district-label">${label}</span>${photos ? `<span class="district-count">${icon('image')} ${photos}</span>` : ''}</div>
       <div class="editorial-card-body"><h3>${name}</h3><p>${body}</p>
         <div class="district-actions">
           <button class="primary" type="button" data-region-page="${id}" aria-label="Ver la página de ${name}">${icon('image')} Ver región</button>
-          <button class="outline" type="button" data-district="${id}" aria-label="Explorar ${name} en el mapa (${places} ${places === 1 ? 'lugar' : 'lugares'})">${icon('pin')} Mapa</button>
+          <button class="outline" type="button" data-district="${id}" aria-label="${districtMapLabel(name,places)}">${icon('pin')} Mapa</button>
         </div>
       </div></article>`;
   }).join('');
@@ -1498,7 +1550,7 @@ function renderRegionPage() {
     return;
   }
   const [name,id,label,body] = district;
-  const visible = entries.filter((entry) => entry.region === name && spoilerVisible(entry));
+  const visible = entries.filter((entry) => entry.region === name && contentVisible(entry));
   const found = visible.filter((entry) => opened.has(entry.id)).length;
   const counts = byGroup(visible);
   gallery = medios?.porRegion.get(name) ?? [];
@@ -1560,13 +1612,27 @@ lightbox.addEventListener('keydown',(event) => {
 lightbox.addEventListener('click',(event) => { if (event.target === lightbox) lightbox.close(); });
 lightbox.addEventListener('close',() => galleryTrigger?.focus({preventScroll:true}));
 
+const guideCount = (type) => `${entries.filter((entry) => entry.type === type && contentVisible(entry)).length} fichas`;
+const visiblePlaces = (name) => entries.filter((entry) => entry.type === 'place' && entry.region === name && contentVisible(entry)).length;
+const districtMapLabel = (name, places) => `Explorar ${name} en el mapa (${places} ${places === 1 ? 'lugar' : 'lugares'})`;
+
+// Actualiza en su sitio los recuentos de guías y regiones (sin rehacer las fotos).
+function updateContentCounts() {
+  document.querySelectorAll('#featured [data-guide]').forEach((card) => {
+    card.querySelector('.guide-count').textContent = guideCount(card.dataset.guide);
+  });
+  for (const [name,id] of districts) {
+    el(`#districts [data-district="${id}"]`)?.setAttribute('aria-label',districtMapLabel(name,visiblePlaces(name)));
+  }
+}
+
 function renderFeatured() {
   el('#featured').innerHTML = featuredGuides.map(([type,title,copy]) => {
     const image = medios?.get(destacadas.guias[type]);
     return `<button type="button" class="guide-card${image ? ' has-photo' : ''}" data-guide="${type}" aria-expanded="${guide === type}" aria-controls="guide-database" style="--accent:${groups[type].color}">
       ${image ? foto(image,{sizes:'(max-width: 760px) 50vw, 33vw',alt:'',tag:'span'}) : ''}
       <span class="guide-card-body"><span class="guide-symbol">${icon(groups[type].icon)}</span><h3>${title}</h3><p>${copy}</p>
-      <span class="guide-count">${entries.filter((entry) => entry.type === type && spoilerVisible(entry)).length} fichas</span></span>
+      <span class="guide-count">${guideCount(type)}</span></span>
     </button>`;
   }).join('');
   if (guide) guideButton = el(`[data-guide="${guide}"]`);
@@ -1826,10 +1892,10 @@ let openedSharedFind = false;
 function showSharedPoint(id) {
   if (!index.has(id)) return;
   const entry = index.get(id);
-  if (!spoilerVisible(entry)) {
+  if (!contentVisible(entry)) {
     pendingSharedId = id;
     scrollToMap();
-    toast('La ubicación incluye spoilers. Actívalos en el mapa para verla.');
+    toast(entry.adulto && !adultMode ? 'La ubicación es +18. Activa «+18» en el mapa para verla.' : 'La ubicación incluye spoilers. Actívalos en el mapa para verla.');
   } else openOnMap(id,undefined);
 }
 showSharedPoint(sharedId);
@@ -1850,5 +1916,5 @@ cargarMedios().then((loaded) => {
 });
 communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
-  hydrate:hydrateFinds,canOpen:(id) => index.has(id) && spoilerVisible(index.get(id))
+  hydrate:hydrateFinds,canOpen:(id) => index.has(id) && contentVisible(index.get(id))
 });

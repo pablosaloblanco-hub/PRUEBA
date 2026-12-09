@@ -603,6 +603,108 @@ async function ampliacion(browser) {
   await context.close();
 }
 
+// Filtros de contenido con tres fichas ficticias inyectadas solo en la prueba
+// (no están en los datos): capítulo 3, +18 y una con una sola fuente.
+const fichasPrueba = `
+entries.push(
+  ficha(['prueba-capitulo-3','secret','Ficha de prueba del capítulo 3','Vice City',600,650,'Ficha ficticia para la prueba.','safeGuide',{capitulo:3}]),
+  ficha(['prueba-adulto','place','Ficha de prueba para adultos','Vice City',612,656,'Ficha ficticia para la prueba.',undefined,{adulto:true,fuentes:['safeGuide','arms']}]),
+  ficha(['prueba-una-fuente','activity','Ficha de prueba con una fuente','Vice City',624,662,'Ficha ficticia para la prueba.',undefined,{fuentes:['safeGuide']}])
+);`;
+
+async function contenido(browser, {storageRoto = false} = {}) {
+  const label = storageRoto ? 'contenido sin localStorage' : 'contenido';
+  const {entries} = await import('../src/data.js');
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  if (storageRoto) await context.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('Almacenamiento lleno'); }; });
+  await context.route('**/data.js',async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({response,body:(await response.text()) + fichasPrueba});
+  });
+  const page = await context.newPage();
+  const done = watch(page,label);
+  const ids = async () => {
+    await page.locator('#search').fill('Ficha de prueba');
+    await page.waitForTimeout(150);
+    return page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id).sort());
+  };
+  const portada = async () => {
+    await page.goto(base + '/');
+    await page.waitForSelector('#portada-categories li');
+    const total = Number(await page.locator('#portada-total').textContent());
+    const secret = Number(await page.locator('#portada-categories [data-portada-type="secret"] strong').textContent());
+    await page.goto(base + '/#explorar');
+    await page.waitForSelector('.map-point');
+    return [total,secret];
+  };
+  const secretos = entries.filter((entry) => entry.type === 'secret').length;
+  const [total0,secret0] = await portada();
+  const panel0 = Number(await page.locator('#categories label:has(input[data-type="secret"]) .category-number').textContent());
+  check(JSON.stringify(await ids()) === '["prueba-una-fuente"]' && total0 === entries.length + 1 && secret0 === secretos && panel0 === secretos
+    && await page.locator('#spoiler').getAttribute('aria-pressed') === 'true' && await page.locator('#adult').getAttribute('aria-pressed') === 'false',
+    `${label}: por defecto no se ven las fichas de capítulo 3 ni las +18, ni cuentan en portada y panel (${total0} fichas)`);
+  if (!storageRoto) {
+    await page.locator('#results [data-id="prueba-una-fuente"]').click();
+    check((await page.locator('#detail .trust-badge').textContent()) === 'Pendiente de verificación · 1 fuente','contenido: una ficha con una sola fuente sale «Pendiente de verificación · 1 fuente»');
+  }
+
+  await page.locator('#spoiler').click();
+  await page.locator('#search').fill('');
+  const panel1 = Number(await page.locator('#categories label:has(input[data-type="secret"]) .category-number').textContent());
+  const global1 = await page.locator('#progress-global').textContent();
+  const spoilers = await ids();
+  const area = await page.locator('#results [data-id="prueba-capitulo-3"] .result-area').textContent();
+  await page.locator('#results [data-id="prueba-capitulo-3"]').click();
+  const badge = await page.locator('#detail .content-badge').allTextContents();
+  check(spoilers.includes('prueba-capitulo-3') && !spoilers.includes('prueba-adulto') && area.includes('Capítulo 3 · contiene spoilers')
+    && JSON.stringify(badge) === '["Capítulo 3 · contiene spoilers"]' && panel1 === secretos + 1 && global1.includes(`de ${entries.length + 2}`),
+    `${label}: al desactivar «Sin spoilers» sale la ficha de capítulo 3 con «Capítulo 3 · contiene spoilers» y entra en los recuentos (panel ${panel1}, ${global1.trim().replace(/\s+/g,' ')})`);
+  await page.locator('#detail [data-action="visit"]').click();
+
+  await page.locator('#adult').click();
+  const dialog = page.locator('#adult-dialog');
+  const aviso = await dialog.isVisible() && (await dialog.textContent()).includes('Contenido para mayores de 18: lugares con drogas, contenido sexual o violencia del juego');
+  await dialog.locator('.outline[data-close-dialog]').click();
+  await page.waitForTimeout(100);
+  const foco = await page.evaluate(() => document.activeElement?.id ?? '');
+  const cancelado = await page.locator('#adult').getAttribute('aria-pressed') === 'false' && !(await ids()).includes('prueba-adulto');
+  check(aviso && cancelado && foco === 'adult',`${label}: la primera vez «+18» pide confirmación con el aviso, y al cancelar sigue oculto y el foco vuelve al botón (foco en #${foco})`);
+  await page.locator('#adult').click();
+  await dialog.locator('#adult-confirm').click();
+  const adultos = await ids();
+  await page.locator('#results [data-id="prueba-adulto"]').click();
+  const adultBadge = await page.locator('#detail .content-badge').allTextContents();
+  check(adultos.length === 3 && await page.locator('#adult').getAttribute('aria-pressed') === 'true' && await page.locator('#adult-toggle').isChecked()
+    && JSON.stringify(adultBadge) === '["+18"]' && (await page.locator('#progress-global').textContent()).includes(`1 de ${entries.length + 3}`),
+    `${label}: tras confirmar, «+18» muestra la ficha para adultos con su etiqueta y la suma al progreso`);
+
+  if (storageRoto) {
+    check(true,`${label}: los interruptores funcionan aunque el navegador no deje guardar`);
+  } else {
+    await page.reload();
+    await page.waitForSelector('.map-point');
+    const stored = await page.evaluate(() => [localStorage.getItem('gta6espa-atlas:adult'),localStorage.getItem('gta6espa-atlas:hideSpoilers')]);
+    check(JSON.stringify(stored) === '["true","false"]' && (await ids()).length === 3 && !(await dialog.isVisible())
+      && await page.locator('#adult').getAttribute('aria-pressed') === 'true' && await page.locator('#spoiler').getAttribute('aria-pressed') === 'false',
+      'contenido: tras recargar se recuerdan «+18» y «Spoilers visibles» sin volver a pedir confirmación');
+    await page.locator('.more-filters summary').click();
+    await page.locator('#adult-toggle').uncheck();
+    const sinAdultos = await ids();
+    await page.locator('#adult-toggle').check();
+    const otraVez = !(await dialog.isVisible()) && (await ids()).length === 3;
+    await page.locator('#spoiler-toggle').check();
+    const conSpoilers = await ids();
+    const global2 = await page.locator('#progress-global').textContent();
+    const progreso = await page.locator('#progress-groups .progress-item').filter({hasText:'Secretos y encargos'}).textContent();
+    check(!sinAdultos.includes('prueba-adulto') && otraVez && JSON.stringify(conSpoilers) === '["prueba-adulto","prueba-una-fuente"]'
+      && global2.includes(`0 de ${entries.length + 2}`) && progreso.includes(`0 / ${secretos}`),
+      `contenido: «Más filtros» repite los dos interruptores y «X de Y encontrados» solo cuenta lo visible (${global2.trim().replace(/\s+/g,' ')})`);
+    await page.screenshot({path:shot('filtros-contenido.png')});
+  }
+  done();
+  await context.close();
+}
+
 async function reducedMotion(browser) {
   const context = await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page = await context.newPage();
@@ -635,6 +737,8 @@ try {
   }
   await reducedMotion(browser);
   await ampliacion(browser);
+  await contenido(browser);
+  await contenido(browser,{storageRoto:true});
   if (withMedia) {
     await photos(browser,false);
     await photos(browser,true);

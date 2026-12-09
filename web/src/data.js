@@ -1,4 +1,4 @@
-import {researchSources, researchedEntries, researchFor} from './research.js';
+import {evidenceLabels, researchSources, researchedEntries, researchFor} from './research.js';
 import { expansion, newSources, officialReferences } from './atlas-update.js';
 import { ampliacion, ampliacionSources, correcciones } from './atlas-ampliacion.js';
 
@@ -91,19 +91,41 @@ const points = [
 
 const defaultSubtypes = {safe:'Cajas fuertes', collectible:'Saltos acrobáticos'};
 
-export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion].map(([id,type,title,region,x,y,body,source,options]) => {
+// Etiquetas de verificación: las de research.js más la de «una sola fuente».
+export const trustLabels = {
+  ...evidenceLabels,
+  single: ['Pendiente de verificación · 1 fuente', 'Solo una fuente seria recoge este dato. Falta una segunda que lo confirme.']
+};
+
+// Opciones de contenido de cada ficha (Pablo, 09/12):
+// - `capitulo`: número de capítulo; sin el campo cuenta como 1. Con «Sin spoilers»
+//   se ocultan las de capítulo 2 en adelante.
+// - `adulto`: drogas, contenido sexual o violencia. Ocultas salvo con «+18».
+// - `fuentes`: claves de `sources`; con una sola, la ficha queda «Pendiente de
+//   verificación · 1 fuente». Sustituye a `source` y `evidence`.
+function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   const reference = officialReferences[id];
   const [mapX,mapY] = reference ?? [x,y];
-  const entry = {id,type,title,region,x:mapX,y:mapY,body,source,subtype:defaultSubtypes[type],trust:'reported',...options,...researchFor(id)};
+  const [main = source,...rest] = options.fuentes ?? [];
+  const entry = {id,type,title,region,x:mapX,y:mapY,body,source:main,subtype:defaultSubtypes[type],trust:'reported',...options,...researchFor(id)};
+  if (options.fuentes) entry.evidence = rest;
   if (reference) {
-    entry.evidence = source === 'map' ? [] : [source];
+    entry.evidence = main === 'map' ? [] : [main,...rest];
     entry.source = 'map';
     entry.approx = false;
     entry.mapped = true;
   }
   if (entry.mapped || (type === 'place' && entry.source === 'official')) entry.trust = 'official';
-  return Object.assign(entry, correcciones[id]?.(entry));
-});
+  Object.assign(entry, correcciones[id]?.(entry));
+  entry.capitulo = Math.max(1, Number(entry.capitulo ?? entry.chapter ?? 1) || 1);
+  if (options.capitulo) entry.chapter = entry.capitulo;
+  entry.adulto = entry.adulto === true;
+  if (options.fuentes?.length === 1 && entry.trust !== 'official') entry.trust = 'single';
+  delete entry.fuentes;
+  return entry;
+}
+
+export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion].map(ficha);
 
 export const featuredGuides = [
   ['safe','Códigos de cajas fuertes y accesos','Busca una combinación para una caja, una puerta o un garaje.'],

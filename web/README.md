@@ -128,6 +128,26 @@ fuentes sin dirección pública (medios que el LÉEME cita sin enlace) aparecen
 como texto junto a la fuente enlazada. `npm run comprobar` revisa los datos,
 la posición sobre la silueta, el filtro, las búsquedas y el progreso.
 
+### Capítulos, +18 y fuentes únicas (Pablo, 09/12)
+
+Cada ficha admite tres opciones más, que normaliza `ficha()` en `src/data.js`:
+
+- `capitulo`: número de capítulo. Sin el campo cuenta como 1. «Sin spoilers»
+  (activado por defecto) oculta las de capítulo 2 en adelante. Sin ese modo
+  salen con la etiqueta «Capítulo N · contiene spoilers».
+- `adulto: true`: drogas, contenido sexual o violencia del juego. Solo se ven
+  con el interruptor «+18» de la barra del mapa o de «Más filtros», que está
+  desactivado por defecto. La primera vez pide confirmación. La elección se
+  guarda en `localStorage` (`gta6espa-atlas:adult` y `adultConfirmed`) y, si
+  el navegador no deja guardar, funciona igual durante la visita.
+- `fuentes`: lista de claves de `sources`, en lugar de `source` y `evidence`.
+  Con una sola, la ficha sale «Pendiente de verificación · 1 fuente».
+
+Los recuentos del panel, la portada, «Mi partida», las guías y las regiones,
+y el «X de Y encontrados», cuentan solo lo visible con esos filtros.
+`npm run comprobar` lo prueba con tres fichas ficticias que inyecta en
+`/data.js` durante la prueba y que no están en los datos.
+
 Los fondos del Atlas son diseños propios. El esquema interactivo conserva las
 posiciones aproximadas y ofrece un enlace al mapa oficial externo. Los iconos
 de la PWA usan la brújula de la app. Inter y Space Grotesk se distribuyen con

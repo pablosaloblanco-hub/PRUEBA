@@ -107,6 +107,8 @@
                   <summary>Más filtros</summary>
                   <label class="region"><span data-icon="check"></span><select id="map-evidence" aria-label="Filtrar mapa por verificación"><option value="">Cualquier verificación</option><option value="confirmed">Solo verificados</option><option value="pending">Pendientes de verificación</option></select><span data-icon="chevron"></span></label>
                   <label class="panel-check"><input id="official-only" type="checkbox"> Rotulados en el mapa oficial</label>
+                  <label class="panel-check"><input id="spoiler-toggle" type="checkbox" checked> Sin spoilers (oculta del capítulo 2 en adelante)</label>
+                  <label class="panel-check"><input id="adult-toggle" type="checkbox"> Mostrar contenido +18</label>
                 </details>
               </div>
             </div>
@@ -128,6 +130,7 @@
               <button type="button" class="map-action" id="panel-toggle" data-icon="filter" aria-expanded="true" aria-controls="map-panel">Panel</button>
               <button type="button" class="map-action" id="layer" data-icon="layers" aria-pressed="false">Vista clara</button>
               <button type="button" class="map-action" id="spoiler" data-icon="eye-off" aria-pressed="true">Sin spoilers</button>
+              <button type="button" class="map-action" id="adult" aria-pressed="false" aria-label="Contenido +18" title="Muestra u oculta las fichas para mayores de 18">+18</button>
             </div>
             <div class="compass" aria-hidden="true"><b>N</b><svg viewBox="0 0 34 34"><path d="M17 2 22 15l10 2-10 3-5 12-4-12-11-3 11-2Z" fill="none" stroke="currentColor"/><path d="M17 3v14h-4zM17 17h5l-5 14z" fill="currentColor"/><circle cx="17" cy="17" r="12" fill="none" opacity=".42" stroke="currentColor"/></svg></div>
             <div class="control-stack map-ui" aria-label="Controles de mapa">
@@ -228,7 +231,7 @@
         <div class="progress-groups" id="progress-groups"></div>
         <div class="progress-regions"><h3>Progreso por región</h3><ul class="progress-region-grid" id="progress-regions"></ul></div>
         <div class="progress-breakdown">
-          <div class="progress-breakdown-heading"><div><h3>Progreso por zona y actividad</h3><p>Cuenta las fichas del atlas visibles con tu configuración de spoilers.</p></div>
+          <div class="progress-breakdown-heading"><div><h3>Progreso por zona y actividad</h3><p>Cuenta las fichas del atlas visibles con tu configuración de spoilers y +18.</p></div>
           <label class="region"><select id="progress-filter" aria-label="Filtrar desglose de progreso"><option value="region">Regiones</option><option value="collectible">Colecciones</option></select><span data-icon="chevron"></span></label></div>
           <div class="progress-breakdown-list" id="progress-breakdown"></div>
         </div>
@@ -382,6 +385,12 @@
       <div class="dialog-actions"><button class="primary" type="submit">Enviar aviso</button></div>
     </form>
     <p class="dialog-status" id="report-status" role="status"></p>
+  </dialog>
+  <dialog id="adult-dialog" class="atlas-dialog adult-dialog" aria-labelledby="adult-title" aria-describedby="adult-copy">
+    <header class="dialog-heading"><h2 id="adult-title">Contenido +18</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>
+    <p id="adult-copy">Contenido para mayores de 18: lugares con drogas, contenido sexual o violencia del juego.</p>
+    <p class="dialog-note">Tu elección se recuerda en este navegador. Puedes volver a ocultarlo con el mismo botón.</p>
+    <div class="dialog-actions"><button class="outline" type="button" data-close-dialog autofocus>Cancelar</button><button class="primary" type="button" id="adult-confirm">Soy mayor de 18, mostrar</button></div>
   </dialog>
   <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
     <h2 class="visually-hidden" id="lightbox-title">Galería de fotos</h2>
