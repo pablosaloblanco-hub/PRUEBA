@@ -14,7 +14,7 @@ Revisas el diff y los criterios de aceptación sin haber escrito el código. No 
    - Sin secretos ni IDs en el diff.
    - Sin imágenes ni logotipos de Rockstar.
    - El aviso de cuenta fan está presente.
-   - No hay datos de GTA VI escritos a mano ni spoilers.
+   - Las publicaciones y guías de redes salen de `compartido/datos/`. Las fichas del Atlas cumplen la norma de «contenido máximo» de `CLAUDE.md`: fuentes citadas, sin copiar otra web, `capitulo` puesto si piden pasar del capítulo 1 (también si lo dice el texto), `adulto` si son +18 y sin escenas de la historia.
    - No hay datos personales.
 5. **Comprobaciones**: ejecuta las pruebas, el lint y el build que permita el proyecto en modo de solo lectura y, si se puede arrancar, un recorrido con Playwright.
 

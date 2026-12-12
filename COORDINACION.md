@@ -35,7 +35,7 @@ El área de redes publica aquí, en JSON, lo que la web y la app pueden mostrar.
 | `guias.json` | Guías y secretos (formato M): título, pasos publicados, fuentes y enlaces |
 | `formatos.json` | Formatos de Reel activos (catálogo de `docs/formatos-reels.md`) |
 
-La web y la app no inventan datos de GTA VI: muestran los de `compartido/datos/`, que ya pasaron por el investigador y el revisor. Si les falta un dato o un campo, lo piden.
+La web muestra las publicaciones y guías de redes a partir de `compartido/datos/`, que ya pasaron por el investigador y el revisor. Las fichas del Atlas de Leonida siguen su propia norma (CLAUDE.md, «contenido máximo», Pablo 09/12): cada una redactada con fuentes citadas y marcada por capítulo, +18 o fuente única.
 
 ## 4. Pendientes entre áreas (`compartido/PETICIONES.md`)
 - `PETICIONES.md` queda como lista de pendientes entre las dos áreas y como histórico de lo hablado con Codex.
@@ -51,12 +51,12 @@ La web y la app no inventan datos de GTA VI: muestran los de `compartido/datos/`
    - grabaciones de Pablo;
    - copias del LÉEME.
    Las claves de la web y la app van en los secretos del entorno de despliegue, nunca en el código.
-2. **Cuenta fan, no oficial.** Todo lo público lleva el aviso «Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive». Las imágenes de Rockstar llevan «Imágenes: Rockstar Games». No se usan logotipos oficiales, ni se imita la marca de Rockstar ni la de la web oficial de GTA VI.
+2. **Cuenta fan, no oficial.** Todo lo público lleva el aviso «Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive». Las imágenes de Rockstar llevan su crédito: «Imágenes: Rockstar Games» en el texto de redes y en el pie de la web, e «Imagen: Rockstar Games» en cada foto de la web. No se usan logotipos oficiales, ni se imita la marca de Rockstar ni la de la web oficial de GTA VI.
 3. **Imágenes.**
    - **Web y app (decisión de Pablo, 09/12; sustituye a la opción B del 30/11):** se pueden usar las capturas oficiales del pack de Rockstar (solo Places y People, con las mismas exclusiones que en redes: `config/capturas_bloqueadas.txt`, nunca Lucia ni Jason). Cada foto lleva «Imagen: Rockstar Games». Se generan con `npm run imagenes` en `web/medios/`, que está en `.gitignore`: nunca entran en el repositorio y se suben solo al alojamiento. Sin `web/medios/` la web funciona con diseños propios. No se usan logotipos oficiales ni vídeos de Rockstar. El contenido de redes se muestra con enlaces o con los reproductores oficiales, a partir de `enlaces` en `compartido/datos/`.
    - **Redes sociales:** solo capturas oficiales de Places y People (sin Lucia ni Jason, sin contenido sexual, sin armas: ver `config/capturas_bloqueadas.txt`), o gameplay de Pablo. Ninguna se guarda en el repositorio.
 4. **Sin spoilers.** En redes, nada de la historia de GTA VI ni de lo que pide pasar del capítulo 1. En la guía de la web y la app (Pablo, 09/12) entran fichas de todos los capítulos y contenido +18, marcadas y ocultas por defecto con «Sin spoilers» y «+18» (ver CLAUDE.md).
-5. **Solo datos verificados.** Las cifras, fechas y pasos de guías salen de `compartido/datos/`. Los datos nuevos los verifica el `investigador`.
+5. **Solo datos verificados.** En redes, las cifras, fechas y pasos de guías salen de `compartido/datos/`; en el Atlas, las fichas con una sola fuente van como «pendiente de verificación». Los datos nuevos los verifica el `investigador`.
 6. **Las cuentas de redes las lleva solo el área de redes.**
    - La web y la app no publican ni programan en Instagram, TikTok ni YouTube, y no usan Metricool.
    - Nadie sigue, da «me gusta», comenta ni manda mensajes desde las cuentas: eso lo hace Pablo a mano.
