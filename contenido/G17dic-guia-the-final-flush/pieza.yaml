@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-17 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar si ya la tienen
@@ -20,7 +20,7 @@ datos_usados:
 capturas:
 - Places/Port Gellhorn/Port_Gellhorn_01.jpg
 - Places/Vice City/Vice_City_03.jpg
-- Places/Vice City/Vice_City_02.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
 textos:
   instagram: |-
     Un cartel en un váter de GTA 6 te sube el aguante máximo para siempre 🚽
@@ -48,15 +48,15 @@ metricool: {}
 enlaces: {}
 notas: |-
   Formato: Reel-guía «dónde encontrar» de las 18:00 en Instagram + TikTok + Short (Pablo, 01/12 y 07/12). Motor: python -m gta6espa guia-reel trabajo/G17dic-guia-the-final-flush/guion_reel.json (copiar el GUION REEL de abajo al JSON; dur por defecto). Fondo: capturas permitidas de Places (no hay grabación de Pablo de este sitio); si Pablo lo graba, se cambia el fondo de los pasos por su vídeo y se mantienen los textos. Crédito del vídeo: el de serie del motor (hay imágenes de Rockstar). Solo pasos V del investigador (12/12): GTABase, Dexerto y GamesRadar. Etiqueta de zona: la carpeta de la captura y solo si no engaña; si no, sin zona. Nunca «este», «ahí» ni «mira» sobre una foto que no enseña el sitio. Sin nada de la historia del juego (ni misiones principales, ni giros, ni finales). Sin capítulos. Capturas: ninguna se repite con las otras 3 guías del 14–17/12 ni con 33–37 y H14–H18dic; dentro del Reel se alternan (pool de Places agotado).
-  PROHIBIDO: nombrar el sitio de la depuradora, contar el final (lo que pasa con Merle), el nivel de búsqueda y los diálogos. No se nombra a los protagonistas. Fotos: Port_Gellhorn_01 (carretera de noche con el cartel del Starlet Motel; sin zona; ojo: el rótulo «MOTEL» es legible, así que ningún texto dice «aquí», «este baño» ni «este sitio») · Vice_City_03 (Vice City de día desde lo alto; zona VICE CITY solo en el paso 3, porque Tequesta está en Vice City; el paso 1 va sin zona porque Corsair Key está en los Cayos). Diseñador (12/12): se añade Vice_City_02 (resort al atardecer desde un balcón, pareja al fondo a la derecha que entra al final del barrido; libre: no sale en 33–37, H14–H18dic ni en G14–G16) solo en el paso 2, cuyo texto no habla de ningún personaje. Orden final: portada Port_Gellhorn_01 · paso 1 Vice_City_03 · paso 2 Vice_City_02 · paso 3 Port_Gellhorn_01 (noche; SIN zona, porque la foto es Port Gellhorn y no Vice City) · paso 4 Vice_City_03 · cierre Port_Gellhorn_01. Vice_City_02 no va en el paso 4 (su piscina podría sugerir «depuradora») ni en el cierre (pareja + «dos protagonistas»). Saltos de línea en los sub del paso 2 (código 00-00-02 entero) y 3 («Dr. Merle» junto). Si Pablo graba algún tramo, sustituir.
+  PROHIBIDO: nombrar el sitio de la depuradora, contar el final (lo que pasa con Merle), el nivel de búsqueda y los diálogos. No se nombra a los protagonistas. Fotos: Port_Gellhorn_01 (carretera de noche con el cartel del Starlet Motel; sin zona; ojo: el rótulo «MOTEL» es legible, así que ningún texto dice «aquí», «este baño» ni «este sitio») · Vice_City_03 (Vice City de día desde lo alto; zona VICE CITY solo en el paso 3, porque Tequesta está en Vice City; el paso 1 va sin zona porque Corsair Key está en los Cayos). Diseñador (12/12, corrección del revisor): Vice_City_02 fuera (bloqueada). Paso 2 sobre Mount_Kalaga_National_Park_06 (kayak bajo un puente de tren, de día; sin zona; el cartel «FLOOD GAUGE» de la izquierda no entra en el barrido) y título con «WAiNK» tal cual ("mantener": ["WAiNK"]). Paso 3 «DE NOCHE, A FRANK'S WAFFLES» sobre la parte central de Port_Gellhorn_01 ("barrido": [0.50, 0.52]: palmeras, farola y cielo de noche), sin el cartel «Starlet MOTEL» ni el rótulo «MOTEL» en ningún fotograma ni en la miniatura; SIN zona. Orden final: portada Port_Gellhorn_01 · paso 1 Vice_City_03 · paso 2 Mount_Kalaga_National_Park_06 · paso 3 Port_Gellhorn_01 (centro, sin rótulos) · paso 4 Vice_City_03 · cierre Port_Gellhorn_01. Saltos de línea en los sub del paso 2 (código 00-00-02 entero) y 3 («Dr. Merle» junto). Si Pablo graba algún tramo, sustituir.
 
   GUION REEL (diapositivas para guion_reel.json; "salida_fps": 30, "bpm": 118):
   1/6 · {"tipo": "portada", "imagen": "Places/Port Gellhorn/Port_Gellhorn_01.jpg", "kicker": "GUÍA DE GTA 6 🤫", "titulo": "UN CARTEL EN EL VÁTER TE DA MÁS AGUANTE", "sub": "The Final Flush, paso a paso"}
   2/6 · {"tipo": "paso", "imagen": "Places/Vice City/Vice_City_03.jpg", "paso": "PASO 1", "titulo": "BUSCA EL CARTEL «STOP, DON'T FLUSH!»", "sub": "En un aseo público, con código QR. Recomendado: Corsair Key, al nordeste de Key Lento"}
-  3/6 · {"tipo": "paso", "imagen": "Places/Port Gellhorn/Port_Gellhorn_01.jpg", "paso": "PASO 2", "titulo": "ESCANÉALO CON WAiNK", "sub": "Responde «TRUTH» y te llega el código 00-00-02"}
-  4/6 · {"tipo": "paso", "imagen": "Places/Vice City/Vice_City_03.jpg", "paso": "PASO 3", "zona": "VICE CITY", "titulo": "DE NOCHE, A FRANK'S WAFFLES", "sub": "En Tequesta: dale el código a Dr. Merle"}
-  5/6 · {"tipo": "paso", "imagen": "Places/Port Gellhorn/Port_Gellhorn_01.jpg", "paso": "PASO 4", "titulo": "SUBE AL PANEL Y BAJA LA PALANCA", "sub": "En la depuradora: luces del centro y de abajo en verde. Se abre una escalera oculta"}
-  6/6 · {"tipo": "cierre", "imagen": "Places/Vice City/Vice_City_03.jpg", "titulo": "GUÁRDALO 📌", "sub": "Premio: más aguante para siempre 💪 Solo la puede hacer uno de los dos protagonistas"}
+  3/6 · {"tipo": "paso", "imagen": "Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg", "paso": "PASO 2", "titulo": "ESCANÉALO CON WAiNK", "sub": "Responde «TRUTH» y te llega\nel código 00-00-02", "mantener": ["WAiNK"]}
+  4/6 · {"tipo": "paso", "imagen": "Places/Port Gellhorn/Port_Gellhorn_01.jpg", "paso": "PASO 3", "titulo": "DE NOCHE, A FRANK'S WAFFLES", "sub": "En Tequesta (Vice City):\ndale el código a Dr. Merle", "barrido": [0.5, 0.52]}
+  5/6 · {"tipo": "paso", "imagen": "Places/Vice City/Vice_City_03.jpg", "paso": "PASO 4", "titulo": "SUBE AL PANEL Y BAJA LA PALANCA", "sub": "En la depuradora: luces del centro y de abajo en verde. Se abre una escalera oculta"}
+  6/6 · {"tipo": "cierre", "imagen": "Places/Port Gellhorn/Port_Gellhorn_01.jpg", "titulo": "GUÁRDALO 📌", "sub": "Premio: más aguante para siempre 💪 Solo la puede hacer uno de los dos protagonistas"}
 historial:
 - fecha: 2026-12-12 12:32
   estado: idea
@@ -75,4 +75,27 @@ historial:
   quien: Claude
   nota: 'diseñador: Reel-guía 1080×1920, 19,5 s, guion_reel.json + hoja_reel.jpg revisada a tamaño real (Ken Burns
     entero)'
+- fecha: 2026-12-12 13:00
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) Paso 2 sobre Vice_City_02 (bloqueada): en 9,0-9,75 s entra en primer plano la cara
+    de la mujer de la pareja; cambiar foto. 2) Paso 3 «DE NOCHE, A FRANK''S WAFFLES» sobre el Starlet Motel con
+    «MOTE»/«MOTEL» legibles (10,0-12,7 s): parece que Frank''s Waffles es el motel; usar foto nocturna sin rótulos
+    (o de Vice City). 3) Título paso 2 «WAINK» -> «WAiNK» (evitar el mayúsculas automático). Textos IG/TikTok/YT,
+    pasos V, sin sitio de depuradora, final ni búsqueda: bien'
+- fecha: 2026-12-12 13:03
+  estado: redactada
+  quien: Claude
+  nota: corrección del revisor
+- fecha: 2026-12-12 13:12
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: corrección del revisor; Reel 1080×1920 rehecho, hoja_reel.jpg nueva, revisado cada 0,25 s a
+    tamaño real'
+- fecha: 2026-12-12 13:16
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (paso 2 sobre kayak, sin Vice_City_02; paso 3 sin MOTEL en ningún fotograma ni miniatura;
+    WAiNK bien escrito; portada y cierre con el Starlet Motel valen porque ningún texto nombra sitio ni dice aquí;
+    fotogramas cada 0,25 s)'
 titulo_youtube: 'Un cartel en un VÁTER te sube el aguante en GTA 6 🚽 #Shorts'

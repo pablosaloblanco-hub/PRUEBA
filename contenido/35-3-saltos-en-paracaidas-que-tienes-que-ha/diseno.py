@@ -1,5 +1,5 @@
 """35 · 3 saltos en paracaídas que tienes que hacer en Leonida (carrusel de 4).
-Etiqueta grande = zona de la carpeta. Ninguna foto se rotula como Sahara Tower ni Tequesta Tides; sin alturas ni recompensas."""
+Etiqueta grande = zona de la carpeta o nada: la 2/4 va sin etiqueta (Bluegrass está en Grassrivers). Ninguna foto se rotula como Sahara Tower ni Tequesta Tides; sin alturas ni recompensas."""
 from pathlib import Path
 from urllib.parse import quote
 
@@ -27,7 +27,7 @@ render([
            '…en <span class="mag">Leonida</span>. Solo en el juego 😅',
            [("pin", "3 SITIOS"), ("map", "2 ZONAS"), ("save", "GUÁRDALO")], 1, TOTAL, size=120),
      salida("35-1.jpg"), 1080, 1350),
-    (info(F2, "VICE CITY", "DÓNDE SALTAR · 1–3",
+    (info(F2, "", "DÓNDE SALTAR · 1–3",
           [("pin", "1 · SUBE", "SAHARA TOWER", "Salto BASE en plena Vice City", "ye"),
            ("star", "2 · ELIGE LADO", "TEQUESTA TIDES", "Hotel & Spa de Vice City con saltos por el sur, el oeste y el norte", "cy"),
            ("globe", "3 · SAL DE LA CIUDAD", "BLUEGRASS", "Bluegrass Antenna Mast: salto BASE en Grassrivers", "mag")], 2, TOTAL),

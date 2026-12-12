@@ -4,7 +4,7 @@ formato: suelta
 redes:
 - instagram
 - tiktok
-estado: disenada
+estado: revisada
 fecha: 2026-12-15 10:00
 tema_hashtag: '#ZonasDeLeonida'
 objetivo: comentar (una zona de Leonida y por qué)
@@ -72,3 +72,8 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'diseñador: 34-1 con 6 zonas en dos filas de mini() y título a size 110. Hoja revisada.'
+- fecha: 2026-12-12 12:59
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (validador, JPG a tamaño real, datos de Datos verificados, sin spoilers ni personas en contra
+    de las normas)'

@@ -4,7 +4,7 @@ formato: carrusel
 redes:
 - instagram
 - tiktok
-estado: disenada
+estado: revisada
 fecha: 2026-12-16 10:00
 tema_hashtag: '#GTA6Paracaidas'
 objetivo: guardar y comentar (3 sitios de salto BASE del Atlas 09/12)
@@ -43,7 +43,7 @@ notas: |-
   Ángulo: 3 SITIOS de salto BASE con nombre (Atlas 09/12, «Probable»). El Tequesta Tides tiene saltos por el sur, el oeste y el norte: se dice así, sin contar cuántos metros, ni si hay paracaídas arriba, ni recompensas, ni récords.
   Enlace con el Reel S11b (torre de antenas, 11/12 20:30): solo «si te gustó nuestro Reel de la torre de antenas». NO se dice que esa torre sea la Bluegrass Antenna Mast ni ninguna de estas (no sabemos dónde estaba).
   «Solo en el juego» va en el texto y en la diapositiva 3: nada de animar a saltar de verdad.
-  No rotular ninguna foto como Sahara Tower ni Tequesta Tides: la etiqueta grande es la zona de la carpeta. Vice_City_11 tiene un rascacielos y un helicóptero, pero no sabemos qué edificio es: nada de «esta torre» ni «ahí».
+  No rotular ninguna foto como Sahara Tower ni Tequesta Tides: la etiqueta grande es la zona de la carpeta o nada. La 2/4 va SIN etiqueta de zona (corrección del revisor 12/12: la Bluegrass Antenna Mast está en Grassrivers, no en Vice City). Vice_City_11 tiene un rascacielos y un helicóptero, pero no sabemos qué edificio es: nada de «esta torre» ni «ahí».
   Capturas: Vice_City_11 (rascacielos al atardecer con helicóptero) · Vice_City_08 (Vice City de noche con la noria) · Ambrosia_02 (vista aérea de noche) · Mount_Kalaga_National_Park_01 (motos de cross en el barro).
   Pablo: responder en la primera hora; si preguntan cómo se consigue el paracaídas, no afirmar nada que no esté en Datos verificados.
   Sin nada de la historia del juego (ni misiones, ni giros, ni finales). Crédito obligatorio en el texto: «Imágenes: Rockstar Games · Cuenta fan · No oficial». Capturas sin armas ni nada subido de tono; ninguna se repite entre las piezas del 14–18/12 ni con las del 11–13/12 (Vice_City_03 y Vice_City_04), y tampoco con las del 8–10/12.
@@ -57,7 +57,7 @@ notas: |-
   - subtítulo: …en <span class="mag">Leonida</span>. Solo en el juego 😅
   - chips: ("pin", "3 SITIOS") · ("map", "2 ZONAS") · ("save", "GUÁRDALO")
 
-  2/4 · info(Places/Vice City/Vice_City_08.jpg, "VICE CITY", "DÓNDE SALTAR · 1–3")
+  2/4 · info(Places/Vice City/Vice_City_08.jpg, "", "DÓNDE SALTAR · 1–3")   ← sin etiqueta de zona
   - ("pin", "1 · SUBE", "SAHARA TOWER", "Salto BASE en plena Vice City", "ye")
   - ("star", "2 · ELIGE LADO", "TEQUESTA TIDES", "Hotel & Spa de Vice City con saltos por el sur, el oeste y el norte", "cy")
   - ("globe", "3 · SAL DE LA CIUDAD", "BLUEGRASS", "Bluegrass Antenna Mast: salto BASE en Grassrivers", "mag")
@@ -90,3 +90,18 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'diseñador: 4 JPG según guion, títulos a size 120. Hoja revisada.'
+- fecha: 2026-12-12 12:59
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 35-2: la etiqueta VICE CITY + DÓNDE SALTAR 1-3 mete la Bluegrass Antenna Mast (Grassrivers)
+    en Vice City y contradice la tarjeta 3. Dejar la etiqueta de zona vacía (como en 37-2). El rótulo pequeño sahara
+    arena no es problema. Textos y resto OK.'
+- fecha: 2026-12-12 13:01
+  estado: disenada
+  quien: Claude
+  nota: 'corrección del revisor: 35-2 sin etiqueta de zona (Bluegrass Antenna Mast está en Grassrivers, no en Vice
+    City); diseno.py y guion actualizados; render y hoja revisados a tamaño real'
+- fecha: 2026-12-12 13:16
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (35-2 sin etiqueta de zona; Bluegrass en Grassrivers coherente con la tarjeta; hoja revisada)'

@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-14 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar si ya les ha salido
@@ -47,15 +47,16 @@ metricool: {}
 enlaces: {}
 notas: |-
   Formato: Reel-guía «dónde encontrar» de las 18:00 en Instagram + TikTok + Short (Pablo, 01/12 y 07/12). Motor: python -m gta6espa guia-reel trabajo/G14dic-guia-cool-dog-el-perro-de-la-moto-de-agu/guion_reel.json (copiar el GUION REEL de abajo al JSON; dur por defecto). Fondo: capturas permitidas de Places (no hay grabación de Pablo de este sitio); si Pablo lo graba, se cambia el fondo de los pasos por su vídeo y se mantienen los textos. Crédito del vídeo: el de serie del motor (hay imágenes de Rockstar). Solo pasos V del investigador (12/12): Dexerto, GTABase y Game Informer. Etiqueta de zona: la carpeta de la captura y solo si no engaña; si no, sin zona. Nunca «este», «ahí» ni «mira» sobre una foto que no enseña el sitio. Sin nada de la historia del juego (ni misiones principales, ni giros, ni finales). Sin capítulos. Capturas: ninguna se repite con las otras 3 guías del 14–17/12 ni con 33–37 y H14–H18dic; dentro del Reel se alternan (pool de Places agotado).
-  Aviso: no sale siempre (va en el paso 4 y en los textos). PROHIBIDO mencionar el cadáver y las gafas de sol (como objeto o premio); «el perro con gafas» solo como descripción del perro, tal cual el dato. Ninguna foto enseña perros: no se dice «este perro». Fotos: Leonida_Keys_05 (barcos y motos de agua en el mar; zona LEONIDA KEYS solo en el paso 2: Gambit Bay está en los Cayos) · Grassrivers_02 (barca saliendo de unos muelles; sin zona, no es Gambit Bay) · Grassrivers_05 (orilla con árboles y skyline; sin zona; al fondo hay una avioneta amarrada, pequeña: el texto del paso 3 no la nombra, pero que el diseñador compruebe en el Ken Burns que no queda como protagonista y, si lo es, recorte o cambie el barrido; diseñador 12/12: comprobado en el MP4, la avioneta queda abajo, bajo el degradado oscuro y el texto, y no se ve en ningún fotograma del paso 3 ni del cierre). Pablo: si preguntan cuánto dinero, «unos 1.200 $, varía».
+  Aviso: no sale siempre (va en el paso 4 y en los textos). PROHIBIDO mencionar el cadáver y las gafas de sol (como objeto o premio); «el perro con gafas» solo como descripción del perro, tal cual el dato. Ninguna foto enseña perros: no se dice «este perro». Fotos: Leonida_Keys_05 (barcos y motos de agua en el mar; zona LEONIDA KEYS solo en el paso 2: Gambit Bay está en los Cayos) · Grassrivers_02 (barca saliendo de unos muelles; sin zona, no es Gambit Bay) · Grassrivers_05 (orilla con árboles y skyline; sin zona; al fondo hay una avioneta amarrada, pequeña: el texto del paso 3 no la nombra, pero que el diseñador compruebe en el Ken Burns que no queda como protagonista y, si lo es, recorte o cambie el barrido; diseñador 12/12: comprobado en el MP4, la avioneta queda abajo, bajo el degradado oscuro y el texto, y no se ve en ningún fotograma del paso 3 ni del cierre). Diseñador (12/12, corrección del revisor): en Leonida_Keys_05 (portada y paso 2) el barrido se queda en la parte izquierda de la foto ("barrido": [0.02, 0.0] y [0.0, 0.02]: barca con flotador azul y barcas del fondo); la pareja en bañador/tanga de la derecha y la mujer agachada en la popa del centro no entran en ningún fotograma ni en la miniatura «SIGUIENTE». Revisado cada 0,25 s a tamaño real. Pablo: si preguntan cuánto dinero, «unos 1.200 $, varía».
 
   GUION REEL (diapositivas para guion_reel.json; "salida_fps": 30, "bpm": 118):
-  1/6 · {"tipo": "portada", "imagen": "Places/Leonida Keys/Leonida_Keys_05.jpg", "kicker": "GUÍA DE GTA 6 🤫", "titulo": "EL PERRO DE LA MOTO DE AGUA", "sub": "Dónde buscarlo y qué te da"}
+  1/6 · {"tipo": "portada", "imagen": "Places/Leonida Keys/Leonida_Keys_05.jpg", "kicker": "GUÍA DE GTA 6 🤫", "titulo": "EL PERRO DE LA MOTO DE AGUA", "sub": "Dónde buscarlo y qué te da", "barrido": [0.02, 0.0]}
   2/6 · {"tipo": "paso", "imagen": "Places/Grassrivers/Grassrivers_02.jpg", "paso": "PASO 1", "titulo": "SAL EN BARCA A MAR ABIERTO", "sub": "Lejos de la costa y de otros barcos. Recomendado: Gambit Bay, al oeste de Key Lento"}
-  3/6 · {"tipo": "paso", "imagen": "Places/Leonida Keys/Leonida_Keys_05.jpg", "paso": "PASO 2", "zona": "LEONIDA KEYS", "titulo": "TÍRATE AL AGUA Y ESPERA 👂", "sub": "Nada un rato hasta oír ladridos y un motor"}
+  3/6 · {"tipo": "paso", "imagen": "Places/Leonida Keys/Leonida_Keys_05.jpg", "paso": "PASO 2", "zona": "LEONIDA KEYS", "titulo": "TÍRATE AL AGUA Y ESPERA 👂", "sub": "Nada un rato hasta oír ladridos y un motor", "barrido": [0.0, 0.02]}
   4/6 · {"tipo": "paso", "imagen": "Places/Grassrivers/Grassrivers_05.jpg", "paso": "PASO 3", "titulo": "SÚBETE Y QUÉDATE A BORDO", "sub": "En la moto de agua del perro con gafas: te lleva a una isla llena de perros"}
   5/6 · {"tipo": "paso", "imagen": "Places/Grassrivers/Grassrivers_02.jpg", "paso": "PASO 4", "titulo": "JUEGA A LANZAR Y TRAER", "sub": "Los perros desentierran una cartera con unos 1.200 $ (varía). Ojo: no sale siempre"}
   6/6 · {"tipo": "cierre", "imagen": "Places/Grassrivers/Grassrivers_05.jpg", "titulo": "GUÁRDALO 📌", "sub": "¿Te ha salido ya? 👇"}
+  v3 (director, 12/12): portada sobre Grassrivers_02 (barca en el agua, barrido [0.72,0.66]); el fotograma 0 ya no enseña el flotador de Leonida_Keys_05, que queda solo en el paso 2 bajo el degradado.
 historial:
 - fecha: 2026-12-12 12:32
   estado: idea
@@ -74,4 +75,50 @@ historial:
   quien: Claude
   nota: 'diseñador: Reel-guía 1080×1920, 19,5 s, guion_reel.json + hoja_reel.jpg revisada a tamaño real (Ken Burns
     entero)'
+- fecha: 2026-12-12 13:00
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. Portada (Leonida_Keys_05): el barrido acaba en 2,5-3,0 s en primer plano de espaldas
+    de un hombre en bañador y una mujer con tanga (y asoman de nuevo en 9,0-9,5 s al final del paso 2). Invertir
+    el barrido para que acabe en la moto de agua/barcos de la izquierda o cambiar foto. Textos y pasos = dato V,
+    sin cadáver ni gafas: no tocar'
+- fecha: 2026-12-12 13:03
+  estado: redactada
+  quien: Claude
+  nota: corrección del revisor
+- fecha: 2026-12-12 13:12
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: corrección del revisor; Reel 1080×1920 rehecho, hoja_reel.jpg nueva, revisado cada 0,25 s a
+    tamaño real'
+- fecha: 2026-12-12 13:16
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA v2. Corregida la pareja en bañador/tanga del final del barrido, pero con barrido [0.02,
+    0.0] el fotograma 0 (0-0,2 s, antes de que entren el degradado y el título) es la mitad izquierda de Leonida_Keys_05:
+    un hombre sin camiseta tumbado en el flotador de flamenco, en primer plano y sin texto. Es la miniatura por
+    defecto en TikTok/IG/Shorts. Cambiar la foto de la portada o el encuadre para que el flotador no salga en ningún
+    fotograma sin tapar (mirar 0-0,3 s a 30 fps). Resto del Reel, pasos y textos: bien, no tocar'
+- fecha: 2026-12-12 13:18
+  estado: disenada
+  quien: Claude
+  nota: 'v3: portada sobre Grassrivers_02 (fotograma 0 sin el flotador)'
+- fecha: 2026-12-12 13:19
+  estado: redactada
+  quien: Claude
+  nota: 'revisor v3: devuelta. Fotograma 0 ya limpio (Grassrivers_02, gente vestida y lejos). Falla: portada y paso
+    1 seguidas con la misma foto y el mismo encuadre (0-5,9 s parece una sola imagen) y el paso 1 no enseña la barca.
+    Cambio: en guion_reel.json dar al paso 1 un barrido sobre la parte de abajo de Grassrivers_02 (barca en el agua)
+    y que la portada termine en los edificios, o cualquier otro encuadre que no repita el final de la portada; volver
+    a mirar 0-0,5 s a 30 fps y la miniatura SIGUIENTE del paso 1. Textos, datos y pasos 2-4 y cierre: ok.'
+- fecha: 2026-12-12 13:21
+  estado: disenada
+  quien: Claude
+  nota: 'v4: portada en la parte izquierda de Grassrivers_02 (muelles y torre de agua) y paso 1 en la derecha (tejado
+    rojo y canal): ya no parecen la misma imagen'
+- fecha: 2026-12-12 13:21
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v4 (portada muelles/agua/torre y paso 1 tejado rojo/pilotes, ya no parecen la misma imagen;
+    fotograma 0 sin gente; miniaturas SIGUIENTE limpias; validar 0/0)'
 titulo_youtube: 'El PERRO de la moto de agua de GTA 6 🐶 Dónde encontrarlo #Shorts'

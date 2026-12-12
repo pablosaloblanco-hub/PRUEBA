@@ -4,7 +4,7 @@ formato: suelta
 redes:
 - instagram
 - tiktok
-estado: disenada
+estado: revisada
 fecha: 2026-12-17 10:00
 tema_hashtag: '#NavidadEnLeonida'
 objetivo: 'comentar (la carta: un coche, un sitio y un plan)'
@@ -65,3 +65,8 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'diseñador: 36-1 según guion, sin nombre de personaje. Hoja revisada.'
+- fecha: 2026-12-12 12:59
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (validador, JPG a tamaño real, datos de Datos verificados, sin spoilers ni personas en contra
+    de las normas)'

@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-15 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y comentar qué secreto quieren después
@@ -13,7 +13,7 @@ datos_usados:
 - 'Guía G15dic, solo pasos V (investigador, 12/12; Dexerto, GTABase y GameSpot): ve a Selkie Hole, una caseta con
   cartel en Emerald Springs; coge el equipo de buceo y la linterna que hay junto a las escaleras; sumérgete y sigue
   la cuerda guía amarilla por la cueva; el cuchillo del explorador está en la parte profunda de la cueva sumergida;
-  recompensa: arma blanca única'
+  recompensa: el cuchillo del explorador'
 - 'LÉEME, Datos verificados 09/12: Cuchillo del explorador (Explorer''s Knife) · Dexerto + GTABase (la zona del
   LÉEME no se usa: nada de «Ambrosia»)'
 capturas:
@@ -22,9 +22,9 @@ capturas:
 - Places/Leonida Keys/Leonida_Keys_04.jpg
 textos:
   instagram: |-
-    En GTA 6 hay un cuchillo único escondido al fondo de una cueva bajo el agua 🤿
+    En GTA 6 hay un cuchillo escondido al fondo de una cueva bajo el agua 🤿
 
-    Ve a Selkie Hole, una caseta con cartel en Emerald Springs, y coge el equipo de buceo y la linterna que hay junto a las escaleras. Sumérgete, sigue la cuerda guía amarilla por la cueva y, en la parte más profunda, te espera el cuchillo del explorador, un arma blanca única de Leonida 🔦 Guárdalo 📌 y comenta qué secreto de GTA VI quieres que busquemos ahora 👇
+    Ve a Selkie Hole, una caseta con cartel en Emerald Springs, y coge el equipo de buceo y la linterna que hay junto a las escaleras. Sumérgete y sigue la cuerda guía amarilla por la cueva: el cuchillo del explorador está en la parte profunda de la cueva sumergida 🔦 Guárdalo 📌 y comenta qué secreto de GTA VI quieres que busquemos ahora 👇
 
     Fuentes: Dexerto, GTABase y GameSpot.
     Imágenes: Rockstar Games · Cuenta fan · No oficial.
@@ -47,14 +47,14 @@ metricool: {}
 enlaces: {}
 notas: |-
   Formato: Reel-guía «dónde encontrar» de las 18:00 en Instagram + TikTok + Short (Pablo, 01/12 y 07/12). Motor: python -m gta6espa guia-reel trabajo/G15dic-guia-el-cuchillo-del-explorador/guion_reel.json (copiar el GUION REEL de abajo al JSON; dur por defecto). Fondo: capturas permitidas de Places (no hay grabación de Pablo de este sitio); si Pablo lo graba, se cambia el fondo de los pasos por su vídeo y se mantienen los textos. Crédito del vídeo: el de serie del motor (hay imágenes de Rockstar). Solo pasos V del investigador (12/12): Dexerto, GTABase y GameSpot. Etiqueta de zona: la carpeta de la captura y solo si no engaña; si no, sin zona. Nunca «este», «ahí» ni «mira» sobre una foto que no enseña el sitio. Sin nada de la historia del juego (ni misiones principales, ni giros, ni finales). Sin capítulos. Capturas: ninguna se repite con las otras 3 guías del 14–17/12 ni con 33–37 y H14–H18dic; dentro del Reel se alternan (pool de Places agotado).
-  Arma: solo se dice dónde está y que se coge; nunca usarla contra personas ni animales, ni emoji de cuchillo o arma. PROHIBIDO «Ambrosia». Todas las diapositivas SIN zona: Selkie Hole/Emerald Springs no es Leonida Keys ni Mount Kalaga. Fotos: Leonida_Keys_07 (buceador en una cueva submarina; no hay cuerda amarilla visible: no se dice «esta cuerda») · Leonida_Keys_04 (buceadores con equipo y tortuga bajo el agua) · Mount_Kalaga_National_Park_05 (animales junto a un río en el bosque; no es Selkie Hole y no se dice «aquí»). No sale ninguna arma en las fotos.
+  Arma: solo se dice dónde está y que se coge; nunca usarla contra personas ni animales, ni emoji de cuchillo o arma. PROHIBIDO «Ambrosia». Todas las diapositivas SIN zona: Selkie Hole/Emerald Springs no es Leonida Keys ni Mount Kalaga. Fotos: Leonida_Keys_07 (buceador en una cueva submarina; no hay cuerda amarilla visible: no se dice «esta cuerda») · Leonida_Keys_04 (buceadores con equipo y tortuga bajo el agua; solo paso 2) · Mount_Kalaga_National_Park_05 (animales junto a un río en el bosque; no es Selkie Hole y no se dice «aquí»). No sale ninguna arma en las fotos. Diseñador (12/12, corrección del revisor, lección G28a): el paso 4 «AL FONDO DE LA CUEVA» ya no va sobre Leonida_Keys_04 (arrecife abierto); va sobre Leonida_Keys_07 con otro encuadre ("barrido": [0.0, 0.06]: pared oscura de la cueva, sin buceador ni superficie). Sin calificativos: ni «única», ni «arma blanca», ni «la más profunda»; el dato es «está en la parte profunda de la cueva sumergida».
 
   GUION REEL (diapositivas para guion_reel.json; "salida_fps": 30, "bpm": 118):
   1/6 · {"tipo": "portada", "imagen": "Places/Leonida Keys/Leonida_Keys_07.jpg", "kicker": "SECRETO DE GTA 6 🤫", "titulo": "EL CUCHILLO ESCONDIDO BAJO EL AGUA", "sub": "Así se consigue el cuchillo del explorador"}
   2/6 · {"tipo": "paso", "imagen": "Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_05.jpg", "paso": "PASO 1", "titulo": "VE A SELKIE HOLE", "sub": "Una caseta con cartel en Emerald Springs"}
   3/6 · {"tipo": "paso", "imagen": "Places/Leonida Keys/Leonida_Keys_04.jpg", "paso": "PASO 2", "titulo": "COGE EL EQUIPO DE BUCEO 🤿", "sub": "Y la linterna: están junto a las escaleras"}
   4/6 · {"tipo": "paso", "imagen": "Places/Leonida Keys/Leonida_Keys_07.jpg", "paso": "PASO 3", "titulo": "SIGUE LA CUERDA AMARILLA", "sub": "Sumérgete y no la pierdas por la cueva"}
-  5/6 · {"tipo": "paso", "imagen": "Places/Leonida Keys/Leonida_Keys_04.jpg", "paso": "PASO 4", "titulo": "AL FONDO DE LA CUEVA", "sub": "En la parte profunda está el cuchillo del explorador: un arma blanca única"}
+  5/6 · {"tipo": "paso", "imagen": "Places/Leonida Keys/Leonida_Keys_07.jpg", "paso": "PASO 4", "titulo": "AL FONDO DE LA CUEVA", "sub": "En la parte profunda de la cueva sumergida está el cuchillo del explorador", "barrido": [0.0, 0.06]}
   6/6 · {"tipo": "cierre", "imagen": "Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_05.jpg", "titulo": "GUÁRDALO 📌", "sub": "¿Qué secreto quieres ahora? 👇"}
 historial:
 - fecha: 2026-12-12 12:32
@@ -74,4 +74,27 @@ historial:
   quien: Claude
   nota: 'diseñador: Reel-guía 1080×1920, 19,5 s, guion_reel.json + hoja_reel.jpg revisada a tamaño real (Ken Burns
     entero)'
+- fecha: 2026-12-12 13:00
+  estado: aprobada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) Paso 4 «AL FONDO DE LA CUEVA» (13,0-16,25 s) sobre Leonida_Keys_04, arrecife abierto
+    con sol y tortuga: sugiere mar abierto (lección G28a); poner foto de cueva o neutra sin agua abierta. 2) «un
+    arma blanca única» (paso 4) y «un arma blanca única de Leonida» / «la parte más profunda» (IG) no están en el
+    dato V: dejar «el cuchillo del explorador está en la parte profunda de la cueva sumergida». Paso 2 (buceadores)
+    vale'
+- fecha: 2026-12-12 13:03
+  estado: redactada
+  quien: Claude
+  nota: corrección del revisor
+- fecha: 2026-12-12 13:12
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: corrección del revisor; Reel 1080×1920 rehecho, hoja_reel.jpg nueva, revisado cada 0,25 s a
+    tamaño real'
+- fecha: 2026-12-12 13:16
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v2 (paso 4 sobre la pared oscura de la cueva de Leonida_Keys_07, sin mar abierto; sin «arma
+    blanca única» ni «la más profunda»; datos_usados «recompensa: el cuchillo del explorador» fiel al dato V; fotogramas
+    cada 0,25 s)'
 titulo_youtube: 'El CUCHILLO escondido bajo el agua de GTA 6 🤿 Cómo conseguirlo #Shorts'

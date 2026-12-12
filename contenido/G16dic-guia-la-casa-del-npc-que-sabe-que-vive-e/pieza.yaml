@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: disenada
+estado: revisada
 fecha: 2026-12-16 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y etiquetar a un amigo
@@ -72,4 +72,10 @@ historial:
   quien: Claude
   nota: 'diseñador: Reel-guía 1080×1920, 19,5 s, guion_reel.json + hoja_reel.jpg revisada a tamaño real (Ken Burns
     entero)'
+- fecha: 2026-12-12 12:59
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. 0 errores; fotogramas cada 0,25 s a tamaño real, barridos enteros limpios; pasos = dato V
+    (Belville, este del mapa, sin marcador, garaje, IT''S A SIMULATION, foto 2021 SA DE); sin valla blanca ni cromo;
+    sin zona en ninguna foto; crédito, fuentes y #Shorts bien'
 titulo_youtube: 'El NPC de GTA 6 que SABE que vive en un videojuego 🤯 #Shorts'

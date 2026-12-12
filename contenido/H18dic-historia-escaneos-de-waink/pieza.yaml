@@ -3,7 +3,7 @@ titulo: Historia escaneos de WAiNK
 formato: historia
 redes:
 - instagram
-estado: disenada
+estado: revisada
 fecha: 2026-12-18 13:00
 tema_hashtag: '#WAiNK'
 objetivo: votar (encuesta) y llevar a la publicación 37
@@ -48,3 +48,8 @@ historial:
   estado: disenada
   quien: Claude
   nota: 'diseñador: H-18dic según guion; franja de arriba libre para la encuesta.'
+- fecha: 2026-12-12 12:59
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (validador, JPG a tamaño real, datos de Datos verificados, sin spoilers ni personas en contra
+    de las normas)'

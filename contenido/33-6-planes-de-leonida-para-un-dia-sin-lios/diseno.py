@@ -1,5 +1,6 @@
 """33 · 6 planes de Leonida para un día sin líos (carrusel de 4).
-Etiqueta grande = zona de la carpeta de la captura, nunca el sitio. Sin «gratis» ni lo que hay dentro."""
+Etiqueta grande = zona de la carpeta de la captura, nunca el sitio; la 3/4 va sin etiqueta
+(Frogswater y Buckskin Swamp no son Leonida Keys). Sin «gratis» ni lo que hay dentro."""
 from pathlib import Path
 from urllib.parse import quote
 
@@ -32,7 +33,7 @@ render([
            ("eye", "02 · VISITA", "WILDLAND ZOO", "El zoo de Vice City, para una mañana tranquila", "cy"),
            ("globe", "03 · CRUZA", "DALTON ISLAND", "Coge el ferri a Dalton Island y cambia de aires", "mag")], 2, TOTAL),
      salida("33-2.jpg"), 1080, 1350),
-    (info(F3, "LEONIDA KEYS", "ELIGE PLAN · 04–06",
+    (info(F3, "", "ELIGE PLAN · 04–06",
           [("star", "04 · JUEGA", "DINO GOLF CHALLENGE", "Minigolf en Frogswater: a ver quién hace menos golpes", "ye"),
            ("trophy", "05 · PIDE LA REVANCHA", "KING GATOR", "King Gator Adventure Golf, el minigolf de Buckskin Swamp", "cy"),
            ("check", "06 · RELÁJATE", "THE RUSTY ANCHOR", "Una partida de billar en un bar de Leonida Keys", "mag")], 3, TOTAL),

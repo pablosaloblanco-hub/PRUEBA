@@ -15,6 +15,10 @@ Guion (JSON):
     {"tipo": "cierre", "imagen": "…", "titulo": "GUÁRDALO 📌", "sub": "¿Qué secreto quieres ahora? 👇"}
   ]
 }
+Opcional por diapositiva con imagen: "barrido": [desde, hasta] (0–1, posición horizontal del recorte 9:16 al
+empezar y al acabar; por defecto alterna 0,2→0,75 y 0,75→0,2) para que el Ken Burns no acabe en algo que no debe
+verse; la miniatura «SIGUIENTE» usa el mismo punto de partida. "mantener": ["WAiNK"] deja esas palabras del título
+tal cual, sin pasar por las mayúsculas automáticas.
 Las imágenes se buscan en trabajo/capturas/ (o ruta relativa a la raíz). Ninguna puede estar en
 config/capturas_bloqueadas.txt (lo comprueba `validar`).
 """
@@ -52,6 +56,14 @@ def _e(t: str) -> str:
     return html.escape(t or "").replace("\n", "<br>")
 
 
+def _titulo(d: dict, defecto: str = "") -> str:
+    """Título escapado; las palabras de "mantener" (p. ej. WAiNK) no pasan por text-transform:uppercase."""
+    t = _e(d.get("titulo", defecto))
+    for w in d.get("mantener") or []:
+        t = t.replace(_e(w), f'<span style="text-transform:none">{_e(w)}</span>')
+    return t
+
+
 # ---------------------------------------------------------------- capas de texto (HTML → PNG)
 def _capa_html(d: dict, n: int, total: int, credito: str = CREDITO) -> str:
     tipo = d.get("tipo", "paso")
@@ -75,12 +87,12 @@ def _capa_html(d: dict, n: int, total: int, credito: str = CREDITO) -> str:
                   f'<div style="display:inline-block;background:{AMARILLO};color:{OSCURO};font-family:{FUENTE},{EMOJI};'
                   f'font-size:30px;padding:8px 18px;border-radius:10px;transform:rotate(-2deg);'
                   f'box-shadow:0 0 24px rgba(255,210,63,.6)">{_e(d.get("kicker", "GUÍA SECRETA DE GTA 6 🤫"))}</div>'
-                  f'<div style="{titulo_css};font-size:78px;margin-top:22px">{_e(d.get("titulo"))}</div>'
+                  f'<div style="{titulo_css};font-size:78px;margin-top:22px">{_titulo(d)}</div>'
                   f'<div style="{sub_css}">{_e(d.get("sub"))}</div></div>')
     elif tipo == "cierre":
         cuerpo = (f'<div style="position:absolute;left:36px;right:36px;top:0;bottom:0;display:flex;'
                   'flex-direction:column;justify-content:center;align-items:center;text-align:center">'
-                  f'<div style="{titulo_css};font-size:110px;color:{AMARILLO}">{_e(d.get("titulo", "GUÁRDALO 📌"))}</div>'
+                  f'<div style="{titulo_css};font-size:110px;color:{AMARILLO}">{_titulo(d, "GUÁRDALO 📌")}</div>'
                   f'<div style="{sub_css};font-size:36px">{_e(d.get("sub", "¿Qué secreto quieres ahora? 👇"))}</div>'
                   '<div style="display:flex;gap:14px;margin-top:34px">'
                   + "".join(f'<div style="font-family:{FUENTE},{EMOJI};font-size:28px;color:{OSCURO};background:{c};'
@@ -95,20 +107,21 @@ def _capa_html(d: dict, n: int, total: int, credito: str = CREDITO) -> str:
                   f'<div><span style="display:inline-block;font-family:{FUENTE};font-size:34px;color:{OSCURO};'
                   f'background:{AMARILLO};padding:8px 18px;border-radius:10px;box-shadow:6px 6px 0 #000">'
                   f'{_e(d.get("paso", f"PASO {n}"))}</span>{zona}</div>'
-                  f'<div style="{titulo_css};font-size:70px;margin-top:20px">{_e(d.get("titulo"))}</div>'
+                  f'<div style="{titulo_css};font-size:70px;margin-top:20px">{_titulo(d)}</div>'
                   f'<div style="{sub_css}">{_e(d.get("sub"))}</div></div>')
     return (f'<div style="position:relative;width:{ANCHO}px;height:{ALTO}px;overflow:hidden">'
             f'{sombra}{cab}{cuerpo}{pie}</div>')
 
 
-def _miniatura_html(ruta_img: str) -> str:
+def _miniatura_html(ruta_img: str, desde: float = 0.5) -> str:
     import base64
     import io
     from PIL import Image
     im = Image.open(ruta_img).convert("RGB")
     w, h = im.size
     lado = min(w, int(h * 190 / 300))
-    im = im.crop(((w - lado) // 2, 0, (w - lado) // 2 + lado, h)).resize((380, 600))
+    x0 = int((w - lado) * min(1.0, max(0.0, desde)))
+    im = im.crop((x0, 0, x0 + lado, h)).resize((380, 600))
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=82)
     ruta_img = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
@@ -123,6 +136,9 @@ def _miniatura_html(ruta_img: str) -> str:
 def _fondo(d: dict, i: int, dur: float, ruta: Path) -> None:
     lado = 1 if i % 2 == 0 else -1
     a, b = (0.2, 0.55) if lado > 0 else (0.75, -0.55)
+    if d.get("barrido"):
+        desde, hasta = (float(v) for v in d["barrido"])
+        a, b = desde, hasta - desde
     if d.get("video"):
         src = ["-ss", f"{float(d.get('inicio', 0)):.2f}", "-t", f"{dur:.3f}", "-i", str(_ruta(d["video"]))]
         vf = (f"scale=-2:{int(VALTO * 1.12)}:flags=lanczos,crop={int(VANCHO * 1.12)}:{int(VALTO * 1.12)}:"
@@ -203,12 +219,13 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
                 if i + 1 < total_n:
                     sig = diap[i + 1]
                     img = sig.get("imagen")
+                    desde = float(sig["barrido"][0]) if sig.get("barrido") else 0.5
                     if not img and sig.get("video"):
                         img_p = tmp / f"s{i}.jpg"
                         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{float(sig.get('inicio', 0)) + 0.5:.2f}",
                                         "-i", str(_ruta(sig["video"])), "-frames:v", "1", str(img_p)], check=True)
                         img = str(img_p)
-                    mini = pintor._pinta(_miniatura_html(str(_ruta(img))), tmp / f"m{i}.png", "#m")
+                    mini = pintor._pinta(_miniatura_html(str(_ruta(img)), desde), tmp / f"m{i}.png", "#m")
                 fondo = tmp / f"f{i}.mp4"
                 _fondo(d, i, duraciones[i] + TRANS, fondo)
                 parte = tmp / f"p{i}.mp4"
