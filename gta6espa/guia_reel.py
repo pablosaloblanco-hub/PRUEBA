@@ -28,7 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .efectos import ANCHO, ALTO, EMOJI, FUENTE, SR, _Pintor, guardar_wav, sonido
+from .efectos import ANCHO, ALTO, EMOJI, ESC, FUENTE, SR, VANCHO, VALTO, _Pintor, guardar_wav, sonido
 from .reglas import RAIZ, TRABAJO, reglas
 
 FPS = 30
@@ -125,14 +125,14 @@ def _fondo(d: dict, i: int, dur: float, ruta: Path) -> None:
     a, b = (0.2, 0.55) if lado > 0 else (0.75, -0.55)
     if d.get("video"):
         src = ["-ss", f"{float(d.get('inicio', 0)):.2f}", "-t", f"{dur:.3f}", "-i", str(_ruta(d["video"]))]
-        vf = (f"scale=-2:{int(ALTO * 1.12)},crop={int(ANCHO * 1.12)}:{int(ALTO * 1.12)}:"
+        vf = (f"scale=-2:{int(VALTO * 1.12)}:flags=lanczos,crop={int(VANCHO * 1.12)}:{int(VALTO * 1.12)}:"
               f"x='(iw-ow)*({0.5 + 0.08 * lado})':y=0,"
-              f"zoompan=z='1+0.0016*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={ANCHO}x{ALTO}:fps={FPS}")
+              f"zoompan=z='1+0.0016*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={VANCHO}x{VALTO}:fps={FPS}")
     else:
         src = ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(_ruta(d["imagen"]))]
-        alto = int(ALTO * 1.12)
-        vf = (f"scale=-2:{alto},crop={int(ANCHO * 1.1)}:{alto}:x='(iw-ow)*({a}+{b}*t/{dur:.3f})':y=0,"
-              f"scale={ANCHO}:{ALTO}")
+        alto = int(VALTO * 1.12)
+        vf = (f"scale=-2:{alto}:flags=lanczos,crop={int(VANCHO * 1.1)}:{alto}:x='(iw-ow)*({a}+{b}*t/{dur:.3f})':y=0,"
+              f"scale={VANCHO}:{VALTO}:flags=lanczos")
     vf += ",eq=saturation=1.15:contrast=1.04,setsar=1,format=yuv420p"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *src, "-vf", vf, "-an", "-r", str(FPS),
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(ruta)], check=True)
@@ -141,12 +141,12 @@ def _fondo(d: dict, i: int, dur: float, ruta: Path) -> None:
 def _diapositiva(fondo: Path, capa: Path, mini: Path | None, dur: float, ruta: Path) -> None:
     entradas = ["-i", str(fondo), "-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(capa)]
     filtro = (f"[1]format=rgba,fade=in:st=0:d=0.28:alpha=1[c];"
-              f"[0][c]overlay=0:'max(0,46-46*t/0.28)'[v0]")
+              f"[0][c]overlay=0:'max(0,{46 * ESC:.0f}-{46 * ESC:.0f}*t/0.28)'[v0]")
     salida = "[v0]"
     if mini:
         entradas += ["-loop", "1", "-framerate", str(FPS), "-t", f"{dur:.3f}", "-i", str(mini)]
         ini = max(dur - 0.85, 0.3)
-        filtro += (f";[v0][2]overlay=x='W-(w+26)*min(1,max(0,(t-{ini:.2f})/0.25))':y=170:"
+        filtro += (f";[v0][2]overlay=x='W-(w+{26 * ESC:.0f})*min(1,max(0,(t-{ini:.2f})/0.25))':y={170 * ESC:.0f}:"
                    f"enable='gte(t,{ini:.2f})'[v1]")
         salida = "[v1]"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *entradas, "-filter_complex", filtro, "-map", salida,
@@ -196,7 +196,7 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
         tmp = Path(tmp_s)
         duraciones = [float(d.get("dur") or DUR.get(d.get("tipo", "paso"), 3.2)) for d in diap]
         partes = []
-        with _Pintor() as pintor:
+        with _Pintor(ESC) as pintor:  # maqueta 720×1280 pintada a 1080×1920
             for i, d in enumerate(diap):
                 capa = pintor._pinta(_capa_html(d, i, total_n, credito), tmp / f"c{i}.png", None)
                 mini = None

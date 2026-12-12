@@ -38,3 +38,6 @@ People/Raul Bautista/Raul_Bautista_02.jpg # pistola en la mano (diseñador, 29/1
 People/Boobie Ike/Boobie_Ike_01.jpg # posible pistola en la mesa (diseñador, 29/11)
 Places/Vice City/Vice_City_16.jpg # coche ardiendo (diseñador, 29/11)
 Places/Vice City/Vice_City_21.jpg # posible arma en la mano (diseñador, 29/11)
+Places/Vice City/Vice_City_20.jpg # pistola en el regazo (redactor, 12/12)
+Places/Port Gellhorn/Port_Gellhorn_02.jpg # bate (redactor, 12/12)
+Places/Port Gellhorn/Port_Gellhorn_03.jpg # bolsa de pastillas (redactor, 12/12)

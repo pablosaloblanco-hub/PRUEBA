@@ -1,0 +1,75 @@
+id: G16dic-guia-la-casa-del-npc-que-sabe-que-vive-e
+titulo: Guía la casa del NPC que sabe que vive en un videojuego
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-16 18:00
+tema_hashtag: '#GTA6Guia'
+objetivo: guardar (📌) y etiquetar a un amigo
+datos_usados:
+- 'Guía G16dic, solo pasos V (investigador, 12/12; Dexerto, PC Gamer, VICE y GameSpot): ve a Belville, al este del
+  mapa; la casa no tiene marcador en el mapa; fuerza la puerta del garaje; dentro hay un tablero de conspiración
+  con «IT''S A SIMULATION» en el centro: el vecino sabe que vive en un videojuego. Curiosidad (Dexerto, PC Gamer):
+  es la casa de la foto de 2021 de GTA San Andreas Definitive Edition'
+capturas:
+- Places/Vice City/Vice_City_26.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_02.jpg
+- Places/Port Gellhorn/Port_Gellhorn_06.jpg
+textos:
+  instagram: |-
+    En GTA 6 hay un vecino que sabe que vive en un videojuego 🤯
+
+    Ve a Belville, al este del mapa, y busca su casa, que no tiene marcador. Fuerza la puerta del garaje y dentro verás un tablero de conspiración con «IT'S A SIMULATION» en el centro. Curiosidad: es la casa de la foto de 2021 de GTA San Andreas Definitive Edition 👀 Guárdalo 📌 y etiqueta a ese amigo que siempre dice que vivimos en una simulación 👇
+
+    Fuentes: Dexerto, PC Gamer, VICE y GameSpot.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+  tiktok: 'El NPC de GTA 6 que sabe que vive en un videojuego 🤯 Dónde está su casa en Leonida y cómo entrar: GUÁRDALO
+    📌 y etiqueta a quien dice que vivimos en una simulación 👇 Fuentes: Dexerto, PC Gamer, VICE y GameSpot. Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia #parati'
+  youtube: |-
+    El NPC de GTA 6 que sabe que vive en un videojuego 🤯 Dónde está su casa en Leonida y cómo entrar, paso a paso. Guárdalo para cuando juegues 👇
+
+    Fuentes: Dexerto, PC Gamer, VICE y GameSpot.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+titulo_tiktok: El NPC de GTA 6 que sabe que vive en un videojuego 🤯 Dónde está su casa
+medios:
+- G16dic-reel.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Formato: Reel-guía «dónde encontrar» de las 18:00 en Instagram + TikTok + Short (Pablo, 01/12 y 07/12). Motor: python -m gta6espa guia-reel trabajo/G16dic-guia-la-casa-del-npc-que-sabe-que-vive-e/guion_reel.json (copiar el GUION REEL de abajo al JSON; dur por defecto). Fondo: capturas permitidas de Places (no hay grabación de Pablo de este sitio); si Pablo lo graba, se cambia el fondo de los pasos por su vídeo y se mantienen los textos. Crédito del vídeo: el de serie del motor (hay imágenes de Rockstar). Solo pasos V del investigador (12/12): Dexerto, PC Gamer, VICE y GameSpot. Etiqueta de zona: la carpeta de la captura y solo si no engaña; si no, sin zona. Nunca «este», «ahí» ni «mira» sobre una foto que no enseña el sitio. Sin nada de la historia del juego (ni misiones principales, ni giros, ni finales). Sin capítulos. Capturas: ninguna se repite con las otras 3 guías del 14–17/12 ni con 33–37 y H14–H18dic; dentro del Reel se alternan (pool de Places agotado).
+  PROHIBIDO «valla blanca y dos palmeras» y el cromo (1 sola fuente). Ninguna foto es Belville ni la casa: todas SIN zona y sin «esta casa». Fotos: Vice_City_26 (piscina vista desde arriba) · Mount_Kalaga_National_Park_02 (helicóptero sobre colinas al atardecer; el texto no nombra ningún vehículo) · Port_Gellhorn_06 (barrio de casas bajas al atardecer; no es Belville y no se rotula). En el cierre, «GTA San Andreas DE» abrevia Definitive Edition: diseñador (12/12), cabe y va entero («GTA San Andreas Definitive Edition»).
+
+  GUION REEL (diapositivas para guion_reel.json; "salida_fps": 30, "bpm": 118):
+  1/6 · {"tipo": "portada", "imagen": "Places/Vice City/Vice_City_26.jpg", "kicker": "SECRETO DE GTA 6 🤫", "titulo": "EL NPC QUE SABE QUE VIVE EN UN VIDEOJUEGO", "sub": "Dónde está su casa y cómo entrar"}
+  2/6 · {"tipo": "paso", "imagen": "Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_02.jpg", "paso": "PASO 1", "titulo": "VE A BELVILLE", "sub": "Está al este del mapa"}
+  3/6 · {"tipo": "paso", "imagen": "Places/Port Gellhorn/Port_Gellhorn_06.jpg", "paso": "PASO 2", "titulo": "BUSCA LA CASA 🔎", "sub": "No tiene marcador en el mapa"}
+  4/6 · {"tipo": "paso", "imagen": "Places/Vice City/Vice_City_26.jpg", "paso": "PASO 3", "titulo": "FUERZA LA PUERTA DEL GARAJE", "sub": "Así se entra en la casa"}
+  5/6 · {"tipo": "paso", "imagen": "Places/Port Gellhorn/Port_Gellhorn_06.jpg", "paso": "PASO 4", "titulo": "«IT'S A SIMULATION» 🤯", "sub": "Dentro hay un tablero de conspiración: el vecino sabe que vive en un videojuego"}
+  6/6 · {"tipo": "cierre", "imagen": "Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_02.jpg", "titulo": "GUÁRDALO 📌", "sub": "Es la casa de la foto de 2021 de GTA San Andreas DE 👀 ¿Lo sabías?"}
+historial:
+- fecha: 2026-12-12 12:32
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-12 12:32
+  estado: aprobada
+  quien: Claude
+  nota: 'director: guía 18:00 con pasos V del investigador (12/12)'
+- fecha: 2026-12-12 12:40
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos IG/TikTok/YouTube y guion reel con pasos V del investigador (12/12)'
+- fecha: 2026-12-12 12:55
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: Reel-guía 1080×1920, 19,5 s, guion_reel.json + hoja_reel.jpg revisada a tamaño real (Ken Burns
+    entero)'
+titulo_youtube: 'El NPC de GTA 6 que SABE que vive en un videojuego 🤯 #Shorts'

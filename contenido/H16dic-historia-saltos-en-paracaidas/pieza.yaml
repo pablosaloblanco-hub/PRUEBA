@@ -1,0 +1,48 @@
+id: H16dic-historia-saltos-en-paracaidas
+titulo: Historia saltos en paracaídas
+formato: historia
+redes:
+- instagram
+estado: disenada
+fecha: 2026-12-16 13:00
+tema_hashtag: '#GTA6Paracaidas'
+objetivo: votar (encuesta) y llevar a la publicación 35
+datos_usados:
+- 'Atlas de Leonida 09/12 · Saltos BASE: Sahara Tower, Tequesta Tides Hotel & Spa, Bluegrass Antenna Mast'
+capturas:
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_04.jpg
+textos: {}
+titulo_tiktok: ''
+medios:
+- H-16dic.jpg
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Historia 1080×1920, archivo H-16dic.jpg. Sin texto de publicación. Empuja la publicación 35 del mismo día (10:00).
+  Título: «¿TE <span class="ye">TIRAS</span>?». Subtítulo: «3 sitios de Leonida para saltar en paracaídas». 3 puntos: 1) Sahara Tower · 2) Tequesta Tides Hotel & Spa · 3) Bluegrass Antenna Mast + «NUEVO POST EN EL PERFIL».
+  Pegatina para Pablo (a mano): encuesta «¿Saltarías?» con «Sin pensarlo 🪂» / «Ni loco 😅».
+  Captura: Mount_Kalaga_National_Park_04 (cañón con una carretera vista desde lo alto). Rótulo sin nombre de personaje ni de sitio.
+  No se dice que la foto sea uno de los tres sitios (es Mount Kalaga). Sin alturas ni recompensas.
+  Sin nada de la historia del juego (ni misiones, ni giros, ni finales). Crédito obligatorio en el texto: «Imágenes: Rockstar Games · Cuenta fan · No oficial». Capturas sin armas ni nada subido de tono; ninguna se repite entre las piezas del 14–18/12 ni con las del 11–13/12 (Vice_City_03 y Vice_City_04), y tampoco con las del 8–10/12.
+
+  GUION DISEÑO:
+  1 imagen · story("Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_04.jpg", "SOLO EN EL JUEGO", '¿TE <span class="ye">TIRAS</span>?', '3 sitios de Leonida para saltar en paracaídas', ['Sahara Tower', 'Tequesta Tides Hotel & Spa', 'Bluegrass Antenna Mast']) — archivo H-16dic.jpg. Dejar libre la franja de arriba (≈ 150–600 px) para la pegatina de Pablo.
+historial:
+- fecha: 2026-12-12 12:24
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-12 12:24
+  estado: aprobada
+  quien: Claude
+  nota: 'director: plan 14-18/12 (feed 10:00 + historia 13:00), datos del Atlas 09/12 de Datos verificados o pieza
+    de comunidad'
+- fecha: 2026-12-12 12:30
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: guion de la historia y pegatina para Pablo en notas'
+- fecha: 2026-12-12 12:45
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: H-16dic según guion; franja de arriba libre para la encuesta.'

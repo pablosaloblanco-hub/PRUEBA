@@ -1,0 +1,77 @@
+id: G14dic-guia-cool-dog-el-perro-de-la-moto-de-agu
+titulo: Guía Cool Dog, el perro de la moto de agua
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: disenada
+fecha: 2026-12-14 18:00
+tema_hashtag: '#GTA6Guia'
+objetivo: guardar (📌) y comentar si ya les ha salido
+datos_usados:
+- 'Guía G14dic, solo pasos V (investigador, 12/12; Dexerto, GTABase y Game Informer): sal en barca a mar abierto,
+  lejos de la costa y de otros barcos (recomendado: Gambit Bay, al oeste de Key Lento); tírate al agua, nada un
+  rato y espera hasta oír ladridos y el motor de una moto de agua; súbete a la moto de agua del perro con gafas
+  y quédate a bordo: te lleva a una isla llena de perros; juega con ellos a lanzar y traer y desentierran una cartera
+  con dinero (unos 1.200 $; la cantidad varía); no sale siempre'
+- 'LÉEME, Datos verificados 09/12: El perro de la moto de agua (Cool Dog) · Leonida Keys · Game Informer + Dexerto'
+capturas:
+- Places/Leonida Keys/Leonida_Keys_05.jpg
+- Places/Grassrivers/Grassrivers_02.jpg
+- Places/Grassrivers/Grassrivers_05.jpg
+textos:
+  instagram: |-
+    En GTA 6 hay un perro que pilota una moto de agua y te lleva a su isla 🐶
+
+    Sal en barca a mar abierto, lejos de la costa y de otros barcos (el sitio recomendado es Gambit Bay, al oeste de Key Lento), tírate al agua y espera hasta oír ladridos y el motor de una moto de agua. Súbete a la moto del perro con gafas, quédate a bordo y, ya en la isla, juega con los perros a lanzar y traer: desentierran una cartera con dinero (unos 1.200 $, la cantidad varía) 💰 Ojo, no sale siempre: guárdalo 📌 y comenta si ya te lo has cruzado en Leonida 👇
+
+    Fuentes: Dexerto, GTABase y Game Informer.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+  tiktok: 'El perro de la moto de agua de GTA 6 existe y te lleva a su isla 🐶 Dónde buscarlo y cómo sacar la cartera,
+    paso a paso: GUÁRDALO 📌 y comenta si te ha salido 👇 Fuentes: Dexerto, GTABase y Game Informer. Imágenes: Rockstar
+    Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia #parati'
+  youtube: |-
+    El perro de la moto de agua de GTA 6 existe y te lleva a su isla 🐶 Dónde buscarlo en Leonida y cómo sacar la cartera, paso a paso. Guárdalo para cuando juegues 👇
+
+    Fuentes: Dexerto, GTABase y Game Informer.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Sin relación con Rockstar Games ni Take-Two Interactive.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+titulo_tiktok: 'El perro de la moto de agua de GTA 6: dónde encontrarlo 🐶'
+medios:
+- G14dic-reel.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Formato: Reel-guía «dónde encontrar» de las 18:00 en Instagram + TikTok + Short (Pablo, 01/12 y 07/12). Motor: python -m gta6espa guia-reel trabajo/G14dic-guia-cool-dog-el-perro-de-la-moto-de-agu/guion_reel.json (copiar el GUION REEL de abajo al JSON; dur por defecto). Fondo: capturas permitidas de Places (no hay grabación de Pablo de este sitio); si Pablo lo graba, se cambia el fondo de los pasos por su vídeo y se mantienen los textos. Crédito del vídeo: el de serie del motor (hay imágenes de Rockstar). Solo pasos V del investigador (12/12): Dexerto, GTABase y Game Informer. Etiqueta de zona: la carpeta de la captura y solo si no engaña; si no, sin zona. Nunca «este», «ahí» ni «mira» sobre una foto que no enseña el sitio. Sin nada de la historia del juego (ni misiones principales, ni giros, ni finales). Sin capítulos. Capturas: ninguna se repite con las otras 3 guías del 14–17/12 ni con 33–37 y H14–H18dic; dentro del Reel se alternan (pool de Places agotado).
+  Aviso: no sale siempre (va en el paso 4 y en los textos). PROHIBIDO mencionar el cadáver y las gafas de sol (como objeto o premio); «el perro con gafas» solo como descripción del perro, tal cual el dato. Ninguna foto enseña perros: no se dice «este perro». Fotos: Leonida_Keys_05 (barcos y motos de agua en el mar; zona LEONIDA KEYS solo en el paso 2: Gambit Bay está en los Cayos) · Grassrivers_02 (barca saliendo de unos muelles; sin zona, no es Gambit Bay) · Grassrivers_05 (orilla con árboles y skyline; sin zona; al fondo hay una avioneta amarrada, pequeña: el texto del paso 3 no la nombra, pero que el diseñador compruebe en el Ken Burns que no queda como protagonista y, si lo es, recorte o cambie el barrido; diseñador 12/12: comprobado en el MP4, la avioneta queda abajo, bajo el degradado oscuro y el texto, y no se ve en ningún fotograma del paso 3 ni del cierre). Pablo: si preguntan cuánto dinero, «unos 1.200 $, varía».
+
+  GUION REEL (diapositivas para guion_reel.json; "salida_fps": 30, "bpm": 118):
+  1/6 · {"tipo": "portada", "imagen": "Places/Leonida Keys/Leonida_Keys_05.jpg", "kicker": "GUÍA DE GTA 6 🤫", "titulo": "EL PERRO DE LA MOTO DE AGUA", "sub": "Dónde buscarlo y qué te da"}
+  2/6 · {"tipo": "paso", "imagen": "Places/Grassrivers/Grassrivers_02.jpg", "paso": "PASO 1", "titulo": "SAL EN BARCA A MAR ABIERTO", "sub": "Lejos de la costa y de otros barcos. Recomendado: Gambit Bay, al oeste de Key Lento"}
+  3/6 · {"tipo": "paso", "imagen": "Places/Leonida Keys/Leonida_Keys_05.jpg", "paso": "PASO 2", "zona": "LEONIDA KEYS", "titulo": "TÍRATE AL AGUA Y ESPERA 👂", "sub": "Nada un rato hasta oír ladridos y un motor"}
+  4/6 · {"tipo": "paso", "imagen": "Places/Grassrivers/Grassrivers_05.jpg", "paso": "PASO 3", "titulo": "SÚBETE Y QUÉDATE A BORDO", "sub": "En la moto de agua del perro con gafas: te lleva a una isla llena de perros"}
+  5/6 · {"tipo": "paso", "imagen": "Places/Grassrivers/Grassrivers_02.jpg", "paso": "PASO 4", "titulo": "JUEGA A LANZAR Y TRAER", "sub": "Los perros desentierran una cartera con unos 1.200 $ (varía). Ojo: no sale siempre"}
+  6/6 · {"tipo": "cierre", "imagen": "Places/Grassrivers/Grassrivers_05.jpg", "titulo": "GUÁRDALO 📌", "sub": "¿Te ha salido ya? 👇"}
+historial:
+- fecha: 2026-12-12 12:32
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-12 12:32
+  estado: aprobada
+  quien: Claude
+  nota: 'director: guía 18:00 con pasos V del investigador (12/12)'
+- fecha: 2026-12-12 12:40
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos IG/TikTok/YouTube y guion reel con pasos V del investigador (12/12)'
+- fecha: 2026-12-12 12:55
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: Reel-guía 1080×1920, 19,5 s, guion_reel.json + hoja_reel.jpg revisada a tamaño real (Ken Burns
+    entero)'
+titulo_youtube: 'El PERRO de la moto de agua de GTA 6 🐶 Dónde encontrarlo #Shorts'

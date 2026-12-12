@@ -1,0 +1,74 @@
+id: 34-en-que-zona-de-leonida-vivirias
+titulo: ¿En qué zona de Leonida vivirías?
+formato: suelta
+redes:
+- instagram
+- tiktok
+estado: disenada
+fecha: 2026-12-15 10:00
+tema_hashtag: '#ZonasDeLeonida'
+objetivo: comentar (una zona de Leonida y por qué)
+datos_usados:
+- Zonas de Leonida (6, presentadas por Rockstar)
+capturas:
+- Places/Leonida Keys/Leonida_Keys_01.jpg
+textos:
+  instagram: |-
+    Si mañana te mudaras a Leonida en GTA 6, ¿en qué zona vivirías? 🏡
+
+    En GTA VI hay 6 para elegir: Vice City, las islas unidas por puentes de Leonida Keys, los pantanos y manglares de Grassrivers, «la costa olvidada» de Port Gellhorn, la industria y los moteros de Ambrosia o la pesca y las rutas todoterreno de Mount Kalaga. Comenta tu zona y por qué, y etiqueta a quien se vendría de vecino 👇
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #ZonasDeLeonida
+  tiktok: '¿En qué zona de Leonida vivirías en GTA 6: Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia
+    o Mount Kalaga? 🏡 Comenta la tuya 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #ZonasDeLeonida #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial'
+titulo_tiktok: ¿En qué zona de Leonida vivirías en GTA 6? 🏡
+medios:
+- 34-1.jpg
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Publicación suelta, 1 imagen: archivo 34-1.jpg. Pieza de comunidad apoyada en la fila «Zonas de Leonida» (descripción corta de Rockstar).
+  Ángulo: elegir casa, no hacer planes (el 31 del 9/12 eran planes por zona y el 33 del 14/12 sitios con nombre): aquí solo nombre de la zona + 2–3 palabras de la descripción oficial. Gancho: «¿EN QUÉ ZONA DE LEONIDA VIVIRÍAS?». CTA: «COMENTA TU ZONA 👇».
+  Mount Kalaga sin caza (lleva a armas): solo pesca y rutas todoterreno. Nada de casas, pisos, precios ni propiedades que se puedan comprar: no está en Datos verificados.
+  tema_hashtag cambiado de #Leonida a #ZonasDeLeonida: #Leonida ya es fijo y se repetía (5 + 1 = 6 distintos).
+  Captura: Leonida_Keys_01 (vista aérea de las islas con el puente y la ciudad al fondo; un hidroavión). Sin rótulo de zona encima: la pregunta es de todas.
+  Pablo: responder en la primera hora; si alguien pregunta por casas en venta, no afirmar nada.
+  Sin nada de la historia del juego (ni misiones, ni giros, ni finales). Crédito obligatorio en el texto: «Imágenes: Rockstar Games · Cuenta fan · No oficial». Capturas sin armas ni nada subido de tono; ninguna se repite entre las piezas del 14–18/12 ni con las del 11–13/12 (Vice_City_03 y Vice_City_04), y tampoco con las del 8–10/12.
+
+  GUION DISEÑO:
+  1 imagen · single("Places/Leonida Keys/Leonida_Keys_01.jpg", ...) — archivo 34-1.jpg.
+    kicker: ELIGE SOLO UNA
+    título: ¿EN QUÉ ZONA DE <span class="ye">LEONIDA</span> <span class="mag">VIVIRÍAS</span>?   (size ≈ 110–120)
+    subtítulo: Las <span class="cy">6 zonas</span> que ha presentado Rockstar
+    bloque interactivo: 6 casillas en DOS filas de mini() (mini solo pinta 3 por llamada):
+      mini([("palm", "VICE CITY", "Ocean Beach y Little Cuba"),
+            ("car", "LEONIDA KEYS", "Islas unidas por puentes"),
+            ("map", "GRASSRIVERS", "Pantanos y manglares")])
+      + separación de 16 px +
+      mini([("pin", "PORT GELLHORN", "La costa olvidada"),
+            ("bolt", "AMBROSIA", "Industria y moteros"),
+            ("globe", "MOUNT KALAGA", "Pesca y rutas 4x4")])
+    píldora magenta (cta): COMENTA TU ZONA 👇
+    (Si las dos filas no caben entre el subtítulo y la píldora, subir el bloque con bottom≈200 o bajar el título a size 100; no quitar zonas.)
+historial:
+- fecha: 2026-12-12 12:24
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-12 12:24
+  estado: aprobada
+  quien: Claude
+  nota: 'director: plan 14-18/12 (feed 10:00 + historia 13:00), datos del Atlas 09/12 de Datos verificados o pieza
+    de comunidad'
+- fecha: 2026-12-12 12:30
+  estado: redactada
+  quien: Claude
+  nota: 'redactor: textos IG/TikTok y guion de la suelta (6 zonas en 2 filas de mini); tema_hashtag #Leonida ->
+    #ZonasDeLeonida (se repetía)'
+- fecha: 2026-12-12 12:45
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: 34-1 con 6 zonas en dos filas de mini() y título a size 110. Hoja revisada.'
