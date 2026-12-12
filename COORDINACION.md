@@ -5,7 +5,7 @@ Desde la migración (Pablo, 01/12; corte el 12/12) todo **GTA 6 Español (@gta6e
 | Área | Agentes | De qué se encarga |
 |---|---|---|
 | **Redes sociales** | estratega, investigador, redactor, disenador, editor-video, revisor, publicador, analista, coordinador, comunidad | Instagram, TikTok y YouTube: Reels, carruseles, historias, guías, calendario, Metricool y Drive |
-| **Web y app** | `web`, `app`, `revisor-web` | Atlas de Leonida (web en `web/`) y app Android (`android/`): código, diseño, pruebas y despliegue |
+| **Web y app** | `web`, `app`, `revisor-web`, `despliegue` | Atlas de Leonida (web en `web/`) y app Android (`android/`): código, diseño, pruebas y despliegue |
 | **Pablo** | — | Decide, aprueba las fusiones a `main` y los despliegues, graba el gameplay y lleva las cuentas a mano |
 
 El director (`CLAUDE.md`) coordina las dos áreas y lanza los agentes.

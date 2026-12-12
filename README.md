@@ -25,12 +25,14 @@ Abre Claude Code en este repositorio y escribe uno de estos comandos:
 | `/informe` | Informe semanal de métricas e ideas |
 | `/estado` | Tablero de piezas, calendario y pendientes |
 | `/dato <dato>` | Verificar un dato y añadirlo al LÉEME |
+| `/atlas <tema>` | Añadir o corregir fichas del Atlas de Leonida |
+| `/desplegar <web\|app> [destino]` | Desplegar la web o preparar la app, con permiso de Pablo |
 
 ```
 CLAUDE.md                 instrucciones del director (la sesión principal)
 .claude/agents/           agentes: estratega, investigador, redactor, disenador,
                           editor-video, revisor, publicador, analista, coordinador, comunidad,
-                          y web, app y revisor-web para la web y la app
+                          y web, app, revisor-web y despliegue para la web y la app
 .claude/commands/         los comandos de arriba
 config/                   reglas de la cuenta y capturas bloqueadas
 gta6espa/                 herramientas en Python (CLI: python -m gta6espa)
@@ -49,6 +51,6 @@ Cada pieza pasa por estos estados, y la herramienta no deja saltarse ninguno:
 Requisitos: conectores de Google Drive y Metricool, Python 3.11+ (`pip install -r requirements.txt`) y ffmpeg.
 
 ## Web y app
-Pídeselo al director en Claude Code: lanza el agente `web` (cambios en `web/`) o `app` (cambios en `android/`) y después `revisor-web`. Comandos de la web, desde `web/`: `npm run build`, `npm run dev` (vista local en `http://127.0.0.1:4173`) y `npm run comprobar` (recorrido con Playwright). La app se compila en el ordenador de Pablo o en CI, porque este entorno no tiene el SDK de Android. Ningún despliegue ni publicación en Google Play sin permiso de Pablo.
+Pídeselo al director en Claude Code: lanza el agente `web` (cambios en `web/`) o `app` (cambios en `android/`), después `revisor-web` y, con tu permiso, `despliegue`. Atajos: `/atlas` y `/desplegar`. Comandos de la web, desde `web/`: `npm run build`, `npm run dev` (vista local en `http://127.0.0.1:4173`) y `npm run comprobar` (recorrido con Playwright). La app se compila en el ordenador de Pablo o en CI, porque este entorno no tiene el SDK de Android. Ningún despliegue ni publicación en Google Play sin permiso de Pablo.
 
 Ejemplo de encargo: «Añade al Atlas las guías publicadas esta semana y comprueba la portada en móvil».
