@@ -1,6 +1,6 @@
 ---
 name: app
-description: Desarrollador de la app Android de GTA 6 Español (proyecto Gradle que abre la PWA con Trusted Web Activity, en `android/`). Úsalo para cambios de la app, su manifiesto, iconos, enlaces de dominio y versión. Sustituye al agente `app` de Codex desde la migración (Pablo, 01/12).
+description: Desarrollador de la app Android de GTA 6 Español (proyecto Gradle que abre la PWA con Trusted Web Activity, en `android/`). Úsalo para cambios de la app, su manifiesto, iconos, enlaces de dominio y versión.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 # Antes de empezar

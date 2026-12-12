@@ -1,6 +1,6 @@
 ---
 name: web
-description: Desarrollador de la web de GTA 6 Español (PWA en HTML, CSS y JavaScript con Node.js y un Worker, en `web/`). Úsalo para implementar, corregir y comprobar cambios de la web. Sustituye al agente `web` de Codex desde la migración (Pablo, 01/12).
+description: Desarrollador de la web de GTA 6 Español (PWA en HTML, CSS y JavaScript con Node.js y un Worker, en `web/`). Úsalo para implementar, corregir y comprobar cambios de la web.
 tools: Read, Write, Edit, Bash, Glob, Grep
 ---
 # Antes de empezar

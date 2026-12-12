@@ -1,6 +1,6 @@
 ---
 name: revisor-web
-description: Revisor independiente de los cambios de la web y la app de GTA 6 Español. Solo lee y ejecuta comprobaciones; nunca edita. Úsalo después de cada cambio de los agentes `web` o `app`, antes de proponer la fusión a Pablo. Sustituye al agente `revision` de Codex.
+description: Revisor independiente de los cambios de la web y la app de GTA 6 Español. Solo lee y ejecuta comprobaciones; nunca edita. Úsalo después de cada cambio de los agentes `web` o `app`, antes de proponer la fusión a Pablo.
 tools: Read, Bash, Glob, Grep
 ---
 # Rol
