@@ -9,6 +9,17 @@ Pablo quiere tener todo el sistema en un solo sitio. La web y la app de Android,
 | `app` | `app` | `android/` |
 | `revision` | `revisor-web` | solo lectura |
 
+## Estado (12/12)
+- **Fase 1 · hecha.** El traspaso de Codex se fusionó el 01/12 (PR 7). El 09/12 se añadieron la v3 del Atlas, 85 fichas nuevas, los filtros «Sin spoilers» y «+18» y la app 2.0.0.
+- **Fase 2 · comprobación local hecha; falta el despliegue.** En `web/`: `npm run build` correcto y `npm run comprobar` con 110 comprobaciones correctas y 0 fallidas (Chromium a 1440×900, 390×844 y 360×800, sin fotos de `web/medios/`). Las pruebas con fotos reales necesitan el pack de capturas (`npm run imagenes`). La app no se ha compilado: este entorno no tiene el SDK de Android.
+- **Fase 3 · hecha.** `AGENTS.md` y `.codex/` retirados y `COORDINACION.md` describe un solo sistema con dos áreas. La web ya lee `compartido/datos/publicaciones.json` (`npm run publicaciones:importar`).
+
+### Lo que queda
+1. **Alojamiento en Cloudflare** (decidido por Pablo el 09/12): crear el Worker con D1 y R2, aplicar `web/drizzle/` y poner un dominio propio. Hace falta que Pablo guarde el token de Cloudflare con el formulario seguro del entorno y que la red permita `api.cloudflare.com`. Hasta entonces el Atlas sigue en el sitio de ChatGPT, que Claude Code no puede desplegar.
+2. **Inicio de sesión de las aportaciones:** el Worker se fía de las cabeceras de sesión de ChatGPT (`oai-authenticated-user-*`). En Cloudflare hace falta otra pasarela (por ejemplo, Cloudflare Access) antes de abrir el formulario.
+3. **App:** cambiar el dominio en `android/app/src/main/res/values/strings.xml` y `AndroidManifest.xml` al de Cloudflare, poner la huella de firma de Google Play en `web/src/.well-known/assetlinks.json`, y compilar en el ordenador de Pablo o en CI para la prueba interna de Google Play.
+4. Responder la petición 5 (qué se hace con las aportaciones) en la propia web.
+
 ## Situación de partida (según Codex, `compartido/PETICIONES.md` n.º 1 y 4)
 - **Web:** PWA en HTML, CSS y JavaScript, con Node.js para el desarrollo y un Worker. Tiene un formulario de aportaciones que usa la sesión del alojamiento.
 - **App:** proyecto Gradle en `android/` que abre la PWA con Trusted Web Activity. No tiene cuentas propias.

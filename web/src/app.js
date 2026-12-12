@@ -1,10 +1,12 @@
-import { groups, regions, entries as catalog, sources, featuredGuides, news, socials, directories } from './data.js';
+import { groups, regions, entries as catalog, sources, featuredGuides, news, socials, directories, trustLabels } from './data.js';
 import { districts, itineraries, characters, editionGuide, media, questions } from './editorial.js';
 import { backupLimit, createBackup, mergeBackup, readBackup } from './progress.js';
 import {cleanRoutes, cleanSavedRoutes, escapeText, routeLimit, stopLimit} from './routes.js';
 import {setupCommunity} from './community.js';
 import { mapRaster, radioStations } from './atlas-update.js';
-import { evidenceLabels } from './research.js';
+import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
+import { avisoImagenes, cargarMedios, destacadas, foto, marcarCargadas } from './medios.js';
+import { escenaRegion, scene } from './postales.js';
 
 const icons = {
   phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -25,6 +27,7 @@ const icons = {
   target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
   car:'<path d="M5 17v2m14-2v2M5 11l2-5h10l2 5m-14 6h14a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2Zm2-3h1m8 0h1"/>',
   gem:'<path d="m3 9 4-5h10l4 5-9 11Zm0 0h18M10 4 8 9l4 11 4-11-2-5"/>',
+  keyhole:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.5"/><path d="m11 12.3-1 4.7h4l-1-4.7"/>',
   compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
   chevron:'<path d="m7 10 5 5 5-5"/>',
   bookmark:'<path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4z"/>',
@@ -43,7 +46,11 @@ const icons = {
   instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
   tiktok:'<path d="M14 3v13a4.5 4.5 0 1 1-4-4.5M14 3c1 3.5 3 5 6 5"/>',
   youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
-  twitch:'<path d="M4 3h17v10l-5 5h-4l-3 3v-3H4zm7 4v5m5-5v5"/>'
+  twitch:'<path d="M4 3h17v10l-5 5h-4l-3 3v-3H4zm7 4v5m5-5v5"/>',
+  panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+  'chevron-left':'<path d="m15 6-6 6 6 6"/>',
+  'chevron-right':'<path d="m9 6 6 6-6 6"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>'
 };
 
 const el = (selector) => document.querySelector(selector);
@@ -93,7 +100,10 @@ let cameraFrame;
 let showCode = false;
 let pendingSharedId;
 let activeRoute;
-let mobileFiltersOpen = false;
+let sheetState = 'peek';
+let panelOpen = true;
+let detailAt;
+let mapClickStart;
 let progressState;
 let routeState;
 let myRoutesOnly = false;
@@ -156,6 +166,10 @@ addEventListener('storage', (event) => {
   if (event.key === 'gta6espa-atlas:progress' || event.key === null) applyProgress(readProgress());
 });
 let safeMode = read('hideSpoilers', true);
+// «+18»: desactivado por defecto; la confirmación se pide la primera vez.
+let adultMode = read('adult', false) === true;
+let adultConfirmed = read('adultConfirmed', false) === true;
+let adultTrigger;
 let night = read('night', true);
 
 function normalize(text) {
@@ -183,27 +197,62 @@ function toast(message) {
 function markControls() {
   el('#spoiler').setAttribute('aria-pressed',String(safeMode));
   el('#spoiler').innerHTML = icon(safeMode ? 'eye-off' : 'eye') + (safeMode ? 'Sin spoilers' : 'Spoilers visibles');
+  el('#adult').setAttribute('aria-pressed',String(adultMode));
+  el('#adult').innerHTML = icon(adultMode ? 'eye' : 'eye-off') + '+18';
+  el('#spoiler-toggle').checked = safeMode;
+  el('#adult-toggle').checked = adultMode;
   el('#layer').setAttribute('aria-pressed',String(!night));
   el('#layer').innerHTML = icon('layers') + (night ? 'Vista clara' : 'Vista nocturna');
   map.classList.toggle('map-contrast',!night);
+  ensureTerrain();
 }
+
+const categoryGroups = [
+  ['Ubicaciones',['place','activity']],
+  ['Botín y secretos',['safe','weapon','vehicle','collectible','secret']],
+  ['Comunidad',['community']]
+];
 
 function renderFilters(facets) {
   const categoryCounts = byGroup(facets);
   const categories = el('#categories');
-  categories.innerHTML = Object.entries(groups).filter(([key]) => key !== 'community' || entries.some((entry) => entry.type === key)).map(([key, group]) => `
-    <button type="button" class="category" data-type="${key}" aria-pressed="${active.has(key)}" style="--accent:${group.color}">
-      <span class="category-icon">${icon(group.icon)}</span><span class="category-name">${group.label}</span><span class="category-number">${categoryCounts[key]}</span>
-    </button>`).join('');
+  categories.innerHTML = categoryGroups.map(([title,types]) => {
+    const shown = types.filter((key) => key !== 'community' || entries.some((entry) => entry.type === key));
+    if (!shown.length) return '';
+    return `<fieldset class="category-group"><legend>${title}</legend>${shown.map((key) => {
+      const group = groups[key];
+      return `<label class="category" style="--accent:${group.color}">
+        <input type="checkbox" data-type="${key}" ${active.has(key) ? 'checked' : ''}>
+        <span class="category-icon">${icon(group.icon)}</span><span class="category-name">${group.label}</span><span class="category-number">${categoryCounts[key]}</span>
+      </label>`;
+    }).join('')}</fieldset>`;
+  }).join('');
   el('#reset-filters').hidden = !hasMapFilters();
-  el('#toggle-all').textContent = active.size ? 'Ocultar todas' : 'Mostrar todas';
-  el('#saved-toggle').setAttribute('aria-pressed',String(onlySaved));
-  el('#visited-toggle').setAttribute('aria-pressed',String(onlyUnvisited));
-  el('#saved-count').textContent = entries.filter((entry) => bookmarked.has(entry.id) && spoilerVisible(entry)).length;
+  el('#show-all').disabled = active.size === Object.keys(groups).length;
+  el('#hide-all').disabled = !active.size;
+  el('#saved-toggle').checked = onlySaved;
+  el('#visited-toggle').checked = onlyUnvisited;
+  el('#saved-count').textContent = entries.filter((entry) => bookmarked.has(entry.id) && contentVisible(entry)).length;
 }
 
-function spoilerVisible(entry) {
-  return !safeMode || !entry.spoiler;
+// Lo visible con los filtros de contenido: «Sin spoilers» oculta las fichas
+// de capítulo 2 en adelante (y las aportaciones con spoilers) y las fichas
+// para adultos solo salen con «+18».
+function contentVisible(entry) {
+  return (!safeMode || (!entry.spoiler && (entry.capitulo ?? 1) <= 1)) && (adultMode || !entry.adulto);
+}
+
+function contentNote(entry) {
+  return `${(entry.capitulo ?? 1) > 1 ? ` · Capítulo ${entry.capitulo} · contiene spoilers` : ''}${entry.adulto ? ' · +18' : ''}`;
+}
+
+function contentBadges(entry) {
+  return `${(entry.capitulo ?? 1) > 1 ? `<span class="content-badge" data-content="spoiler">Capítulo ${entry.capitulo} · contiene spoilers</span>` : ''}${
+    entry.adulto ? '<span class="content-badge" data-content="adult">+18</span>' : ''}`;
+}
+
+function chapterText(entry) {
+  return entry.chapter && (entry.capitulo ?? 1) <= 1 ? ' · Capítulo ' + entry.chapter : '';
 }
 
 function evidenceMatches(entry, value) {
@@ -218,7 +267,7 @@ function hasMapFilters() {
 
 function refresh() {
   const scope = activeRoute?.points ?? entries;
-  const facets = scope.filter((entry) => spoilerVisible(entry) && (!region.value || entry.region === region.value) &&
+  const facets = scope.filter((entry) => contentVisible(entry) && (!region.value || entry.region === region.value) &&
     (!onlySaved || bookmarked.has(entry.id)) && (!onlyUnvisited || !opened.has(entry.id)) &&
     (!officialOnly.checked || entry.mapped) && evidenceMatches(entry,mapEvidence.value) && matching(entry,input.value));
   filtered = facets.filter((entry) => active.has(entry.type));
@@ -243,15 +292,15 @@ function renderList() {
   el('#result-title').textContent = onlySaved ? 'Tus guardados' : 'En el mapa';
   el('#result-total').textContent = filtered.length;
   const visitedVisible = filtered.filter((entry) => opened.has(entry.id)).length;
-  el('#map-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'ficha visible' : 'fichas visibles'} · ${visitedVisible} ${visitedVisible === 1 ? 'visitada' : 'visitadas'}`;
+  el('#map-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'ficha visible' : 'fichas visibles'} · ${visitedVisible} ${visitedVisible === 1 ? 'encontrada' : 'encontradas'}`;
   const scrollTop = results.scrollTop;
   results.innerHTML = filtered.length ? filtered.map((entry) => {
     const group = groups[entry.type];
     const status = opened.has(entry.id) ? icon('check') : bookmarked.has(entry.id) ? icon('bookmark') : '';
     return `<button type="button" class="result" data-id="${entry.id}" aria-current="${selected === entry}" style="--accent:${group.color}">
-      <span class="result-icon">${icon(group.icon)}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${evidenceLabels[entry.trust][0]}</span></span><span class="status-icon">${status}</span>
+      <span class="result-icon">${icon(group.icon)}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${trustLabels[entry.trust][0]}${contentNote(entry)}</span></span><span class="status-icon">${status}</span>
     </button>`;
-  }).join('') : '<p class="empty">No hay resultados con estos filtros.</p>';
+  }).join('') : `<div class="empty empty-state">${icon('search')}<p>No hay resultados con estos filtros.</p><p class="empty-hint">Prueba con otra palabra o pulsa «Mostrar todo» en las categorías.</p></div>`;
   results.scrollTop = scrollTop;
 }
 
@@ -267,6 +316,7 @@ function displayCamera() {
   if (!ready) {
     ready = true;
     resetCamera();
+    (window.requestIdleCallback ?? setTimeout)(ensureTerrain);
     return;
   }
   camera.z = ratio * camera.base;
@@ -312,12 +362,12 @@ function zoom(factor, x = camera.width/2, y = camera.height/2) {
   draw();
 }
 
-function centerOn(x,y,nextZoom,panelSpace = 0) {
+function centerOn(x,y,nextZoom,panelSpace = 0,drop = 0) {
   stopCamera();
   const start = {x:camera.x,y:camera.y,z:camera.z};
   const end = {
     x: (camera.width - panelSpace)/2 - (x - worldLeft)*nextZoom,
-    y: camera.height / 2 - (y - worldTop)*nextZoom,
+    y: camera.height / 2 + drop - (y - worldTop)*nextZoom,
     z: nextZoom
   };
   const started = performance.now();
@@ -363,7 +413,7 @@ function renderMarkers() {
     const group = groups[entry.type];
     const isCluster = point.entries.length > 1;
     button.type = 'button';
-    button.className = `map-point${isCluster ? ' cluster' : ''}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}`;
+    button.className = `map-point${isCluster ? ' cluster' : ' pin'}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}`;
     const mixed = [...new Set(point.entries.map((item) => item.type))];
     const colors = mixed.map((type) => groups[type].color);
     button.style.setProperty('--accent',isCluster ? colors[0] : group.color);
@@ -376,7 +426,7 @@ function renderMarkers() {
     else button.setAttribute('aria-current',String(entry === selected));
     const markerContent = isCluster ? String(point.entries.length) : step ? String(step) : icon(group.icon);
     if (button.dataset.content !== markerContent) {
-      button.innerHTML = markerContent;
+      button.innerHTML = isCluster ? markerContent : pinShape + `<span class="pin-glyph">${markerContent}</span>`;
       button.dataset.content = markerContent;
     }
     button.classList.toggle('route-stop-marker',Boolean(step));
@@ -402,10 +452,23 @@ function renderMarkers() {
   previous.forEach((button) => button.remove());
 }
 
-const labelPoints = [
-  ['MOUNT KALAGA',348,222],['PORT GELLHORN',160,390],['AMBROSIA',410,417],
-  ['VICE CITY',666,572],['GRASSRIVERS',293,777],['LEONIDA KEYS',364,1096]
-];
+const labelPoints = regionLabels;
+const pinShape = '<svg class="pin-shape" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 36.5S2.5 23.2 2.5 14a12.5 12.5 0 0 1 25 0c0 9.2-12.5 22.5-12.5 22.5Z"/></svg>';
+world.innerHTML = leonidaSvg({id:'atlas-base',layers:'base'}) + leonidaSvg({id:'atlas-mapa',layers:'top'});
+let medios = null;
+
+// Relieve rasterizado una vez por paleta: el zoom solo escala un mapa de bits.
+const terrains = new Map();
+async function ensureTerrain() {
+  if (!ready) return;
+  const palette = night ? 'noche' : 'clara';
+  if (!terrains.has(palette)) terrains.set(palette,rasterTerrain(palette,matchMedia('(pointer: coarse)').matches ? 1.75 : 2.5));
+  const canvas = await terrains.get(palette);
+  if (!canvas || (night ? 'noche' : 'clara') !== palette) return;
+  world.querySelector('.map-terrain')?.remove();
+  world.querySelector('.layers-base').after(canvas);
+  world.classList.add('terrain-ready');
+}
 el('#map-labels').innerHTML = labelPoints.map(([label]) => `<span class="map-label">${label}</span>`).join('');
 const labels = [...el('#map-labels').children];
 
@@ -413,7 +476,7 @@ function draw() {
   if (!ready) return;
   world.style.transform = `translate3d(${camera.x}px,${camera.y}px,0) scale(${camera.z})`;
   if (activeRoute) {
-    routeLine.setAttribute('points',activeRoute.points.filter(spoilerVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
+    routeLine.setAttribute('points',activeRoute.points.filter(contentVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
   }
   const ratio = camera.z/camera.base;
   const bucket = Math.round(ratio*10);
@@ -438,14 +501,17 @@ function draw() {
   el('#zoom-out').disabled = ratio <= minZoom + .001;
   el('#scale').textContent = `${Math.round(ratio*100)} % · Arrastra para explorar`;
   if (previewAt) positionPreview();
+  positionDetail();
 }
 
 function positionPreview() {
+  const point = previewAt;
   const [x,y] = fromWorld(previewAt.x,previewAt.y);
   const width = preview.offsetWidth;
   const height = preview.offsetHeight;
   preview.style.left = `${Math.max(7,Math.min(camera.width - width - 7,x-width/2))}px`;
-  preview.style.top = `${y-height > 12 ? y-height-20 : y+20}px`;
+  const lift = point.entries.length > 1 ? 20 : 44;
+  preview.style.top = `${y-height-lift > 8 ? y-height-lift : y+16}px`;
 }
 
 function hidePreview() {
@@ -458,7 +524,7 @@ function showPreview(point) {
   const [entry] = point.entries;
   previewAt = point;
   preview.innerHTML = point.entries.length === 1 ?
-    `<strong>${entry.title}</strong><small>${groups[entry.type].one} · ${entry.region}<br>${evidenceLabels[entry.trust][0]} · ${referenceText(entry)}</small>` :
+    `<strong>${entry.title}</strong><small>${groups[entry.type].one} · ${entry.region}<br>${trustLabels[entry.trust][0]} · ${referenceText(entry)}${contentNote(entry)}</small>` :
     `<strong>${point.entries.length} ubicaciones</strong><small>${point.entries.slice(0,3).map((item) => item.title).join(' · ')}${point.entries.length > 3 ? '…' : ''}</small>`;
   preview.hidden = false;
   positionPreview();
@@ -466,6 +532,8 @@ function showPreview(point) {
 
 function sourceLink(source) {
   const [text,href] = sources[source];
+  // Medios citados sin dirección pública: se nombran junto a la fuente enlazada.
+  if (!href) return `<span class="source">${text}</span>`;
   return `<a class="source" href="${href}" target="_blank" rel="noopener">${text} ${icon('external')}</a>`;
 }
 
@@ -476,12 +544,12 @@ function referenceText(entry) {
 }
 
 function evidenceBadge(entry) {
-  const [label, explanation] = evidenceLabels[entry.trust];
+  const [label, explanation] = trustLabels[entry.trust];
   return `<span class="trust-badge" data-trust="${entry.trust}" title="${explanation}">${label}</span>`;
 }
 
 function relatedMarkup(entry) {
-  const related = (entry.related ?? []).map((id) => index.get(id)).filter((item) => item && spoilerVisible(item));
+  const related = (entry.related ?? []).map((id) => index.get(id)).filter((item) => item && contentVisible(item));
   if (!related.length) return '';
   return `<div class="related-entries"><h4>Fichas relacionadas</h4><div>${related.map((item) =>
     `<button type="button" class="minor" data-point="${item.id}">${icon(groups[item.type].icon)} ${item.title}</button>`).join('')}</div></div>`;
@@ -492,6 +560,8 @@ function sourcesMarkup(entry) {
 }
 
 function showCluster(point,trigger) {
+  detailAt = {x:point.x,y:point.y,cluster:true};
+  if (mobileLayout.matches) setSheet('peek');
   selected = undefined;
   selectedCluster = point.entries;
   focusedFrom = trigger;
@@ -511,16 +581,18 @@ function codeMarkup(entry, mode) {
   }
   const copy = mode === 'detail' ? '<button class="quiet" type="button" data-action="copy-code">Copiar</button>' : '';
   const hide = mode === 'detail' && safeMode ? '<button class="quiet" type="button" data-action="code">Ocultar</button>' : '';
-  return `<div class="code-wrap"><span>Combinación</span><strong class="code">${entry.code}</strong>${copy}${hide}</div>`;
+  return `<div class="code-wrap"><span>${entry.codeLabel ?? 'Combinación'}</span><strong class="code">${entry.code}</strong>${copy}${hide}</div>`;
 }
 
 function renderDetail() {
   if (selectedCluster) {
+    detail.classList.remove('has-cover');
     detail.style.setProperty('--accent','#65efda');
     detail.innerHTML = `<div class="detail-head"><div><div class="detail-type">Marcadores próximos</div><h3>${selectedCluster.length} fichas en esta zona</h3></div>
       <button class="icon-button" type="button" data-action="close" aria-label="Cerrar marcadores próximos">${icon('x')}</button></div>
       <div class="cluster-entries">${selectedCluster.map((entry) => `<button type="button" class="minor" data-action="cluster-entry" data-id="${entry.id}">${icon(groups[entry.type].icon)} ${entry.title}</button>`).join('')}</div>`;
     detail.hidden = false;
+    positionDetail();
     return;
   }
   if (!selected) {
@@ -530,20 +602,61 @@ function renderDetail() {
   const group = groups[selected.type];
   const saved = bookmarked.has(selected.id);
   const visited = opened.has(selected.id);
+  const kind = `${group.one}${selected.subtype && selected.subtype !== group.one ? ' · ' + selected.subtype : ''}${chapterText(selected)}`;
   detail.style.setProperty('--accent',group.color);
-  detail.innerHTML = `<div class="detail-head"><div><div class="detail-type">${selected.subtype ?? group.one}${selected.chapter ? ' · Capítulo '+selected.chapter : ''}</div><h3>${selected.title}</h3></div>
-    <button class="icon-button" type="button" data-action="close" aria-label="Cerrar detalle">${icon('x')}</button></div>
-    <div class="evidence-line">${evidenceBadge(selected)}<span>${selected.region} · ${referenceText(selected)}</span></div>
+  const cover = selected.type === 'place' ? medios?.fondo(selected.region) : null;
+  // La foto de cabecera se conserva al rehacer la ficha (guardar, encontrado…)
+  // para que no vuelva a negro ni repita el fundido.
+  const previous = detail.querySelector('.detail-cover');
+  const kept = cover && previous?.querySelector('img')?.getAttribute('src') === cover.src[800] ? previous : null;
+  detail.classList.toggle('has-cover',Boolean(cover));
+  detail.innerHTML = `${cover && !kept ? foto(cover,{sizes:'340px',className:'detail-cover',alt:''}) : ''}<div class="detail-head"><span class="detail-icon">${icon(group.icon)}</span><div><div class="detail-type">${kind}</div><h3>${selected.title}</h3>
+    <div class="detail-area">${selected.region} · ${referenceText(selected)}</div></div>
+    <button class="icon-button" type="button" data-action="close" aria-label="Cerrar ficha">${icon('x')}</button></div>
+    <div class="evidence-line">${evidenceBadge(selected)}${contentBadges(selected)}</div>
     <p class="detail-copy">${selected.body}</p>${codeMarkup(selected,'detail')}
+    <button type="button" class="found-button" data-action="visit" aria-pressed="${visited}">${icon('check')} ${visited ? 'Encontrado' : 'Marcar como encontrado'}</button>
     <div class="detail-actions">
       <button type="button" class="minor" data-action="save" aria-pressed="${saved}">${icon('bookmark')} ${saved ? 'Guardado' : 'Guardar'}</button>
-      <button type="button" class="minor" data-action="visit" aria-pressed="${visited}">${icon('check')} ${visited ? 'Completado' : 'Marcar completado'}</button>
-      <button type="button" class="minor" data-action="share">${icon('link')} Enlace privado</button>
       <button type="button" class="minor" data-action="route">${icon('route')} Añadir a ruta</button>
+      <button type="button" class="minor" data-action="share">${icon('link')} Enlace</button>
       <button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>
-    </div>${relatedMarkup(selected)}${sourcesMarkup(selected)}
+    </div>${relatedMarkup(selected)}<div class="detail-sources"><span>Fuente</span>${sourcesMarkup(selected)}</div>
     ${selected.reviewedAt ? `<p class="source-date">Revisión editorial · ${selected.reviewedAt}</p>` : ''}`;
+  if (kept) detail.prepend(kept);
+  else marcarCargadas(detail);
   detail.hidden = false;
+  positionDetail();
+}
+
+// Ficha emergente: en escritorio se ancla sobre el pin; en móvil es una tarjeta inferior.
+function positionDetail() {
+  if (detail.hidden || !detailAt) return;
+  if (mobileLayout.matches || !camera.width) {
+    detail.style.left = detail.style.top = '';
+    detail.removeAttribute('data-placement');
+    return;
+  }
+  const [x,y] = fromWorld(detailAt.x,detailAt.y);
+  const lift = detailAt.cluster ? 22 : 44;
+  const width = detail.offsetWidth;
+  const height = detail.offsetHeight;
+  let left = Math.max(10,Math.min(camera.width - width - 10,x - width / 2));
+  let top;
+  let placement = 'top';
+  if (y - lift - height >= 10) top = y - lift - height;
+  else if (y + 14 + height <= camera.height - 10) {
+    top = y + 14;
+    placement = 'bottom';
+  } else {
+    placement = 'side';
+    top = Math.max(10,Math.min(camera.height - height - 10,y - height / 2 - 18));
+    left = x + 26 + width <= camera.width - 10 ? x + 26 : Math.max(10,x - width - 26);
+  }
+  detail.style.left = `${left}px`;
+  detail.style.top = `${top}px`;
+  detail.dataset.placement = placement;
+  detail.style.setProperty('--arrow-x',`${Math.max(18,Math.min(width - 18,x - left))}px`);
 }
 
 function closeDetail(restore) {
@@ -566,6 +679,8 @@ function closeDetail(restore) {
 function selectEntry(entry, trigger, center = true) {
   selectedCluster = undefined;
   selected = entry;
+  detailAt = {x:entry.x,y:entry.y};
+  if (mobileLayout.matches) setSheet('peek');
   focusedFrom = trigger;
   showCode = false;
   hidePreview();
@@ -574,7 +689,7 @@ function selectEntry(entry, trigger, center = true) {
   renderList();
   clusterZoom = undefined;
   draw();
-  if (center) centerOn(entry.x,entry.y,Math.max(camera.z,camera.base*2.05),camera.width < 540 ? 0 : 195);
+  if (center) centerOn(entry.x,entry.y,Math.max(camera.z,camera.base*2.05),0,mobileLayout.matches ? -camera.height * .2 : camera.height * .2);
   detail.focus({preventScroll:true});
 }
 
@@ -588,18 +703,35 @@ function resetMapFilters() {
   region.value = '';
 }
 
+const viewFor = (hash) => ['', '#', '#inicio'].includes(hash) ? 'home' : hash === '#explorar' ? 'map' : 'page';
+
+function setView(view) {
+  const root = document.documentElement;
+  if (root.dataset.view === view) return false;
+  root.dataset.view = view;
+  if (view === 'map') {
+    scrollTo(0,0);
+    displayCamera();
+  }
+  dispatchEvent(new CustomEvent('atlas:view',{detail:view}));
+  return true;
+}
+
+// Abre el mapa a pantalla completa y deja la cámara lista antes de centrar nada.
 function scrollToMap() {
-  const destination = mobileLayout.matches ? map : el('#explorar');
-  destination.scrollIntoView({block:'start',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+  if (location.hash !== '#explorar') history.pushState(null,'','#explorar');
+  setView('map');
+  updateNavigation();
+  displayCamera();
 }
 
 function openOnMap(id,trigger,scroll = true) {
   const entry = index.get(id);
-  if (!entry || !spoilerVisible(entry)) return;
+  if (!entry || !contentVisible(entry)) return;
   if (activeRoute && !activeRoute.stops.includes(id)) activeRoute = undefined;
+  if (scroll) scrollToMap();
   resetMapFilters();
   refresh();
-  if (scroll) scrollToMap();
   selectEntry(entry,trigger);
 }
 
@@ -648,7 +780,7 @@ function renderGuide() {
   const subtype = guideSubtype.value;
   const trust = guideEvidence.value;
   const available = entries.filter((entry) => (
-    entry.type === guide && spoilerVisible(entry) && evidenceMatches(entry,trust) &&
+    entry.type === guide && contentVisible(entry) && evidenceMatches(entry,trust) &&
     (guide !== 'safe' || !codeType || (codeType === 'disputed' ? entry.trust === 'disputed' :
       codeType === 'variable' ? entry.code === 'Variable' : Boolean(entry.code && entry.code !== 'Variable'))) &&
     (!subtype || entry.subtype === subtype) &&
@@ -656,7 +788,7 @@ function renderGuide() {
   ));
   el('#db-results').innerHTML = available.length ? available.map((entry) => `<article class="db-result" style="--accent:${group.color}">
     <div class="evidence-line">${evidenceBadge(entry)}<span>${referenceText(entry)}</span></div>
-    <div class="entry-flags">${entry.region} · ${entry.subtype ?? group.one}${entry.chapter ? ' · Capítulo '+entry.chapter : ''}</div>
+    <div class="entry-flags">${entry.region} · ${entry.subtype ?? group.one}${chapterText(entry)}${contentNote(entry)}</div>
     <h4>${entry.title}</h4><p>${entry.body}</p>${codeMarkup(entry,'guide')}
     ${sourcesMarkup(entry)}<button type="button" class="minor" data-action="open" data-id="${entry.id}">${icon('pin')} Ver en el mapa</button></article>`).join('') :
     '<p class="empty">No hay fichas que coincidan con tu búsqueda.</p>';
@@ -667,14 +799,33 @@ function changeSpoilers(value) {
   showCode = false;
   write('hideSpoilers',safeMode);
   markControls();
+  contentChanged(el('#spoiler'));
+}
+
+function changeAdult(value, trigger) {
+  if (value && !adultConfirmed) {
+    adultTrigger = trigger;
+    markControls();
+    el('#adult-dialog').showModal();
+    return;
+  }
+  adultMode = value;
+  write('adult',adultMode);
+  markControls();
+  contentChanged(trigger);
+}
+
+// Recuentos, listas y fichas tras cambiar «Sin spoilers» o «+18».
+function contentChanged(trigger) {
   refresh();
   renderDetail();
   renderGuide();
+  updateContentCounts();
   communityApp?.render();
-  if (!safeMode && pendingSharedId) {
-    const id = pendingSharedId;
+  const pending = pendingSharedId && index.get(pendingSharedId);
+  if (pending && contentVisible(pending)) {
     pendingSharedId = undefined;
-    openOnMap(id,el('#spoiler'));
+    openOnMap(pending.id,trigger);
   }
 }
 
@@ -729,10 +880,11 @@ for (const name of ['pointerup','pointercancel','lostpointercapture']) map.addEv
   map.classList.toggle('dragging',pointers.size > 0);
 });
 map.addEventListener('wheel',(event) => {
-  if (event.target.closest('.detail') || (!event.ctrlKey && !el('#explorar').classList.contains('expanded'))) return;
+  if (event.target.closest('.detail,.map-preview')) return;
   event.preventDefault();
   const box = map.getBoundingClientRect();
-  zoom(event.deltaY < 0 ? 1.2 : 1/1.2,event.clientX-box.left,event.clientY-box.top);
+  const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
+  zoom(Math.min(1.25,Math.max(.8,Math.pow(1.0018,-delta))),event.clientX-box.left,event.clientY-box.top);
 },{passive:false});
 map.addEventListener('keydown',(event) => {
   if (event.target !== map) return;
@@ -757,27 +909,41 @@ el('#zoom-out').onclick = () => zoom(1/1.32);
 el('#reset-map').onclick = () => activeRoute ? centerRoute() : resetCamera();
 el('#expand-map').onclick = toggleExpand;
 el('#spoiler').onclick = () => changeSpoilers(!safeMode);
+el('#spoiler-toggle').onchange = (event) => changeSpoilers(event.target.checked);
+el('#adult').onclick = (event) => changeAdult(!adultMode,event.currentTarget);
+el('#adult-toggle').onchange = (event) => changeAdult(event.target.checked,event.target);
+el('#adult-confirm').onclick = () => {
+  adultConfirmed = true;
+  write('adultConfirmed',true);
+  el('#adult-dialog').close();
+  changeAdult(true,adultTrigger);
+};
+el('#adult-dialog').addEventListener('close',() => adultTrigger?.focus({preventScroll:true}));
 el('#layer').onclick = () => {
   night = !night;
   write('night',night);
   markControls();
 };
-el('#categories').onclick = (event) => {
-  const button = event.target.closest('[data-type]');
-  if (!button) return;
-  const type = button.dataset.type;
-  if (active.has(type)) active.delete(type);
-  else active.add(type);
+el('#categories').onchange = (event) => {
+  const type = event.target.dataset.type;
+  if (!type) return;
+  if (event.target.checked) active.add(type);
+  else active.delete(type);
   refresh();
-  el(`#categories [data-type="${type}"]`).focus({preventScroll:true});
+  el(`#categories [data-type="${type}"]`)?.focus({preventScroll:true});
 };
-el('#toggle-all').onclick = () => {
-  if (active.size) active.clear();
-  else Object.keys(groups).forEach((type) => active.add(type));
+el('#show-all').onclick = () => {
+  Object.keys(groups).forEach((type) => active.add(type));
   refresh();
+  el('#hide-all').focus({preventScroll:true});
 };
-el('#saved-toggle').onclick = () => { onlySaved = !onlySaved; refresh(); };
-el('#visited-toggle').onclick = () => { onlyUnvisited = !onlyUnvisited; refresh(); };
+el('#hide-all').onclick = () => {
+  active.clear();
+  refresh();
+  el('#show-all').focus({preventScroll:true});
+};
+el('#saved-toggle').onchange = (event) => { onlySaved = event.target.checked; refresh(); };
+el('#visited-toggle').onchange = (event) => { onlyUnvisited = event.target.checked; refresh(); };
 officialOnly.onchange = refresh;
 mapEvidence.onchange = refresh;
 el('#reset-filters').onclick = () => {
@@ -800,7 +966,6 @@ results.onclick = (event) => {
   const button = event.target.closest('[data-id]');
   if (!button) return;
   selectEntry(index.get(button.dataset.id),button);
-  if (mobileLayout.matches) scrollToMap();
 };
 detail.onclick = async (event) => {
   const button = event.target.closest('[data-action]');
@@ -859,7 +1024,7 @@ function toggleProgressMark(id, save = false) {
   const persisted = write('progress',currentProgress());
   const message = save
     ? (wasMarked ? 'Ficha eliminada de guardados.' : 'Ficha guardada.')
-    : (wasMarked ? 'Ficha marcada como pendiente.' : 'Ficha marcada como completada.');
+    : (wasMarked ? 'Ficha marcada como pendiente.' : 'Ficha marcada como encontrada.');
   toast(persisted ? message : 'Cambio aplicado temporalmente. Exporta tu progreso para conservarlo.');
   refresh();
 }
@@ -913,6 +1078,7 @@ document.addEventListener('keydown',(event) => {
   }
 });
 function showRegion(name, pending = false) {
+  scrollToMap();
   resetMapFilters();
   activeRoute = undefined;
   region.value = name;
@@ -920,12 +1086,11 @@ function showRegion(name, pending = false) {
   if (pending) active.delete('community');
   closeDetail(false);
   region.onchange();
-  scrollToMap();
   map.focus({preventScroll:true});
 }
 
 function centerRoute() {
-  const points = activeRoute.points.filter(spoilerVisible);
+  const points = activeRoute.points.filter(contentVisible);
   if (!points.length) return;
   const xs = points.map((entry) => entry.x);
   const ys = points.map((entry) => entry.y);
@@ -938,6 +1103,7 @@ function centerRoute() {
 }
 
 function setRoute(id, scroll = true) {
+  if (scroll) scrollToMap();
   resetMapFilters();
   activeRoute = routeIndex.get(id);
   closeDetail(false);
@@ -945,10 +1111,7 @@ function setRoute(id, scroll = true) {
   displayCamera();
   if (activeRoute) centerRoute();
   else resetCamera();
-  if (scroll) {
-    scrollToMap();
-    map.focus({preventScroll:true});
-  }
+  if (scroll) map.focus({preventScroll:true});
 }
 
 function buildRouteIndex() {
@@ -992,7 +1155,7 @@ function toggleSavedRoute(id) {
 }
 
 function renderRoutes() {
-  const state = JSON.stringify([activeRoute?.id,safeMode,myRoutesOnly,[...opened],[...savedRoutes],personalRoutes]);
+  const state = JSON.stringify([activeRoute?.id,safeMode,adultMode,myRoutesOnly,[...opened],[...savedRoutes],personalRoutes]);
   if (routeState === state) return;
   routeState = state;
   const cards = [...routeIndex.values()].filter((route) =>
@@ -1001,7 +1164,7 @@ function renderRoutes() {
   el('#my-itineraries').setAttribute('aria-pressed',String(myRoutesOnly));
   el('#my-route-count').textContent = [...routeIndex.values()].filter((route) => route.personal || savedRoutes.has(route.id)).length;
   el('#itineraries').innerHTML = cards.length ? cards.map((route) => {
-    const visible = route.points.filter(spoilerVisible);
+    const visible = route.points.filter(contentVisible);
     const visited = visible.filter((entry) => opened.has(entry.id)).length;
     const omitted = route.stops.length - visible.length;
     const saved = savedRoutes.has(route.id);
@@ -1030,7 +1193,7 @@ function renderRoutes() {
   const dockFocused = routeDock.contains(document.activeElement) ? document.activeElement.dataset : null;
   routeDock.style.setProperty('--route',activeRoute.color);
   routeOverlay.style.setProperty('--route',activeRoute.color);
-  const stops = activeRoute.points.filter(spoilerVisible);
+  const stops = activeRoute.points.filter(contentVisible);
   const nextStop = stops.find((entry) => !opened.has(entry.id));
   routeDock.innerHTML = `
     <div class="route-dock-head"><strong>${icon('route')} ${escapeText(activeRoute.title)}</strong><button type="button" class="quiet" data-route-clear>Cerrar ruta</button></div>
@@ -1058,13 +1221,13 @@ function editRoute(id,firstStop) {
 function renderRouteDraft() {
   const query = el('#route-search').value;
   const suggestions = entries.filter((entry) =>
-    !draftStops.includes(entry.id) && spoilerVisible(entry) && (query ? matching(entry,query) : bookmarked.has(entry.id))).slice(0,8);
+    !draftStops.includes(entry.id) && contentVisible(entry) && (query ? matching(entry,query) : bookmarked.has(entry.id))).slice(0,8);
   el('#route-suggestions').innerHTML = suggestions.length ? suggestions.map((entry) =>
     `<button type="button" class="minor" data-draft-add="${entry.id}">${icon('plus')} ${entry.title} <small>${entry.region}</small></button>`
   ).join('') : `<p>${query ? 'No hay coincidencias entre las paradas disponibles.' : 'Busca una ubicación o añade una desde tus favoritos.'}</p>`;
   el('#route-stops-edit').innerHTML = draftStops.length ? draftStops.map((id,i) => {
     const entry = index.get(id);
-    const title = entry && spoilerVisible(entry) ? entry.title : 'Parada oculta o fuera del catálogo';
+    const title = entry && contentVisible(entry) ? entry.title : 'Parada oculta o fuera del catálogo';
     return `<li><span>${title}</span><div>
       <button class="minor" type="button" data-draft="up" data-order="${i}" aria-label="Subir parada ${i+1}" ${i ? '' : 'disabled'}>Subir</button>
       <button class="minor" type="button" data-draft="down" data-order="${i}" aria-label="Bajar parada ${i+1}" ${i+1 < draftStops.length ? '' : 'disabled'}>Bajar</button>
@@ -1142,28 +1305,43 @@ el('#route-delete').onclick = (event) => {
 };
 
 function renderProgress() {
-  const state = JSON.stringify([safeMode,[...opened],[...bookmarked],entries.length]);
+  const state = JSON.stringify([safeMode,adultMode,[...opened],[...bookmarked],entries.length]);
   if (progressState === state) return;
   progressState = state;
-  const visible = catalog.filter(spoilerVisible);
+  const visible = catalog.filter(contentVisible);
   const visitedCount = visible.filter((entry) => opened.has(entry.id)).length;
-  const saved = entries.filter((entry) => spoilerVisible(entry) && bookmarked.has(entry.id));
+  const saved = entries.filter((entry) => contentVisible(entry) && bookmarked.has(entry.id));
   const percent = Math.round(visitedCount * 100 / visible.length);
   el('#progress-overview').innerHTML = `
     <div class="progress-dial" style="--percent:${percent}%"><strong>${percent}%</strong></div>
-    <div><h3>Exploración del atlas</h3><p>${visitedCount} de ${visible.length} fichas completadas</p>
-    <p>${saved.length} ${saved.length === 1 ? 'ubicación guardada' : 'ubicaciones guardadas'}${safeMode ? ' · Modo sin spoilers' : ''}</p></div>
+    <div><h3>Exploración del atlas</h3><p>${visitedCount} de ${visible.length} fichas encontradas</p>
+    <p>${saved.length} ${saved.length === 1 ? 'ubicación guardada' : 'ubicaciones guardadas'}${safeMode ? ' · Modo sin spoilers' : ''}${adultMode ? ' · +18 visible' : ''}</p></div>
     <button class="outline" type="button" data-map-pending>${icon('pin')} Ver pendientes</button>`;
+  el('#progress-global').innerHTML = `<div class="progress-global-text"><strong>${visitedCount} de ${visible.length}</strong> encontrados <span>${percent} %</span></div>
+    <progress max="${visible.length}" value="${visitedCount}" aria-label="Progreso global: ${visitedCount} de ${visible.length} encontrados"></progress>`;
+  renderPortada(visible);
   el('#progress-groups').innerHTML = Object.entries(groups)
     .filter(([type]) => visible.some((entry) => entry.type === type))
     .map(([type, group]) => {
       const available = visible.filter((entry) => entry.type === type);
       const visited = available.filter((entry) => opened.has(entry.id)).length;
-      return `<div class="progress-item" style="--accent:${group.color}">
-        <span>${icon(group.icon)} ${group.label}</span><strong>${visited} / ${available.length}</strong>
+      const share = Math.round(visited * 100 / available.length);
+      return `<div class="progress-item" style="--accent:${group.color};--percent:${share}%">
+        <span class="progress-ring" aria-hidden="true">${icon(group.icon)}</span>
+        <span>${group.label}</span><strong>${visited} / ${available.length}</strong>
         <progress max="${available.length}" value="${visited}" aria-label="Progreso en ${group.label.toLowerCase()}"></progress>
       </div>`;
     }).join('');
+  el('#progress-regions').innerHTML = districts.map(([name,id]) => {
+    const available = visible.filter((entry) => entry.region === name);
+    if (!available.length) return '';
+    const visited = available.filter((entry) => opened.has(entry.id)).length;
+    const share = Math.round(visited * 100 / available.length);
+    const image = medios?.fondo(name);
+    return `<li><button type="button" class="progress-region" data-region-page="${id}" style="--percent:${share}%" aria-label="${name}: ${share} % explorado, ${visited} de ${available.length}. Ver región">
+      ${image ? foto(image,{sizes:"(max-width: 760px) 46vw, 220px",alt:"",tag:"span"}) : `<span class="progress-region-art" aria-hidden="true">${scene(escenaRegion[name] ?? 'vice',`pr-${id}`)}</span>`}
+      <span class="progress-region-copy"><strong>${share} %</strong><span>${name}</span><span class="progress-region-bar"><span></span></span></span></button></li>`;
+  }).join('');
   el('#progress-saved').innerHTML = saved.length ? `<ul>${saved.map((entry) =>
     `<li><button class="minor" type="button" data-point="${entry.id}">${icon('bookmark')} ${entry.title}</button></li>`).join('')}</ul>`
     : '<p>Guarda una ubicación desde su ficha y aparecerá aquí.</p>';
@@ -1176,7 +1354,7 @@ function renderBreakdown() {
   const expanded = new Set([...rows.querySelectorAll('details[open]')].map((node) => node.dataset.progress));
   const collections = new Map();
   for (const entry of catalog) {
-    if (!spoilerVisible(entry)) continue;
+    if (!contentVisible(entry)) continue;
     if (selection === 'collectible' && entry.type !== 'collectible') continue;
     const name = selection === 'region' ? entry.region : entry.subtype ?? 'Otros coleccionables';
     if (!collections.has(name)) collections.set(name,[]);
@@ -1212,21 +1390,256 @@ function regionBreakdown(name, group, pending) {
 
 el('#progress-filter').onchange = renderBreakdown;
 
-function updateMobileFilters() {
-  const expanded = !mobileLayout.matches || mobileFiltersOpen;
-  el('#filter-options').hidden = !expanded;
-  el('#mobile-filters').setAttribute('aria-expanded',String(expanded));
+// Hoja inferior del panel en móvil: «peek» muestra buscador y progreso,
+// «half» y «full» abren los filtros. Se arrastra desde el asa o se pulsa.
+const panel = el('#map-panel');
+const sheetStates = ['peek','half','full'];
+
+function sheetHeights() {
+  const total = panel.parentElement.clientHeight;
+  return {peek:Math.min(166,total * .4),half:Math.round(total * .55),full:total - 8};
+}
+
+function setSheet(state, focus = false) {
+  sheetState = state;
+  if (state === 'peek') el('#panel-body').scrollTop = 0;
+  updateSheet();
+  if (focus && state !== 'peek') el('#search').focus({preventScroll:true});
+}
+
+function updateSheet(offset) {
+  const button = el('#mobile-filters');
+  if (!mobileLayout.matches) {
+    panel.style.removeProperty('--sheet-offset');
+    panel.removeAttribute('data-sheet');
+    button.setAttribute('aria-expanded','true');
+    el('#explorar').style.removeProperty('--sheet-visible');
+    return;
+  }
+  const heights = sheetHeights();
+  const visible = offset ?? heights[sheetState];
+  panel.dataset.sheet = sheetState;
+  panel.style.setProperty('--sheet-offset',`${heights.full - visible}px`);
+  el('#explorar').style.setProperty('--sheet-visible',`${Math.min(visible,heights.half)}px`);
+  button.setAttribute('aria-expanded',String(sheetState !== 'peek'));
+  el('#sheet-label').textContent = sheetState === 'peek' ? 'Abrir filtros y progreso' : 'Cerrar filtros';
+  requestAnimationFrame(positionDetail);
+}
+
+let sheetDrag;
+el('.sheet-handle').addEventListener('pointerdown',(event) => {
+  if (!mobileLayout.matches) return;
+  const heights = sheetHeights();
+  sheetDrag = {y:event.clientY,start:heights[sheetState],moved:false,pointer:event.pointerId};
+});
+el('.sheet-handle').addEventListener('pointermove',(event) => {
+  if (!sheetDrag) return;
+  const heights = sheetHeights();
+  const dy = sheetDrag.y - event.clientY;
+  if (!sheetDrag.moved && Math.abs(dy) > 6) {
+    sheetDrag.moved = true;
+    event.currentTarget.setPointerCapture(sheetDrag.pointer);
+  }
+  if (!sheetDrag.moved) return;
+  panel.classList.add('dragging');
+  updateSheet(Math.max(heights.peek,Math.min(heights.full,sheetDrag.start + dy)));
+});
+el('.sheet-handle').addEventListener('pointerup',(event) => {
+  if (!sheetDrag) return;
+  const drag = sheetDrag;
+  sheetDrag = undefined;
+  panel.classList.remove('dragging');
+  if (!drag.moved) return;
+  const heights = sheetHeights();
+  const visible = drag.start + drag.y - event.clientY;
+  sheetState = sheetStates.reduce((best,state) => Math.abs(heights[state] - visible) < Math.abs(heights[best] - visible) ? state : best,'peek');
+  updateSheet();
+  el('#mobile-filters').dataset.skipClick = '1';
+  setTimeout(() => delete el('#mobile-filters').dataset.skipClick,400);
+});
+el('.sheet-handle').addEventListener('pointercancel',() => {
+  sheetDrag = undefined;
+  panel.classList.remove('dragging');
+  updateSheet();
+});
+el('#mobile-filters').onclick = (event) => {
+  if (event.currentTarget.dataset.skipClick) {
+    delete event.currentTarget.dataset.skipClick;
+    return;
+  }
+  setSheet(sheetState === 'peek' ? 'half' : 'peek');
+};
+el('#panel-body').addEventListener('focusin',(event) => {
+  if (mobileLayout.matches && sheetState === 'peek' && !event.target.closest('.search')) setSheet('full');
+});
+el('#search').addEventListener('focus',() => {
+  if (mobileLayout.matches && sheetState === 'peek') setSheet('half');
+});
+
+// Panel lateral plegable en escritorio.
+function updatePanel() {
+  const open = mobileLayout.matches || panelOpen;
+  el('#explorar').classList.toggle('panel-closed',!open);
+  const button = el('#panel-toggle');
+  button.setAttribute('aria-expanded',String(open));
+  button.innerHTML = icon('panel') + (open ? 'Ocultar panel' : 'Mostrar panel');
+}
+el('#panel-toggle').onclick = () => {
+  panelOpen = !panelOpen;
+  write('panel',panelOpen);
+  updatePanel();
+  if (panelOpen) el('#search').focus({preventScroll:true});
+};
+panelOpen = read('panel',true) !== false;
+mobileLayout.addEventListener('change',() => {
+  updateSheet();
+  updatePanel();
+});
+
+// Recuento real de la portada «Lo que encontrarás».
+const portadaTypes = ['safe','weapon','vehicle','collectible','secret','activity','community'];
+let portadaState;
+function renderPortada(visible) {
+  const counts = byGroup(entries.filter(contentVisible));
+  const state = JSON.stringify([counts,visible.length]);
+  if (state === portadaState) return;
+  portadaState = state;
+  el('#portada-total').textContent = entries.filter(contentVisible).length;
+  el('#portada-categories').style.setProperty('--n',portadaTypes.length);
+  el('#portada-categories').innerHTML = portadaTypes.map((type,i) => {
+    const group = groups[type];
+    return `<li style="--i:${i};--accent:${group.color}"><button type="button" class="ring-item" data-portada-type="${type}">
+      <span class="ring-icon">${icon(group.icon)}</span><strong>${counts[type]}</strong><span>${group.label}</span></button></li>`;
+  }).join('');
+}
+
+function regionArt(name, id, {sizes = '(max-width: 760px) 92vw, 25vw',hero = false} = {}) {
+  const image = medios?.fondo(name);
+  return image ? foto(image,{sizes,alt:'',loading:hero ? 'eager' : 'lazy',priority:hero})
+    : `<div class="region-scene" aria-hidden="true">${scene(escenaRegion[name] ?? 'vice',`${hero ? 'rp' : 'd'}-${id}`)}</div>`;
+}
+
+function renderDistricts() {
+  el('#districts').innerHTML = districts.map(([name,id,label,body]) => {
+    const places = visiblePlaces(name);
+    const photos = medios?.porRegion.get(name)?.length ?? 0;
+    return `<article class="district-card">
+      <div class="district-photo">${regionArt(name,id)}<span class="district-label">${label}</span>${photos ? `<span class="district-count">${icon('image')} ${photos}</span>` : ''}</div>
+      <div class="editorial-card-body"><h3>${name}</h3><p>${body}</p>
+        <div class="district-actions">
+          <button class="primary" type="button" data-region-page="${id}" aria-label="Ver la página de ${name}">${icon('image')} Ver región</button>
+          <button class="outline" type="button" data-district="${id}" aria-label="${districtMapLabel(name,places)}">${icon('pin')} Mapa</button>
+        </div>
+      </div></article>`;
+  }).join('');
+}
+
+// Página de región: cabecera con foto, recuento por categoría y galería con visor.
+let regionPageId;
+let regionOpener;
+let regionReturn = '#regiones';
+let gallery = [];
+let galleryIndex = 0;
+let galleryTrigger;
+
+function renderRegionPage() {
+  const page = el('#region-page');
+  const district = districts.find(([,id]) => id === regionPageId);
+  if (!district) {
+    page.hidden = true;
+    return;
+  }
+  const [name,id,label,body] = district;
+  const visible = entries.filter((entry) => entry.region === name && contentVisible(entry));
+  const found = visible.filter((entry) => opened.has(entry.id)).length;
+  const counts = byGroup(visible);
+  gallery = medios?.porRegion.get(name) ?? [];
+  page.innerHTML = `<header class="region-hero">${regionArt(name,id,{sizes:'100vw',hero:true})}
+      <div class="region-hero-copy"><p class="region-kicker">${label}</p><h2 id="region-page-title">${name}</h2><p>${body}</p>
+        <div class="region-hero-actions"><button class="primary" type="button" data-district="${id}">${icon('map')} Ver en el mapa</button>
+        <button class="outline" type="button" data-region-close>${icon('x')} Cerrar región</button></div></div></header>
+    <div class="region-stats" aria-label="Fichas de ${name} por categoría">
+      <div class="region-stat region-stat-total"><strong>${visible.length}</strong><span>fichas · ${found} encontradas</span></div>
+      ${Object.entries(groups).filter(([type]) => counts[type]).map(([type,group]) => `<div class="region-stat" style="--accent:${group.color}"><span class="region-stat-icon">${icon(group.icon)}</span><strong>${counts[type]}</strong><span>${group.label}</span></div>`).join('')}
+    </div>
+    <section class="region-gallery" aria-labelledby="region-gallery-title"><h3 id="region-gallery-title">Galería de ${name}</h3>
+      ${gallery.length ? `<ul class="gallery-grid">${gallery.map((image,i) => `<li><button type="button" class="gallery-item" data-gallery="${i}" aria-label="Ampliar foto: ${escapeText(image.alt)}">${foto(image,{sizes:'(max-width: 760px) 46vw, 300px',tag:'span'})}</button></li>`).join('')}</ul>`
+        : medios ? `<div class="empty-state">${icon('image')}<p>Todavía no hay fotos de ${name} en el Atlas.</p><p class="empty-hint">Usa «Ver en el mapa» para recorrer sus fichas.</p></div>`
+        : `<div class="empty-state">${icon('image')}<p>Esta copia del Atlas no incluye fotos.</p><p class="empty-hint">Las capturas se preparan con <code>npm run imagenes</code> y no se publican en el repositorio.</p></div>`}
+    </section>`;
+  page.hidden = false;
+}
+
+function openRegionPage(id, focus = true) {
+  if (!districts.some(([,district]) => district === id)) return;
+  regionPageId = id;
+  renderRegionPage();
+  const page = el('#region-page');
+  page.scrollIntoView({block:'start',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
+  if (focus) page.focus({preventScroll:true});
+}
+
+function showGallery(i) {
+  const image = gallery[i];
+  if (!image) return;
+  galleryIndex = i;
+  const img = el('#lightbox-image');
+  img.src = image.src[1600];
+  img.width = image.ancho;
+  img.height = image.alto;
+  img.alt = image.alt;
+  el('#lightbox-caption').textContent = image.alt;
+  el('#lightbox-count').textContent = `${i + 1} de ${gallery.length}`;
+  const focused = document.activeElement;
+  el('#lightbox-prev').disabled = i === 0;
+  el('#lightbox-next').disabled = i === gallery.length - 1;
+  // Si el botón con el foco se desactiva (primera o última foto), el foco pasa a uno activo.
+  if (lightbox.open && (focused?.disabled || !lightbox.contains(document.activeElement))) focusGallery();
+}
+
+function focusGallery() {
+  const target = ['#lightbox-next','#lightbox-prev'].map(el).find((button) => !button.disabled) ?? lightbox.querySelector('[data-close-dialog]');
+  target.focus();
+}
+
+const lightbox = el('#lightbox');
+el('#lightbox-prev').onclick = () => showGallery(galleryIndex - 1);
+el('#lightbox-next').onclick = () => showGallery(galleryIndex + 1);
+lightbox.addEventListener('keydown',(event) => {
+  if (event.key === 'ArrowLeft') showGallery(galleryIndex - 1);
+  if (event.key === 'ArrowRight') showGallery(galleryIndex + 1);
+});
+lightbox.addEventListener('click',(event) => { if (event.target === lightbox) lightbox.close(); });
+lightbox.addEventListener('close',() => galleryTrigger?.focus({preventScroll:true}));
+
+const guideCount = (type) => `${entries.filter((entry) => entry.type === type && contentVisible(entry)).length} fichas`;
+const visiblePlaces = (name) => entries.filter((entry) => entry.type === 'place' && entry.region === name && contentVisible(entry)).length;
+const districtMapLabel = (name, places) => `Explorar ${name} en el mapa (${places} ${places === 1 ? 'lugar' : 'lugares'})`;
+
+// Actualiza en su sitio los recuentos de guías y regiones (sin rehacer las fotos).
+function updateContentCounts() {
+  document.querySelectorAll('#featured [data-guide]').forEach((card) => {
+    card.querySelector('.guide-count').textContent = guideCount(card.dataset.guide);
+  });
+  for (const [name,id] of districts) {
+    el(`#districts [data-district="${id}"]`)?.setAttribute('aria-label',districtMapLabel(name,visiblePlaces(name)));
+  }
+}
+
+function renderFeatured() {
+  el('#featured').innerHTML = featuredGuides.map(([type,title,copy]) => {
+    const image = medios?.get(destacadas.guias[type]);
+    return `<button type="button" class="guide-card${image ? ' has-photo' : ''}" data-guide="${type}" aria-expanded="${guide === type}" aria-controls="guide-database" style="--accent:${groups[type].color}">
+      ${image ? foto(image,{sizes:'(max-width: 760px) 50vw, 33vw',alt:'',tag:'span'}) : ''}
+      <span class="guide-card-body"><span class="guide-symbol">${icon(groups[type].icon)}</span><h3>${title}</h3><p>${copy}</p>
+      <span class="guide-count">${guideCount(type)}</span></span>
+    </button>`;
+  }).join('');
+  if (guide) guideButton = el(`[data-guide="${guide}"]`);
 }
 
 function renderEditorial() {
-  el('#districts').innerHTML = districts.map(([name,id,label,body]) => {
-    const places = entries.filter((entry) => entry.type === 'place' && entry.region === name).length;
-    return `<article class="district-card">
-      <div class="district-photo"><span>${label}</span></div>
-      <div class="editorial-card-body"><h3>${name}</h3><p>${body}</p>
-        <button class="outline" type="button" data-district="${id}" aria-label="Explorar ${name} (${places} ${places === 1 ? 'lugar' : 'lugares'})">${icon('pin')} Explorar zona</button>
-      </div></article>`;
-  }).join('');
+  renderDistricts();
   el('#characters').innerHTML = characters.map(([name,role,bio,id]) => `
     <article class="profile-card"><span class="profile-role">${role}</span><h3>${name}</h3><p>${bio}</p>
       ${id ? `<button type="button" class="quiet" data-point="${id}" aria-label="Ver región de ${name} en el mapa">${icon('pin')} Ver región</button>` : ''}
@@ -1249,8 +1662,43 @@ function renderEditorial() {
 document.addEventListener('click',(event) => {
   const button = event.target.closest('button');
   if (!button) return;
-  const {district, route, point, routeSave, routeEdit, progressRegion} = button.dataset;
-  if (district) showRegion(index.get(district).region);
+  const {district, route, point, routeSave, routeEdit, progressRegion, portadaType, regionPage} = button.dataset;
+  if (regionPage) {
+    // Se recuerda el botón y la sección de origen para volver a ellos al cerrar.
+    regionOpener = button;
+    if (!location.hash.startsWith('#region-')) regionReturn = location.hash || '#regiones';
+    if (location.hash !== '#region-' + regionPage) history.pushState(null,'','#region-' + regionPage);
+    openRegionPage(regionPage);
+  }
+  else if (button.hasAttribute('data-region-close')) {
+    const id = regionPageId;
+    regionPageId = undefined;
+    el('#region-page').hidden = true;
+    history.pushState(null,'',regionReturn);
+    updateNavigation();
+    const opener = regionOpener?.isConnected && !regionOpener.closest('[hidden]') ? regionOpener
+      : document.getElementById(regionReturn.slice(1))?.querySelector(`[data-region-page="${id}"]`) ?? el(`#districts [data-region-page="${id}"]`);
+    opener?.scrollIntoView({block:'center',behavior:'instant'});
+    opener?.focus({preventScroll:true});
+  }
+  else if (button.dataset.gallery !== undefined) {
+    galleryTrigger = button;
+    showGallery(Number(button.dataset.gallery));
+    lightbox.showModal();
+    focusGallery();
+  }
+  else if (district) showRegion(index.get(district).region);
+  else if (portadaType) {
+    scrollToMap();
+    activeRoute = undefined;
+    resetMapFilters();
+    active.clear();
+    active.add(portadaType);
+    closeDetail(false);
+    refresh();
+    resetCamera();
+    map.focus({preventScroll:true});
+  }
   else if (progressRegion) showRegion(progressRegion,true);
   else if (route) setRoute(route);
   else if (routeSave) toggleSavedRoute(routeSave);
@@ -1263,20 +1711,15 @@ document.addEventListener('click',(event) => {
     map.focus({preventScroll:true});
   }
   else if (button.hasAttribute('data-map-pending')) {
+    scrollToMap();
     resetMapFilters();
     activeRoute = undefined;
     onlyUnvisited = true;
     refresh();
     resetCamera();
-    scrollToMap();
     map.focus({preventScroll:true});
   }
 });
-el('#mobile-filters').onclick = () => {
-  mobileFiltersOpen = !mobileFiltersOpen;
-  updateMobileFilters();
-};
-mobileLayout.addEventListener('change',updateMobileFilters);
 
 const backupInput = el('#backup-file');
 const backupStatus = el('#backup-status');
@@ -1327,23 +1770,39 @@ backupInput.onchange = async () => {
 const menuLinks = [...document.querySelectorAll('.navigation a,.mobile-dock a')];
 function updateNavigation() {
   for (const link of menuLinks) {
-    const current = link.hash === (location.hash || '#explorar');
+    const current = link.hash === location.hash || (link.hash === '#regiones' && location.hash.startsWith('#region-'));
     link.classList.toggle('current',current);
     if (current) link.setAttribute('aria-current','location');
     else link.removeAttribute('aria-current');
   }
 }
-addEventListener('hashchange',updateNavigation);
+function regionFromHash() {
+  const match = /^#region-([a-z0-9-]+)$/.exec(location.hash);
+  if (match) openRegionPage(match[1],false);
+  else if (regionPageId) {
+    regionPageId = undefined;
+    el('#region-page').hidden = true;
+  }
+  return Boolean(match);
+}
+
+addEventListener('hashchange',() => {
+  const view = viewFor(location.hash);
+  const changed = setView(view);
+  updateNavigation();
+  if (regionFromHash()) return;
+  if (!changed) return;
+  if (view === 'home') scrollTo(0,0);
+  else if (view === 'page') document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'});
+});
 updateNavigation();
 document.querySelectorAll('[data-icon]').forEach((node) => node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon)));
 for (const name of regions) region.add(new Option(name,name));
 renderEditorial();
 buildRouteIndex();
-updateMobileFilters();
-el('#featured').innerHTML = featuredGuides.map(([type,title,copy]) => `
-  <button type="button" class="guide-card" data-guide="${type}" aria-expanded="false" aria-controls="guide-database" style="--accent:${groups[type].color}">
-    <span><span class="guide-symbol">${icon(groups[type].icon)}</span><h3>${title}</h3><p>${copy}</p></span>
-  </button>`).join('');
+updateSheet();
+updatePanel();
+renderFeatured();
 el('#news').innerHTML = news.map(([date,title,copy,url]) => `<a class="news-card" href="${url}" target="_blank" rel="noopener">
   <small>${date}</small><h3>${title}</h3><p>${copy}</p></a>`).join('');
 el('#socials').innerHTML = socials.map(([name,symbol,url,handle]) => `<a class="social" aria-label="${name} ${handle}" href="${url}" target="_blank" rel="noopener">${icon(symbol)} ${name}</a>`).join('');
@@ -1391,6 +1850,13 @@ map.addEventListener('keydown',(event) => {
   else toast('Centra la cartografía antes de seleccionar un punto.');
 });
 el('#cancel-pick').onclick = () => finishCommunityPick();
+map.addEventListener('pointerdown',(event) => { mapClickStart = {x:event.clientX,y:event.clientY}; });
+map.addEventListener('click',(event) => {
+  if (!mapClickStart || pickCommunityPoint || !(selected || selectedCluster)) return;
+  if (event.target.closest('button,a,input,select,.map-ui,.map-point')) return;
+  if (Math.hypot(event.clientX - mapClickStart.x,event.clientY - mapClickStart.y) > 5) return;
+  closeDetail(false);
+});
 
 function hydrateFinds(rows) {
   const selectedId = selected?.id;
@@ -1426,14 +1892,29 @@ let openedSharedFind = false;
 function showSharedPoint(id) {
   if (!index.has(id)) return;
   const entry = index.get(id);
-  if (!spoilerVisible(entry)) {
+  if (!contentVisible(entry)) {
     pendingSharedId = id;
     scrollToMap();
-    toast('La ubicación incluye spoilers. Actívalos en el mapa para verla.');
+    toast(entry.adulto && !adultMode ? 'La ubicación es +18. Activa «+18» en el mapa para verla.' : 'La ubicación incluye spoilers. Actívalos en el mapa para verla.');
   } else openOnMap(id,undefined);
 }
 showSharedPoint(sharedId);
+regionFromHash();
+// Fotos del pack oficial: solo si esta copia tiene medios/ (no están en el repositorio).
+cargarMedios().then((loaded) => {
+  if (!loaded) return;
+  medios = loaded;
+  document.documentElement.classList.add('has-photos');
+  el('#footer-credit').hidden = false;
+  el('.panel-notice').textContent += ` ${avisoImagenes.split(' · ')[0]}.`;
+  renderDistricts();
+  renderFeatured();
+  progressState = undefined;
+  renderProgress();
+  if (selected) renderDetail();
+  if (regionPageId) renderRegionPage();
+});
 communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
-  hydrate:hydrateFinds,canOpen:(id) => index.has(id) && spoilerVisible(index.get(id))
+  hydrate:hydrateFinds,canOpen:(id) => index.has(id) && contentVisible(index.get(id))
 });

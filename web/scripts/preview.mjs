@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { Readable } from 'node:stream';
 import { execFileSync } from 'node:child_process';
@@ -38,6 +38,17 @@ const port = Number(portArg >= 0 ? args[portArg+1] : process.env.PORT || 4173);
 const server = createServer(async (req,res) => {
   try {
     const url = new URL(req.url,'http://' + req.headers.host);
+    // Las capturas de dist/medios no van dentro del Worker: la vista local las
+    // sirve aparte. ATLAS_SIN_MEDIOS=1 simula un clon sin imágenes.
+    if (url.pathname.startsWith('/medios/')) {
+      const name = url.pathname.slice('/medios/'.length);
+      const file = 'dist/medios/' + name;
+      if (process.env.ATLAS_SIN_MEDIOS !== '1' && /^[a-z0-9-]+\.(webp|json)$/.test(name) && existsSync(file)) {
+        res.writeHead(200,{'Content-Type':name.endsWith('.json') ? 'application/json' : 'image/webp','Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'});
+        res.end(readFileSync(file));
+      } else res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'}).end('No encontrado');
+      return;
+    }
     const headers = new Headers(req.headers);
     if (process.env.ATLAS_PREVIEW_MODERATOR === '1') {
       headers.set('oai-authenticated-user-id','local-moderator');

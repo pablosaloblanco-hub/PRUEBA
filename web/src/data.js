@@ -1,5 +1,6 @@
-import {researchSources, researchedEntries, researchFor} from './research.js';
+import {evidenceLabels, researchSources, researchedEntries, researchFor} from './research.js';
 import { expansion, newSources, officialReferences } from './atlas-update.js';
+import { ampliacion, ampliacionSources, correcciones } from './atlas-ampliacion.js';
 
 export const groups = {
   place: { label: 'Lugares', one: 'Lugar', color: '#65efda', icon: 'pin', description: 'Ciudades, barrios y paisajes de Leonida.' },
@@ -7,6 +8,7 @@ export const groups = {
   weapon: { label: 'Armas únicas', one: 'Arma única', color: '#b7a2ff', icon: 'target', description: 'Variantes con nombre propio y pistas sobre dónde conseguirlas.' },
   vehicle: { label: 'Vehículos', one: 'Vehículo', color: '#74b8ff', icon: 'car', description: 'Coches especiales, motos y aeronaves para explorar Leonida.' },
   collectible: { label: 'Coleccionables', one: 'Coleccionable', color: '#72e89e', icon: 'gem', description: 'Saltos, cartas y escaneos opcionales para marcar en tu partida.' },
+  secret: { label: 'Secretos y encargos', one: 'Secreto', color: '#d4ff3a', icon: 'keyhole', description: 'Easter eggs y encargos opcionales: dónde empiezan, sin destripar la historia.' },
   community: { label:'Hallazgos de la comunidad', one:'Hallazgo', color:'#ff9bdb', icon:'users', description:'Ubicaciones aportadas por la comunidad y revisadas por GTA 6 Español.' },
   activity: { label: 'Actividades', one: 'Actividad', color: '#ffa680', icon: 'flag', description: 'Circuitos, carreras y recintos de ocio rotulados en el plano.' }
 };
@@ -23,7 +25,8 @@ export const sources = {
   marbelle: ['Video Games Chronicle', 'https://www.videogameschronicle.com/guide/gta-6-marbelle-hotel-location-and-safe-code-how-to-find-the-silent-hill-easter-egg/'],
   ocean: ['GTA6 Briefing', 'https://gta6briefing.com/map/ocean-beach'],
   ...newSources,
-  ...researchSources
+  ...researchSources,
+  ...ampliacionSources
 };
 
 export const regions = ['Vice City', 'Leonida Keys', 'Grassrivers', 'Port Gellhorn', 'Ambrosia', 'Mount Kalaga', 'Leonida Norte', 'Costa Este'];
@@ -88,19 +91,41 @@ const points = [
 
 const defaultSubtypes = {safe:'Cajas fuertes', collectible:'Saltos acrobáticos'};
 
-export const entries = [...points, ...expansion, ...researchedEntries].map(([id,type,title,region,x,y,body,source,options]) => {
+// Etiquetas de verificación: las de research.js más la de «una sola fuente».
+export const trustLabels = {
+  ...evidenceLabels,
+  single: ['Pendiente de verificación · 1 fuente', 'Solo una fuente seria recoge este dato. Falta una segunda que lo confirme.']
+};
+
+// Opciones de contenido de cada ficha (Pablo, 09/12):
+// - `capitulo`: número de capítulo; sin el campo cuenta como 1. Con «Sin spoilers»
+//   se ocultan las de capítulo 2 en adelante.
+// - `adulto`: drogas, contenido sexual o violencia. Ocultas salvo con «+18».
+// - `fuentes`: claves de `sources`; con una sola, la ficha queda «Pendiente de
+//   verificación · 1 fuente». Sustituye a `source` y `evidence`.
+function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   const reference = officialReferences[id];
   const [mapX,mapY] = reference ?? [x,y];
-  const entry = {id,type,title,region,x:mapX,y:mapY,body,source,subtype:defaultSubtypes[type],trust:'reported',...options,...researchFor(id)};
+  const [main = source,...rest] = options.fuentes ?? [];
+  const entry = {id,type,title,region,x:mapX,y:mapY,body,source:main,subtype:defaultSubtypes[type],trust:'reported',...options,...researchFor(id)};
+  if (options.fuentes) entry.evidence = rest;
   if (reference) {
-    entry.evidence = source === 'map' ? [] : [source];
+    entry.evidence = main === 'map' ? [] : [main,...rest];
     entry.source = 'map';
     entry.approx = false;
     entry.mapped = true;
   }
   if (entry.mapped || (type === 'place' && entry.source === 'official')) entry.trust = 'official';
+  Object.assign(entry, correcciones[id]?.(entry));
+  entry.capitulo = Math.max(1, Number(entry.capitulo ?? entry.chapter ?? 1) || 1);
+  if (options.capitulo) entry.chapter = entry.capitulo;
+  entry.adulto = entry.adulto === true;
+  if (options.fuentes?.length === 1 && entry.trust !== 'official') entry.trust = 'single';
+  delete entry.fuentes;
   return entry;
-});
+}
+
+export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion].map(ficha);
 
 export const featuredGuides = [
   ['safe','Códigos de cajas fuertes y accesos','Busca una combinación para una caja, una puerta o un garaje.'],

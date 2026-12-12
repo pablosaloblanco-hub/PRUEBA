@@ -1,17 +1,17 @@
-# GTA 6 Español (@gta6espa) · sistemas de agentes
+# GTA 6 Español (@gta6espa) · sistema de agentes
 
-Este repositorio lo comparten dos sistemas de agentes. Cada uno se encarga de su parte:
+Un solo sistema de agentes de Claude Code (`CLAUDE.md` y `.claude/`) lleva todo, en dos áreas:
 
-| Sistema | Herramienta | De qué se encarga | Sus instrucciones |
-|---|---|---|---|
-| **Contenido** | Claude Code | Publicaciones, Reels, historias y guías de Instagram, TikTok y YouTube | `CLAUDE.md` y `.claude/` |
-| **Web y app** | Codex (ChatGPT) | Web y app de GTA 6 Español | `AGENTS.md` y `.codex/` |
+| Área | De qué se encarga | Dónde |
+|---|---|---|
+| **Redes sociales** | Publicaciones, Reels, historias y guías de Instagram, TikTok y YouTube | `gta6espa/`, `contenido/`, `config/`, `docs/` |
+| **Web y app** | Atlas de Leonida (web) y app Android | `web/` y `android/` |
 
-Las normas comunes están en **[`COORDINACION.md`](COORDINACION.md)**: qué carpeta es de cada uno, cómo se pasan datos y peticiones, y qué no se puede hacer nunca. Los dos sistemas lo leen antes de cambiar nada.
+Las normas comunes están en **[`COORDINACION.md`](COORDINACION.md)**: qué carpeta es de cada área, cómo pasan los datos de una a otra y qué no se puede hacer nunca.
 
 > Cuenta fan no oficial. Sin relación con Rockstar Games ni Take-Two Interactive. Este repositorio es público y no contiene imágenes ni vídeos de Rockstar.
 
-## Sistema de contenido (Claude Code)
+## Redes sociales
 Abre Claude Code en este repositorio y escribe uno de estos comandos:
 
 | Comando | Qué hace |
@@ -29,13 +29,16 @@ Abre Claude Code en este repositorio y escribe uno de estos comandos:
 ```
 CLAUDE.md                 instrucciones del director (la sesión principal)
 .claude/agents/           agentes: estratega, investigador, redactor, disenador,
-                          editor-video, revisor, publicador, analista, coordinador, comunidad
+                          editor-video, revisor, publicador, analista, coordinador, comunidad,
+                          y web, app y revisor-web para la web y la app
 .claude/commands/         los comandos de arriba
 config/                   reglas de la cuenta y capturas bloqueadas
 gta6espa/                 herramientas en Python (CLI: python -m gta6espa)
 contenido/<id>/           ficha de cada pieza (pieza.yaml) y su diseno.py
 docs/                     estrategia, formatos, lecciones y guías
-compartido/               datos y peticiones para el sistema de la web y la app
+compartido/               datos que lee la web y pendientes entre áreas
+web/                      Atlas de Leonida (PWA + Worker), ver web/README.md
+android/                  app Android (TWA), ver android/README.md
 tests/                    pruebas (python3 -m pytest -q)
 trabajo/                  todo lo pesado o privado; no se sube nunca
 ```
@@ -45,7 +48,7 @@ Cada pieza pasa por estos estados, y la herramienta no deja saltarse ninguno:
 
 Requisitos: conectores de Google Drive y Metricool, Python 3.11+ (`pip install -r requirements.txt`) y ffmpeg.
 
-## Sistema de web y app (Codex)
-Abre el repositorio como proyecto de confianza en Codex para cargar `.codex/`. El agente principal sigue `AGENTS.md` y llama a `web`, `app` y `revision` según la tarea. El código de la web va en `web/` y el de la app en `app/` (ver `COORDINACION.md`).
+## Web y app
+Pídeselo al director en Claude Code: lanza el agente `web` (cambios en `web/`) o `app` (cambios en `android/`) y después `revisor-web`. Comandos de la web, desde `web/`: `npm run build`, `npm run dev` (vista local en `http://127.0.0.1:4173`) y `npm run comprobar` (recorrido con Playwright). La app se compila en el ordenador de Pablo o en CI, porque este entorno no tiene el SDK de Android. Ningún despliegue ni publicación en Google Play sin permiso de Pablo.
 
-Ejemplo de encargo: «Prueba la navegación principal de la web y el flujo de inicio de la app. Corrige los problemas que puedas reproducir».
+Ejemplo de encargo: «Añade al Atlas las guías publicadas esta semana y comprueba la portada en móvil».

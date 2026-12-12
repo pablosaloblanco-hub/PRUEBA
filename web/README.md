@@ -20,6 +20,53 @@ La vista de desarrollo lo compila y sirve en `http://127.0.0.1:4173/#explorar`,
 con SQLite y los adjuntos en memoria. Reinicia `npm run dev` al cambiar fuentes.
 Puedes elegir otro puerto con `npm run dev -- --port 4174`.
 
+`npm run comprobar` recorre con Playwright (Chromium) la portada, el mapa, las
+fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
+390×844, sin desbordamiento en 360×800. Con capturas en `dist/medios` prueba
+las fotos reales, el crédito (y su contraste), «La gente de Leonida», la galería
+de región, el visor y un `medios.json` con datos no válidos; con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
+SVG, y mide el peso de la primera carga (≤ 2,5 MB). Arranca sus propias vistas
+locales en los puertos 4176, 4177 y 4178 y guarda
+las capturas en la carpeta indicada en `CAPTURAS` (por defecto, en el
+directorio temporal del sistema). Termina con código 1 si falla alguna
+comprobación.
+
+### Vistas (versión 2)
+
+- `/` o `#inicio`: portada narrativa que avanza con el scroll (`portada.js`,
+  `portada.css`). Con «reducir movimiento» se muestra estática.
+- `#explorar`: mapa a pantalla completa con panel lateral plegable; en móvil el
+  panel es una hoja inferior deslizable.
+- El resto de enlaces (`#regiones`, `#rutas`, `#guias`, `#mi-partida`…) abre
+  las secciones como página. `vista.js` elige la vista antes de pintar.
+
+La cartografía de Leonida (`mapa.js`) es un SVG esquemático de diseño propio
+que usan el mapa y la portada. Sigue el espacio de coordenadas de las fichas y
+no reproduce el mapa oficial. El relieve, las playas, los arrecifes y las
+marismas se dibujan una sola vez en un `canvas` (`rasterTerrain`) bajo las
+carreteras y las etiquetas, para que el zoom siga siendo rápido.
+
+### Fotos del pack oficial de Rockstar (versión 3)
+
+```bash
+npm run imagenes   # WebP de 1600 y 800 px en web/medios/ + medios.json
+npm run build      # copia web/medios a dist/medios si existe
+```
+
+`scripts/imagenes.mjs` usa solo la lista de `python3 -m gta6espa capturas`
+(carpetas `Places` y `People` de `trabajo/capturas/`). La única fuente de
+verdad de lo que no se usa es `config/capturas_bloqueadas.txt`: al volver a
+ejecutar `npm run imagenes` se borran de `web/medios/` las que se hayan
+bloqueado. Nunca entran Lucia ni Jason. Si falta una foto destacada, la web usa
+otra de la misma región o el sustituto SVG (en personas, las iniciales).
+`web/medios/` está en `.gitignore`: el repositorio es público y
+las capturas no se suben. Las fotos no van dentro del Worker; la vista local las
+sirve desde `dist/medios`. Cada foto lleva «Imagen: Rockstar Games» y, con
+fotos, la portada y el pie muestran «Imágenes: Rockstar Games · Cuenta fan · No
+oficial». Sin `medios/` (un clon del repositorio) la web usa las postales y
+escenas SVG propias; `ATLAS_SIN_MEDIOS=1 npm run dev` simula ese caso.
+Las fotos elegidas para cada región, persona y guía están en `src/medios.js`.
+
 Con la vista local en ejecución, estas peticiones comprueban las rutas de
 arranque y asociación. El fragmento `#explorar` se comprueba en el navegador.
 
@@ -64,6 +111,42 @@ progreso local. El código omite las fichas de trama, misiones y objetivos o
 desbloqueos de capítulos posteriores al primero. Algunas rutas se adaptaron
 a las fichas conservadas. Los datos locales siguen admitiendo identificadores
 antiguos en rutas, favoritos y copias. Las fichas retiradas dejan de aparecer.
+
+### Ampliación del 9 de diciembre
+
+`src/atlas-ampliacion.js` añade 85 fichas de las tablas de los investigadores
+(57 de lugares, actividades y coleccionables, y 28 de cajas, armas, vehículos
+y secretos). Ninguna es oficial: todas salen «Por contrastar», como zona
+aproximada y con sus dos fuentes. Las posiciones van en unidades del atlas,
+en tierra o junto a la costa de la silueta de `src/mapa.js`, y separadas de
+las demás fichas. El mismo archivo trae `correcciones`, que retoca fichas
+antiguas sin borrar ninguna: códigos, posiciones y avisos. Los easter eggs y
+los encargos opcionales tienen categoría propia, `secret` («Secretos y
+encargos»), en el grupo «Botín y secretos» del panel y en el anillo de la
+portada. Solo cuentan dónde empieza cada cosa, sin destripar la historia. Las
+fuentes sin dirección pública (medios que el LÉEME cita sin enlace) aparecen
+como texto junto a la fuente enlazada. `npm run comprobar` revisa los datos,
+la posición sobre la silueta, el filtro, las búsquedas y el progreso.
+
+### Capítulos, +18 y fuentes únicas (Pablo, 09/12)
+
+Cada ficha admite tres opciones más, que normaliza `ficha()` en `src/data.js`:
+
+- `capitulo`: número de capítulo. Sin el campo cuenta como 1. «Sin spoilers»
+  (activado por defecto) oculta las de capítulo 2 en adelante. Sin ese modo
+  salen con la etiqueta «Capítulo N · contiene spoilers».
+- `adulto: true`: drogas, contenido sexual o violencia del juego. Solo se ven
+  con el interruptor «+18» de la barra del mapa o de «Más filtros», que está
+  desactivado por defecto. La primera vez pide confirmación. La elección se
+  guarda en `localStorage` (`gta6espa-atlas:adult` y `adultConfirmed`) y, si
+  el navegador no deja guardar, funciona igual durante la visita.
+- `fuentes`: lista de claves de `sources`, en lugar de `source` y `evidence`.
+  Con una sola, la ficha sale «Pendiente de verificación · 1 fuente».
+
+Los recuentos del panel, la portada, «Mi partida», las guías y las regiones,
+y el «X de Y encontrados», cuentan solo lo visible con esos filtros.
+`npm run comprobar` lo prueba con tres fichas ficticias que inyecta en
+`/data.js` durante la prueba y que no están en los datos.
 
 Los fondos del Atlas son diseños propios. El esquema interactivo conserva las
 posiciones aproximadas y ofrece un enlace al mapa oficial externo. Los iconos
