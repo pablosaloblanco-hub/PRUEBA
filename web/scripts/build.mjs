@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { curatePublications, publicationsPath, renderPublications } from './publicaciones.mjs';
@@ -31,3 +31,11 @@ for (const file of files) {
 }
 await mkdir(join(output, 'server'), { recursive:true });
 await writeFile(join(output, 'server/index.js'), `const assets = ${JSON.stringify(assets)};\n${worker}`);
+
+// Capturas de Rockstar preparadas con `npm run imagenes` (web/medios, fuera de git).
+// Se copian aparte y no se incrustan en el Worker. Sin ellas, la web usa las
+// postales SVG propias como sustituto.
+const media = fileURLToPath(new URL('../medios/', import.meta.url));
+if (await stat(media).then((info) => info.isDirectory(),() => false)) {
+  await cp(media, join(output, 'medios'), { recursive:true });
+}

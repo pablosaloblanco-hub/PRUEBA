@@ -13,9 +13,60 @@ requiere conexión para abrir o recargar sus páginas.
 | Configuración | Valor |
 | --- | --- |
 | Identificador | `es.gta6espa.atlasleonida` |
-| Versión | `1.0.0` (`versionCode` 1) |
+| Versión | `2.0.0` (`versionCode` 2) |
 | Android | SDK objetivo 36. Android 7.0 (API 24) o posterior |
 | Herramientas | Gradle 8.13 con wrapper y Android Gradle Plugin 8.11.1 |
+
+## Versión 2.0.0 y origen de la TWA
+
+La versión 2.0.0 acompaña el rediseño de la web (fondo oscuro con acentos rosa
+y turquesa). Conserva el paquete `es.gta6espa.atlasleonida` para actualizar la
+ficha existente de Google Play; crear una app independiente con otro paquete
+es una decisión de Pablo. Cambios respecto a la 1.0.0:
+
+- `versionCode` 2 y `versionName` `2.0.0`.
+- Color de fondo, barra de estado y barra de navegación `#10121C`, el mismo
+  que `theme_color` y `background_color` de `web/src/app.webmanifest`.
+- Pantalla de arranque (splash) de la TWA con la brújula del Atlas sobre ese
+  fondo y fundido de 300 ms. Usa un `FileProvider` propio
+  (`es.gta6espa.atlasleonida.fileprovider`) y `res/xml/filepaths.xml`.
+
+**Origen de pruebas actual:** la TWA abre la vista publicada por el proyecto de
+ChatGPT, `https://gta6-espanol-atlas-leonida.whitebeak17.chatgpt.site`
+(ver «Alojamiento y despliegue» en [web/README.md](../web/README.md)). Ese host
+es privado y depende de la sesión de ChatGPT, así que no sirve como dominio de
+una versión pública.
+
+**Dominio definitivo: pendiente.** Hasta que Pablo lo elija no se cambia el
+host. Cuando lo haya, la TWA necesita:
+
+1. **Host.** Sustituir el host en tres sitios y en el mismo cambio:
+   `launch_url` y `asset_statements` en `app/src/main/res/values/strings.xml`,
+   y `android:host` del filtro `autoVerify` en
+   `app/src/main/AndroidManifest.xml`. Si se prefiere tenerlo en un solo
+   lugar, se puede pasar a `build.gradle` con `manifestPlaceholders` y
+   `resValue`. Si la ruta de arranque cambia (hoy `/#explorar`), coordinarla
+   con `start_url` del manifiesto de la PWA.
+2. **`assetlinks.json` en el nuevo dominio.** Lo mantiene el agente `web` en
+   `web/src/.well-known/assetlinks.json` y debe servirse en
+   `https://DOMINIO/.well-known/assetlinks.json` con estado 200, tipo JSON, sin
+   redirecciones ni inicio de sesión. Tiene que incluir el paquete
+   `es.gta6espa.atlasleonida` y la huella SHA-256 del **certificado de la clave
+   de firma de aplicaciones de Play** (Play Console → Integridad de la
+   aplicación → Firma de aplicaciones). Para probar APK de depuración o de
+   subida se puede añadir su huella aparte. La entrada se genera con
+   `python3 ficha/preparar-vinculo.py HUELLA`; la huella es pública, la clave
+   no entra nunca en el repositorio.
+3. **Iconos y splash.** El icono adaptativo (`res/drawable/atlas_compass.xml`),
+   el icono antiguo (`res/mipmap-xxxhdpi/ic_launcher.png`), el icono de la
+   ficha (`ficha/icono-atlas-512.png`) y el gráfico de la ficha usan todavía los
+   acentos de la 1.0 (rosa `#FFA2CA`, turquesa `#7FE8D5`). Si el rediseño fija
+   los acentos en rosa `#FF5FA2` y turquesa `#65EFDA`, hay que regenerar los
+   cuatro a la vez para que no difieran, y revisar que el splash siga
+   encajando. Si cambia el fondo de la web, cambiar `app_background`.
+4. **Comprobación.** Con el APK instalado, `adb shell pm get-app-links
+   es.gta6espa.atlasleonida` debe dar `verified` para el nuevo dominio; si no,
+   la app se abre como pestaña de Chrome con barra de URL.
 
 ## Preparación y desarrollo
 
@@ -96,6 +147,9 @@ producción.
 - Verificar en un dispositivo la TWA con la firma de distribución, la sesión
   privada, los enlaces externos y el regreso a la app. La huella del APK de
   depuración puede diferir de las huellas asociadas al sitio.
+- Compilar la 2.0.0 con el SDK (este proyecto aún no se ha compilado con el
+  splash y el `FileProvider` nuevos) y comprobar en el dispositivo que el
+  splash sale con fondo `#10121C` y la brújula centrada.
 - Confirmar la huella de Play y el `assetlinks.json` del alojamiento. Revisar
   la ficha, la política de privacidad, la declaración de datos y la
   clasificación antes de subir una versión.

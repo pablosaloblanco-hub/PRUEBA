@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Atlas de Leonida</string>
+    <!-- Origen de pruebas actual. Al cambiar de dominio, actualiza también el host del AndroidManifest.xml. -->
     <string name="launch_url" translatable="false">https://gta6-espanol-atlas-leonida.whitebeak17.chatgpt.site/#explorar</string>
     <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://gta6-espanol-atlas-leonida.whitebeak17.chatgpt.site\"}}]</string>
-    <color name="app_background">#151724</color>
+    <string name="provider_authority" translatable="false">es.gta6espa.atlasleonida.fileprovider</string>
+    <!-- Igual que theme_color y background_color de web/src/app.webmanifest (variable bg de web/src/style.css). -->
+    <color name="app_background">#10121C</color>
 </resources>
