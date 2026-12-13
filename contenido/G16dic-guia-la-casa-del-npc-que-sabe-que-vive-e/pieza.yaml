@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: revisada
+estado: programada
 fecha: 2026-12-16 18:00
 tema_hashtag: '#GTA6Guia'
 objetivo: guardar (📌) y etiquetar a un amigo
@@ -78,4 +78,12 @@ historial:
   nota: 'revisor: ok. 0 errores; fotogramas cada 0,25 s a tamaño real, barridos enteros limpios; pasos = dato V
     (Belville, este del mapa, sin marcador, garaje, IT''S A SIMULATION, foto 2021 SA DE); sin valla blanca ni cromo;
     sin zona en ninguna foto; crédito, fuentes y #Shorts bien'
+- fecha: 2026-12-13 08:04
+  estado: subida
+  quien: Claude
+  nota: 'publicador: medios en Drive (carpeta del proyecto)'
+- fecha: 2026-12-13 08:07
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool (createScheduledPost, Pablo 13/12 «Programar todo»)'
 titulo_youtube: 'El NPC de GTA 6 que SABE que vive en un videojuego 🤯 #Shorts'

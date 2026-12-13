@@ -4,7 +4,7 @@ formato: carrusel
 redes:
 - instagram
 - tiktok
-estado: revisada
+estado: programada
 fecha: 2026-12-16 10:00
 tema_hashtag: '#GTA6Paracaidas'
 objetivo: guardar y comentar (3 sitios de salto BASE del Atlas 09/12)
@@ -105,3 +105,11 @@ historial:
   estado: revisada
   quien: Claude
   nota: 'revisor: ok v2 (35-2 sin etiqueta de zona; Bluegrass en Grassrivers coherente con la tarjeta; hoja revisada)'
+- fecha: 2026-12-13 08:04
+  estado: subida
+  quien: Claude
+  nota: 'publicador: medios en Drive (carpeta del proyecto)'
+- fecha: 2026-12-13 08:07
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool (createScheduledPost, Pablo 13/12 «Programar todo»)'

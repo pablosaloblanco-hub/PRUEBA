@@ -4,7 +4,7 @@ formato: carrusel
 redes:
 - instagram
 - tiktok
-estado: revisada
+estado: programada
 fecha: 2026-12-18 10:00
 tema_hashtag: '#WAiNK'
 objetivo: guardar (lista de 4 escaneos de WAiNK para el fin de semana)
@@ -121,3 +121,11 @@ historial:
   quien: Claude
   nota: 'revisor: ok v2 (fuera «hacia la ciudad y el aeropuerto» y «el 100 %»; trofeo You WAiNKer! 100 de 108 como
     el LÉEME; 37-3 sin cesta ni señora, 4 bordes comprobados contra el original)'
+- fecha: 2026-12-13 08:04
+  estado: subida
+  quien: Claude
+  nota: 'publicador: medios en Drive (carpeta del proyecto)'
+- fecha: 2026-12-13 08:07
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool (createScheduledPost, Pablo 13/12 «Programar todo»)'

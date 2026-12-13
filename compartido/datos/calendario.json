@@ -1,25 +1,13 @@
 {
  "version": 1,
- "generado": "2026-12-08 16:54",
+ "generado": "2026-12-13 08:08",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
-   "id": "S08d-reel-de-gameplay-s08d",
-   "titulo": "¿Lo consigue? La moto de agua contra el muelle en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-08 20:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "31-9-cosas-para-hacer-en-leonida-que-no-son",
-   "titulo": "9 cosas para hacer en Leonida que no son la historia",
+   "id": "33-6-planes-de-leonida-para-un-dia-sin-lios",
+   "titulo": "6 planes de Leonida para un día sin líos",
    "formato": "carrusel",
-   "fecha": "2026-12-09 10:00",
+   "fecha": "2026-12-14 10:00",
    "redes": [
     "instagram",
     "tiktok"
@@ -27,20 +15,20 @@
    "estado": "programada"
   },
   {
-   "id": "H09dic-historia-9-cosas-para-hacer-en-leonida",
-   "titulo": "Historia 9 cosas para hacer en Leonida",
+   "id": "H14dic-historia-planes-de-leonida",
+   "titulo": "Historia planes de Leonida",
    "formato": "historia",
-   "fecha": "2026-12-09 13:00",
+   "fecha": "2026-12-14 13:00",
    "redes": [
     "instagram"
    ],
    "estado": "programada"
   },
   {
-   "id": "S09b-reel-de-gameplay-s09b",
-   "titulo": "¿Lo consigue? La remontada en la carrera de motocross de GTA 6",
+   "id": "G14dic-guia-cool-dog-el-perro-de-la-moto-de-agu",
+   "titulo": "Guía Cool Dog, el perro de la moto de agua",
    "formato": "reel",
-   "fecha": "2026-12-09 14:30",
+   "fecha": "2026-12-14 18:00",
    "redes": [
     "instagram",
     "tiktok",
@@ -49,22 +37,10 @@
    "estado": "programada"
   },
   {
-   "id": "S09d-reel-de-gameplay-s09d",
-   "titulo": "¿Cuánto aguanto sin volcar con la pickup en GTA 6?",
-   "formato": "reel",
-   "fecha": "2026-12-09 20:30",
-   "redes": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "estado": "programada"
-  },
-  {
-   "id": "32-cual-es-tu-juego-del-ano",
-   "titulo": "¿Cuál es tu juego del año?",
+   "id": "34-en-que-zona-de-leonida-vivirias",
+   "titulo": "¿En qué zona de Leonida vivirías?",
    "formato": "suelta",
-   "fecha": "2026-12-10 10:00",
+   "fecha": "2026-12-15 10:00",
    "redes": [
     "instagram",
     "tiktok"
@@ -72,20 +48,20 @@
    "estado": "programada"
   },
   {
-   "id": "H10dic-historia-tu-juego-del-ano",
-   "titulo": "Historia tu juego del año",
+   "id": "H15dic-historia-en-que-zona-vivirias",
+   "titulo": "Historia en qué zona vivirías",
    "formato": "historia",
-   "fecha": "2026-12-10 13:00",
+   "fecha": "2026-12-15 13:00",
    "redes": [
     "instagram"
    ],
    "estado": "programada"
   },
   {
-   "id": "S10a-reel-de-gameplay-s10a",
-   "titulo": "¿Cómo sigue vivo? 3 caídas en GTA 6",
+   "id": "G15dic-guia-el-cuchillo-del-explorador",
+   "titulo": "Guía el cuchillo del explorador",
    "formato": "reel",
-   "fecha": "2026-12-10 14:30",
+   "fecha": "2026-12-15 18:00",
    "redes": [
     "instagram",
     "tiktok",
@@ -94,10 +70,31 @@
    "estado": "programada"
   },
   {
-   "id": "S10b-reel-de-gameplay-s10b",
-   "titulo": "El único que conduce bien en GTA 6 (hasta el cruce)",
+   "id": "35-3-saltos-en-paracaidas-que-tienes-que-ha",
+   "titulo": "3 saltos en paracaídas que tienes que hacer en Leonida",
+   "formato": "carrusel",
+   "fecha": "2026-12-16 10:00",
+   "redes": [
+    "instagram",
+    "tiktok"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "H16dic-historia-saltos-en-paracaidas",
+   "titulo": "Historia saltos en paracaídas",
+   "formato": "historia",
+   "fecha": "2026-12-16 13:00",
+   "redes": [
+    "instagram"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "G16dic-guia-la-casa-del-npc-que-sabe-que-vive-e",
+   "titulo": "Guía la casa del NPC que sabe que vive en un videojuego",
    "formato": "reel",
-   "fecha": "2026-12-10 20:30",
+   "fecha": "2026-12-16 18:00",
    "redes": [
     "instagram",
     "tiktok",
@@ -106,10 +103,10 @@
    "estado": "programada"
   },
   {
-   "id": "29-del-1-al-10-cuanto-respetas-las-normas-d",
-   "titulo": "Del 1 al 10: ¿cuánto respetas las normas de tráfico en Vice City?",
+   "id": "36-tu-carta-a-los-reyes-desde-leonida",
+   "titulo": "Tu carta a los Reyes desde Leonida",
    "formato": "suelta",
-   "fecha": "2026-12-11 10:00",
+   "fecha": "2026-12-17 10:00",
    "redes": [
     "instagram",
     "tiktok"
@@ -117,20 +114,20 @@
    "estado": "programada"
   },
   {
-   "id": "H07dic-historia-normas-de-trafico-en-vice-city",
-   "titulo": "Historia normas de tráfico en Vice City",
+   "id": "H17dic-historia-carta-a-los-reyes",
+   "titulo": "Historia carta a los Reyes",
    "formato": "historia",
-   "fecha": "2026-12-11 13:00",
+   "fecha": "2026-12-17 13:00",
    "redes": [
     "instagram"
    ],
    "estado": "programada"
   },
   {
-   "id": "S11a-reel-de-gameplay-s11a",
-   "titulo": "¿Cómo acaba este coche? Gana la carrera destrozado en GTA 6",
+   "id": "G17dic-guia-the-final-flush",
+   "titulo": "Guía The Final Flush",
    "formato": "reel",
-   "fecha": "2026-12-11 14:30",
+   "fecha": "2026-12-17 18:00",
    "redes": [
     "instagram",
     "tiktok",
@@ -139,14 +136,23 @@
    "estado": "programada"
   },
   {
-   "id": "S11b-reel-de-gameplay-s11b",
-   "titulo": "¿Se abrirá a tiempo? Salto desde una torre de antenas en GTA 6",
-   "formato": "reel",
-   "fecha": "2026-12-11 20:30",
+   "id": "37-5-escaneos-de-waink-para-tu-fin-de-seman",
+   "titulo": "4 escaneos de WAiNK para tu fin de semana en Leonida",
+   "formato": "carrusel",
+   "fecha": "2026-12-18 10:00",
    "redes": [
     "instagram",
-    "tiktok",
-    "youtube"
+    "tiktok"
+   ],
+   "estado": "programada"
+  },
+  {
+   "id": "H18dic-historia-escaneos-de-waink",
+   "titulo": "Historia escaneos de WAiNK",
+   "formato": "historia",
+   "fecha": "2026-12-18 13:00",
+   "redes": [
+    "instagram"
    ],
    "estado": "programada"
   }

@@ -4,7 +4,7 @@ formato: suelta
 redes:
 - instagram
 - tiktok
-estado: revisada
+estado: programada
 fecha: 2026-12-15 10:00
 tema_hashtag: '#ZonasDeLeonida'
 objetivo: comentar (una zona de Leonida y por qué)
@@ -77,3 +77,11 @@ historial:
   quien: Claude
   nota: 'revisor: ok (validador, JPG a tamaño real, datos de Datos verificados, sin spoilers ni personas en contra
     de las normas)'
+- fecha: 2026-12-13 08:04
+  estado: subida
+  quien: Claude
+  nota: 'publicador: medios en Drive (carpeta del proyecto)'
+- fecha: 2026-12-13 08:07
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool (createScheduledPost, Pablo 13/12 «Programar todo»)'

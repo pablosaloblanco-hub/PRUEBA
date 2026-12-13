@@ -4,7 +4,7 @@ formato: carrusel
 redes:
 - instagram
 - tiktok
-estado: revisada
+estado: programada
 fecha: 2026-12-14 10:00
 tema_hashtag: '#PlanesEnLeonida'
 objetivo: guardar (6 sitios con nombre propio del Atlas 09/12 para un día sin misiones)
@@ -110,3 +110,11 @@ historial:
   estado: revisada
   quien: Claude
   nota: 'revisor: ok v2 (33-3 sin etiqueta de zona; textos y tarjetas = Datos verificados; hoja revisada)'
+- fecha: 2026-12-13 08:04
+  estado: subida
+  quien: Claude
+  nota: 'publicador: medios en Drive (carpeta del proyecto)'
+- fecha: 2026-12-13 08:07
+  estado: programada
+  quien: Claude
+  nota: 'publicador: programada en Metricool (createScheduledPost, Pablo 13/12 «Programar todo»)'
