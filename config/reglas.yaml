@@ -19,7 +19,10 @@ horarios:
   # 07/12 (Pablo): «publicar de una forma más controlada, priorizando la calidad». Desde el 10/12:
   # 2 Reels de gameplay al día (IG + TikTok + Short) y la guía «dónde encontrar» de las 18:00.
   # Lo ya programado del 8 y el 9/12 se queda como está (no se retira nada sin que Pablo lo pida).
-  reel: ["14:30", "20:30"]                 # Reels de gameplay en Instagram + TikTok + Short de YouTube
+  # 13/12 (estrategia, Pablo: «ponla en marcha»): el Reel de la tarde pasa de 20:30 a 19:30, más cerca del pico
+  # de audiencia de las 18:00. Prueba de 2 semanas desde el 19/12 (lo programado hasta el 18/12 no se toca);
+  # el analista compara vistas y porcentaje de salto con las 2 semanas anteriores y se decide con datos.
+  reel: ["14:30", "19:30"]                 # Reels de gameplay en Instagram + TikTok + Short de YouTube
   reel_extra: []                           # antes 16:30 y 22:30 solo en TikTok + Short; retirados el 07/12
   guia_reel: ["18:00"]                     # guía «dónde encontrar» con gameplay de Pablo: IG + TikTok + Short
   separacion_minima_min: 60          # entre dos piezas distintas de la misma red
@@ -32,6 +35,12 @@ horarios:
   reels_gameplay_diarios: {instagram: 2, tiktok: 2, youtube: 2}
   # Un Reel solo sale si está a la altura (estilo limpio, gancho fuerte, docs/estilo-reels.md). Si no hay
   # material bueno para un hueco, el hueco se deja vacío: mejor 1 Reel bueno que 2 flojos.
+
+# Streamer digital de la cuenta (Pablo, 13/12): personaje creado con IA en ChatGPT que presenta las piezas.
+# Sus expresiones van en trabajo/personaje/<expresion>.png (fondo transparente). Ver docs/personaje.md.
+personaje:
+  etiqueta_texto: "Personaje creado con IA"   # obligatoria en el texto de toda pieza con `personaje: true`
+  expresiones: [neutral, risa, susto, facepalm, aplauso, pensando, senala, diez, cero]
 
 formatos:
   carrusel: {ancho: 1080, alto: 1350, min: 2, max: 20}

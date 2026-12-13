@@ -36,6 +36,7 @@ Reels de gameplay con más gancho: recopilatorios de choques y caídas, memes po
 - `repeticion`: añade otra pasada a cámara lenta con el rótulo «REPETICIÓN 🔁» y un scratch.
 - Formatos y estilos nuevos (23/11): pantalla partida (`dividido`), `cronometro`, estilos `nota` y `subtitulo`, y `repeticion` como lista. Ver `docs/formatos-reels.md`.
 - Estilos de pegatina: `meme` (texto blanco con borde negro), `etiqueta` (caja de color), `bocadillo` (globo blanco), `emoji` (emoji grande), `contador`. Admiten `tam`, `color`, `giro`, `pos` [x, y] (0–1 de la pantalla), `animar` (sale con rebote; por defecto sí). Usa `\n` para partir líneas.
+- `personaje` (guion) y `reacciones` (tramo): el streamer digital de la cuenta reaccionando abajo a la derecha. Ver `docs/personaje.md`.
 - Sonidos propios (sin derechos): boom, bonk, golpe, whoosh, ding, bocina, scratch, error, cristal, risas.
 
 ## Receta de un Reel con gancho (15–35 s)
