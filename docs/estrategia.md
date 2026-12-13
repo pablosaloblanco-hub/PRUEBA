@@ -9,6 +9,7 @@ Documento completo para Pablo: Claude Doc «Estrategia @gta6espa · diciembre 20
 - **Horas**: picos de audiencia a las 10:00 y 18:00 entre semana. El Reel de la tarde pasa de 20:30 a 19:30 como prueba desde el 19/12.
 - **Historias**: Metricool no devuelve datos; se miran en la app.
 - **Streamer digital**: presentador fijo de la cuenta, ver `docs/personaje.md`.
+- **Una línea por plataforma** (Pablo, 13/12): Instagram para crecer (carruseles, historias-encuesta y Reels), TikTok en modo foto y con títulos de búsqueda, YouTube con Shorts de golpes y un vídeo largo semanal de prueba. Ver `docs/lineas-plataformas.md`.
 - **Objetivos al 31/12**: 700 seguidores en Instagram, mediana de Reels 250 con salto < 45 %, modo foto de TikTok a 400, Shorts de vuelta a 700 y más de 5 guardados por carrusel.
 
 ## Estrategia de partida (20/11)

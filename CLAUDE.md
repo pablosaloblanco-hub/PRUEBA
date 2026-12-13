@@ -46,7 +46,7 @@ idea → aprobada → redactada → disenada → revisada → subida → program
 - Si Pablo pide revisar antes de que salga, el publicador usa createScheduledPostForReview.
 
 ## Estrategia
-**`docs/estrategia.md`** (empieza por la revisión del 13/12 con los datos de Metricool: formatos que funcionan, ganchos que no y el streamer digital; ángulo, ganchos, portadas, horarios, outliers, tendencias y monetización). Antes de cada pieza se leen `docs/lecciones-revisor.md` y `docs/aprendizajes.md`. Cada mañana, `/tendencias`.
+**`docs/estrategia.md`** (empieza por la revisión del 13/12 con los datos de Metricool: formatos que funcionan, ganchos que no y el streamer digital; con una línea distinta por plataforma en `docs/lineas-plataformas.md`; ángulo, ganchos, portadas, horarios, outliers, tendencias y monetización). Antes de cada pieza se leen `docs/lecciones-revisor.md` y `docs/aprendizajes.md`. Cada mañana, `/tendencias`.
 
 ## Arranque de cada sesión
 1. `scripts/preparar_sesion.sh` (con `--descargar` la primera vez, si la red permite media-rockstargames-com.akamaized.net).

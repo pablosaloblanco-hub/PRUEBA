@@ -36,6 +36,13 @@ horarios:
   # Un Reel solo sale si está a la altura (estilo limpio, gancho fuerte, docs/estilo-reels.md). Si no hay
   # material bueno para un hueco, el hueco se deja vacío: mejor 1 Reel bueno que 2 flojos.
 
+# Una línea por plataforma (Pablo, 13/12): misma materia prima, formato distinto por red. Ver docs/lineas-plataformas.md.
+lineas:
+  instagram: {"10:00": carrusel_util, "13:00": historia_encuesta, "14:30": reel_gameplay, "18:00": reel_guia, "19:30": reel_gameplay}
+  tiktok:    {"10:00": carrusel_modo_foto, "14:30": reel_gameplay, "18:00": guia_modo_foto, "19:30": reel_gameplay}
+  youtube:   {"14:30": short_gameplay, "18:00": short_guia, "19:30": short_gameplay, "domingo 12:00": video_largo_semana}  # el largo, de prueba
+  tiktok_max_videos_dia: 2
+
 # Streamer digital de la cuenta (Pablo, 13/12): personaje creado con IA en ChatGPT que presenta las piezas.
 # Sus expresiones van en trabajo/personaje/<expresion>.png (fondo transparente). Ver docs/personaje.md.
 personaje:
