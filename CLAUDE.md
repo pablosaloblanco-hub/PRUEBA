@@ -42,7 +42,7 @@ idea → aprobada → redactada → disenada → revisada → subida → program
 - Si Pablo pide revisar antes de que salga, el publicador usa createScheduledPostForReview.
 
 ## Estrategia
-`docs/estrategia.md` (ángulo, ganchos, portadas, horarios, outliers, tendencias y monetización). Antes de cada pieza se leen `docs/lecciones-revisor.md` y `docs/aprendizajes.md`. Cada mañana, `/tendencias`.
+**`docs/estrategia.md`** (empieza por la revisión del 13/12 con los datos de Metricool: formatos que funcionan, ganchos que no y el streamer digital; ángulo, ganchos, portadas, horarios, outliers, tendencias y monetización). Antes de cada pieza se leen `docs/lecciones-revisor.md` y `docs/aprendizajes.md`. Cada mañana, `/tendencias`.
 
 ## Arranque de cada sesión
 1. `scripts/preparar_sesion.sh` (con `--descargar` la primera vez, si la red permite media-rockstargames-com.akamaized.net).
@@ -71,7 +71,7 @@ Pruebas: `python3 -m pytest -q`.
 
 ## Reglas que no se negocian
 - Instagram: como máximo 1 publicación de feed (carrusel o suelta) y 1 historia al día (el 18/11 Instagram restringió la cuenta por exceso de publicaciones). TikTok, hasta 3.
-- **Calidad antes que cantidad (Pablo, 07/12):** desde el 10/12, 2 Reels de gameplay al día en Instagram + TikTok + Short (14:30 y 20:30) más la guía «dónde encontrar» de las 18:00, aparte del feed. Si no hay material bueno, el hueco se queda vacío. Se montan con las grabaciones de Pablo en PS5, no repiten tramos y siguen **`docs/estilo-reels.md`** (modo `limpio`, gancho fuerte en los 2 primeros segundos, pocas pegatinas, 1080×1920 y hasta 7,2 MB). Si Instagram vuelve a avisar de restricción, se bajan los Reels allí y se avisa a Pablo.
+- **Calidad antes que cantidad (Pablo, 07/12):** desde el 10/12, 2 Reels de gameplay al día en Instagram + TikTok + Short (14:30 y 19:30; la tarde pasó de 20:30 a 19:30 el 19/12 como prueba de la estrategia del 13/12) más la guía «dónde encontrar» de las 18:00, aparte del feed. Si no hay material bueno, el hueco se queda vacío. Se montan con las grabaciones de Pablo en PS5, no repiten tramos y siguen **`docs/estilo-reels.md`** (modo `limpio`, gancho fuerte en los 2 primeros segundos, pocas pegatinas, 1080×1920 y hasta 7,2 MB). Si Instagram vuelve a avisar de restricción, se bajan los Reels allí y se avisa a Pablo.
 - Arranque de la cuenta (Pablo, 19/11; sustituido por «calidad antes que cantidad» el 07/12): no retires ni pases a borrador nada programado sin que Pablo lo pida; si hay riesgo con Instagram, avísale y él decide.
 - Nada de la historia del juego ni spoilers, aunque ya se pueda jugar.
 - Solo datos de «Datos verificados». Un dato nuevo pasa por el `investigador` y se apunta en el LÉEME antes de publicarse.

@@ -3,7 +3,7 @@
 Pablo pidió: «hazlos más visuales y atractivos, mejora el gancho del principio, vídeos más limpios… priorizando la calidad del contenido antes que la cantidad». Desde el 10/12 todos los Reels nuevos siguen esto.
 
 ## Cuántos
-- **2 Reels de gameplay al día**, a las 14:30 y las 20:30, en Instagram + TikTok + Short. Las horas están en `config/reglas.yaml`.
+- **2 Reels de gameplay al día**, a las 14:30 y las 19:30 (20:30 hasta el 18/12), en Instagram + TikTok + Short. Las horas están en `config/reglas.yaml`.
 - **1 guía «dónde encontrar»** a las 18:00, en Instagram + TikTok + Short. Se hace con la grabación de Pablo (ver abajo).
 - Si no hay un momento bueno para un hueco, **el hueco se deja vacío**. Mejor 1 Reel bueno que 2 flojos.
 
@@ -26,6 +26,8 @@ Pablo pidió: «hazlos más visuales y atractivos, mejora el gancho del principi
 - El **texto del gancho** sale grande arriba, durante 1,5–2 s, con `"gancho": {"texto": "…", "dur": 2.0}`.
   - Tiene 3–6 palabras, abre una pregunta o una promesa y lleva como mucho 1 emoji.
   - Ejemplos: «NADIE SABE QUE ESTO EXISTE 🤫», «¿SALE VIVO DE ESTA? 😳» y «ARMA GRATIS EN 20 SEGUNDOS».
+- **Nada de «Comenta SÍ o NO antes de ver el final»** (estrategia 13/12): es el gancho que más gente salta (57–63 % frente al 38–45 % de los mejores). El golpe va primero y la pregunta, al cierre. `validar` avisa si lo encuentra.
+- **Formatos que más retienen** (13/12): «Puntúo mis maniobras» (notas en pantalla), récords con `cronometro`, «Expectativa vs realidad» y top 3 de golpes. Los paseos, paisajes y «vlogs» sin golpe no se hacen.
 - No se repite el gancho en otra pegatina del principio. La llamada a comentar va al final, en el `cierre`.
 - Receta que funciona: **0 s** el clímax a cámara lenta con el gancho encima → **«3 segundos antes…»** → la jugada completa → repetición corta → cierre con pregunta.
 

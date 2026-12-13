@@ -428,6 +428,59 @@ def _expandir(guion: dict) -> list[dict]:
     return tramos
 
 
+# ---------------------------------------------------------------- personaje (streamer digital, estrategia 13/12)
+def _intervalos_personaje(guion: dict, tramos: list[dict], inicios: list[float], total: float) -> list[tuple]:
+    """(expresión, desde, hasta, bocadillo) de las reacciones; la expresión «fija» rellena los huecos."""
+    reac = []
+    for i, tr in enumerate(tramos):
+        fin_tramo = inicios[i + 1] if i + 1 < len(inicios) else total
+        for r in tr.get("reacciones", []):
+            desde = inicios[i] + float(r.get("t", 0))
+            hasta = min(desde + float(r.get("dur", 1.5)), fin_tramo)
+            if hasta > desde:
+                reac.append((r["expresion"], desde, hasta, r.get("bocadillo", "")))
+    reac.sort(key=lambda x: x[1])
+    fija = (guion.get("personaje") or {}).get("fija")
+    if not fija:
+        return reac
+    salida, t = [], 0.0
+    for r in reac:
+        if r[1] > t + 0.05:
+            salida.append((fija, t, r[1], ""))
+        salida.append(r)
+        t = max(t, r[2])
+    if total > t + 0.05:
+        salida.append((fija, t, total, ""))
+    return salida
+
+
+def _capas_personaje(guion, tramos, inicios, total, pintor, tmp: Path, ruta) -> list:
+    """Pone las expresiones del personaje (PNG con fondo transparente en «carpeta/<expresion>.png»)."""
+    cfg = guion.get("personaje")
+    if not cfg:
+        return []
+    from PIL import Image
+    carpeta = ruta(cfg.get("carpeta", "trabajo/personaje"))
+    tam = int(cfg.get("tam", 300) * ESC)
+    pos = tuple(cfg.get("pos", (0.82, 0.83)))
+    capas, hechas = [], {}
+    for k, (expr, desde, hasta, bocadillo) in enumerate(_intervalos_personaje(guion, tramos, inicios, total)):
+        if expr not in hechas:
+            origen = carpeta / f"{expr}.png"
+            if not origen.exists():
+                raise FileNotFoundError(f"falta la expresión del personaje: {origen}")
+            im = Image.open(origen).convert("RGBA")
+            im.thumbnail((tam, tam), Image.LANCZOS)
+            hechas[expr] = tmp / f"pj_{expr}.png"
+            im.save(hechas[expr])
+        # la expresión fija entra sin rebote; las reacciones, con rebote
+        capas.append((hechas[expr], desde, hasta, pos, expr != cfg.get("fija"), 0))
+        if bocadillo:
+            png = pintor.pegatina({"texto": bocadillo, "estilo": "bocadillo", "tam": 40}, tmp / f"pj_boc_{k}.png")
+            capas.append((png, desde, hasta, (pos[0] - 0.12, max(pos[1] - 0.15, 0.05)), True, -3))
+    return capas
+
+
 def montar(ruta_guion: Path, salida: Path) -> Path:
     guion = json.loads(Path(ruta_guion).read_text(encoding="utf-8"))
     base_dir = Path(ruta_guion).resolve().parent
@@ -489,6 +542,7 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
                     png = pintor.pegatina({"texto": c["texto"], "estilo": "etiqueta", "tam": 56, "color": "#ff2d55"},
                                           tmp / "cierre.png")
                     capas.append((png, total - c["dur"], total, (0.5, 0.5), True, -3))
+            capas += _capas_personaje(guion, tramos, inicios, total, pintor, tmp, ruta)
 
         entradas = ["-i", str(base), "-loop", "1", "-framerate", str(FPS), "-t", f"{total:.3f}", "-i", str(marco)]
         filtros = ["[0:v][1:v]overlay=0:0:shortest=1[m0]"]
