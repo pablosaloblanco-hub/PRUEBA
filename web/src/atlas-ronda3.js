@@ -460,7 +460,7 @@ export const correccionesRonda3 = {
   'saber-balsero-safe': {x:562,y:613},
   'wonder-whale': {x:488,y:1009},
   'moonstone-door': {x:495,y:987},
-  'brian-lockup': {x:501,y:993},
+  'brian-lockup': {x:500,y:997},
   'base-kalaga': {x:430,y:266},
   'base-outcrop': {x:441,y:276},
   'quarry-railroad': {x:378,y:696},

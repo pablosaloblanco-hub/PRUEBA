@@ -1896,6 +1896,8 @@ document.addEventListener('click',(event) => {
     regionOpener = button;
     if (!location.hash.startsWith('#region-')) regionReturn = location.hash || '#regiones';
     if (location.hash !== '#region-' + regionPage) history.pushState(null,'','#region-' + regionPage);
+    // pushState no lanza hashchange: la vista (página «regiones») se pone aquí.
+    setView(viewFor(location.hash));
     openRegionPage(regionPage);
   }
   else if (button.hasAttribute('data-region-close')) {
@@ -1903,6 +1905,7 @@ document.addEventListener('click',(event) => {
     regionPageId = undefined;
     el('#region-page').hidden = true;
     history.pushState(null,'',regionReturn);
+    setView(viewFor(location.hash));
     updateNavigation();
     const opener = regionOpener?.isConnected && !regionOpener.closest('[hidden]') ? regionOpener
       : document.getElementById(regionReturn.slice(1))?.querySelector(`[data-region-page="${id}"]`) ?? el(`#districts [data-region-page="${id}"]`);
@@ -2171,6 +2174,8 @@ async function mergeCatalog() {
   const added = fichasCatalogo.map(ficha).filter((entry) => !index.has(entry.id));
   entries.splice(firstCommunity < 0 ? entries.length : firstCommunity,0,...added);
   for (const entry of added) index.set(entry.id,entry);
+  // También en la lista de datos: el progreso de «Mi partida» las cuenta.
+  catalog.push(...added);
   buildRouteIndex();
   progressState = undefined;
   refresh(true);
@@ -2195,7 +2200,8 @@ catalogos = iniciarCatalogos({
   catalogoCargado:mergeCatalog
 });
 if (sharedId && !index.has(sharedId) || document.documentElement.dataset.view === 'map') catalogos.cargarMapa().then(mergeCatalog);
-else (window.requestIdleCallback ?? ((done) => setTimeout(done,1200)))(() => catalogos.cargarMapa().then(mergeCatalog),{timeout:3000});
+// En reposo se traen también la radio y los personajes para las cifras del inicio.
+else (window.requestIdleCallback ?? ((done) => setTimeout(done,1200)))(() => catalogos.cargarTodo(),{timeout:3000});
 
 communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
