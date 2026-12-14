@@ -77,7 +77,7 @@ const routeDock = el('#route-dock');
 const mobileLayout = matchMedia('(max-width: 760px)');
 const camera = {x:0,y:0,z:1,width:0,height:0,base:1};
 const minZoom = .76;
-const maxZoom = 6;
+const maxZoom = 20;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const active = new Set(Object.keys(groups));
 const pointers = new Map();
@@ -479,7 +479,7 @@ function draw() {
     routeLine.setAttribute('points',activeRoute.points.filter(contentVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
   }
   const ratio = camera.z/camera.base;
-  const bucket = Math.round(ratio*10);
+  const bucket = Math.round(Math.log2(ratio)*12);
   if (bucket !== clusterZoom) {
     clusterZoom = bucket;
     clusterPoints();
@@ -900,12 +900,12 @@ map.addEventListener('keydown',(event) => {
   if (['+','=','-','Home'].includes(event.key)) {
     event.preventDefault();
     if (event.key === 'Home') resetCamera();
-    else zoom(event.key === '-' ? 1/1.32 : 1.32);
+    else zoom(event.key === '-' ? 1/1.5 : 1.5);
   }
 });
 
-el('#zoom-in').onclick = () => zoom(1.32);
-el('#zoom-out').onclick = () => zoom(1/1.32);
+el('#zoom-in').onclick = () => zoom(1.5);
+el('#zoom-out').onclick = () => zoom(1/1.5);
 el('#reset-map').onclick = () => activeRoute ? centerRoute() : resetCamera();
 el('#expand-map').onclick = toggleExpand;
 el('#spoiler').onclick = () => changeSpoilers(!safeMode);
