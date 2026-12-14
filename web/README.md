@@ -58,13 +58,17 @@ sistema). Termina con código 1 si falla alguna comprobación.
   una animación de respaldo; con «reducir movimiento» no se anima nada.
 
 Los catálogos grandes se cargan bajo demanda con `import()`: `catalogo.js`
-(armas, vehículos y sus fichas del mapa), `radio.js` y `personajes.js`. El
-mapa suma las fichas del catálogo en cuanto llega `catalogo.js`; el inicio lo
-pide todo en reposo. `catalogos.js` pinta esas vistas y el buscador.
+(armas, vehículos y sus fichas del mapa), `radio.js`, `personajes.js` y las
+362 fichas de `atlas-ronda3.js` (sus retiradas y correcciones de fichas
+antiguas están en `atlas-ronda3-ajustes.js`, que sí entra al principio). El
+mapa suma la ronda 3 y las fichas del catálogo en cuanto llegan (`sumarRonda3`
+en `data.js`); el inicio los pide cuando sus cifras se acercan a la pantalla,
+al usar el buscador o al abrir una vista o una página de región que los
+necesite. `catalogos.js` pinta esas vistas y el buscador.
 
 ### Datos de la ronda 3 (14/12)
 
-`src/atlas-ronda3.js` añade 362 fichas (619 en `data.js`) y `catalogo.js`
+`src/atlas-ronda3.js` añade 362 fichas (619 fijas con las de `data.js`) y `catalogo.js`
 256 más de armas, vehículos y aeronaves con posición: 875 en el mapa. De los
 vehículos destacados solo entran en el mapa los que tienen 2 fuentes (192);
 los 66 de una sola fuente quedan en el catálogo como «Pendiente de
