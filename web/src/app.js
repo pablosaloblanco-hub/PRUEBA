@@ -874,7 +874,11 @@ function setView(view, animate = false) {
     root.dataset.view = view;
     root.dataset.page = page;
     scrollTo({top:0,behavior:'instant'});
-    if (view === 'map') displayCamera();
+    if (view === 'map') {
+      // La hoja inferior se mide con el mapa ya visible (oculto mide 0 y taparía el mapa).
+      updateSheet();
+      displayCamera();
+    }
     dispatchEvent(new CustomEvent('atlas:view',{detail:view}));
   };
   if (animate && document.startViewTransition && !reduceMotion.matches && document.visibilityState === 'visible') {

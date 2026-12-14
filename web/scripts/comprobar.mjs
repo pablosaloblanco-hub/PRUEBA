@@ -280,6 +280,41 @@ async function motor(page) {
   check((await leer()).z > despues.z,'mapa: pulsar un grupo vuela hacia él y lo abre');
 }
 
+// Móvil a 360 px: entrar al mapa desde el inicio (acceso y barra inferior)
+// deja la hoja del panel abajo y los controles del mapa a mano.
+async function mapaDesdeInicio(browser) {
+  const context = await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  const page = await context.newPage();
+  for (const [via,selector] of [['el acceso «Mapa»','#accesos [data-acceso="mapa"]'],['la barra inferior','.mobile-dock a[href="#explorar"]']]) {
+    await page.goto(base + '/');
+    await page.reload();
+    await page.waitForSelector('#inicio-cifras li');
+    await page.locator(selector).click();
+    await page.waitForFunction(() => document.documentElement.dataset.view === 'map');
+    await page.waitForFunction(() => {
+      const zoom = document.querySelector('#zoom-in').getBoundingClientRect();
+      return document.elementFromPoint(zoom.x + zoom.width / 2,zoom.y + zoom.height / 2)?.closest('#zoom-in');
+    },null,{timeout:3000}).catch(() => {});
+    await page.waitForTimeout(300);
+    const hoja = await page.evaluate(() => {
+      const panel = document.querySelector('#map-panel').getBoundingClientRect();
+      const zoom = document.querySelector('#zoom-in').getBoundingClientRect();
+      const encima = document.elementFromPoint(zoom.x + zoom.width / 2,zoom.y + zoom.height / 2);
+      return {visible:innerHeight - panel.top,alto:innerHeight,zoomLibre:Boolean(encima?.closest('#zoom-in'))};
+    });
+    check(hoja.visible > 0 && hoja.visible <= hoja.alto * .45 && hoja.zoomLibre,`móvil 360: al abrir el mapa desde ${via} el panel queda abajo (${Math.round(hoja.visible)} px de ${hoja.alto}) y «Acercar» se puede pulsar`);
+    if (selector.startsWith('#accesos')) {
+      await page.screenshot({path:shot('mapa-360.png')});
+      const zoom = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#world')).transform).a);
+      const antes = await zoom();
+      await page.locator('#zoom-in').click();
+      await page.waitForTimeout(700);
+      check(await zoom() > antes * 1.1,'móvil 360: «Acercar» acerca el mapa al pulsarlo');
+    }
+  }
+  await context.close();
+}
+
 async function mapFlow(page, mobile) {
   const label = mobile ? 'móvil' : 'escritorio';
   await page.goto(base + '/#explorar');
@@ -1002,6 +1037,7 @@ try {
   for (const [viewport,label] of [[{width:1440,height:900},'1440×900'],[{width:768,height:1024},'768×1024'],[{width:390,height:844},'390×844'],[{width:360,height:800},'360×800']]) {
     await overflow(browser,viewport,label);
   }
+  await mapaDesdeInicio(browser);
   await reducedMotion(browser);
   await ronda3();
   await ampliacion(browser);
