@@ -388,7 +388,7 @@ export function iniciarCatalogos(ctx) {
         <div class="item-top"><span class="item-icono">${icon(cfg.icono)}</span><div class="item-nombre"><h3>${escapeText(item.nombre)}</h3><p>${escapeText(item.clase)} · ${cfg.tipoTexto(item)}</p></div>${item.precio ? `<span class="item-precio">${escapeText(item.precio)}</span>` : ''}</div>
         ${item.detalle ? `<p class="item-detalle">${escapeText(item.detalle)}</p>` : ''}
         <div class="evidence-line">${confianza(item)}${badges(item)}</div>
-        <div class="item-acciones">${enMapa ? `<button type="button" class="minor" data-point="${item.ficha}">${icon('pin')} Ver en el mapa</button>` : item.ficha ? '' : '<span class="item-sin-mapa">Sin ubicación fija</span>'}${enlaces(item.fuentes)}</div>
+        <div class="item-acciones">${enMapa ? `<button type="button" class="minor" data-point="${item.ficha}">${icon('pin')} Ver en el mapa</button>` : item.ficha ? '' : `<span class="item-sin-mapa">${item.unaFuente && item.tipo === 'destacado' ? 'Sin punto en el mapa hasta verificarlo' : 'Sin ubicación fija'}</span>`}${enlaces(item.fuentes)}</div>
       </li>`;
     }).join('') : `<li class="empty-state">${icon('search')}<p>No hay resultados con estos filtros.</p><p class="empty-hint">Prueba con otra palabra, otra clase o activa los spoilers.</p></li>`;
     const mas = el('[data-cat-mas]',section);

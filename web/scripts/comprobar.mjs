@@ -844,6 +844,18 @@ async function ronda3() {
   const enlazadas = [...armas,...vehiculos].filter((item) => item.ficha && !ids.has(item.ficha) && !fichasCatalogo.some(([id]) => id === item.ficha)).map((item) => item.id);
   check(!enlazadas.length,`catálogo: todo «Ver en el mapa» apunta a una ficha que existe${enlazadas.length ? ' → ' + enlazadas.slice(0,5).join(', ') : ''}`);
   check([...armas,...vehiculos].every((item) => item.fuentes?.length && Number.isFinite(item.capitulo ?? 1)),`catálogo: ${armas.length} armas y ${vehiculos.length} vehículos, todos con fuentes y capítulo`);
+  // Vehículos: en el mapa solo los destacados con 2 fuentes; los de 1 fuente
+  // quedan en el catálogo sin ubicación, y cada uno con un detalle propio.
+  const destacadas = fichasCatalogo.filter(([,type,,,,,,,options = {}]) => type === 'vehicle' && options.subtype?.startsWith('Destacado'));
+  const flojas = destacadas.filter(([,,,,,,,,options]) => options.trust === 'single' || (options.fuentes?.length ?? 1) < 2).map(([id]) => id);
+  const destacados = vehiculos.filter((item) => item.tipo === 'destacado');
+  const sinMapa = destacados.filter((item) => item.unaFuente && item.ficha).map((item) => item.id);
+  check(!flojas.length && !sinMapa.length,`vehículos: en el mapa solo los ${destacadas.length} destacados con 2 fuentes; los ${destacados.filter((item) => item.unaFuente).length} de 1 fuente quedan sin ubicación${[...flojas,...sinMapa].length ? ' → ' + [...flojas,...sinMapa].slice(0,5).join(', ') : ''}`);
+  const veces = new Map();
+  for (const item of destacados) veces.set(item.detalle,(veces.get(item.detalle) ?? 0) + 1);
+  const repetido = Math.max(...veces.values());
+  const plantilla = destacados.filter((item) => /^(Aparcado en la zona|Sin ubicación en la fuente)/.test(item.detalle)).map((item) => item.id);
+  check(repetido <= 3 && !plantilla.length,`vehículos: los ${destacados.length} destacados tienen detalle propio (${veces.size} textos distintos; ninguno se repite más de ${repetido} veces)`);
   // Capítulo y +18 coherentes: el elemento del catálogo, su ficha del mapa y,
   // si es botín de una operación ilegal, la operación (capítulo 2 y +18).
   const {ficha} = await import('../src/data.js');

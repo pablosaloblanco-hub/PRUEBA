@@ -65,7 +65,12 @@ pide todo en reposo. `catalogos.js` pinta esas vistas y el buscador.
 ### Datos de la ronda 3 (14/12)
 
 `src/atlas-ronda3.js` añade 362 fichas (619 en `data.js`) y `catalogo.js`
-293 más de armas, vehículos y aeronaves con posición: 912 en el mapa. Ninguna
+256 más de armas, vehículos y aeronaves con posición: 875 en el mapa. De los
+vehículos destacados solo entran en el mapa los que tienen 2 fuentes (192);
+los 66 de una sola fuente quedan en el catálogo como «Pendiente de
+verificación», sin punto en el mapa. El botín de las operaciones ilegales
+hereda de su operación el capítulo 2 y la marca +18, y cada arma, vehículo o
+emisora con ficha lleva su mismo capítulo y +18 (`npm run comprobar` lo vigila). Ninguna
 sale «Confirmado»: son «Probable · 2 fuentes» o «Pendiente de verificación ·
 1 fuente», con capítulo y `adulto` cuando toca. El catálogo tiene 228 armas
 y 558 vehículos, y `personajes.js`, 47 personajes además de los protagonistas.
