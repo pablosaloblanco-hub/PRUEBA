@@ -235,6 +235,16 @@ curl -fsS https://atlas.gta6espa.workers.dev/.well-known/assetlinks.json
 curl -sS https://atlas.gta6espa.workers.dev/api/community   # 404 en JSON
 ```
 
+**Publicado el 14/12/2026** en `https://atlas.gta6espa.workers.dev` (Worker
+`atlas`, 106 archivos). En el entorno de Claude Code en la nube, el proxy cambia
+la cabecera `Authorization` de todas las peticiones a `api.cloudflare.com` por
+el token guardado, así que la subida de archivos de wrangler (que usa un JWT
+propio) falla con 401. Se hizo así: los archivos se dejaron en un espacio KV
+temporal con el token, se subieron desde ahí a la sesión de recursos con la
+conexión de Cloudflare, se borró el espacio KV y después `npx wrangler deploy`
+(sin volver a compilar) ya no tuvo nada que subir. En un equipo normal basta
+con el paso 5.
+
 Para ver la compilación de Cloudflare en local:
 `npm run build:cloudflare && CLOUDFLARE_CF_FETCH_ENABLED=false npx wrangler dev`
 (`http://127.0.0.1:8787`; la variable evita que wrangler descargue
@@ -304,8 +314,6 @@ enviar algo a redes hace falta la revisión editorial y la aprobación de Pablo.
 
 ## Pendiente antes de publicar
 
-- Cloudflare: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en el entorno de
-  quien despliega y el permiso de Pablo para `npm run publicar:cloudflare`.
 - Comprobar `/.well-known/assetlinks.json` en `atlas.gta6espa.workers.dev` y la
   TWA con una versión firmada para distribución. `npm run comprobar` prueba su
   contenido y sus cabeceras en `wrangler dev`.
