@@ -135,6 +135,20 @@ entrega, carga estas variables en el equipo de Pablo o en un entorno seguro de C
 | `ATLAS_UPLOAD_KEY_ALIAS` | Alias de la clave de subida |
 | `ATLAS_UPLOAD_KEY_PASSWORD` | Contraseña de esa clave |
 
+**Cuenta de Play personal (Pablo, 14/12).** Las cuentas personales creadas
+después del 13/11/2023 no pueden pedir producción sin una **prueba cerrada con
+al menos 12 testers apuntados sin interrupción durante 14 días**
+([ayuda de Play](https://support.google.com/googleplay/android-developer/answer/14151465)).
+Las pruebas internas y las abiertas no cuentan. Plan:
+
+1. La TWA debe abrir una web pública: el host de ChatGPT es privado y no sirve.
+   Primero se usa una dirección gratuita `*.workers.dev` de Cloudflare y después
+   el dominio propio, con una versión nueva (`versionCode` siguiente).
+2. Los testers se apuntan solos en un Grupo de Google enlazado a la pista
+   cerrada, así Pablo no recoge correos. Conviene pedir 15 o más por si alguno
+   se da de baja: tiene que haber 12 apuntados durante los 14 días seguidos.
+3. A los 14 días, Pablo pide el acceso a producción desde Play Console.
+
 Pablo conserva el almacén, las credenciales y los paquetes de entrega fuera del
 repositorio. El directorio `ficha/` contiene el borrador en español y las
 imágenes propias del Atlas para la ficha. Con aprobación expresa de Pablo,
