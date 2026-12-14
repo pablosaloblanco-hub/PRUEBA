@@ -1373,7 +1373,8 @@ document.addEventListener('keydown',(event) => {
     if (selected || selectedCluster) closeDetail(true);
     else if (el('#explorar').classList.contains('expanded')) toggleExpand();
   }
-  if (event.key === '/' && !routeEditor.open && !el('#find-dialog').open && !event.altKey && !event.metaKey && !event.ctrlKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
+  // Con cualquier diálogo abierto (menú, emisora, ruta, aportación…) «/» no hace nada.
+  if (event.key === '/' && !document.querySelector('dialog[open]') && !event.altKey && !event.metaKey && !event.ctrlKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
     event.preventDefault();
     if (document.documentElement.dataset.view === 'map') input.focus();
     else {

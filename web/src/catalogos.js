@@ -413,7 +413,7 @@ export function iniciarCatalogos(ctx) {
     const puntos = ctx.entries.filter((entry) => entry.type === 'vehicle' && entry.subtype === 'Aeronaves' && ctx.visible(entry));
     if (!puntos.length) return '';
     return `<details class="catalogo-extra"><summary>${icon('plane')} Dónde coger aviones y helicópteros <span>${puntos.length}</span></summary>
-      <ul class="armerias">${puntos.map((entry) => `<li><div><strong>${entry.title}</strong><small>${entry.region}</small><span>${entry.body}</span></div><button type="button" class="minor" data-point="${entry.id}">${icon('pin')} Mapa</button></li>`).join('')}</ul></details>`;
+      <ul class="armerias">${puntos.map((entry) => `<li><div><strong>${escapeText(entry.rawTitle ?? entry.title)}</strong><small>${escapeText(entry.region)}</small><span>${escapeText(entry.rawBody ?? entry.body)}</span></div><button type="button" class="minor" data-point="${entry.id}">${icon('pin')} Mapa</button></li>`).join('')}</ul></details>`;
   }
 
   for (const nombre of ['armas','vehiculos']) {
