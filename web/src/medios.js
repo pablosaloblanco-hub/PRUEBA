@@ -14,7 +14,9 @@ const regionDelPack = {'Mount Kalaga National Park':'Mount Kalaga'};
 // deja de existir (porque se bloquea), se usa otra de la región o el sustituto
 // SVG; en personas, las iniciales. Boobie Ike y Brian Heder no tienen foto permitida.
 export const destacadas = {
-  hero:'vice-city-27',
+  // Accesos rápidos del inicio (catalogos.js): un paisaje para el mapa, ciudad
+  // para los sitios, etc. Ninguna con Lucia ni Jason.
+  accesos:{mapa:'leonida-keys-01',sitios:'vice-city-11',armas:'ambrosia-02',vehiculos:'vice-city-22',personajes:'raul-bautista-03',emisoras:'drequan-priest-04'},
   regiones:{
     'Vice City':{fondo:'vice-city-11',postal:'vice-city-15'},
     'Mount Kalaga':{fondo:'mount-kalaga-national-park-04',postal:'mount-kalaga-national-park-06'},
