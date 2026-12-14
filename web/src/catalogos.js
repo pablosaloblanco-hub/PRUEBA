@@ -98,14 +98,31 @@ export function iniciarCatalogos(ctx) {
 
   function indice() {
     const out = [];
+    // Las fichas que ya son un arma o un vehículo del catálogo salen una sola
+    // vez, como elemento del catálogo con «Ver en el mapa».
+    const cat = datos.catalogo ? [...datos.catalogo.armas,...datos.catalogo.vehiculos] : [];
+    const enCatalogo = new Set(cat.map((item) => item.ficha).filter(Boolean));
+    const fichas = new Map();
     for (const entry of ctx.entries) {
-      if (!ctx.visible(entry)) continue;
+      fichas.set(entry.id,entry);
+      if (!ctx.visible(entry) || enCatalogo.has(entry.id)) continue;
       out.push({tipo:'ficha',titulo:entry.rawTitle ?? entry.title,sub:`${ctx.groups[entry.type].one} · ${entry.region}`,icono:ctx.glyph(entry),color:ctx.groups[entry.type].color,
         clave:normal(`${entry.rawTitle ?? entry.title} ${entry.subtype ?? ''} ${entry.region} ${ctx.groups[entry.type].label}`),ref:entry.id});
     }
     if (datos.catalogo) {
-      for (const arma of datos.catalogo.armas) if (visible(arma)) out.push({tipo:'arma',titulo:arma.nombre,sub:`Arma · ${arma.clase}${arma.tipo === 'unica' ? ' · variante única' : ''}`,icono:'target',color:'#b7a2ff',clave:normal(`${arma.nombre} ${arma.clase} arma`),ref:arma.id});
-      for (const vehiculo of datos.catalogo.vehiculos) if (visible(vehiculo)) out.push({tipo:'vehiculo',titulo:vehiculo.nombre,sub:`Vehículo · ${vehiculo.clase}${vehiculo.tipo === 'destacado' ? ' · destacado' : ''}`,icono:'car',color:'#74b8ff',clave:normal(`${vehiculo.nombre} ${vehiculo.clase} vehiculo coche`),ref:vehiculo.id});
+      const enMapa = (item) => item.ficha && ctx.fichaVisible(item.ficha) ? fichas.get(item.ficha) : null;
+      for (const arma of datos.catalogo.armas) {
+        if (!visible(arma)) continue;
+        const ficha = enMapa(arma);
+        out.push({tipo:'arma',titulo:arma.nombre,sub:`Arma · ${arma.clase}${arma.tipo === 'unica' ? ' · variante única' : ''}${ficha ? ' · Ver en el mapa' : ''}`,icono:'target',color:'#b7a2ff',
+          clave:normal(`${arma.nombre} ${arma.clase} arma ${ficha?.region ?? ''}`),ref:arma.id,mapa:ficha?.id});
+      }
+      for (const vehiculo of datos.catalogo.vehiculos) {
+        if (!visible(vehiculo)) continue;
+        const ficha = enMapa(vehiculo);
+        out.push({tipo:'vehiculo',titulo:vehiculo.nombre,sub:`Vehículo · ${vehiculo.clase}${vehiculo.tipo === 'destacado' ? ' · destacado' : ''}${ficha ? ' · Ver en el mapa' : ''}`,icono:'car',color:'#74b8ff',
+          clave:normal(`${vehiculo.nombre} ${vehiculo.clase} vehiculo coche ${ficha?.region ?? ''}`),ref:vehiculo.id,mapa:ficha?.id});
+      }
     }
     if (datos.radio) {
       for (const emisora of datos.radio.emisoras) {
@@ -136,9 +153,11 @@ export function iniciarCatalogos(ctx) {
       const title = normal(item.titulo);
       return title.startsWith(query) ? 0 : title.includes(query) ? 1 : 2;
     };
+    // Al rehacer la lista (por ejemplo, cuando llega el catálogo) se conserva la opción marcada.
+    const previa = activa >= 0 ? opciones[activa] : null;
     const encontrados = indice().filter((item) => tokens.every((token) => item.clave.includes(token)));
     const grupos = Object.keys(limites).map((tipo) => {
-      const lista = encontrados.filter((item) => item.tipo === tipo).sort((a,b) => rank(a) - rank(b) || a.titulo.localeCompare(b.titulo,'es'));
+      const lista = encontrados.filter((item) => item.tipo === tipo).sort((a,b) => rank(a) - rank(b) || Boolean(b.mapa) - Boolean(a.mapa) || a.titulo.localeCompare(b.titulo,'es'));
       return [tipo,lista.slice(0,limites[tipo]),lista.length];
     }).filter(([,lista]) => lista.length);
     opciones = grupos.flatMap(([,lista]) => lista);
@@ -156,6 +175,8 @@ export function iniciarCatalogos(ctx) {
     campo.setAttribute('aria-expanded','true');
     campo.removeAttribute('aria-activedescendant');
     estadoBusqueda.textContent = grupos.length ? `${opciones.length} resultados.` : 'Sin resultados.';
+    const misma = previa ? opciones.findIndex((item) => item.tipo === previa.tipo && item.ref === previa.ref && item.titulo === previa.titulo) : -1;
+    if (misma >= 0) marcar(misma);
   }
 
   function resaltar(texto,tokens) {
@@ -190,7 +211,7 @@ export function iniciarCatalogos(ctx) {
   function abrir(item) {
     if (!item) return;
     cerrar();
-    if (item.tipo === 'ficha') ctx.openOnMap(item.ref);
+    if (item.tipo === 'ficha' || item.mapa) ctx.openOnMap(item.mapa ?? item.ref);
     else if (item.tipo === 'arma' || item.tipo === 'vehiculo') abrirCatalogo(item.tipo === 'arma' ? 'armas' : 'vehiculos',item.ref,item.titulo);
     else if (item.tipo === 'emisora' || item.tipo === 'cancion') {
       location.hash = '#emisoras';
@@ -211,8 +232,7 @@ export function iniciarCatalogos(ctx) {
   }
 
   function cargarTodo() {
-    return Promise.all(['catalogo','radio','personajes'].map(cargar)).then(() => {
-      ctx.catalogoCargado();
+    return Promise.all(['catalogo','radio','personajes'].map(cargar)).then(() => ctx.catalogoCargado()).then(() => {
       cifras();
       if (ultimo) buscar();
     });
@@ -310,10 +330,7 @@ export function iniciarCatalogos(ctx) {
     const section = document.getElementById(nombre);
     const cuerpo = el('[data-catalogo-cuerpo]',section);
     if (!datos.catalogo) {
-      cargar('catalogo').then(() => {
-        ctx.catalogoCargado();
-        renderCatalogo(nombre,true);
-      });
+      cargar('catalogo').then(() => ctx.catalogoCargado()).then(() => renderCatalogo(nombre,true));
       return;
     }
     const cfg = config[nombre];

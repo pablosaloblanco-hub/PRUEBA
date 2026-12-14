@@ -93,15 +93,25 @@ async function buscador(page) {
   await page.goto(base + '/');
   await page.reload();
   await page.waitForSelector('#inicio-cifras li');
+  await page.waitForSelector('html[data-catalogo="listo"]');
   await page.keyboard.press('/');
   check(await page.evaluate(() => document.activeElement?.id) === 'buscar-todo','buscador: «/» lleva el foco al buscador del inicio');
   await page.keyboard.type('infernus');
   await page.waitForSelector('#buscar-resultados [role="option"]');
   const caja = page.locator('#buscar-todo');
   check(await caja.getAttribute('aria-expanded') === 'true' && await page.locator('#buscar-resultados [role="option"]').count() >= 1,'buscador: «infernus» muestra resultados al momento');
+  const textos = await page.locator('#buscar-resultados [role="option"]').allTextContents();
+  const repetidos = (await page.locator('#buscar-resultados [role="option"] strong').allTextContents()).filter((titulo,i,lista) => lista.indexOf(titulo) !== i);
+  check(!repetidos.length && textos.some((texto) => /Gold Rope Infernus/.test(texto) && texto.includes('Ver en el mapa')),`buscador: cada sitio sale una vez; el vehículo con ficha lo dice («Ver en el mapa»)${repetidos.length ? ' → ' + repetidos.join(', ') : ''}`);
   await page.keyboard.press('ArrowDown');
   const activa = await caja.getAttribute('aria-activedescendant');
   check(activa === 'opcion-0' && await page.locator('#opcion-0').getAttribute('aria-selected') === 'true','buscador: la flecha marca la primera opción con aria-activedescendant');
+  await page.keyboard.press('ArrowDown');
+  const marcada = await page.locator('#buscar-resultados [aria-selected="true"]').textContent();
+  await page.locator('#buscar-todo').evaluate((node) => node.dispatchEvent(new Event('input',{bubbles:true})));
+  await page.waitForTimeout(150);
+  check(await page.locator('#buscar-resultados [aria-selected="true"]').textContent() === marcada && Boolean(await caja.getAttribute('aria-activedescendant')),'buscador: al rehacer la lista se conserva la opción marcada');
+  await page.keyboard.press('ArrowUp');
   await page.screenshot({path:shot('buscador.png')});
   await page.keyboard.press('Enter');
   await page.waitForSelector('#detail:not([hidden])');
@@ -109,6 +119,7 @@ async function buscador(page) {
 
   await page.goto(base + '/');
   await page.waitForSelector('#inicio-cifras li');
+  await page.waitForSelector('html[data-catalogo="listo"]');
   await page.locator('#buscar-todo').fill('master of puppets');
   await page.waitForFunction(() => [...document.querySelectorAll('#buscar-resultados [role="option"]')].some((node) => /Master of Puppets/i.test(node.textContent)),null,{timeout:8000});
   await page.keyboard.press('ArrowDown');
@@ -126,6 +137,7 @@ async function buscador(page) {
 
   await page.goto(base + '/');
   await page.waitForSelector('#inicio-cifras li');
+  await page.waitForSelector('html[data-catalogo="listo"]');
   await page.locator('#buscar-todo').fill('zzqx');
   await page.waitForTimeout(300);
   check((await page.locator('#buscar-resultados').textContent()).includes('No hay resultados'),'buscador: sin coincidencias lo dice claramente');

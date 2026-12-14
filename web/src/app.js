@@ -2138,7 +2138,7 @@ function showSharedPoint(id) {
   if (!id) return;
   if (!index.has(id)) {
     // Puede ser un arma o un vehículo del catálogo, que llega bajo demanda.
-    if (!catalogMerged) pendingCatalogId = id;
+    if (document.documentElement.dataset.catalogo !== 'listo') pendingCatalogId = id;
     return;
   }
   const entry = index.get(id);
@@ -2167,12 +2167,10 @@ cargarMedios().then((loaded) => {
 });
 // Armas únicas, vehículos destacados y aeronaves con posición: llegan con
 // catalogo.js (bajo demanda) y se suman al mapa sin bloquear la primera carga.
-let catalogMerged = false;
-async function mergeCatalog() {
-  if (catalogMerged) return;
-  const {fichasCatalogo,catalogoSources} = await import('./catalogo.js');
-  if (catalogMerged) return;
-  catalogMerged = true;
+// Devuelve siempre la misma promesa: quien la espera ya tiene las fichas sumadas.
+let catalogMerge;
+const mergeCatalog = () => (catalogMerge ??= import('./catalogo.js').then(sumarCatalogo));
+function sumarCatalogo({fichasCatalogo,catalogoSources}) {
   Object.assign(sources,catalogoSources);
   const firstCommunity = entries.findIndex((entry) => entry.type === 'community');
   const added = fichasCatalogo.map(ficha).filter((entry) => !index.has(entry.id));
