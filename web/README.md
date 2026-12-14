@@ -26,9 +26,13 @@ fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
 390×844, sin desbordamiento en 360×800. Con capturas en `dist/medios` prueba
 las fotos reales, el crédito (y su contraste), «La gente de Leonida», la galería
 de región, el visor y un `medios.json` con datos no válidos. Con `medios/mapa.json`
-prueba el mapa oficial: la capa de teselas, el crédito, el nivel de detalle al
-2000 % (solo las teselas de la zona visible), el marcador de Vice City y la
-vuelta al SVG sin `mapa.json`, con uno no válido o sin teselas. Con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
+prueba el mapa oficial: la capa de teselas, el crédito (también a 360 px con
+una ficha abierta), el nivel de detalle al 2000 % (solo las teselas de la zona
+visible), que se corte la descarga de las teselas que se quitan a medias, el
+marcador de Vice City y la vuelta al SVG sin `mapa.json`, con uno no válido o
+sin teselas. Con o sin `medios/`, simula la lectura de `mapa.json` (sin rótulos
+propios ni pie «esquemático» mientras carga), valida índices de prueba y
+comprueba que uno enorme vuelve al SVG. Con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
 SVG, y mide el peso de la primera carga (≤ 2,5 MB). Con wrangler instalado
 (`npm ci`) prueba también la compilación de Cloudflare sin comunidad en
 `wrangler dev` (puerto 4179, sin red): rutas que no son archivos, cabeceras,
@@ -82,8 +86,10 @@ Las fotos elegidas para cada región, persona y guía están en `src/medios.js`.
 
 El mapa de `#explorar` usa de fondo el póster imprimible de Leonida que
 Rockstar Games publicó el 19/11/2026 en
-<https://www.rockstargames.com/VI/media/artwork-wallpapers> (Pablo permitió
-el 09/12 el material oficial en la web, con crédito):
+<https://www.rockstargames.com/VI/media/artwork-wallpapers> (decisión de
+Pablo del 14/12: póster oficial en la web y la app, con el crédito «Mapa:
+Rockstar Games»; el permiso del 09/12 cubría solo las capturas de Places y
+People):
 
 1. Descarga `Leonida_Map_Poster_Printable.zip` de esa página y deja el JPG
    (CMYK, 5775 × 7900 px) en `trabajo/mapa-oficial/Leonida_Map_Poster_Printable.jpg`.
@@ -91,7 +97,9 @@ el 09/12 el material oficial en la web, con crédito):
    a sRGB y escribe una pirámide de teselas WebP de 512 px en
    `web/medios/mapa-<versión>/{z}/{col}-{fila}.webp` (z = 0…4; 230 teselas,
    unos 5 MiB) y el índice `web/medios/mapa.json`. Al cambiar el póster cambia
-   la carpeta y se borra la anterior.
+   la carpeta y se borra la anterior. Cada archivo se escribe en un temporal
+   de la misma carpeta y se renombra al final (`os.replace`), así que nunca
+   queda una tesela a medias; si se corta, basta con volver a ejecutarlo.
 3. `npm run build` lo copia a `dist/medios/` con el resto de medios, también
    con `--sin-comunidad`.
 
@@ -100,7 +108,9 @@ porque el repositorio es público y el mapa es de Rockstar. Se suben solo al
 alojamiento.
 
 `src/mapa-oficial.js` lee `mapa.json` con validación estricta (carpeta
-`/medios/mapa-xxxxxxxx/`, WebP, enteros razonables y el mismo `worldBox` del
+`/medios/mapa-xxxxxxxx/`, WebP, teselas de 256 a 1024 px, en cada nivel
+`columnas = ⌈ancho / tesela⌉` y `filas = ⌈alto / tesela⌉` con 400 teselas como
+máximo, un nivel de fondo de 16 teselas o menos y el mismo `worldBox` del
 atlas). El interior del marco coincide con el `worldBox` de las fichas
 (x 29–847, y 30–1169), que se situaron con este mismo póster, así que los
 marcadores caen en su sitio sin transformaciones. Las teselas son `<img>`
@@ -108,11 +118,16 @@ dentro de `#world`, bajo marcadores y rutas: el nivel z = 2 (12 teselas)
 queda siempre como fondo y, según el zoom y la densidad de píxeles, se añaden
 las del nivel con al menos un píxel de imagen por píxel de pantalla que tocan
 la vista, con una de margen y un máximo de 40 en el DOM. Al cambiar de nivel,
-las anteriores se quitan cuando las nuevas ya están decodificadas. Con el mapa
-oficial no se dibujan el SVG, el relieve ni los rótulos de región; fuera del
-mapa se ve el mar del póster y la vista nocturna lo atenúa con un filtro.
-El mapa muestra «Mapa: Rockstar Games» en una esquina y el pie dice «Mapa:
-Rockstar Games · Cuenta fan · No oficial». Sin `mapa.json` (un clon del
+las anteriores se quitan cuando las nuevas ya están decodificadas; una tesela
+que se quita sin haber terminado de cargar pierde antes el `src`, para que el
+navegador corte la descarga. Con el mapa oficial no se dibujan el SVG, el
+relieve ni los rótulos de región; fuera del mapa se ve el mar del póster
+(`--mar-oficial`, la media del borde de las teselas de z = 2), el borde del
+mundo se funde con él con una sombra interior y la vista nocturna lo atenúa
+con un filtro. El mapa muestra «Mapa: Rockstar Games» en una esquina (en el
+móvil, la ficha abierta le deja sitio) y el pie dice «Mapa: Rockstar Games ·
+Cuenta fan · No oficial». Mientras se lee `mapa.json` no se ven el SVG ni los
+rótulos de región y el pie dice solo «Cuenta fan · No oficial». Sin `mapa.json` (un clon del
 repositorio), con uno no válido o si no cargan las teselas del fondo, vuelven
 la cartografía propia y el pie «Mapa esquemático de diseño propio». La portada
 sigue con la ilustración propia del SVG.

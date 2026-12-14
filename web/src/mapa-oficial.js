@@ -18,29 +18,38 @@ let promise;
 export function cargarMapa() {
   promise ??= fetch('/medios/mapa.json',{signal:AbortSignal.timeout?.(6000)})
     .then((response) => response.ok ? response.json() : null)
-    .then(validar)
+    .then(validarMapa)
     .catch(() => null);
   return promise;
 }
 
 const entero = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
-// Solo se acepta la carpeta versionada propia, enteros razonables, WebP y el
-// mismo worldBox del atlas. Cualquier otra cosa deja la cartografía propia.
-function validar(data) {
+// Topes de teselas: el fondo se pinta entero y cada nivel de detalle se recorre
+// al hacer zoom, así que un mapa.json enorme no puede llenar el DOM de <img>.
+const maxFondo = 16;
+const maxNivel = 400;
+
+// Solo se acepta la carpeta versionada propia, WebP, teselas de 256 a 1024 px,
+// niveles coherentes (columnas = ⌈ancho / tesela⌉, filas = ⌈alto / tesela⌉ y
+// como mucho 400 teselas cada uno), un nivel de fondo de 16 teselas o menos y
+// el mismo worldBox del atlas. Cualquier otra cosa deja la cartografía propia.
+export function validarMapa(data) {
   if (!data || data.version !== 1 || data.formato !== 'webp') return null;
   if (typeof data.base !== 'string' || !/^\/medios\/mapa-[0-9a-f]{8}\/$/.test(data.base)) return null;
   const {tesela,mundo} = data;
-  if (!entero(tesela,128,2048) || !mundo || Object.keys(worldBox).some((key) => mundo[key] !== worldBox[key])) return null;
+  if (!entero(tesela,256,1024) || !mundo || Object.keys(worldBox).some((key) => mundo[key] !== worldBox[key])) return null;
   if (!Array.isArray(data.niveles) || !data.niveles.length || data.niveles.length > 8) return null;
   const niveles = [];
   for (const [i,nivel] of data.niveles.entries()) {
     if (!nivel || nivel.z !== i || !entero(nivel.ancho,64,32768) || !entero(nivel.alto,64,32768)) return null;
     if (nivel.columnas !== Math.ceil(nivel.ancho / tesela) || nivel.filas !== Math.ceil(nivel.alto / tesela)) return null;
+    if (nivel.columnas * nivel.filas > maxNivel) return null;
     if (i && nivel.ancho <= niveles[i - 1].ancho) return null;
     if (Math.abs(nivel.ancho / nivel.alto - worldBox.width / worldBox.height) > .01) return null;
     niveles.push({z:i,ancho:nivel.ancho,alto:nivel.alto,columnas:nivel.columnas,filas:nivel.filas});
   }
+  if (!niveles.some((nivel) => nivel.columnas * nivel.filas <= maxFondo)) return null;
   return {base:data.base,tesela,niveles};
 }
 
@@ -60,7 +69,8 @@ export function caja(mapa, nivel, col, fila) {
 export const urlTesela = (mapa, z, col, fila) => `${mapa.base}${z}/${col}-${fila}.webp`;
 
 // Fondo: el nivel más detallado que cabe en 16 teselas (z = 2, 12 teselas).
-export const nivelFondo = (mapa) => mapa.niveles.filter((nivel) => nivel.columnas * nivel.filas <= 16).at(-1) ?? mapa.niveles[0];
+// validarMapa() garantiza que existe.
+export const nivelFondo = (mapa) => mapa.niveles.filter((nivel) => nivel.columnas * nivel.filas <= maxFondo).at(-1);
 
 // Teselas de detalle en el DOM (nivel actual + las del anterior que aún tapan
 // huecos). El fondo va aparte y siempre está.
@@ -129,12 +139,23 @@ export function capaMapa(world, mapa, {fallo = () => {}} = {}) {
     return box;
   }
 
+  // Una tesela que aún se está descargando pierde el src antes de salir del
+  // DOM: así el navegador corta la descarga en vez de terminarla para nada.
+  function cortar(img) {
+    if (!img.complete) img.removeAttribute('src');
+  }
+
   function quitar(grupo, key) {
-    grupo.tiles.get(key)?.img.remove();
+    const box = grupo.tiles.get(key);
+    if (box) {
+      cortar(box.img);
+      box.img.remove();
+    }
     grupo.tiles.delete(key);
   }
 
   function vaciar(grupo) {
+    for (const box of grupo.tiles.values()) cortar(box.img);
     grupo.node.remove();
     capas.delete(grupo.nivel.z);
   }
@@ -234,6 +255,7 @@ export function capaMapa(world, mapa, {fallo = () => {}} = {}) {
 
   function destruir() {
     roto = true;
+    for (const grupo of capas.values()) for (const box of grupo.tiles.values()) cortar(box.img);
     raiz.remove();
     capas.clear();
   }

@@ -14,6 +14,7 @@
 import hashlib
 import io
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -57,12 +58,27 @@ with source.open('rb') as handle:
 digest.update(json.dumps([crop, tile, quality, levels]).encode())
 version = 'mapa-' + digest.hexdigest()[:8]
 
+
+def write_atomic(path, write):
+    """Escribe en un temporal de la misma carpeta y lo renombra al final con
+    os.replace: nunca queda publicado un archivo a medias."""
+    temp = path.with_name(path.name + '.tmp')
+    try:
+        write(temp)
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 # Borra versiones anteriores del mapa (las fotos de medios/ no se tocan).
 for old in output.glob('mapa-*'):
     if old.is_dir() and old.name != version:
         shutil.rmtree(old)
 target = output / version
 target.mkdir(parents=True, exist_ok=True)
+# Temporales de una ejecución interrumpida.
+for stale in [*target.rglob('*.tmp'), output / 'mapa.json.tmp']:
+    stale.unlink(missing_ok=True)
 
 full_w, full_h = image.size
 info = []
@@ -79,11 +95,12 @@ for z in range(levels):
             box = (col * tile, row * tile, min(width, (col + 1) * tile), min(height, (row + 1) * tile))
             path = folder / f'{col}-{row}.webp'
             if not path.exists():
-                level.crop(box).save(path, 'WEBP', quality=quality, method=6)
+                tile_image = level.crop(box)
+                write_atomic(path, lambda temp: tile_image.save(temp, 'WEBP', quality=quality, method=6))
             total += path.stat().st_size
     info.append({'z': z, 'ancho': width, 'alto': height, 'columnas': cols, 'filas': rows})
 
-(output / 'mapa.json').write_text(json.dumps({
+index = json.dumps({
     'version': 1,
     'base': f'/medios/{version}/',
     'tesela': tile,
@@ -92,7 +109,8 @@ for z in range(levels):
     'niveles': info,
     'credito': 'Mapa: Rockstar Games',
     'fuente': 'https://www.rockstargames.com/VI/media/artwork-wallpapers'
-}, ensure_ascii=False, indent=2) + '\n')
+}, ensure_ascii=False, indent=2) + '\n'
+write_atomic(output / 'mapa.json', lambda temp: temp.write_text(index, encoding='utf-8'))
 
 count = sum(level['columnas'] * level['filas'] for level in info)
 print(f'{count} teselas ({total / 1048576:.1f} MiB) en web/medios/{version}/ y web/medios/mapa.json.')

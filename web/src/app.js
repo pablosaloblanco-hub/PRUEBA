@@ -651,16 +651,18 @@ function positionDetail() {
   const lift = detailAt.cluster ? 22 : 44;
   const width = detail.offsetWidth;
   const height = detail.offsetHeight;
+  // Con el mapa oficial, abajo queda libre el crédito «Mapa: Rockstar Games».
+  const bottom = camera.height - (mapaOficial ? 26 : 10);
   let left = Math.max(10,Math.min(camera.width - width - 10,x - width / 2));
   let top;
   let placement = 'top';
   if (y - lift - height >= 10) top = y - lift - height;
-  else if (y + 14 + height <= camera.height - 10) {
+  else if (y + 14 + height <= bottom) {
     top = y + 14;
     placement = 'bottom';
   } else {
     placement = 'side';
-    top = Math.max(10,Math.min(camera.height - height - 10,y - height / 2 - 18));
+    top = Math.max(10,Math.min(bottom - height,y - height / 2 - 18));
     left = x + 26 + width <= camera.width - 10 ? x + 26 : Math.max(10,x - width - 26);
   }
   detail.style.left = `${left}px`;
@@ -1925,14 +1927,14 @@ cargarMedios().then((loaded) => {
   if (regionPageId) renderRegionPage();
 });
 // Mapa oficial (póster de Rockstar en teselas): solo si esta copia tiene
-// medios/mapa.json. Mientras se lee, el SVG propio espera oculto para que no
-// se vea un cambio de mapa; sin él, todo sigue con la cartografía propia.
+// medios/mapa.json. Mientras se lee, el SVG propio y sus rótulos esperan
+// ocultos y el pie solo dice «Cuenta fan · No oficial» (index.html), para que
+// no se vea un cambio de mapa; sin él, todo sigue con la cartografía propia.
 function mapSource(oficial) {
   map.classList.toggle('official-map',oficial);
   el('#map-credit').hidden = !oficial;
   el('#map-credit').textContent = creditoMapa;
   for (const node of document.querySelectorAll('[data-map-source]')) {
-    node.dataset.propio ??= node.textContent;
     node.textContent = !oficial ? node.dataset.propio : node.dataset.mapSource === 'aviso' ? avisoMapa : creditoMapa + '.';
   }
 }
@@ -1948,6 +1950,7 @@ cargarMapa().then((loaded) => {
   map.classList.remove('map-pending');
   if (!loaded) {
     mapaOficial = null;
+    mapSource(false);
     ensureTerrain();
     return;
   }

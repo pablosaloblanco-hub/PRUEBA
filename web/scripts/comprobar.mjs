@@ -523,6 +523,92 @@ async function fallback(browser) {
   await context.close();
 }
 
+// Lectura de mapa.json, con o sin web/medios (el índice se simula): mientras
+// se lee no se ven los rótulos propios sobre el mar vacío ni el pie «Mapa
+// esquemático…», y la validación rechaza índices con demasiadas teselas.
+const mapIndex = (tesela, medidas) => ({version:1,base:'/medios/mapa-63e1ce59/',tesela,formato:'webp',mundo:{left:29,top:30,width:818,height:1139},
+  niveles:medidas.map(([ancho,alto],z) => ({z,ancho,alto,columnas:Math.ceil(ancho / tesela),filas:Math.ceil(alto / tesela)}))});
+const ownMapState = (page) => page.evaluate(() => ({
+  pending:document.querySelector('#viewport').classList.contains('map-pending'),
+  official:document.querySelector('#viewport').classList.contains('official-map'),tiles:document.querySelectorAll('.map-tiles').length,
+  svg:[...document.querySelectorAll('#world > svg')].some((node) => getComputedStyle(node).display !== 'none'),
+  terrain:document.querySelectorAll('#world canvas.map-terrain').length,
+  labels:getComputedStyle(document.querySelector('#map-labels')).display,
+  shownLabels:[...document.querySelectorAll('#map-labels .map-label')].filter((node) => !node.hidden).length,
+  credit:document.querySelector('#map-credit').hidden,
+  meta:document.querySelector('.map-meta [data-map-source]').textContent,notice:document.querySelector('.panel-notice').textContent
+}));
+
+async function mapLoading(browser) {
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  let release;
+  const held = new Promise((resolve) => { release = resolve; });
+  await context.route('**/medios/mapa.json',async (route) => {
+    await held;
+    await route.fulfill({status:404,contentType:'text/plain',body:'No encontrado'});
+  });
+  const page = await context.newPage();
+  const done = watch(page,'mapa en carga');
+  await page.goto(base + '/#explorar');
+  await page.waitForSelector('.map-point');
+  await page.waitForTimeout(400);
+  const pending = await ownMapState(page);
+  check(pending.pending && pending.labels === 'none' && !pending.svg && !pending.terrain,
+    `mapa en carga: mientras se lee mapa.json no se ven el SVG propio, el relieve ni los rótulos de región (rótulos: ${pending.labels})`);
+  check(pending.meta === 'Cuenta fan · No oficial' && !/esquemático|Mapa:/.test(pending.notice) && pending.credit,
+    `mapa en carga: el pie dice solo «Cuenta fan · No oficial», sin «esquemático» ni crédito del mapa («${pending.meta}»)`);
+  await page.screenshot({path:shot('mapa-en-carga.png')});
+  release();
+  await page.waitForSelector('#viewport:not(.map-pending)');
+  await page.waitForFunction(() => document.querySelector('#world.terrain-ready canvas.map-terrain'),null,{timeout:10000}).catch(() => {});
+  const failed = await ownMapState(page);
+  check(failed.labels !== 'none' && failed.shownLabels > 0 && failed.svg && failed.terrain === 1,
+    `mapa en carga: si mapa.json falla, vuelven el SVG propio, el relieve y los rótulos (${failed.shownLabels} visibles)`);
+  check(failed.meta === ownMapNotice && failed.notice.includes('Mapa esquemático de diseño propio.') && failed.credit,
+    `mapa en carga: si mapa.json falla, el pie vuelve a «${ownMapNotice}»`);
+
+  // Validación de mapa.json con variantes del índice real (z = 0…4, teselas de 512).
+  const real = [[337,469],[673,938],[1345,1876],[2690,3752],[5379,7503]];
+  const incoherent = mapIndex(512,real);
+  incoherent.niveles[4].columnas = 12;
+  const cases = {
+    'índice real':[mapIndex(512,real),true],
+    'teselas de 1024 y un nivel de 368':[mapIndex(1024,[[1345,1876],[16384,22814]]),true],
+    'nivel de 16384 px con teselas de 128 (22.912)':[mapIndex(128,[[16384,22814]]),false],
+    'teselas de 2048':[mapIndex(2048,real),false],
+    'teselas de 256 y un nivel de 660':[mapIndex(256,real),false],
+    'nivel de 16384 px con teselas de 512 (1440)':[mapIndex(512,[[337,469],[16384,22814]]),false],
+    'sin nivel de fondo de ≤ 16 teselas':[mapIndex(512,[[2690,3752],[5379,7503]]),false],
+    'columnas que no cuadran con el ancho':[incoherent,false]
+  };
+  const results = await page.evaluate(async (list) => {
+    const {validarMapa} = await import('/mapa-oficial.js');
+    return Object.fromEntries(Object.entries(list).map(([name,[data]]) => [name,Boolean(validarMapa(data))]));
+  },cases);
+  const wrong = Object.entries(cases).filter(([name,[,expected]]) => results[name] !== expected).map(([name]) => name);
+  check(!wrong.length,`mapa en carga: mapa.json se valida con teselas de 256 a 1024, ≤ 400 por nivel, un fondo de ≤ 16 y columnas y filas coherentes${wrong.length ? ' → falla: ' + wrong.join(', ') : ''}`);
+  done();
+  await context.close();
+
+  // Un mapa.json enorme (un nivel de 16384 px en teselas de 128) vuelve al SVG
+  // sin pedir ni una tesela.
+  const huge = await browser.newContext({viewport:{width:1440,height:900}});
+  await huge.route('**/medios/mapa.json',(route) => route.fulfill({json:mapIndex(128,[[16384,22814]])}));
+  const hugePage = await huge.newPage();
+  const hugeDone = watch(hugePage,'mapa.json enorme');
+  const tileRequests = [];
+  hugePage.on('request',(request) => { if (/\/medios\/mapa-[0-9a-f]{8}\//.test(request.url())) tileRequests.push(request.url()); });
+  await hugePage.goto(base + '/#explorar');
+  await hugePage.waitForSelector('#viewport:not(.map-pending)');
+  await hugePage.waitForFunction(() => document.querySelector('#world.terrain-ready canvas.map-terrain'),null,{timeout:10000}).catch(() => {});
+  await hugePage.waitForTimeout(300);
+  const state = await ownMapState(hugePage);
+  check(!state.official && !state.tiles && state.svg && state.terrain === 1 && !tileRequests.length && state.meta === ownMapNotice && state.credit,
+    `mapa.json enorme: se rechaza, vuelve la cartografía SVG propia con su pie y no se pide ninguna tesela (${tileRequests.length})`);
+  hugeDone();
+  await huge.close();
+}
+
 // Mapa oficial (póster de Rockstar en teselas): capa, crédito, nivel de detalle
 // según el zoom, marcadores en su sitio y vuelta al SVG si falta mapa.json, si
 // no es válido o si no cargan las teselas del fondo.
@@ -581,7 +667,7 @@ async function officialMap(browser) {
   check(layer.parent === 'world' && layer.first && layer.fondo === '2' && layer.count === 12 && layer.attrs,
     `mapa oficial: la capa de teselas va dentro de #world, bajo marcadores y rutas, con el fondo z = 2 (${layer.count} teselas, alt vacío, sin arrastre)`);
   check(layer.svg && !layer.terrain && layer.labels === 'none','mapa oficial: no se ven el SVG propio, el relieve ni los rótulos de región');
-  check(layer.sea === 'rgb(4, 170, 199)',`mapa oficial: fuera del mapa se ve el mar del borde del póster (${layer.sea})`);
+  check(layer.sea === 'rgb(2, 166, 195)',`mapa oficial: fuera del mapa se ve el mar del borde del póster (${layer.sea})`);
   const credit = page.locator('#map-credit');
   const creditBox = await credit.boundingBox();
   const viewBox = await page.locator('#viewport').boundingBox();
@@ -629,6 +715,79 @@ async function officialMap(browser) {
   await page.screenshot({path:shot('mapa-oficial.png')});
   done();
   await context.close();
+
+  // Las teselas que se quitan antes de terminar de cargar pierden el src (el
+  // navegador corta la descarga). Las de detalle se retrasan para que el zoom
+  // de ida y vuelta las quite a medias.
+  const slow = await browser.newContext({viewport:{width:1440,height:900}});
+  await slow.route(/\/medios\/mapa-[0-9a-f]{8}\/[34]\//,async (route) => {
+    await new Promise((resolve) => setTimeout(resolve,2500));
+    await route.continue().catch(() => {});
+  });
+  const slowPage = await slow.newPage();
+  const slowDone = watch(slowPage,'mapa oficial con teselas lentas');
+  await slowPage.goto(base + '/#explorar');
+  await slowPage.waitForSelector('#viewport.official-map');
+  await slowPage.evaluate(() => {
+    window.__teselasQuitadas = [];
+    new MutationObserver((records) => {
+      for (const record of records) for (const node of record.removedNodes) {
+        if (node.nodeType !== 1) continue;
+        for (const img of node.matches('img') ? [node] : node.querySelectorAll('img')) {
+          window.__teselasQuitadas.push({z:img.dataset.z,src:img.hasAttribute('src'),complete:img.complete});
+        }
+      }
+    }).observe(document.querySelector('.map-tiles'),{childList:true,subtree:true});
+  });
+  for (let i = 0; i < 9 && await slowPage.locator('#zoom-in').isEnabled(); i++) {
+    await slowPage.locator('#zoom-in').click();
+    await slowPage.waitForTimeout(80);
+  }
+  await slowPage.waitForTimeout(300);
+  await slowPage.locator('#reset-map').click();
+  await slowPage.waitForTimeout(600);
+  const removed = await slowPage.evaluate(() => window.__teselasQuitadas);
+  const cut = removed.filter((tile) => !tile.src).length;
+  const halfway = removed.filter((tile) => tile.src && !tile.complete).length;
+  check(cut > 0 && !halfway && removed.every((tile) => tile.z !== '2'),
+    `mapa oficial: al quitar teselas que aún cargan se les quita el src para cortar la descarga (${cut} cortadas, ${halfway} a medias con src)`);
+  slowDone();
+  await slow.close();
+
+  // Móvil a 360 px con una ficha abierta: el crédito del mapa se ve entero y
+  // no pisa ningún botón.
+  const phone = await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  const phonePage = await phone.newPage();
+  const phoneDone = watch(phonePage,'mapa oficial 360 px');
+  await phonePage.goto(base + '/#explorar');
+  await phonePage.waitForSelector('#viewport.official-map');
+  await phonePage.locator('#mobile-filters').click();
+  await phonePage.waitForTimeout(400);
+  await phonePage.locator('#search').fill('Vice City');
+  await phonePage.locator('#results [data-id="vice-city"]').click();
+  await phonePage.waitForSelector('#detail:not([hidden])');
+  await phonePage.waitForTimeout(700);
+  const mobileCredit = await phonePage.evaluate(() => {
+    const node = document.querySelector('#map-credit');
+    const box = node.getBoundingClientRect();
+    const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const points = [[box.left + 3,box.top + 2],[box.left + box.width / 2,box.top + box.height / 2],[box.right - 3,box.top + 2],[box.right - 3,box.bottom - 2]];
+    // El crédito no recibe toques (pointer-events: none): se activan un momento
+    // para que elementFromPoint diga si hay algo encima.
+    node.style.pointerEvents = 'auto';
+    const onTop = points.every(([x,y]) => document.elementFromPoint(x,y) === node);
+    node.style.pointerEvents = '';
+    return {
+      visible:!node.hidden && box.width > 0,onTop,
+      detail:overlap(box,document.querySelector('#detail').getBoundingClientRect()),
+      buttons:[...document.querySelectorAll('button,a')].filter((item) => item.offsetParent && overlap(box,item.getBoundingClientRect())).map((item) => item.id || item.textContent.trim())
+    };
+  });
+  check(mobileCredit.visible && mobileCredit.onTop && !mobileCredit.detail && !mobileCredit.buttons.length,
+    `mapa oficial 360 px: con una ficha abierta, «Mapa: Rockstar Games» se ve entero y no pisa botones${mobileCredit.detail || !mobileCredit.onTop ? ' → tapado' : ''}${mobileCredit.buttons.length ? ' → ' + mobileCredit.buttons.join(', ') : ''}`);
+  await phonePage.screenshot({path:shot('movil-360-ficha-mapa-oficial.png')});
+  phoneDone();
+  await phone.close();
 
   // Sin mapa.json (404), con datos no válidos o sin las teselas del fondo:
   // vuelven el SVG, el relieve y el pie de siempre.
@@ -1088,6 +1247,7 @@ try {
     await photos(browser,true);
   } else console.log('AVISO sin dist/medios: se omiten las pruebas de fotos reales (ejecuta `npm run imagenes` y `npm run build`)');
   if (withMedia) await alteredMedia(browser);
+  await mapLoading(browser);
   if (withMap) await officialMap(browser);
   else console.log('AVISO sin medios/mapa.json: se omiten las pruebas del mapa oficial (descarga el póster y ejecuta `npm run mapa`)');
   await fallback(browser);
