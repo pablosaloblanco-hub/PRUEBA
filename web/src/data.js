@@ -143,15 +143,6 @@ export const featuredGuides = [
   ['activity','Circuitos y actividades','Sitúa los circuitos y los recintos de ocio de Leonida.']
 ];
 
-export const news = [
-  ['23 NOV 2026','Banda sonora: edición Deluxe','Rockstar publicó la edición Deluxe del álbum oficial de GTA VI.','https://www.rockstargames.com/newswire/article/178ok8411a55o5/grand-theft-auto-vi-the-album-deluxe-edition'],
-  ['23 NOV 2026','Actualizaciones de lanzamiento','Rockstar reúne las correcciones y apuntes de lanzamiento para PS5 y Xbox Series X|S.','https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s'],
-  ['19 NOV 2026','GTA VI ya está disponible','El juego llegó a PS5 y Xbox Series X|S el 19 de noviembre.','https://www.rockstargames.com/es/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available'],
-  ['19 NOV 2026','Mapa imprimible de Leonida','Rockstar publicó el plano de carreteras y el cartel de Leonida para descargar.','https://www.rockstargames.com/VI/media/artwork-wallpapers'],
-  ['5 NOV 2026','Galería de lanzamiento','Descubre Vice City y sus alrededores en las capturas de lanzamiento.','https://www.rockstargames.com/VI/launch-gallery'],
-  ['15 OCT 2026','Tráiler de lanzamiento','El tráiler incluye «Flower in a Hurricane», un tema de la banda sonora original.','https://www.rockstargames.com/VI/launch-trailer']
-];
-
 export const socials = [
   ['Instagram','instagram','https://www.instagram.com/gta6espa/','@gta6espa'],
   ['TikTok','tiktok','https://www.tiktok.com/@gta6espa','@gta6espa'],
