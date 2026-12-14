@@ -1,6 +1,7 @@
 import {evidenceLabels, researchSources, researchedEntries, researchFor} from './research.js';
 import { expansion, newSources, officialReferences } from './atlas-update.js';
 import { ampliacion, ampliacionSources, correcciones } from './atlas-ampliacion.js';
+import { ronda3, ronda3Sources, retiradas, correccionesRonda3 } from './atlas-ronda3.js';
 
 export const groups = {
   place: { label: 'Lugares', one: 'Lugar', color: '#65efda', icon: 'pin', description: 'Ciudades, barrios y paisajes de Leonida.' },
@@ -26,7 +27,8 @@ export const sources = {
   ocean: ['GTA6 Briefing', 'https://gta6briefing.com/map/ocean-beach'],
   ...newSources,
   ...researchSources,
-  ...ampliacionSources
+  ...ampliacionSources,
+  ...ronda3Sources
 };
 
 export const regions = ['Vice City', 'Leonida Keys', 'Grassrivers', 'Port Gellhorn', 'Ambrosia', 'Mount Kalaga', 'Leonida Norte', 'Costa Este'];
@@ -103,7 +105,7 @@ export const trustLabels = {
 // - `adulto`: drogas, contenido sexual o violencia. Ocultas salvo con «+18».
 // - `fuentes`: claves de `sources`; con una sola, la ficha queda «Pendiente de
 //   verificación · 1 fuente». Sustituye a `source` y `evidence`.
-function ficha([id,type,title,region,x,y,body,source,options = {}]) {
+export function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   const reference = officialReferences[id];
   const [mapX,mapY] = reference ?? [x,y];
   const [main = source,...rest] = options.fuentes ?? [];
@@ -116,7 +118,7 @@ function ficha([id,type,title,region,x,y,body,source,options = {}]) {
     entry.mapped = true;
   }
   if (entry.mapped || (type === 'place' && entry.source === 'official')) entry.trust = 'official';
-  Object.assign(entry, correcciones[id]?.(entry));
+  Object.assign(entry, correcciones[id]?.(entry), correccionesRonda3[id]);
   entry.capitulo = Math.max(1, Number(entry.capitulo ?? entry.chapter ?? 1) || 1);
   if (options.capitulo) entry.chapter = entry.capitulo;
   entry.adulto = entry.adulto === true;
@@ -125,7 +127,12 @@ function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   return entry;
 }
 
-export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion].map(ficha);
+// `capituloNota`: «estimado» (deducido por la zona), «según la banda»… Se
+// muestra junto al capítulo. `trust: 'single'` en las opciones fuerza la
+// etiqueta de una sola fuente aunque la ficha cite dos páginas.
+const retirada = new Set(retiradas);
+export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion, ...ronda3]
+  .filter(([id]) => !retirada.has(id)).map(ficha);
 
 export const featuredGuides = [
   ['safe','Códigos de cajas fuertes y accesos','Busca una combinación para una caja, una puerta o un garaje.'],
