@@ -1,0 +1,4 @@
+# Lo que `wrangler deploy` no publica de dist/ (`npm run build` copia este
+# archivo a dist/.assetsignore). dist/server/ es el Worker antiguo del
+# alojamiento de ChatGPT, con todos los recursos incrustados.
+/server/

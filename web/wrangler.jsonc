@@ -1,0 +1,21 @@
+// Atlas de Leonida en Cloudflare Workers con recursos estáticos (fase 1, sin
+// comunidad): https://atlas.gta6espa.workers.dev
+// Se publica con `npm run publicar:cloudflare`, que compila con
+// ATLAS_SIN_COMUNIDAD=1. La cuenta y el token van en las variables de entorno
+// CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN, nunca aquí: el repositorio es
+// público. Ver «Alojamiento y despliegue» en README.md.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "atlas",
+  "main": "cloudflare/worker.js",
+  // La más reciente que admite el runtime local de la versión fijada de wrangler.
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  // Solo la dirección de workers.dev, sin una dirección pública por versión.
+  "preview_urls": false,
+  "assets": {
+    // dist/.assetsignore (copia de cloudflare/.assetsignore) deja fuera dist/server/.
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+}

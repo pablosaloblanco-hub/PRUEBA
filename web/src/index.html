@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10121c">
   <meta name="description" content="Mapa interactivo de GTA VI en español. Explora los barrios de Vice City y Leonida, encuentra códigos, coches y coleccionables y guarda tu progreso.">
-  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="robots" content="noindex, nofollow, noarchive"><!-- sin-comunidad <meta name="atlas-comunidad" content="no"> -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atlas de Leonida · GTA 6 Español">
   <meta property="og:description" content="Mapa interactivo, ubicaciones, vehículos y guías de exploración en español.">
@@ -38,7 +38,7 @@
         <a href="#mi-partida" data-icon="check">Mi partida</a>
         <a href="#noticias" data-icon="news">Noticias</a>
       </nav>
-      <a class="top-community" href="#hallazgos" data-icon="users">Comunidad</a>
+      <!-- comunidad --><a class="top-community" href="#hallazgos" data-icon="users">Comunidad</a><!-- /comunidad -->
       <div class="top-pills"><a class="pill pill-outline" href="#guias">Guías</a><a class="pill pill-pink" href="#explorar">Abrir mapa</a></div>
     </div>
   </header>
@@ -88,7 +88,7 @@
     </section>
 
     <section class="atlas" id="explorar" aria-label="Mapa interactivo de Leonida">
-      <div id="offline-notice" class="offline-notice" role="status" hidden>Estás sin conexión. Vuelve a conectarte para abrir el atlas privado.</div>
+      <div id="offline-notice" class="offline-notice" role="status" hidden><!-- comunidad -->Estás sin conexión. Vuelve a conectarte para abrir el atlas privado.<!-- /comunidad --><!-- sin-comunidad Estás sin conexión. Vuelve a conectarte para abrir el atlas. --></div>
       <div class="atlas-grid">
         <aside class="sidebar" id="map-panel" aria-label="Panel del mapa" data-sheet="peek">
           <div class="sheet-handle"><button class="sheet-toggle" id="mobile-filters" type="button" aria-expanded="false" aria-controls="panel-body"><span class="grip" aria-hidden="true"></span><span id="sheet-label">Abrir filtros y progreso</span></button></div>
@@ -198,7 +198,7 @@
           <h3>Cómo leer el mapa</h3>
           <dl><dt>Oficial</dt><dd>Rockstar documenta el lugar. Si figura «Rotulado en el mapa oficial», su nombre aparece en el plano enlazado.</dd>
           <dt>Contrastado</dt><dd>Varias guías coinciden en el dato principal. Un marcador de «Zona aproximada» orienta la búsqueda y la ficha enlaza la referencia.</dd>
-          <dt>Pendiente de verificación</dt><dd>Incluye fichas de una sola guía, discrepancias y hallazgos de la comunidad. La moderación revisa las aportaciones antes de mostrarlas.</dd></dl>
+          <dt>Pendiente de verificación</dt><dd><!-- comunidad -->Incluye fichas de una sola guía, discrepancias y hallazgos de la comunidad. La moderación revisa las aportaciones antes de mostrarlas.<!-- /comunidad --><!-- sin-comunidad Incluye fichas de una sola guía y datos en los que las fuentes no coinciden. --></dd></dl>
           <a class="source" href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener">Mapa imprimible de Rockstar</a>
         </article>
         <article class="profile-card">
@@ -272,7 +272,7 @@
       <div class="faq-grid" id="questions"></div>
     </section>
 
-    <section class="section frame" id="hallazgos" aria-labelledby="finds-title">
+    <!-- comunidad --><section class="section frame" id="hallazgos" aria-labelledby="finds-title">
       <div class="section-head">
         <div><h2 id="finds-title">Hallazgos de la comunidad</h2><p>Envía una ubicación o una corrección para revisión. Las aportaciones aprobadas se muestran dentro del atlas privado.</p></div>
         <button class="primary" id="new-find" type="button" data-icon="plus">Enviar hallazgo</button>
@@ -291,7 +291,7 @@
         <div class="find-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-image"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
         <div class="find-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-image"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
       </div>
-    </section>
+    </section><!-- /comunidad -->
 
     <section id="comunidad" class="community frame" aria-labelledby="community-title">
       <div><div class="kicker"><span></span> @GTA6ESPA</div><h2 id="community-title">GTA 6 Español</h2><p>Sigue nuestras guías, vídeos y novedades de Leonida.</p></div>
@@ -325,15 +325,15 @@
       </details>
     </div>
     <p id="app-install-status" role="status" hidden></p>
-    <p id="app-offline-status" class="app-offline-status" role="status">Para abrir el atlas privado necesitas conexión y acceso con tu cuenta.</p>
+    <p id="app-offline-status" class="app-offline-status" role="status"><!-- comunidad -->Para abrir el atlas privado necesitas conexión y acceso con tu cuenta.<!-- /comunidad --><!-- sin-comunidad Para abrir el atlas necesitas conexión. --></p>
     <nav class="app-menu-links" aria-label="Más secciones del atlas">
       <a href="#regiones" data-icon="compass">Regiones</a>
       <a href="#enciclopedia" data-icon="users">Personajes y ediciones</a>
       <a href="#multimedia" data-icon="music">Multimedia</a>
       <a href="#radio" data-icon="music">Radio</a>
       <a href="#noticias" data-icon="news">Noticias</a>
-      <a href="#hallazgos" data-icon="users">Hallazgos</a>
-      <a href="#comunidad" data-icon="users">Comunidad</a>
+      <!-- comunidad --><a href="#hallazgos" data-icon="users">Hallazgos</a><!-- /comunidad -->
+      <a href="#comunidad" data-icon="users"><!-- comunidad -->Comunidad<!-- /comunidad --><!-- sin-comunidad Redes sociales --></a>
       <a href="#ayuda" data-icon="book">Ayuda</a>
       <a href="/privacidad.html" data-icon="link">Privacidad</a>
     </nav>
@@ -354,7 +354,7 @@
       </div>
     </form>
   </dialog>
-  <dialog id="find-dialog" class="atlas-dialog" aria-labelledby="find-dialog-title">
+  <!-- comunidad --><dialog id="find-dialog" class="atlas-dialog" aria-labelledby="find-dialog-title">
     <header class="dialog-heading"><h2 id="find-dialog-title">Enviar hallazgo</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>
     <div id="find-signin" hidden><p>Inicia sesión con ChatGPT para enviar un hallazgo y seguir su estado.</p><a href="/signin-with-chatgpt?return_to=%2F%3Faportar%3D1%23hallazgos" class="primary" target="_top">Iniciar sesión</a></div>
     <form id="find-form" hidden>
@@ -385,7 +385,7 @@
       <div class="dialog-actions"><button class="primary" type="submit">Enviar aviso</button></div>
     </form>
     <p class="dialog-status" id="report-status" role="status"></p>
-  </dialog>
+  </dialog><!-- /comunidad -->
   <dialog id="adult-dialog" class="atlas-dialog adult-dialog" aria-labelledby="adult-title" aria-describedby="adult-copy">
     <header class="dialog-heading"><h2 id="adult-title">Contenido +18</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>
     <p id="adult-copy">Contenido para mayores de 18: lugares con drogas, contenido sexual o violencia del juego.</p>

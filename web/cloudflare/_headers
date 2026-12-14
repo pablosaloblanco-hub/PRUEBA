@@ -1,0 +1,15 @@
+# Cabeceras de los recursos estáticos en Cloudflare. `npm run build` copia
+# este archivo a dist/_headers (no se publica como archivo).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+# Iconos y fuentes: no llevan huella en el nombre, así que 30 días sin «immutable».
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+# Fotos de web/medios. medios.json no entra: si se bloquea una captura, el
+# índice tiene que dejar de enlazarla en la siguiente visita.
+/medios/*.webp
+  Cache-Control: public, max-age=2592000

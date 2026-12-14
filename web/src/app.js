@@ -113,6 +113,9 @@ let pickCommunityPoint;
 let pickStart;
 let communityApp;
 const routeEditor = el('#route-editor');
+// Compilación sin comunidad (ATLAS_SIN_COMUNIDAD=1, la de Cloudflare): sin
+// aportaciones, avisos ni inicio de sesión. La marca la pone scripts/build.mjs.
+const comunidad = !document.querySelector('meta[name="atlas-comunidad"][content="no"]');
 
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(`gta6espa-atlas:${key}`)) ?? fallback; }
@@ -620,7 +623,7 @@ function renderDetail() {
       <button type="button" class="minor" data-action="save" aria-pressed="${saved}">${icon('bookmark')} ${saved ? 'Guardado' : 'Guardar'}</button>
       <button type="button" class="minor" data-action="route">${icon('route')} Añadir a ruta</button>
       <button type="button" class="minor" data-action="share">${icon('link')} Enlace</button>
-      <button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>
+      ${comunidad ? `<button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>` : ''}
     </div>${relatedMarkup(selected)}<div class="detail-sources"><span>Fuente</span>${sourcesMarkup(selected)}</div>
     ${selected.reviewedAt ? `<p class="source-date">Revisión editorial · ${selected.reviewedAt}</p>` : ''}`;
   if (kept) detail.prepend(kept);
@@ -748,7 +751,7 @@ async function shareEntry(entry) {
   }
   try {
     await navigator.clipboard.writeText(link.href);
-    toast('Enlace copiado. Requiere acceso al atlas privado.');
+    toast(comunidad ? 'Enlace copiado. Requiere acceso al atlas privado.' : 'Enlace copiado.');
   } catch {
     if (selected !== entry) return;
     const share = document.createElement('input');
@@ -1072,7 +1075,7 @@ document.addEventListener('keydown',(event) => {
     if (selected || selectedCluster) closeDetail(true);
     else if (el('#explorar').classList.contains('expanded')) toggleExpand();
   }
-  if (event.key === '/' && !routeEditor.open && !el('#find-dialog').open && !event.altKey && !event.metaKey && !event.ctrlKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
+  if (event.key === '/' && !routeEditor.open && !el('#find-dialog')?.open && !event.altKey && !event.metaKey && !event.ctrlKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
     event.preventDefault();
     input.focus();
   }
@@ -1497,7 +1500,7 @@ mobileLayout.addEventListener('change',() => {
 });
 
 // Recuento real de la portada «Lo que encontrarás».
-const portadaTypes = ['safe','weapon','vehicle','collectible','secret','activity','community'];
+const portadaTypes = ['safe','weapon','vehicle','collectible','secret','activity',...(comunidad ? ['community'] : [])];
 let portadaState;
 function renderPortada(visible) {
   const counts = byGroup(entries.filter(contentVisible));
@@ -1653,8 +1656,8 @@ function renderEditorial() {
     <a href="${href}" class="media-card" target="_blank" rel="noopener noreferrer">
       <span class="media-icon">${icon(symbol)}</span><div><h3>${title}</h3><p>${body}</p></div>
     </a>`).join('');
-  el('#questions').innerHTML = questions.map(([question,answer]) => `
-    <details class="faq-item"><summary>${question}${icon('chevron')}</summary><p>${answer}</p></details>`).join('');
+  el('#questions').innerHTML = questions.filter((item) => comunidad || item[2] !== null).map(([question,answer,sinComunidad]) => `
+    <details class="faq-item"><summary>${question}${icon('chevron')}</summary><p>${comunidad ? answer : sinComunidad ?? answer}</p></details>`).join('');
   el('#radio-stations').innerHTML = radioStations.map(([name,genre,body]) => `
     <article class="profile-card"><span class="profile-role">${genre}</span><h3>${name}</h3><p>${body}</p></article>`).join('');
 }
@@ -1914,7 +1917,7 @@ cargarMedios().then((loaded) => {
   if (selected) renderDetail();
   if (regionPageId) renderRegionPage();
 });
-communityApp = setupCommunity({
+if (comunidad) communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
   hydrate:hydrateFinds,canOpen:(id) => index.has(id) && contentVisible(index.get(id))
 });
