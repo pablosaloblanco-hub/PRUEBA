@@ -4,7 +4,7 @@ formato: reel
 redes:
 - instagram
 - youtube
-estado: revisada
+estado: programada
 fecha: 2026-12-14 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar qué nota le dan (formato «Puntúo mis maniobras»)
@@ -68,5 +68,13 @@ historial:
     y congelado; los puntos blancos del borde inferior en 12,5-14,3 s son captafaros de la calzada). Roce con chispas
     al coche de la izquierda y golpe al sedán blanco visibles, tapa del motor abierta en 11:59.2-11:59.6, EXIT visible
     en el trompo, sin personas, sangre ni atropellos; audio solo música y efectos; portada correcta.'
+- fecha: 2026-12-14 02:37
+  estado: subida
+  quien: Claude
+  nota: MP4 y portada subidos a Drive (carpeta del proyecto)
+- fecha: 2026-12-14 02:37
+  estado: programada
+  quien: Claude
+  nota: 'Programada en Metricool (GTA6ESPA): instagram, youtube'
 titulo_youtube: 'Puntúo mis maniobras en GTA 6: ¿cuál es peor? 💀 #Shorts'
 portada: portada.jpg

@@ -5,7 +5,7 @@ redes:
 - instagram
 - tiktok
 - youtube
-estado: revisada
+estado: programada
 fecha: 2026-12-14 14:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar su tiempo sin chocar (récord con cronómetro)
@@ -80,5 +80,13 @@ historial:
   quien: Claude
   nota: 'revisor: ok (v2). ADIÓS RÉCORD a y 0,33 ya no tapa el coche (13,55-14,6 s, mirado a 30 fps); repetición
     19,47-21,97 s solo con REPETICIÓN; texto IG «me pasa rozando»/«así acaba». Sin cambios nuevos fuera de lo pedido.'
+- fecha: 2026-12-14 02:36
+  estado: subida
+  quien: Claude
+  nota: MP4 y portada subidos a Drive (carpeta del proyecto)
+- fecha: 2026-12-14 02:36
+  estado: programada
+  quien: Claude
+  nota: 'Programada en Metricool (GTA6ESPA): instagram, tiktok, youtube'
 titulo_youtube: '¿Cuánto aguanto sin chocar en GTA 6? 20 segundos y a volar 💀 #Shorts'
 portada: portada.jpg

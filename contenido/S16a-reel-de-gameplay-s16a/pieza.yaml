@@ -4,7 +4,7 @@ formato: reel
 redes:
 - instagram
 - youtube
-estado: revisada
+estado: programada
 fecha: 2026-12-16 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: comentar qué nota le dan a cada maniobra
@@ -72,5 +72,13 @@ historial:
   nota: 'revisor: ok. 0 errores; hoja 0,5 s y borde inferior a 30 fps sin subtítulos (y1 0,78); semáforo, coche
     blanco, valla, adelantamiento y arbustos verificados; 2:22-2:24 y 2:36.8-2:37.8 fuera; sin personas en golpes;
     fecha 16/12 20:30'
+- fecha: 2026-12-14 02:39
+  estado: subida
+  quien: Claude
+  nota: MP4 y portada subidos a Drive (carpeta del proyecto)
+- fecha: 2026-12-14 02:39
+  estado: programada
+  quien: Claude
+  nota: 'Programada en Metricool (GTA6ESPA): instagram, youtube'
 titulo_youtube: 'Puntúo mis maniobras con el buggy en GTA 6 📝 #Shorts'
 portada: portada.jpg

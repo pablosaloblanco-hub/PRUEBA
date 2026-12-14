@@ -4,7 +4,7 @@ formato: reel
 redes:
 - instagram
 - youtube
-estado: revisada
+estado: programada
 fecha: 2026-12-15 20:30
 tema_hashtag: '#GTA6Gameplay'
 objetivo: ''
@@ -68,4 +68,12 @@ historial:
   nota: 'revisor: ok. 15/12 20:30. Cámara de choque 17:57.6-17:59.35 a 30 fps: nadie fuera de los coches ni sangre
     (lo oscuro junto al descapotable es su puerta abierta por el golpe). Valla+stop, roce con el bus, pickup, derrape
     y vuelco del sedán gris comprobados en el original. Sin audio original. 16,9 s, 6,7 MB'
+- fecha: 2026-12-14 02:38
+  estado: subida
+  quien: Claude
+  nota: MP4 y portada subidos a Drive (carpeta del proyecto)
+- fecha: 2026-12-14 02:38
+  estado: programada
+  quien: Claude
+  nota: 'Programada en Metricool (GTA6ESPA): instagram, youtube'
 portada: portada.jpg
