@@ -1,4 +1,4 @@
-import { groups, regions, entries as catalog, sources, featuredGuides, socials, directories, trustLabels, ficha } from './data.js';
+import { groups, regions, entries as catalog, sources, featuredGuides, socials, directories, trustLabels, ficha, sumarRonda3 } from './data.js';
 import { districts, itineraries } from './editorial.js';
 import { backupLimit, createBackup, mergeBackup, readBackup } from './progress.js';
 import {cleanRoutes, cleanSavedRoutes, escapeText, routeLimit, stopLimit} from './routes.js';
@@ -1865,6 +1865,10 @@ function openRegionPage(id, focus = true) {
   if (!districts.some(([,district]) => district === id)) return;
   regionPageId = id;
   renderRegionPage();
+  // Los recuentos incluyen las fichas que llegan con el catálogo: se piden y
+  // la página se repinta al sumarlas (sumarCatalogo). En una microtarea, porque
+  // con #region-… en la dirección esto corre antes de declarar mergeCatalog.
+  queueMicrotask(() => mergeCatalog());
   const page = el('#region-page');
   page.scrollIntoView({block:'start',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
   if (focus) page.focus({preventScroll:true});
@@ -2226,11 +2230,14 @@ cargarMedios().then((loaded) => {
 // catalogo.js (bajo demanda) y se suman al mapa sin bloquear la primera carga.
 // Devuelve siempre la misma promesa: quien la espera ya tiene las fichas sumadas.
 let catalogMerge;
-const mergeCatalog = () => (catalogMerge ??= import('./catalogo.js').then(sumarCatalogo));
-function sumarCatalogo({fichasCatalogo,catalogoSources}) {
+// Con él llegan también las 362 fichas de la ronda 3 (atlas-ronda3.js), que
+// van antes: si comparten id con una del catálogo, manda la de la ronda 3.
+const mergeCatalog = () => (catalogMerge ??= Promise.all([import('./catalogo.js'),import('./atlas-ronda3.js')]).then(sumarCatalogo));
+function sumarCatalogo([{fichasCatalogo,catalogoSources},ronda]) {
   Object.assign(sources,catalogoSources);
   const firstCommunity = entries.findIndex((entry) => entry.type === 'community');
-  const added = fichasCatalogo.map(ficha).filter((entry) => !index.has(entry.id));
+  const seen = new Set(index.keys());
+  const added = [...sumarRonda3(ronda),...fichasCatalogo.map(ficha)].filter((entry) => !seen.has(entry.id) && seen.add(entry.id));
   entries.splice(firstCommunity < 0 ? entries.length : firstCommunity,0,...added);
   for (const entry of added) index.set(entry.id,entry);
   // También en la lista de datos: el progreso de «Mi partida» las cuenta.
@@ -2240,6 +2247,8 @@ function sumarCatalogo({fichasCatalogo,catalogoSources}) {
   refresh(true);
   updateContentCounts();
   if (guide) renderGuide();
+  renderDistricts();
+  if (regionPageId) renderRegionPage();
   catalogos.cifras();
   document.documentElement.dataset.catalogo = 'listo';
   if (pendingCatalogId) {
@@ -2259,8 +2268,22 @@ catalogos = iniciarCatalogos({
   catalogoCargado:mergeCatalog
 });
 if (sharedId && !index.has(sharedId) || document.documentElement.dataset.view === 'map') catalogos.cargarMapa().then(mergeCatalog);
-// En reposo se traen también la radio y los personajes para las cifras del inicio.
-else (window.requestIdleCallback ?? ((done) => setTimeout(done,1200)))(() => catalogos.cargarTodo(),{timeout:3000});
+// El catálogo, la radio y los personajes solo se traen cuando hacen falta: al
+// abrir su vista, al usar el buscador o cuando las cifras del inicio (que los
+// cuentan) se acercan a la pantalla. Así no pesan en la primera carga.
+else {
+  const cifrasInicio = el('#inicio-cifras');
+  const cargarCifras = () => (window.requestIdleCallback ?? ((done) => setTimeout(done,200)))(() => catalogos.cargarTodo(),{timeout:1500});
+  if (!cifrasInicio || !('IntersectionObserver' in window)) cargarCifras();
+  else {
+    const vigia = new IntersectionObserver((vistas) => {
+      if (!vistas.some((vista) => vista.isIntersecting)) return;
+      vigia.disconnect();
+      cargarCifras();
+    },{rootMargin:'0px 0px 120px 0px'});
+    vigia.observe(cifrasInicio);
+  }
+}
 
 communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,

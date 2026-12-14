@@ -1,7 +1,7 @@
 import {evidenceLabels, researchSources, researchedEntries, researchFor} from './research.js';
 import { expansion, newSources, officialReferences } from './atlas-update.js';
 import { ampliacion, ampliacionSources, correcciones } from './atlas-ampliacion.js';
-import { ronda3, ronda3Sources, retiradas, correccionesRonda3 } from './atlas-ronda3.js';
+import { retiradas, correccionesRonda3 } from './atlas-ronda3-ajustes.js';
 
 export const groups = {
   place: { label: 'Lugares', one: 'Lugar', color: '#65efda', icon: 'pin', description: 'Ciudades, barrios y paisajes de Leonida.' },
@@ -27,8 +27,8 @@ export const sources = {
   ocean: ['GTA6 Briefing', 'https://gta6briefing.com/map/ocean-beach'],
   ...newSources,
   ...researchSources,
-  ...ampliacionSources,
-  ...ronda3Sources
+  ...ampliacionSources
+  // Las fuentes de la ronda 3 se suman con sus fichas (sumarRonda3).
 };
 
 export const regions = ['Vice City', 'Leonida Keys', 'Grassrivers', 'Port Gellhorn', 'Ambrosia', 'Mount Kalaga', 'Leonida Norte', 'Costa Este'];
@@ -131,8 +131,16 @@ export function ficha([id,type,title,region,x,y,body,source,options = {}]) {
 // muestra junto al capítulo. `trust: 'single'` en las opciones fuerza la
 // etiqueta de una sola fuente aunque la ficha cite dos páginas.
 const retirada = new Set(retiradas);
-export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion, ...ronda3]
+export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion]
   .filter(([id]) => !retirada.has(id)).map(ficha);
+
+// Las 362 fichas de la ronda 3 (atlas-ronda3.js, ~160 KB) no entran en la
+// primera carga: app.js las trae con el catálogo y las suma con esta función,
+// que también registra sus fuentes.
+export function sumarRonda3({ronda3, ronda3Sources}) {
+  Object.assign(sources, ronda3Sources);
+  return ronda3.filter(([id]) => !retirada.has(id)).map(ficha);
+}
 
 export const featuredGuides = [
   ['safe','Códigos de cajas fuertes y accesos','Busca una combinación para una caja, una puerta o un garaje.'],

@@ -61,12 +61,28 @@ function watch(page, label) {
 const numero = (text) => Number(String(text).replace(/\D/g,''));
 const aviso = 'Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive';
 
+// El catálogo, la radio y los personajes ya no entran en la primera carga: se
+// traen cuando las cifras del inicio se acercan a la pantalla. La prueba baja
+// hasta ellas, espera al catálogo y vuelve arriba.
+async function inicioListo(page) {
+  await page.waitForSelector('#inicio-cifras li');
+  await page.locator('#inicio-cifras').scrollIntoViewIfNeeded();
+  await page.waitForSelector('html[data-catalogo="listo"]');
+  await page.evaluate(() => scrollTo(0,0));
+}
+
 // Inicio: accesos rápidos, cifras reales y aviso de cuenta fan.
 async function inicio(page, mobile) {
   const label = mobile ? 'inicio móvil' : 'inicio';
   await page.goto(base + '/');
   await page.reload();
-  await page.waitForSelector('html[data-catalogo="listo"]');
+  if (mobile) {
+    await page.waitForSelector('#inicio-cifras li');
+    await page.waitForTimeout(600);
+    const pesados = await page.evaluate(() => performance.getEntriesByType('resource').map((item) => item.name.split('/').pop()).filter((name) => /^(catalogo|radio|personajes|atlas-ronda3)\.js/.test(name)));
+    check(!pesados.length,`${label}: la primera carga no trae catálogo, radio, personajes ni la ronda 3${pesados.length ? ' → ' + pesados.join(', ') : ''}`);
+  }
+  await inicioListo(page);
   check(await page.evaluate(() => document.documentElement.dataset.view) === 'home' && await page.locator('#inicio').isVisible(),`${label}: / abre el inicio`);
   const accesos = await page.locator('#accesos .acceso').evaluateAll((nodes) => nodes.map((node) => [node.dataset.acceso,node.getAttribute('href'),node.getBoundingClientRect().height]));
   check(JSON.stringify(accesos.map(([id]) => id)) === '["mapa","sitios","armas","vehiculos","personajes","emisoras"]' && accesos.every(([,,height]) => height >= 88),
@@ -93,7 +109,7 @@ async function buscador(page) {
   await page.goto(base + '/');
   await page.reload();
   await page.waitForSelector('#inicio-cifras li');
-  await page.waitForSelector('html[data-catalogo="listo"]');
+  await inicioListo(page);
   await page.keyboard.press('/');
   check(await page.evaluate(() => document.activeElement?.id) === 'buscar-todo','buscador: «/» lleva el foco al buscador del inicio');
   await page.keyboard.type('infernus');
@@ -119,7 +135,7 @@ async function buscador(page) {
 
   await page.goto(base + '/');
   await page.waitForSelector('#inicio-cifras li');
-  await page.waitForSelector('html[data-catalogo="listo"]');
+  await inicioListo(page);
   await page.locator('#buscar-todo').fill('master of puppets');
   await page.waitForFunction(() => [...document.querySelectorAll('#buscar-resultados [role="option"]')].some((node) => /Master of Puppets/i.test(node.textContent)),null,{timeout:8000});
   await page.keyboard.press('ArrowDown');
@@ -137,7 +153,7 @@ async function buscador(page) {
 
   await page.goto(base + '/');
   await page.waitForSelector('#inicio-cifras li');
-  await page.waitForSelector('html[data-catalogo="listo"]');
+  await inicioListo(page);
   await page.locator('#buscar-todo').fill('zzqx');
   await page.waitForTimeout(300);
   check((await page.locator('#buscar-resultados').textContent()).includes('No hay resultados'),'buscador: sin coincidencias lo dice claramente');
@@ -769,8 +785,16 @@ async function community(browser) {
 
 // Ampliación del 9 dic: datos, posiciones sobre la silueta, categoría «secret»,
 // búsquedas, progreso y correcciones de fichas antiguas.
+// Todas las fichas fijas: las de la primera carga más las de la ronda 3, que
+// llegan con el catálogo (app.js las suma igual, con sumarRonda3).
+async function fichasFijas() {
+  const datos = await import('../src/data.js');
+  return [...datos.entries,...datos.sumarRonda3(await import('../src/atlas-ronda3.js'))];
+}
+
 async function ampliacion(browser) {
-  const {entries, sources, groups} = await import('../src/data.js');
+  const {sources, groups} = await import('../src/data.js');
+  const entries = await fichasFijas();
   const {ampliacion: filas, correcciones} = await import('../src/atlas-ampliacion.js');
   const nuevas = new Set(filas.map(([id]) => id));
   const byId = new Map(entries.map((entry) => [entry.id,entry]));
@@ -876,6 +900,7 @@ async function ampliacion(browser) {
   await page.reload();
   await page.locator('#districts [data-region-page="leonida-keys"]').click();
   await page.waitForSelector('#region-page:not([hidden])');
+  await page.waitForSelector('html[data-catalogo="listo"]');
   const region = await page.locator('#region-page .region-stat').filter({hasText:'Secretos y encargos'}).textContent();
   const enCayos = entries.filter((entry) => entry.region === 'Leonida Keys' && entry.type === 'secret' && (entry.capitulo ?? 1) <= 1 && !entry.adulto).length;
   check(region.includes(String(enCayos)),`ampliación: la página de Leonida Keys cuenta sus ${enCayos} secretos`);
@@ -886,7 +911,10 @@ async function ampliacion(browser) {
 // Ronda 3 (14 dic): 362 fichas nuevas, ninguna «Confirmado», todas con fuentes
 // y capítulo; y el catálogo de armas, vehículos y aeronaves que se suma al mapa.
 async function ronda3() {
-  const {entries,sources} = await import('../src/data.js');
+  const {sources} = await import('../src/data.js');
+  const entries = await fichasFijas();
+  const {entries: primeraCarga} = await import('../src/data.js');
+  check(!primeraCarga.some((entry) => entry.source?.startsWith('r3')) && primeraCarga.length < entries.length,`ronda 3: sus fichas no entran en la primera carga (${primeraCarga.length} de ${entries.length}); llegan con el catálogo`);
   const {ronda3: filas,retiradas,correccionesRonda3} = await import('../src/atlas-ronda3.js');
   const {fichasCatalogo,catalogoSources,armas,vehiculos} = await import('../src/catalogo.js');
   const byId = new Map(entries.map((entry) => [entry.id,entry]));
@@ -968,7 +996,7 @@ async function contenido(browser, {storageRoto = false} = {}) {
   },[safe,adult,type]);
   const inicio = async () => {
     await page.goto(base + '/');
-    await page.waitForSelector('html[data-catalogo="listo"] #inicio-cifras li');
+    await inicioListo(page);
     await page.waitForFunction(() => !document.querySelector('#inicio-cifras').textContent.includes('—'),null,{timeout:8000}).catch(() => {});
     const cifras = (await page.locator('#inicio-cifras strong').allTextContents()).map(numero);
     await page.goto(base + '/#explorar');
