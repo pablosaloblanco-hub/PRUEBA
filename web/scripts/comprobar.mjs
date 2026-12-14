@@ -232,6 +232,11 @@ async function personajes(page, mobile) {
   const protas = page.locator('#personajes .protagonista');
   check(await protas.count() === 2 && await protas.locator('img').count() === 0 && await protas.locator('svg.retrato').count() === 2,`${label}: Jason y Lucia salen con ilustración propia, sin fotos`);
   check(await page.locator('#persona-jason .atributo').count() === 3 && (await page.locator('#personajes .como-subir').textContent()).length > 200,`${label}: cada protagonista tiene 3 atributos y la guía de cómo subirlos`);
+  const segmentos = await page.locator('#personajes .nivel').evaluateAll((nodes) => nodes.map((node) => {
+    const caja = node.getBoundingClientRect();
+    return [caja.width,caja.height,parseFloat(getComputedStyle(node,'::before').height)];
+  }));
+  check(segmentos.length && segmentos.every(([ancho,alto,barra]) => ancho >= 44 && alto >= 44 && barra <= 16),`${label}: los segmentos de nivel tienen zona táctil de 44 px o más (${Math.round(Math.min(...segmentos.map(([a]) => a)))}×${Math.round(Math.min(...segmentos.map(([,h]) => h)))}) y la barra sigue fina`);
   const fotos = await page.locator('#personajes img').evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src') + ' ' + img.alt).join(' '));
   check(!/lucia|jason/i.test(fotos),`${label}: ninguna foto es de Lucia ni de Jason`);
   const visibles = reparto.filter((persona) => (persona.capitulo ?? 1) <= 1 && !persona.adulto).length;
