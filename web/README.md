@@ -25,7 +25,10 @@ Puedes elegir otro puerto con `npm run dev -- --port 4174`.
 fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
 390×844, sin desbordamiento en 360×800. Con capturas en `dist/medios` prueba
 las fotos reales, el crédito (y su contraste), «La gente de Leonida», la galería
-de región, el visor y un `medios.json` con datos no válidos; con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
+de región, el visor y un `medios.json` con datos no válidos. Con `medios/mapa.json`
+prueba el mapa oficial: la capa de teselas, el crédito, el nivel de detalle al
+2000 % (solo las teselas de la zona visible), el marcador de Vice City y la
+vuelta al SVG sin `mapa.json`, con uno no válido o sin teselas. Con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
 SVG, y mide el peso de la primera carga (≤ 2,5 MB). Con wrangler instalado
 (`npm ci`) prueba también la compilación de Cloudflare sin comunidad en
 `wrangler dev` (puerto 4179, sin red): rutas que no son archivos, cabeceras,
@@ -47,11 +50,12 @@ comprobación.
 - El resto de enlaces (`#regiones`, `#rutas`, `#guias`, `#mi-partida`…) abre
   las secciones como página. `vista.js` elige la vista antes de pintar.
 
-La cartografía de Leonida (`mapa.js`) es un SVG esquemático de diseño propio
-que usan el mapa y la portada. Sigue el espacio de coordenadas de las fichas y
-no reproduce el mapa oficial. El relieve, las playas, los arrecifes y las
-marismas se dibujan una sola vez en un `canvas` (`rasterTerrain`) bajo las
-carreteras y las etiquetas, para que el zoom siga siendo rápido.
+La cartografía propia de Leonida (`mapa.js`) es un SVG esquemático de diseño
+propio que usan la portada y, si no hay mapa oficial (ver «Mapa oficial de
+Leonida»), el mapa. Sigue el espacio de coordenadas de las fichas y no reproduce el mapa
+oficial. El relieve, las playas, los arrecifes y las marismas se dibujan una
+sola vez en un `canvas` (`rasterTerrain`) bajo las carreteras y las etiquetas,
+para que el zoom siga siendo rápido.
 
 ### Fotos del pack oficial de Rockstar (versión 3)
 
@@ -73,6 +77,45 @@ fotos, la portada y el pie muestran «Imágenes: Rockstar Games · Cuenta fan ·
 oficial». Sin `medios/` (un clon del repositorio) la web usa las postales y
 escenas SVG propias; `ATLAS_SIN_MEDIOS=1 npm run dev` simula ese caso.
 Las fotos elegidas para cada región, persona y guía están en `src/medios.js`.
+
+### Mapa oficial de Leonida (versión 4)
+
+El mapa de `#explorar` usa de fondo el póster imprimible de Leonida que
+Rockstar Games publicó el 19/11/2026 en
+<https://www.rockstargames.com/VI/media/artwork-wallpapers> (Pablo permitió
+el 09/12 el material oficial en la web, con crédito):
+
+1. Descarga `Leonida_Map_Poster_Printable.zip` de esa página y deja el JPG
+   (CMYK, 5775 × 7900 px) en `trabajo/mapa-oficial/Leonida_Map_Poster_Printable.jpg`.
+2. `npm run mapa` (Python 3 con Pillow) recorta el interior del marco, lo pasa
+   a sRGB y escribe una pirámide de teselas WebP de 512 px en
+   `web/medios/mapa-<versión>/{z}/{col}-{fila}.webp` (z = 0…4; 230 teselas,
+   unos 5 MiB) y el índice `web/medios/mapa.json`. Al cambiar el póster cambia
+   la carpeta y se borra la anterior.
+3. `npm run build` lo copia a `dist/medios/` con el resto de medios, también
+   con `--sin-comunidad`.
+
+**Nada de eso entra en git**: `trabajo/` y `web/medios/` están en `.gitignore`
+porque el repositorio es público y el mapa es de Rockstar. Se suben solo al
+alojamiento.
+
+`src/mapa-oficial.js` lee `mapa.json` con validación estricta (carpeta
+`/medios/mapa-xxxxxxxx/`, WebP, enteros razonables y el mismo `worldBox` del
+atlas). El interior del marco coincide con el `worldBox` de las fichas
+(x 29–847, y 30–1169), que se situaron con este mismo póster, así que los
+marcadores caen en su sitio sin transformaciones. Las teselas son `<img>`
+dentro de `#world`, bajo marcadores y rutas: el nivel z = 2 (12 teselas)
+queda siempre como fondo y, según el zoom y la densidad de píxeles, se añaden
+las del nivel con al menos un píxel de imagen por píxel de pantalla que tocan
+la vista, con una de margen y un máximo de 40 en el DOM. Al cambiar de nivel,
+las anteriores se quitan cuando las nuevas ya están decodificadas. Con el mapa
+oficial no se dibujan el SVG, el relieve ni los rótulos de región; fuera del
+mapa se ve el mar del póster y la vista nocturna lo atenúa con un filtro.
+El mapa muestra «Mapa: Rockstar Games» en una esquina y el pie dice «Mapa:
+Rockstar Games · Cuenta fan · No oficial». Sin `mapa.json` (un clon del
+repositorio), con uno no válido o si no cargan las teselas del fondo, vuelven
+la cartografía propia y el pie «Mapa esquemático de diseño propio». La portada
+sigue con la ilustración propia del SVG.
 
 Con la vista local en ejecución, estas peticiones comprueban las rutas de
 arranque y asociación. El fragmento `#explorar` se comprueba en el navegador.
@@ -155,8 +198,10 @@ y el «X de Y encontrados», cuentan solo lo visible con esos filtros.
 `npm run comprobar` lo prueba con tres fichas ficticias que inyecta en
 `/data.js` durante la prueba y que no están en los datos.
 
-Los fondos del Atlas son diseños propios. El esquema interactivo conserva las
-posiciones aproximadas y ofrece un enlace al mapa oficial externo. Los iconos
+Sin `web/medios/`, los fondos del Atlas son diseños propios: el esquema
+interactivo conserva las posiciones aproximadas y ofrece un enlace al mapa
+oficial externo. Con `web/medios/`, el mapa usa el póster oficial (ver «Mapa
+oficial de Leonida»). Los iconos
 de la PWA usan la brújula de la app. Inter y Space Grotesk se distribuyen con
 sus licencias SIL OFL 1.1 en `src/assets/`.
 
@@ -175,7 +220,7 @@ mapa, las fotos y «Mi partida» (que se guarda en el navegador) funcionan igual
 | --- | --- |
 | `wrangler.jsonc` | Worker `atlas`, `workers_dev: true`, sin direcciones por versión (`preview_urls: false`), `compatibility_date` y recursos estáticos de `./dist` con el binding `ASSETS`. No lleva la cuenta ni claves. |
 | `cloudflare/worker.js` | Solo recibe lo que no es un archivo: `/api/*` responde 404 en JSON, `/signin-with-chatgpt*` redirige (302) a `/` y lo demás va a los recursos o da 404. |
-| `cloudflare/_headers` | `X-Content-Type-Options: nosniff`, `Referrer-Policy` y `X-Robots-Tag: noindex` en todo; 30 días de caché en `/assets/*` y en las fotos `/medios/*.webp`. `medios.json` se revalida en cada visita para que una captura bloqueada deje de salir. La web no tenía CSP en las páginas y no se añade. |
+| `cloudflare/_headers` | `X-Content-Type-Options: nosniff`, `Referrer-Policy` y `X-Robots-Tag: noindex` en todo; 30 días de caché en `/assets/*` y en las fotos y teselas `/medios/*.webp` (también las de `/medios/mapa-<versión>/`). `medios.json` y `mapa.json` se revalidan en cada visita para que una captura bloqueada deje de salir y se use la versión del mapa al día. La web no tenía CSP en las páginas y no se añade. |
 | `cloudflare/.assetsignore` | Deja fuera `dist/server/`, el Worker antiguo de ChatGPT. |
 
 `npm run build` copia `_headers` y `.assetsignore` a `dist/`, que no se
@@ -219,7 +264,8 @@ propios: no usa D1, R2 ni sesión.
 
 1. `npm ci`.
 2. Si se quieren las fotos, `npm run imagenes` en una máquina con
-   `trabajo/capturas/` (aplica `config/capturas_bloqueadas.txt`). Sin
+   `trabajo/capturas/` (aplica `config/capturas_bloqueadas.txt`); para el mapa
+   oficial, `npm run mapa` con el póster en `trabajo/mapa-oficial/`. Sin
    `web/medios/` se publica con los diseños propios.
 3. `npm run comprobar`, que debe acabar sin fallos.
 4. Opcional, sin red ni claves:

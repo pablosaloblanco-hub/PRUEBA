@@ -6,6 +6,7 @@ import {setupCommunity} from './community.js';
 import { mapRaster, radioStations } from './atlas-update.js';
 import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
 import { avisoImagenes, cargarMedios, destacadas, foto, marcarCargadas } from './medios.js';
+import { avisoMapa, capaMapa, cargarMapa, creditoMapa } from './mapa-oficial.js';
 import { escenaRegion, scene } from './postales.js';
 
 const icons = {
@@ -459,15 +460,20 @@ const labelPoints = regionLabels;
 const pinShape = '<svg class="pin-shape" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 36.5S2.5 23.2 2.5 14a12.5 12.5 0 0 1 25 0c0 9.2-12.5 22.5-12.5 22.5Z"/></svg>';
 world.innerHTML = leonidaSvg({id:'atlas-base',layers:'base'}) + leonidaSvg({id:'atlas-mapa',layers:'top'});
 let medios = null;
+// Mapa oficial de Rockstar en teselas (mapa-oficial.js): undefined mientras se
+// lee medios/mapa.json y null si no existe o no es válido (cartografía propia).
+let mapaOficial;
+let teselas;
 
 // Relieve rasterizado una vez por paleta: el zoom solo escala un mapa de bits.
+// Con el mapa oficial no hace falta.
 const terrains = new Map();
 async function ensureTerrain() {
-  if (!ready) return;
+  if (!ready || mapaOficial !== null) return;
   const palette = night ? 'noche' : 'clara';
   if (!terrains.has(palette)) terrains.set(palette,rasterTerrain(palette,matchMedia('(pointer: coarse)').matches ? 1.75 : 2.5));
   const canvas = await terrains.get(palette);
-  if (!canvas || (night ? 'noche' : 'clara') !== palette) return;
+  if (!canvas || (night ? 'noche' : 'clara') !== palette || mapaOficial) return;
   world.querySelector('.map-terrain')?.remove();
   world.querySelector('.layers-base').after(canvas);
   world.classList.add('terrain-ready');
@@ -478,6 +484,7 @@ const labels = [...el('#map-labels').children];
 function draw() {
   if (!ready) return;
   world.style.transform = `translate3d(${camera.x}px,${camera.y}px,0) scale(${camera.z})`;
+  teselas?.actualizar(camera);
   if (activeRoute) {
     routeLine.setAttribute('points',activeRoute.points.filter(contentVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
   }
@@ -494,7 +501,7 @@ function draw() {
     button.style.top = `${y}px`;
     button.hidden = x < -15 || y < -15 || x > camera.width + 15 || y > camera.height + 15;
   }
-  labelPoints.forEach(([,x,y],i) => {
+  if (!teselas) labelPoints.forEach(([,x,y],i) => {
     const [px,py] = fromWorld(x,y);
     labels[i].style.left = `${px}px`;
     labels[i].style.top = `${py}px`;
@@ -1909,13 +1916,47 @@ cargarMedios().then((loaded) => {
   medios = loaded;
   document.documentElement.classList.add('has-photos');
   el('#footer-credit').hidden = false;
-  el('.panel-notice').textContent += ` ${avisoImagenes.split(' · ')[0]}.`;
+  el('.panel-notice').append(` ${avisoImagenes.split(' · ')[0]}.`);
   renderDistricts();
   renderFeatured();
   progressState = undefined;
   renderProgress();
   if (selected) renderDetail();
   if (regionPageId) renderRegionPage();
+});
+// Mapa oficial (póster de Rockstar en teselas): solo si esta copia tiene
+// medios/mapa.json. Mientras se lee, el SVG propio espera oculto para que no
+// se vea un cambio de mapa; sin él, todo sigue con la cartografía propia.
+function mapSource(oficial) {
+  map.classList.toggle('official-map',oficial);
+  el('#map-credit').hidden = !oficial;
+  el('#map-credit').textContent = creditoMapa;
+  for (const node of document.querySelectorAll('[data-map-source]')) {
+    node.dataset.propio ??= node.textContent;
+    node.textContent = !oficial ? node.dataset.propio : node.dataset.mapSource === 'aviso' ? avisoMapa : creditoMapa + '.';
+  }
+}
+function dropOfficialMap() {
+  teselas?.destruir();
+  teselas = undefined;
+  mapaOficial = null;
+  mapSource(false);
+  draw();
+  ensureTerrain();
+}
+cargarMapa().then((loaded) => {
+  map.classList.remove('map-pending');
+  if (!loaded) {
+    mapaOficial = null;
+    ensureTerrain();
+    return;
+  }
+  mapaOficial = loaded;
+  world.querySelector('.map-terrain')?.remove();
+  world.classList.remove('terrain-ready');
+  teselas = capaMapa(world,loaded,{fallo:dropOfficialMap});
+  mapSource(true);
+  draw();
 });
 if (comunidad) communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,

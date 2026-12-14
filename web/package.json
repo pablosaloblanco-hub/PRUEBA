@@ -12,6 +12,7 @@
     "dev": "node scripts/preview.mjs",
     "comprobar": "node scripts/comprobar.mjs",
     "imagenes": "node scripts/imagenes.mjs",
+    "mapa": "python3 -I scripts/mapa.py",
     "publicaciones:importar": "node scripts/importar-publicaciones.mjs"
   },
   "devDependencies": {

@@ -862,3 +862,21 @@ html[data-view="map"] .atlas{position:fixed;top:var(--top-h);left:0;right:0;bott
   .district-card:hover,.guide-card:hover,.progress-region:hover{transform:none}
 }
 html{scroll-padding-top:calc(var(--top-h) + 14px)}
+
+/* Mapa oficial de Rockstar en teselas (mapa-oficial.js, web/medios/mapa-*).
+   Sustituye al SVG propio, al relieve y a los rótulos de región. Fuera del
+   worldBox se ve el mar del borde del póster. En la vista nocturna, un filtro
+   suave para que no deslumbre y los marcadores se lean bien. */
+.viewport{--mar-oficial:#04aac7;--filtro-noche:brightness(.66) saturate(.78) contrast(1.06)}
+.viewport.map-pending .world>svg,.viewport.official-map .world>svg,.viewport.official-map .world>.map-terrain,.viewport.official-map .map-labels{display:none}
+.viewport.official-map{background:var(--mar-oficial)}
+.viewport.official-map:not(.map-contrast)::before{content:'';position:absolute;inset:0;background:var(--mar-oficial);filter:var(--filtro-noche);pointer-events:none}
+.map-tiles,.map-tiles-z{position:absolute;inset:0}
+.map-tiles{--pad:1px;background:var(--mar-oficial)}
+.viewport.official-map:not(.map-contrast) .map-tiles{filter:var(--filtro-noche)}
+.map-tiles img{position:absolute;max-width:none;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.viewport.official-map .compass{color:#e8fbff;filter:drop-shadow(0 1px 2px #031c26)}
+.map-credit{position:absolute;right:0;bottom:0;z-index:5;margin:0;padding:1px 7px 2px;border-radius:6px 0 0 0;background:#0a1523d9;color:#e3ecf3;font-size:.66rem;font-weight:600;line-height:1.2;pointer-events:none}
+@media(max-width:760px){
+  .map-credit{right:auto;left:0;bottom:var(--sheet-visible,166px);border-radius:0 6px 0 0}
+}

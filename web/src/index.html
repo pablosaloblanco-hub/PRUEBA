@@ -116,12 +116,12 @@
               <div class="results-head"><h3><span id="result-title">En el mapa</span> <span id="result-total" aria-live="polite"></span></h3><button type="button" class="quiet" id="reset-filters" hidden>Limpiar filtros</button></div>
               <div id="results" class="results"></div>
             </div>
-            <p class="panel-notice">Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive. Mapa esquemático de diseño propio.</p>
+            <p class="panel-notice">Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive. <span data-map-source="credito">Mapa esquemático de diseño propio.</span></p>
           </div>
         </aside>
 
         <div class="map-column">
-          <div id="viewport" class="viewport" tabindex="0" aria-label="Mapa de Leonida. Arrastra para desplazarte, usa la rueda, los controles de zoom o las flechas del teclado.">
+          <div id="viewport" class="viewport map-pending" tabindex="0" aria-label="Mapa de Leonida. Arrastra para desplazarte, usa la rueda, los controles de zoom o las flechas del teclado.">
             <div id="world" class="world" aria-hidden="true"></div>
             <div id="map-labels" class="map-labels" aria-hidden="true"></div>
             <svg id="route-overlay" class="route-overlay" aria-hidden="true"><polyline></polyline></svg>
@@ -143,9 +143,10 @@
             <div id="preview" role="tooltip" class="map-preview" hidden></div>
             <section id="detail" class="detail map-ui" aria-label="Ficha de la ubicación" tabindex="-1" hidden></section>
             <div id="scale" class="scale" aria-hidden="true"></div>
+            <p id="map-credit" class="map-credit" hidden>Mapa: Rockstar Games</p>
           </div>
           <div id="route-dock" class="route-dock" hidden></div>
-          <div class="map-meta"><span id="map-count"></span><span>Mapa esquemático de diseño propio · Cuenta fan · No oficial</span><a href="#fuentes" data-icon="book">Fuentes y precisión</a><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
+          <div class="map-meta"><span id="map-count"></span><span data-map-source="aviso">Mapa esquemático de diseño propio · Cuenta fan · No oficial</span><a href="#fuentes" data-icon="book">Fuentes y precisión</a><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
         </div>
       </div>
     </section>

@@ -26,6 +26,10 @@ function check(condition, message) {
 
 // Las capturas oficiales solo existen si se ha ejecutado `npm run imagenes`.
 const withMedia = existsSync(new URL('../dist/medios/medios.json',import.meta.url));
+// El mapa oficial en teselas, si se ha ejecutado `npm run mapa` (web/medios, fuera de git).
+const withMap = existsSync(new URL('../medios/mapa.json',import.meta.url));
+const mapNotice = 'Mapa: Rockstar Games · Cuenta fan · No oficial';
+const ownMapNotice = 'Mapa esquemático de diseño propio · Cuenta fan · No oficial';
 const people = ['Real Dimez','DreQuan Priest','Raul Bautista','Boobie Ike','Brian Heder','Cal Hampton'];
 const credit = 'Imagen: Rockstar Games';
 const notice = 'Imágenes: Rockstar Games · Cuenta fan · No oficial';
@@ -140,9 +144,18 @@ async function mapFlow(page, mobile) {
   await page.waitForSelector('.map-point');
   await page.waitForTimeout(500);
   check(await page.evaluate(() => document.documentElement.dataset.view) === 'map' && await page.locator('#viewport').isVisible(),`${label}: /#explorar arranca en el mapa a pantalla completa`);
-  check(await page.locator('.map-art .lm-land').count() > 0,`${label}: el mapa dibuja la silueta de Leonida`);
-  await page.waitForTimeout(600);
-  check(await page.locator('#world.terrain-ready canvas.map-terrain').count() === 1,`${label}: el relieve se pinta una vez en un canvas bajo carreteras y etiquetas`);
+  if (withMap) {
+    // Con el mapa oficial, el póster en teselas sustituye al SVG y al relieve.
+    const official = await page.waitForFunction(() => [...document.querySelectorAll('.map-tiles img[data-z="2"]')].filter((img) => img.complete && img.naturalWidth > 0).length === 12,
+      null,{timeout:10000}).then(() => true,() => false);
+    check(official && await page.locator('#viewport.official-map').count() === 1,`${label}: el mapa dibuja el mapa oficial de Leonida en teselas (fondo z = 2 cargado)`);
+    await page.waitForTimeout(600);
+    check(await page.locator('#world canvas.map-terrain').count() === 0 && !(await page.locator('#world > svg').first().isVisible()),`${label}: con el mapa oficial no se pinta el relieve ni el SVG propio`);
+  } else {
+    check(await page.locator('.map-art .lm-land').count() > 0,`${label}: el mapa dibuja la silueta de Leonida`);
+    await page.waitForTimeout(600);
+    check(await page.locator('#world.terrain-ready canvas.map-terrain').count() === 1,`${label}: el relieve se pinta una vez en un canvas bajo carreteras y etiquetas`);
+  }
   await page.screenshot({path:shot(mobile ? 'movil-mapa.png' : 'mapa.png')});
 
   if (mobile) {
@@ -500,9 +513,167 @@ async function fallback(browser) {
   await page.reload();
   await page.waitForSelector('.map-point');
   check(await page.locator('.map-point').count() > 0,'sin fotos: el mapa funciona igual');
+  await page.waitForFunction(() => document.querySelector('#world.terrain-ready canvas.map-terrain'),null,{timeout:10000}).catch(() => {});
+  check(await page.locator('.map-tiles').count() === 0 && await page.locator('#world > svg.layers-top').isVisible()
+    && await page.locator('#world.terrain-ready canvas.map-terrain').count() === 1,'sin mapa oficial: el mapa usa la cartografía SVG propia y el relieve');
+  check(await page.locator('#map-credit').isHidden() && (await page.locator('.map-meta').textContent()).includes(ownMapNotice)
+    && (await page.locator('.panel-notice').textContent()).includes('Mapa esquemático de diseño propio.'),'sin mapa oficial: el pie del mapa dice «Mapa esquemático de diseño propio» y no hay crédito de Rockstar');
   await page.screenshot({path:shot('sin-fotos-mapa.png')});
   done();
   await context.close();
+}
+
+// Mapa oficial (póster de Rockstar en teselas): capa, crédito, nivel de detalle
+// según el zoom, marcadores en su sitio y vuelta al SVG si falta mapa.json, si
+// no es válido o si no cargan las teselas del fondo.
+const viceCity = async (page) => {
+  await page.locator('#search').fill('Vice City');
+  await page.locator('#results [data-id="vice-city"]').click();
+  await page.waitForSelector('#detail:not([hidden])');
+  await page.waitForTimeout(700);
+  return page.evaluate(async () => {
+    const entry = (await import('/data.js')).entries.find((item) => item.id === 'vice-city');
+    const pin = document.querySelector('.map-point[aria-label="Vice City"]');
+    const markers = document.querySelector('#markers').getBoundingClientRect();
+    const layer = (document.querySelector('.map-tiles') ?? document.querySelector('#world')).getBoundingClientRect();
+    return {left:parseFloat(pin.style.left),top:parseFloat(pin.style.top),
+      x:markers.left + parseFloat(pin.style.left),y:markers.top + parseFloat(pin.style.top),
+      expectedX:layer.left + (entry.x - 29) / 818 * layer.width,expectedY:layer.top + (entry.y - 30) / 1139 * layer.height};
+  });
+};
+const tileState = (page) => page.evaluate(() => {
+  const view = document.querySelector('#viewport').getBoundingClientRect();
+  const tiles = [...document.querySelectorAll('.map-tiles img')].map((img) => ({z:Number(img.dataset.z),box:img.getBoundingClientRect(),loaded:img.complete && img.naturalWidth > 0}));
+  const detail = tiles.filter((tile) => tile.z !== 2);
+  const z4 = tiles.filter((tile) => tile.z === 4);
+  // Cada tesela de z = 4 toca la vista ampliada en una tesela por cada lado.
+  const near = z4.every(({box}) => box.right > view.left - box.width && box.left < view.right + box.width && box.bottom > view.top - box.height && box.top < view.bottom + box.height);
+  const visible = z4.filter(({box}) => box.right > view.left && box.left < view.right && box.bottom > view.top && box.top < view.bottom);
+  return {fondo:tiles.filter((tile) => tile.z === 2).length,detail:detail.length,z4:z4.length,near,visible:visible.length,visibleLoaded:visible.every((tile) => tile.loaded)};
+});
+
+async function officialMap(browser) {
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  const page = await context.newPage();
+  const done = watch(page,'mapa oficial');
+  const tileRequests = [];
+  page.on('request',(request) => { if (/\/medios\/mapa-[0-9a-f]{8}\//.test(request.url())) tileRequests.push(new URL(request.url()).pathname); });
+  await page.goto(base + '/');
+  await page.waitForTimeout(1500);
+  check(!tileRequests.length,`mapa oficial: la portada no descarga teselas del mapa (${tileRequests.length})`);
+  await page.goto(base + '/#explorar');
+  await page.reload();
+  await page.waitForSelector('#viewport.official-map');
+  await page.waitForFunction(() => [...document.querySelectorAll('.map-tiles img[data-z="2"]')].every((img) => img.complete && img.naturalWidth > 0));
+  const layer = await page.evaluate(() => {
+    const tiles = document.querySelector('.map-tiles');
+    const first = tiles.firstElementChild;
+    return {
+      parent:tiles.parentElement.id,first:tiles === tiles.parentElement.firstElementChild,
+      fondo:first.dataset.z,count:first.querySelectorAll('img').length,
+      attrs:[...tiles.querySelectorAll('img')].every((img) => img.alt === '' && img.draggable === false && img.decoding === 'async' && /^\/medios\/mapa-[0-9a-f]{8}\/\d\/\d+-\d+\.webp$/.test(img.getAttribute('src'))),
+      svg:[...document.querySelectorAll('#world > svg')].every((node) => getComputedStyle(node).display === 'none'),
+      terrain:document.querySelectorAll('#world canvas.map-terrain').length,
+      labels:getComputedStyle(document.querySelector('#map-labels')).display,
+      sea:getComputedStyle(document.querySelector('#viewport')).backgroundColor
+    };
+  });
+  check(layer.parent === 'world' && layer.first && layer.fondo === '2' && layer.count === 12 && layer.attrs,
+    `mapa oficial: la capa de teselas va dentro de #world, bajo marcadores y rutas, con el fondo z = 2 (${layer.count} teselas, alt vacío, sin arrastre)`);
+  check(layer.svg && !layer.terrain && layer.labels === 'none','mapa oficial: no se ven el SVG propio, el relieve ni los rótulos de región');
+  check(layer.sea === 'rgb(4, 170, 199)',`mapa oficial: fuera del mapa se ve el mar del borde del póster (${layer.sea})`);
+  const credit = page.locator('#map-credit');
+  const creditBox = await credit.boundingBox();
+  const viewBox = await page.locator('#viewport').boundingBox();
+  check(await credit.isVisible() && (await credit.textContent()).trim() === 'Mapa: Rockstar Games'
+    && Math.abs(creditBox.x + creditBox.width - (viewBox.x + viewBox.width)) < 1 && Math.abs(creditBox.y + creditBox.height - (viewBox.y + viewBox.height)) < 1,
+    'mapa oficial: «Mapa: Rockstar Games» se ve en la esquina inferior derecha del mapa');
+  check(await contrast(credit) >= 4.5,'mapa oficial: el crédito del mapa tiene contraste suficiente');
+  check((await page.locator('.map-meta').textContent()).includes(mapNotice) && !(await page.locator('.map-meta').textContent()).includes('esquemático')
+    && (await page.locator('.panel-notice').textContent()).includes('Mapa: Rockstar Games.'),`mapa oficial: el pie del mapa dice «${mapNotice}»`);
+  const night = await page.evaluate(() => getComputedStyle(document.querySelector('.map-tiles')).filter);
+  await page.locator('#layer').click();
+  const day = await page.evaluate(() => getComputedStyle(document.querySelector('.map-tiles')).filter);
+  await page.locator('#layer').click();
+  check(night.includes('brightness') && day === 'none',`mapa oficial: la vista nocturna atenúa el póster (${night}) y la clara lo deja tal cual`);
+  const start = await tileState(page);
+  check(start.fondo === 12 && start.detail === 0,`mapa oficial: al 100 % solo está el fondo (${start.fondo} + ${start.detail} de detalle)`);
+
+  const vice = await viceCity(page);
+  check(Math.abs(vice.x - vice.expectedX) < 1 && Math.abs(vice.y - vice.expectedY) < 1,
+    `mapa oficial: el marcador de Vice City cae en su sitio del póster (${vice.x.toFixed(1)}, ${vice.y.toFixed(1)} frente a ${vice.expectedX.toFixed(1)}, ${vice.expectedY.toFixed(1)})`);
+  await page.keyboard.press('Escape');
+  for (let i = 0; i < 9 && await page.locator('#zoom-in').isEnabled(); i++) {
+    await page.locator('#zoom-in').click();
+    await page.waitForTimeout(120);
+  }
+  const loaded = await page.waitForFunction(() => {
+    const view = document.querySelector('#viewport').getBoundingClientRect();
+    const tiles = [...document.querySelectorAll('.map-tiles img[data-z="4"]')];
+    return tiles.length && tiles.filter((img) => { const box = img.getBoundingClientRect(); return box.right > view.left && box.left < view.right && box.bottom > view.top && box.top < view.bottom; })
+      .every((img) => img.complete && img.naturalWidth > 0);
+  },null,{timeout:10000}).then(() => true,() => false);
+  await page.waitForTimeout(500);
+  const deep = await tileState(page);
+  check((await page.locator('#scale').textContent()).startsWith('2000 %') && loaded && deep.visible > 0 && deep.visibleLoaded,
+    `mapa oficial: al 2000 % carga las teselas de z = 4 de la zona visible (${deep.visible} visibles)`);
+  check(deep.z4 <= 40 && deep.detail <= 40 && deep.near && deep.fondo === 12,
+    `mapa oficial: en el DOM solo hay teselas de detalle de la vista y su margen (${deep.detail} de 165; máximo 40)`);
+  await page.screenshot({path:shot('mapa-oficial-2000.png')});
+  await page.locator('#reset-map').click();
+  await page.waitForTimeout(800);
+  const back = await tileState(page);
+  check(back.detail === 0 && back.fondo === 12,`mapa oficial: al volver al 100 % se quitan las teselas de detalle (${back.detail})`);
+  const total = new Set(tileRequests).size;
+  check(total < 80,`mapa oficial: el recorrido descarga ${total} teselas de 230`);
+  await page.screenshot({path:shot('mapa-oficial.png')});
+  done();
+  await context.close();
+
+  // Sin mapa.json (404), con datos no válidos o sin las teselas del fondo:
+  // vuelven el SVG, el relieve y el pie de siempre.
+  const reference = vice;
+  const cases = [
+    ['sin mapa.json',(context) => context.route('**/medios/mapa.json',(route) => route.fulfill({status:404,contentType:'text/plain',body:'No encontrado'}))],
+    ['mapa.json no válido',(context) => context.route('**/medios/mapa.json',async (route) => {
+      const data = await (await route.fetch()).json();
+      data.base = 'https://example.com/mapa-63e1ce59/';
+      await route.fulfill({json:data});
+    })],
+    ['mundo distinto',(context) => context.route('**/medios/mapa.json',async (route) => {
+      const data = await (await route.fetch()).json();
+      data.mundo.width = 900;
+      await route.fulfill({json:data});
+    })],
+    ['sin teselas',(context) => context.route(/\/medios\/mapa-[0-9a-f]{8}\/2\//,(route) => route.fulfill({status:404,contentType:'text/plain',body:'No encontrado'}))]
+  ];
+  for (const [name,setup] of cases) {
+    const context = await browser.newContext({viewport:{width:1440,height:900}});
+    await setup(context);
+    const page = await context.newPage();
+    const label = `mapa oficial ${name}`;
+    const done = watch(page,label);
+    const foreign = [];
+    page.on('request',(request) => { if (!request.url().startsWith(base) && !request.url().startsWith('data:')) foreign.push(request.url()); });
+    await page.goto(base + '/#explorar');
+    await page.waitForSelector('.map-point');
+    await page.waitForFunction(() => document.querySelector('#world.terrain-ready canvas.map-terrain'),null,{timeout:10000}).catch(() => {});
+    const state = await page.evaluate(() => ({
+      official:document.querySelector('#viewport').classList.contains('official-map'),tiles:document.querySelectorAll('.map-tiles').length,
+      svg:getComputedStyle(document.querySelector('#world > svg')).display !== 'none',terrain:document.querySelectorAll('#world canvas.map-terrain').length,
+      credit:document.querySelector('#map-credit').hidden,meta:document.querySelector('.map-meta').textContent,notice:document.querySelector('.panel-notice').textContent
+    }));
+    check(!state.official && !state.tiles && state.svg && state.terrain === 1 && !foreign.length,`${label}: vuelven la cartografía SVG propia y el relieve${foreign.length ? ' → pide ' + foreign[0] : ''}`);
+    check(state.credit && state.meta.includes(ownMapNotice) && state.notice.includes('Mapa esquemático de diseño propio.'),`${label}: el pie vuelve a «${ownMapNotice}», sin crédito de Rockstar`);
+    if (name === 'sin mapa.json') {
+      const own = await viceCity(page);
+      check(Math.abs(own.left - reference.left) < .5 && Math.abs(own.top - reference.top) < .5 && Math.abs(own.x - own.expectedX) < 1,
+        `${label}: el marcador de Vice City está en el mismo sitio que con el mapa oficial`);
+      await page.screenshot({path:shot('mapa-sin-oficial.png')});
+    }
+    done();
+    await context.close();
+  }
 }
 
 async function community(browser) {
@@ -786,6 +957,14 @@ async function cloudflare(browser) {
     check(photo.status === 200 && photo.headers.get('cache-control') === 'public, max-age=2592000' && index.status === 200 && !index.headers.get('cache-control')?.includes('2592000'),
       'cloudflare: caché de 30 días en las fotos de /medios/, pero no en medios.json');
   }
+  if (withMap) {
+    const folder = readdirSync(join(cloudflareDist,'medios')).find((name) => /^mapa-[0-9a-f]{8}$/.test(name));
+    const tile = await get(`/medios/${folder}/4/5-7.webp`,'HEAD');
+    const index = await get('/medios/mapa.json','HEAD');
+    check(tile.status === 200 && tile.headers.get('content-type') === 'image/webp' && tile.headers.get('cache-control') === 'public, max-age=2592000'
+      && index.status === 200 && !index.headers.get('cache-control')?.includes('2592000'),
+      'cloudflare: las teselas del mapa oficial (carpeta versionada) llevan 30 días de caché y mapa.json no');
+  }
   const privacy = await fetch(cloudflareBase + '/privacidad.html');
   const policy = await privacy.text();
   check(privacy.ok && policy.includes('Sin cuentas ni datos personales en el servidor') && policy.includes('almacenamiento local') && !/ChatGPT|aportaci|moderaci|hallazgo/i.test(policy),
@@ -909,6 +1088,8 @@ try {
     await photos(browser,true);
   } else console.log('AVISO sin dist/medios: se omiten las pruebas de fotos reales (ejecuta `npm run imagenes` y `npm run build`)');
   if (withMedia) await alteredMedia(browser);
+  if (withMap) await officialMap(browser);
+  else console.log('AVISO sin medios/mapa.json: se omiten las pruebas del mapa oficial (descarga el póster y ejecuta `npm run mapa`)');
   await fallback(browser);
   await firstLoad(browser,'/');
   await firstLoad(browser,'/#explorar');

@@ -9,7 +9,9 @@
 /assets/*
   Cache-Control: public, max-age=2592000
 
-# Fotos de web/medios. medios.json no entra: si se bloquea una captura, el
-# índice tiene que dejar de enlazarla en la siguiente visita.
+# Fotos y teselas del mapa oficial de web/medios (el * también cubre
+# /medios/mapa-<versión>/z/col-fila.webp: la carpeta cambia con cada versión
+# del mapa). medios.json y mapa.json no entran: si se bloquea una captura o
+# cambia el mapa, el índice tiene que dejar de enlazarlo en la siguiente visita.
 /medios/*.webp
   Cache-Control: public, max-age=2592000
