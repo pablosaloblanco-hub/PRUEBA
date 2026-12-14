@@ -9,13 +9,13 @@ const snapshot = JSON.parse(await readFile(publicationsPath, 'utf8'));
 const publications = renderPublications(curatePublications(snapshot, snapshot.origen));
 const placeholder = '<!-- publicaciones-editoriales -->';
 
-// Modo sin comunidad (ATLAS_SIN_COMUNIDAD=1, el de Cloudflare): sin
+// Modo sin comunidad (ATLAS_SIN_COMUNIDAD=1 o --sin-comunidad, el de Cloudflare): sin
 // aportaciones, avisos, moderación ni inicio de sesión de ChatGPT. En
 // src/index.html, lo que va entre <!-- comunidad --> y <!-- /comunidad -->
 // solo sale con comunidad, y <!-- sin-comunidad … --> solo sin ella. La
 // revisión y las normas no se publican y la privacidad sale de su versión
 // propia. app.js lo sabe por <meta name="atlas-comunidad" content="no">.
-const sinComunidad = process.env.ATLAS_SIN_COMUNIDAD === '1';
+const sinComunidad = process.env.ATLAS_SIN_COMUNIDAD === '1' || process.argv.includes('--sin-comunidad');
 const soloComunidad = new Set(['revision.html','review.js','normas-comunidad.html']);
 const privacidadSinComunidad = 'privacidad-sin-comunidad.html';
 function modoComunidad(html) {

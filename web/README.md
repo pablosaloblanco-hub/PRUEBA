@@ -9,6 +9,7 @@ Usa Node.js 22.13 o posterior con `node:sqlite` y npm. Desde `web/`:
 
 ```bash
 node --version
+npm ci          # solo hace falta para Cloudflare: wrangler 4.173.1 (Node.js 22.19 o posterior)
 npm run build
 npm run dev
 ```
@@ -25,7 +26,13 @@ fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
 390×844, sin desbordamiento en 360×800. Con capturas en `dist/medios` prueba
 las fotos reales, el crédito (y su contraste), «La gente de Leonida», la galería
 de región, el visor y un `medios.json` con datos no válidos; con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
-SVG, y mide el peso de la primera carga (≤ 2,5 MB). Arranca sus propias vistas
+SVG, y mide el peso de la primera carga (≤ 2,5 MB). Con wrangler instalado
+(`npm ci`) prueba también la compilación de Cloudflare sin comunidad en
+`wrangler dev` (puerto 4179, sin red): rutas que no son archivos, cabeceras,
+`assetlinks.json`, que no se publiquen `server/` ni la revisión, la privacidad,
+y el recorrido a 1280, 768 y 360 px sin «Comunidad», «Hallazgos», «Iniciar
+sesión» ni peticiones a `/api/`, con el mapa, las fichas y «Mi partida»; al
+final ejecuta `wrangler deploy --dry-run`. Arranca sus propias vistas
 locales en los puertos 4176, 4177 y 4178 y guarda
 las capturas en la carpeta indicada en `CAPTURAS` (por defecto, en el
 directorio temporal del sistema). Termina con código 1 si falla alguna
@@ -155,6 +162,86 @@ sus licencias SIL OFL 1.1 en `src/assets/`.
 
 ## Alojamiento y despliegue
 
+### Fase 1: Cloudflare Workers sin comunidad (aprobada por Pablo el 14/12)
+
+El Atlas se publica en `https://atlas.gta6espa.workers.dev`: un Worker llamado
+`atlas` con recursos estáticos, en el subdominio `gta6espa.workers.dev` de la
+cuenta de Cloudflare. En esta fase **no hay comunidad**: el inicio de sesión
+dependía de ChatGPT y en Cloudflare no existe, así que quedan fuera las
+aportaciones, los avisos, la moderación y el inicio de sesión. La guía, el
+mapa, las fotos y «Mi partida» (que se guarda en el navegador) funcionan igual.
+
+| Archivo | Para qué |
+| --- | --- |
+| `wrangler.jsonc` | Worker `atlas`, `workers_dev: true`, sin direcciones por versión (`preview_urls: false`), `compatibility_date` y recursos estáticos de `./dist` con el binding `ASSETS`. No lleva la cuenta ni claves. |
+| `cloudflare/worker.js` | Solo recibe lo que no es un archivo: `/api/*` responde 404 en JSON, `/signin-with-chatgpt*` redirige (302) a `/` y lo demás va a los recursos o da 404. |
+| `cloudflare/_headers` | `X-Content-Type-Options: nosniff`, `Referrer-Policy` y `X-Robots-Tag: noindex` en todo; 30 días de caché en `/assets/*` y en las fotos `/medios/*.webp`. `medios.json` se revalida en cada visita para que una captura bloqueada deje de salir. La web no tenía CSP en las páginas y no se añade. |
+| `cloudflare/.assetsignore` | Deja fuera `dist/server/`, el Worker antiguo de ChatGPT. |
+
+`npm run build` copia `_headers` y `.assetsignore` a `dist/`, que no se
+publican como archivos. Wrangler no ignora `.well-known/`: `assetlinks.json` se
+sirve con 200 y `application/json`, sin redirección. Las páginas HTML siguen la
+gestión por defecto de Cloudflare: `/privacidad.html` redirige (307) a
+`/privacidad` y `/index.html` a `/`. `sw.js` se publica tal cual y la web sigue
+con `noindex`.
+
+**Compilación sin comunidad.** `npm run build:cloudflare` (equivale a
+`node scripts/build.mjs --sin-comunidad` o a `ATLAS_SIN_COMUNIDAD=1 npm run
+build`):
+
+- quita de `src/index.html` lo marcado entre `<!-- comunidad -->` y
+  `<!-- /comunidad -->` (el botón «Comunidad», la sección y el enlace
+  «Hallazgos», los diálogos de aportar y de aviso) y pone los textos de
+  `<!-- sin-comunidad … -->`;
+- añade `<meta name="atlas-comunidad" content="no">`: `app.js` no carga la
+  comunidad (ninguna petición a `/api/community`), no enseña «Sugerir
+  corrección» ni la categoría de hallazgos en la portada, y la ayuda usa el
+  tercer campo de `questions` (`src/editorial.js`; `null` oculta la pregunta);
+- no publica `revision.html`, `review.js` ni `normas-comunidad.html`, y usa
+  `src/privacidad-sin-comunidad.html` como `privacidad.html`;
+- falla si en `index.html` quedan enlaces a Hallazgos, al inicio de sesión, a
+  `/api/`, a la revisión o a las normas.
+
+`community.js` se sigue publicando porque `app.js` lo importa, pero no se
+ejecuta. `npm run build` sin la opción no cambia: sale con comunidad.
+
+**Secretos.** Van en el entorno de quien despliega (o en los secretos del CI),
+pedidos con el formulario seguro de credenciales; nunca en el repositorio, en
+`wrangler.jsonc` ni en el chat. El Worker no tiene variables ni secretos
+propios: no usa D1, R2 ni sesión.
+
+| Nombre | Uso |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Token de API de Cloudflare con permiso para editar Workers en la cuenta. |
+| `CLOUDFLARE_ACCOUNT_ID` | Cuenta de Cloudflare donde está el subdominio `gta6espa.workers.dev`. |
+
+**Pasos** (solo con el permiso de Pablo), desde `web/`:
+
+1. `npm ci`.
+2. Si se quieren las fotos, `npm run imagenes` en una máquina con
+   `trabajo/capturas/` (aplica `config/capturas_bloqueadas.txt`). Sin
+   `web/medios/` se publica con los diseños propios.
+3. `npm run comprobar`, que debe acabar sin fallos.
+4. Opcional, sin red ni claves:
+   `npx wrangler deploy --dry-run --outdir "$(mktemp -d)"`.
+5. Con `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en el entorno:
+   `npm run publicar:cloudflare` (compila sin comunidad y ejecuta
+   `wrangler deploy`).
+6. Comprobar el sitio publicado:
+
+```bash
+curl -fsSI https://atlas.gta6espa.workers.dev/
+curl -fsS https://atlas.gta6espa.workers.dev/.well-known/assetlinks.json
+curl -sS https://atlas.gta6espa.workers.dev/api/community   # 404 en JSON
+```
+
+Para ver la compilación de Cloudflare en local:
+`npm run build:cloudflare && CLOUDFLARE_CF_FETCH_ENABLED=false npx wrangler dev`
+(`http://127.0.0.1:8787`; la variable evita que wrangler descargue
+`Request.cf`).
+
+### Alojamiento anterior (ChatGPT, con comunidad)
+
 El Atlas existente es privado y está alojado en el proyecto de ChatGPT que
 publicó `https://gta6-espanol-atlas-leonida.whitebeak17.chatgpt.site`. El servicio
 ejecuta un Worker con interfaces D1 y R2. Este repositorio permite preparar
@@ -183,6 +270,13 @@ La huella es pública; la clave de firma se custodia fuera del repositorio.
 
 ## Aportaciones y privacidad
 
+**En la fase de Cloudflare no hay aportaciones.** La web no tiene formularios
+ni cuentas, no guarda datos personales en el servidor y el progreso, las rutas
+y las preferencias se quedan en el navegador. Lo explica
+`src/privacidad-sin-comunidad.html`, que se publica como `/privacidad.html`.
+Lo que sigue describe la compilación con comunidad del alojamiento de ChatGPT,
+que no se publica en Cloudflare.
+
 El sitio usa la sesión de ChatGPT. Un usuario con acceso puede enviar un
 hallazgo o una corrección, consultar su estado y notificar contenido. El
 formulario recoge categoría del envío, título de 4–90 caracteres, región,
@@ -210,8 +304,11 @@ enviar algo a redes hace falta la revisión editorial y la aprobación de Pablo.
 
 ## Pendiente antes de publicar
 
-- Verificar el acceso de escritura al proyecto existente y reproducir allí la
-  publicación del Worker sin cambiar la visibilidad ni los datos persistidos.
-- Comprobar `/.well-known/assetlinks.json` en el alojamiento real y la TWA con
-  una versión firmada para distribución. La vista local prueba su contenido.
-- Acordar la retención y el procedimiento de retirada para datos persistidos.
+- Cloudflare: `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` en el entorno de
+  quien despliega y el permiso de Pablo para `npm run publicar:cloudflare`.
+- Comprobar `/.well-known/assetlinks.json` en `atlas.gta6espa.workers.dev` y la
+  TWA con una versión firmada para distribución. `npm run comprobar` prueba su
+  contenido y sus cabeceras en `wrangler dev`.
+- Comunidad: para recuperarla hace falta un inicio de sesión que no dependa de
+  ChatGPT, y lo decide Pablo. Antes hay que acordar la retención y el
+  procedimiento de retirada de los datos persistidos.

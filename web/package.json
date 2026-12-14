@@ -7,6 +7,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:cloudflare": "node scripts/build.mjs --sin-comunidad",
+    "publicar:cloudflare": "npm run build:cloudflare && wrangler deploy",
     "dev": "node scripts/preview.mjs",
     "comprobar": "node scripts/comprobar.mjs",
     "imagenes": "node scripts/imagenes.mjs",

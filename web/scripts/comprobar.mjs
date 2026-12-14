@@ -2,12 +2,15 @@
 // Arranca dos vistas locales propias (normal y con moderación simulada),
 // recorre la portada, el mapa, las fichas, las rutas, las guías y la comunidad
 // en 1440×900 y 390×844, y guarda capturas en CAPTURAS (por defecto, en el
-// directorio temporal del sistema). Uso: npm run comprobar
-import { spawn } from 'node:child_process';
+// directorio temporal del sistema). Con wrangler instalado (`npm install`),
+// sirve además la compilación de Cloudflare sin comunidad con `wrangler dev`
+// y la recorre a 1280, 768 y 360 px. Uso: npm run comprobar
+import { execFileSync, spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { existsSync, mkdirSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const out = process.env.CAPTURAS || join(tmpdir(),'atlas-comprobar');
@@ -35,6 +38,49 @@ function serve(port, moderator = false, noMedia = false) {
     child.stdout.on('data',(data) => { if (String(data).includes('Atlas local')) resolve(child); });
     child.on('exit',(code) => reject(new Error('La vista local terminó con código ' + code)));
   });
+}
+
+// Compilación de Cloudflare (--sin-comunidad) en `wrangler dev`, el runtime
+// local de Cloudflare, con los recursos de una copia temporal de dist/: las
+// vistas locales de arriba vuelven a compilar dist/ con comunidad. Sin red:
+// CLOUDFLARE_CF_FETCH_ENABLED=false evita la descarga de Request.cf.
+const root = fileURLToPath(new URL('..',import.meta.url));
+const wrangler = join(root,'node_modules/wrangler/bin/wrangler.js');
+const cloudflareDist = join(tmpdir(),'atlas-cloudflare-dist');
+const wranglerEnv = {...process.env,WRANGLER_SEND_METRICS:'false',WRANGLER_HIDE_BANNER:'true',CLOUDFLARE_CF_FETCH_ENABLED:'false'};
+
+function serveCloudflare(port) {
+  execFileSync(process.execPath,['scripts/build.mjs','--sin-comunidad'],{cwd:root});
+  rmSync(cloudflareDist,{recursive:true,force:true});
+  cpSync(join(root,'dist'),cloudflareDist,{recursive:true});
+  return new Promise((resolve,reject) => {
+    const child = spawn(process.execPath,[wrangler,'dev','--assets',cloudflareDist,'--ip','127.0.0.1','--port',String(port),'--show-interactive-dev-session=false'],
+      {cwd:root,env:wranglerEnv,detached:true,stdio:['ignore','pipe','pipe']});
+    let log = '';
+    const timer = setTimeout(() => {
+      try { process.kill(-child.pid); } catch {}
+      reject(new Error('wrangler dev no arrancó en 90 s: ' + log.slice(-400)));
+    },90000);
+    const read = (data) => {
+      if (log.length < 20000) log += data;
+      if (log.includes('Ready on')) { clearTimeout(timer); resolve(child); }
+    };
+    child.stdout.on('data',read);
+    child.stderr.on('data',read);
+    child.on('exit',(code) => reject(new Error('wrangler dev terminó con código ' + code + ': ' + log.slice(-400))));
+  });
+}
+
+// `wrangler deploy --dry-run` compila el Worker y lee wrangler.jsonc sin publicar nada.
+function dryRun() {
+  const outdir = join(tmpdir(),'atlas-wrangler-dry-run');
+  rmSync(outdir,{recursive:true,force:true});
+  try {
+    const output = execFileSync(process.execPath,[wrangler,'deploy','--dry-run','--outdir',outdir],{cwd:root,env:wranglerEnv,encoding:'utf8',stdio:['ignore','pipe','pipe']});
+    check(output.includes('env.ASSETS') && output.includes('--dry-run: exiting now') && existsSync(join(outdir,'worker.js')),'cloudflare: `wrangler deploy --dry-run` compila el Worker «atlas» con el binding ASSETS sin publicar');
+  } catch (error) {
+    check(false,'cloudflare: `wrangler deploy --dry-run` falla → ' + String(error.stderr || error.message).slice(-400));
+  }
 }
 
 // Registra errores de consola; el 401 de la comunidad sin sesión es esperado,
@@ -705,6 +751,116 @@ async function contenido(browser, {storageRoto = false} = {}) {
   await context.close();
 }
 
+// Compilación de Cloudflare sin comunidad: rutas que no son archivos,
+// cabeceras, assetlinks y el recorrido sin «Comunidad», «Hallazgos» ni
+// «Iniciar sesión» a 1280, 768 y 360 px.
+async function cloudflare(browser) {
+  const get = (path,method = 'GET') => fetch(cloudflareBase + path,{method,redirect:'manual'});
+  const links = await get('/.well-known/assetlinks.json');
+  check(links.status === 200 && links.headers.get('content-type')?.startsWith('application/json')
+    && await links.text() === readFileSync(join(root,'src/.well-known/assetlinks.json'),'utf8'),
+    `cloudflare: /.well-known/assetlinks.json responde ${links.status} en JSON, sin redirección y con las huellas de src/`);
+  const api = await Promise.all([get('/api/community'),get('/api/community/session'),get('/api/community','POST')]);
+  const errors = await Promise.all(api.map((response) => response.json().then((body) => body.error,() => null)));
+  check(api.every((response,i) => response.status === 404 && response.headers.get('content-type')?.startsWith('application/json') && errors[i]),
+    `cloudflare: /api/* responde 404 en JSON (${api.map((response) => response.status).join(', ')})`);
+  const signin = await get('/signin-with-chatgpt?return_to=%2F%3Faportar%3D1%23hallazgos');
+  check(signin.status === 302 && signin.headers.get('location') === cloudflareBase + '/','cloudflare: /signin-with-chatgpt redirige a /');
+  const hidden = ['/server/index.js','/revision.html','/review.js','/normas-comunidad.html','/privacidad-sin-comunidad.html','/_headers','/.assetsignore'];
+  const statuses = await Promise.all(hidden.map(async (path) => (await get(path,'HEAD')).status));
+  check(statuses.every((status) => status === 404),`cloudflare: no se publican server/, la revisión, las normas ni la configuración (${statuses.join(', ')})`);
+  const home = await get('/');
+  const header = (name) => home.headers.get(name) ?? '';
+  check(home.status === 200 && header('x-content-type-options') === 'nosniff' && header('referrer-policy') === 'strict-origin-when-cross-origin'
+    && header('x-robots-tag').includes('noindex') && (await home.text()).includes('<meta name="robots" content="noindex'),
+    'cloudflare: la portada lleva nosniff, Referrer-Policy y noindex (meta y cabecera)');
+  const font = await get('/assets/inter.woff2','HEAD');
+  const sw = await get('/sw.js','HEAD');
+  check(font.headers.get('cache-control') === 'public, max-age=2592000' && sw.status === 200 && sw.headers.get('content-type')?.includes('javascript'),
+    'cloudflare: caché de 30 días en /assets/ y /sw.js servido como JavaScript');
+  if (withMedia) {
+    const photo = await get('/medios/' + readdirSync(join(cloudflareDist,'medios')).find((name) => name.endsWith('.webp')),'HEAD');
+    const index = await get('/medios/medios.json','HEAD');
+    check(photo.status === 200 && photo.headers.get('cache-control') === 'public, max-age=2592000' && index.status === 200 && !index.headers.get('cache-control')?.includes('2592000'),
+      'cloudflare: caché de 30 días en las fotos de /medios/, pero no en medios.json');
+  }
+  const privacy = await fetch(cloudflareBase + '/privacidad.html');
+  const policy = await privacy.text();
+  check(privacy.ok && policy.includes('Sin cuentas ni datos personales en el servidor') && policy.includes('almacenamiento local') && !/ChatGPT|aportaci|moderaci|hallazgo/i.test(policy),
+    'cloudflare: privacidad.html dice que no hay cuentas ni datos en el servidor, solo el progreso en el navegador');
+
+  const banned = /comunidad|hallazgo|iniciar sesión|aportaci|moderaci|sugerir corrección|enviar aviso/i;
+  for (const [width,height] of [[1280,800],[768,1024],[360,800]]) {
+    const label = `sin comunidad ${width} px`;
+    const mobile = width <= 760;
+    const context = await browser.newContext({viewport:{width,height},...(mobile ? {isMobile:true,hasTouch:true,deviceScaleFactor:2} : {})});
+    const page = await context.newPage();
+    const done = watch(page,label);
+    const requests = [];
+    page.on('request',(request) => {
+      const {pathname} = new URL(request.url());
+      if (pathname.startsWith('/api/') || pathname.startsWith('/signin-with-chatgpt')) requests.push(pathname);
+    });
+    const seen = [];
+    const overflowing = [];
+    let dead = 0;
+    for (const path of ['/','/#explorar','/#guias','/#fuentes','/#mi-partida','/#ayuda','/#comunidad']) {
+      await page.goto(cloudflareBase + path);
+      await page.reload();
+      await page.waitForTimeout(400);
+      await page.evaluate(() => document.querySelectorAll('details').forEach((node) => { node.open = true; }));
+      const match = (await page.evaluate(() => document.body.innerText)).match(banned);
+      if (match) seen.push(`${path}: «${match[0]}»`);
+      dead += await page.locator('a[href*="hallazgos"], a[href*="signin-with-chatgpt"], a[href*="revision.html"], a[href*="normas-comunidad"], .top-community, #new-find, #find-dialog, #report-dialog').count();
+      const [scroll,inner] = await page.evaluate(() => [document.documentElement.scrollWidth,innerWidth]);
+      if (scroll > inner) overflowing.push(`${path} (${scroll} > ${inner})`);
+    }
+    if (width === 1280) {
+      await page.goto(cloudflareBase + '/');
+      await page.waitForSelector('#portada-categories li');
+      const types = await page.locator('#portada-categories [data-portada-type]').evaluateAll((nodes) => nodes.map((node) => node.dataset.portadaType));
+      check(types.length === 6 && !types.includes('community'),`${label}: «Lo que encontrarás» muestra 6 categorías, sin «Hallazgos de la comunidad»`);
+    }
+    const trigger = page.locator('[data-app-menu]:visible');
+    if (await trigger.count()) await trigger.first().click();
+    else await page.evaluate(() => document.querySelector('#app-menu').showModal());
+    const menu = (await page.locator('#app-menu .app-menu-links a').allTextContents()).map((text) => text.trim());
+    check(menu.includes('Redes sociales') && !menu.some((text) => banned.test(text)),`${label}: el menú «Más» enlaza «Redes sociales» y no «Hallazgos» ni «Comunidad» (${menu.join(', ')})`);
+    await page.keyboard.press('Escape');
+
+    await page.goto(cloudflareBase + '/#explorar');
+    await page.reload();
+    await page.waitForSelector('.map-point');
+    if (mobile) {
+      await page.locator('#mobile-filters').click();
+      await page.waitForTimeout(400);
+    }
+    await page.locator('#search').fill('Vice Beach');
+    await page.locator('#results [data-id="vice-beach"]').click();
+    await page.waitForSelector('#detail:not([hidden])');
+    check((await page.locator('#detail').textContent()).includes('Vice Beach') && await page.locator('#detail [data-action="save"]').count() === 1
+      && await page.locator('#detail [data-action="correction"]').count() === 0,`${label}: el mapa abre la ficha con «Guardar» y sin «Sugerir corrección»`);
+    await page.locator('#detail [data-action="visit"]').click();
+    await page.locator('#detail [data-action="save"]').click();
+    await page.waitForTimeout(300);
+    await page.screenshot({path:shot(`cloudflare-ficha-${width}.png`)});
+    await page.goto(cloudflareBase + '/#mi-partida');
+    await page.reload();
+    await page.waitForSelector('#progress-overview h3');
+    const progress = await page.locator('#progress-overview').textContent();
+    const saved = await page.locator('#progress-saved').textContent();
+    check(/(^|\D)1 de \d+ fichas encontradas/.test(progress) && saved.includes('Vice Beach'),`${label}: «Mi partida» conserva tras recargar la ficha encontrada y la guardada`);
+    await page.screenshot({path:shot(`cloudflare-partida-${width}.png`)});
+
+    check(!seen.length,`${label}: no se ve «Comunidad», «Hallazgos», «Iniciar sesión» ni nada de aportaciones o moderación${seen.length ? ' → ' + seen.join(' | ') : ''}`);
+    check(!dead,`${label}: no hay enlaces a Hallazgos, al inicio de sesión, a la revisión ni a las normas (${dead})`);
+    check(!overflowing.length,`${label}: sin desbordamiento horizontal${overflowing.length ? ' → ' + overflowing.join(', ') : ''}`);
+    check(!requests.length,`${label}: ninguna petición a /api/ ni a /signin-with-chatgpt${requests.length ? ' → ' + [...new Set(requests)].join(', ') : ''}`);
+    done();
+    await context.close();
+  }
+}
+
 async function reducedMotion(browser) {
   const context = await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page = await context.newPage();
@@ -714,12 +870,19 @@ async function reducedMotion(browser) {
   await context.close();
 }
 
+// La compilación de Cloudflare va primero: las vistas locales dejan dist/ con comunidad.
+let cloudflareServer;
+if (existsSync(wrangler)) {
+  try { cloudflareServer = await serveCloudflare(4179); }
+  catch (error) { check(false,'cloudflare: ' + error.message); }
+} else console.log('AVISO sin node_modules/wrangler: se omiten las pruebas de Cloudflare (ejecuta `npm install`)');
 const servers = [await serve(4176)];
 servers.push(await serve(4177,true));
 servers.push(await serve(4178,false,true));
 const base = 'http://127.0.0.1:4176';
 const moderatorBase = 'http://127.0.0.1:4177';
 const fallbackBase = 'http://127.0.0.1:4178';
+const cloudflareBase = 'http://127.0.0.1:4179';
 const browser = await chromium.launch();
 try {
   for (const [mobile,viewport] of [[false,{width:1440,height:900}],[true,{width:390,height:844}]]) {
@@ -748,11 +911,15 @@ try {
   await firstLoad(browser,'/');
   await firstLoad(browser,'/#explorar');
   await community(browser);
+  if (cloudflareServer) await cloudflare(browser);
+  if (existsSync(wrangler)) dryRun();
 } catch (error) {
   check(false,'error inesperado: ' + error.message);
 } finally {
   await browser.close();
   servers.forEach((server) => server.kill());
+  // wrangler dev arranca workerd en su propio grupo de procesos.
+  if (cloudflareServer) try { process.kill(-cloudflareServer.pid); } catch {}
 }
 console.log(`\n${passed.length} comprobaciones correctas, ${failures.length} fallidas. Capturas en ${out}`);
 process.exit(failures.length ? 1 : 0);
