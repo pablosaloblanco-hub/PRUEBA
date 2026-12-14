@@ -112,6 +112,13 @@ async function buscador(page) {
   await inicioListo(page);
   await page.keyboard.press('/');
   check(await page.evaluate(() => document.activeElement?.id) === 'buscar-todo','buscador: «/» lleva el foco al buscador del inicio');
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.evaluate(() => document.querySelector('#app-menu').showModal());
+  await page.keyboard.press('/');
+  const conMenu = await page.evaluate(() => [document.querySelector('#app-menu').open,document.activeElement?.id]);
+  check(conMenu[0] && conMenu[1] !== 'buscar-todo','buscador: con el menú abierto «/» no hace nada');
+  await page.evaluate(() => document.querySelector('#app-menu').close());
+  await page.locator('#buscar-todo').focus();
   await page.keyboard.type('infernus');
   await page.waitForSelector('#buscar-resultados [role="option"]');
   const caja = page.locator('#buscar-todo');
@@ -391,7 +398,11 @@ async function mapaDesdeInicio(browser) {
       return {visible:innerHeight - panel.top,alto:innerHeight,zoomLibre:Boolean(encima?.closest('#zoom-in'))};
     });
     check(hoja.visible > 0 && hoja.visible <= hoja.alto * .45 && hoja.zoomLibre,`móvil 360: al abrir el mapa desde ${via} el panel queda abajo (${Math.round(hoja.visible)} px de ${hoja.alto}) y «Acercar» se puede pulsar`);
+    // El catálogo y la ronda 3 ya no se piden en reposo: los trae la propia vista del mapa.
+    const listo = await page.waitForSelector('html[data-catalogo="listo"]',{timeout:10000}).then(() => true,() => false);
+    check(listo,`móvil 360: al entrar al mapa desde ${via} llegan las fichas del catálogo y de la ronda 3`);
     if (selector.startsWith('#accesos')) {
+      await page.waitForTimeout(600);
       await page.screenshot({path:shot('mapa-360.png')});
       const zoom = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#world')).transform).a);
       const antes = await zoom();

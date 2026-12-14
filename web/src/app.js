@@ -878,6 +878,7 @@ function resetMapFilters() {
 }
 
 const viewFor = (hash) => ['', '#', '#inicio'].includes(hash) ? 'home' : hash === '#explorar' ? 'map' : 'page';
+const pagesWithAllEntries = new Set(['regiones','rutas','guias','mi-partida','armas','vehiculos']);
 const pageFor = (hash) => hash.startsWith('#region-') ? 'regiones' : hash.slice(1) || 'inicio';
 
 // Cambio de vista. Con `animate` usa la View Transitions API si el navegador la
@@ -897,6 +898,10 @@ function setView(view, animate = false) {
       updateSheet();
       displayCamera();
     }
+    // Las vistas que cuentan o enseñan fichas necesitan la ronda 3 y las del
+    // catálogo (bajo demanda). En una microtarea: setView corre también al
+    // arrancar, antes de declarar mergeCatalog.
+    if (view === 'map' || pagesWithAllEntries.has(page)) queueMicrotask(() => mergeCatalog());
     dispatchEvent(new CustomEvent('atlas:view',{detail:view}));
   };
   if (animate && document.startViewTransition && !reduceMotion.matches && document.visibilityState === 'visible') {
