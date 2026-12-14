@@ -299,6 +299,57 @@ async function motor(page) {
   await page.locator('#markers .map-point.cluster').first().click();
   await page.waitForTimeout(1200);
   check((await leer()).z > despues.z,'mapa: pulsar un grupo vuela hacia él y lo abre');
+  await page.keyboard.press('Escape');
+
+  // Clusters que no se pisan y nada dibujado bajo los botones de zoom.
+  await page.locator('#reset-map').click();
+  await page.waitForTimeout(1400);
+  const marcas = await page.locator('#markers .map-point:not([hidden])').evaluateAll((nodes) => nodes.map((node) => {
+    const caja = node.getBoundingClientRect();
+    return {x:caja.x + caja.width / 2,y:caja.y + caja.height / 2,r:caja.width / 2,cluster:node.classList.contains('cluster')};
+  }));
+  const grupos2 = marcas.filter((marca) => marca.cluster);
+  let pisados = 0;
+  for (let i = 0; i < grupos2.length; i++) for (let j = i + 1; j < grupos2.length; j++) {
+    if (Math.hypot(grupos2[i].x - grupos2[j].x,grupos2[i].y - grupos2[j].y) < (grupos2[i].r + grupos2[j].r) * .8) pisados++;
+  }
+  check(grupos2.length > 3 && pisados === 0,`mapa: los ${grupos2.length} grupos no se pisan entre sí (${pisados} solapados)`);
+  const controles = await page.locator('.control-stack').boundingBox();
+  const debajo = marcas.filter((marca) => marca.x > controles.x && marca.x < controles.x + controles.width && marca.y > controles.y && marca.y < controles.y + controles.height).length;
+  check(debajo === 0,`mapa: ningún marcador queda dibujado bajo los botones de zoom (${debajo})`);
+
+  // Arrastrar empezando sobre un marcador mueve el mapa y no abre la ficha.
+  const pin = marcas.find((marca) => !marca.cluster && marca.x > box.x + 140 && marca.x < box.x + box.width - 200 && marca.y > box.y + 120 && marca.y < box.y + box.height - 160);
+  if (pin) {
+    const origen = await leer();
+    await page.mouse.move(pin.x,pin.y);
+    await page.mouse.down();
+    for (let i = 1; i <= 10; i++) {
+      await page.mouse.move(pin.x - i * 12,pin.y - i * 6);
+      await page.waitForTimeout(16);
+    }
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+    const fin = await leer();
+    const abierta = await page.locator('#detail').isVisible();
+    check(Math.hypot(fin.x - origen.x,fin.y - origen.y) > 100 && !abierta,`mapa: arrastrar desde un marcador desplaza el mapa (${Math.round(Math.hypot(fin.x - origen.x,fin.y - origen.y))} px) sin abrir su ficha`);
+  } else check(false,'mapa: hay un marcador suelto para probar el arrastre');
+
+  // Inercia suave: un arrastre rápido de 100 px no lleva el mapa más de ~140 px.
+  const vacio = {x:box.x + box.width * .5,y:box.y + box.height * .5};
+  const inicioInercia = await leer();
+  await page.mouse.move(vacio.x,vacio.y);
+  await page.mouse.down();
+  for (let i = 1; i <= 5; i++) {
+    await page.mouse.move(vacio.x + i * 20,vacio.y);
+    await page.waitForTimeout(12);
+  }
+  await page.mouse.up();
+  await page.waitForTimeout(1200);
+  const finInercia = await leer();
+  const recorrido = Math.abs(finInercia.x - inicioInercia.x);
+  check(recorrido >= 100 && recorrido <= 145,`mapa: un arrastre rápido de 100 px desplaza ${Math.round(recorrido)} px en total (inercia suave, ≤ 140)`);
+  await page.keyboard.press('Escape');
 }
 
 // Móvil a 360 px: entrar al mapa desde el inicio (acceso y barra inferior)
@@ -340,7 +391,7 @@ async function mapFlow(page, mobile) {
   const label = mobile ? 'móvil' : 'escritorio';
   await page.goto(base + '/#explorar');
   await page.reload();
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   await page.waitForTimeout(500);
   check(await page.evaluate(() => document.documentElement.dataset.view) === 'map' && await page.locator('#viewport').isVisible(),`${label}: /#explorar arranca en el mapa a pantalla completa`);
   check(await page.locator('.map-art .lm-land').count() > 0,`${label}: el mapa dibuja la silueta de Leonida`);
@@ -388,7 +439,7 @@ async function mapFlow(page, mobile) {
   await page.locator('#detail [data-action="visit"]').click();
   if (!mobile) await page.screenshot({path:shot('ficha.png')});
   await page.reload();
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('gta6espa-atlas:progress')));
   check(stored.visited.includes('vice-beach'),`${label}: «Marcar como encontrado» se guarda con la clave antigua de localStorage`);
   check((await page.locator('#progress-global').textContent()).includes('1 de'),`${label}: el progreso global cuenta el hallazgo tras recargar`);
@@ -678,7 +729,7 @@ async function fallback(browser) {
   check(await page.locator('#region-page .empty-state').isVisible() && await page.locator('#region-page .region-stat').count() >= 3,'sin fotos: la página de región muestra recuentos y un estado vacío en la galería');
   await page.goto(fallbackBase + '/#explorar');
   await page.reload();
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   check(await page.locator('.map-point').count() > 0,'sin fotos: el mapa funciona igual');
   await page.screenshot({path:shot('sin-fotos-mapa.png')});
   done();
@@ -752,7 +803,7 @@ async function ampliacion(browser) {
   const done = watch(page,'ampliación');
   await page.goto(base + '/#explorar');
   await page.reload();
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   // Sobre la silueta de mapa.js: en tierra o junto a la costa (≤ 4 unidades).
   // El perro de la moto de agua está mar adentro a propósito.
   const agua = await page.evaluate(async (points) => {
@@ -972,7 +1023,7 @@ async function contenido(browser, {storageRoto = false} = {}) {
     check(true,`${label}: los interruptores funcionan aunque el navegador no deje guardar`);
   } else {
     await page.reload();
-    await page.waitForSelector('.map-point');
+    await page.waitForSelector('.map-point:not([hidden])');
     const stored = await page.evaluate(() => [localStorage.getItem('gta6espa-atlas:adult'),localStorage.getItem('gta6espa-atlas:hideSpoilers')]);
     check(JSON.stringify(stored) === '["true","false"]' && (await ids()).length === 3 && !(await dialog.isVisible())
       && await page.locator('#adult').getAttribute('aria-pressed') === 'true' && await page.locator('#spoiler').getAttribute('aria-pressed') === 'false',
@@ -1028,7 +1079,7 @@ async function reducedMotion(browser) {
   const animaciones = await page.evaluate(() => document.getAnimations().filter((animation) => animation.playState === 'running').length);
   check(animaciones === 0,`movimiento reducido: cambiar de vista no anima nada (${animaciones} animaciones)`);
   await page.goto(base + '/#explorar');
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   const box = await page.locator('#viewport').boundingBox();
   const z0 = await page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#world')).transform).a);
   await page.mouse.move(box.x + box.width / 2,box.y + box.height / 2);

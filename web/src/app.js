@@ -384,6 +384,8 @@ let zoomTarget;
 let anchor;
 let inertia;
 let fly;
+// Constante de frenado de la inercia: el recorrido extra es velocidad × tau.
+const inertiaTau = 180;
 let lastTick;
 
 function stopCamera() {
@@ -440,11 +442,11 @@ function tick(now) {
   if (inertia) {
     camera.x += inertia.vx * dt;
     camera.y += inertia.vy * dt;
-    const decay = Math.exp(-dt / 260);
+    const decay = Math.exp(-dt / inertiaTau);
     inertia.vx *= decay;
     inertia.vy *= decay;
     limitPan();
-    if (Math.hypot(inertia.vx,inertia.vy) < .015) inertia = undefined;
+    if (Math.hypot(inertia.vx,inertia.vy) < .01) inertia = undefined;
     else busy = true;
   }
   cameraFrame = undefined;
@@ -501,7 +503,9 @@ function centerOn(x,y,nextZoom,panelSpace = 0,drop = 0) {
 
 // Agrupación por rejilla: cada marcador se une a los vecinos que caen a menos de
 // `radius` píxeles en pantalla. Es lineal, así que 900+ puntos van fluidos.
-const clusterRadius = 46;
+// Radio ≥ diámetro del cluster más grande (34–54 px): dos clusters nunca se pisan.
+const clusterRadius = 56;
+const clusterSize = (count) => Math.round(34 + Math.min(20,Math.log2(count) * 4));
 function clusterPoints() {
   const cell = clusterRadius / camera.z;
   const grid = new Map();
@@ -571,7 +575,7 @@ function renderMarkers() {
       const {ring,main} = clusterRing(point);
       button.style.setProperty('--accent',groups[main].color);
       button.style.setProperty('--ring',ring);
-      button.style.setProperty('--size',`${Math.round(34 + Math.min(20,Math.log2(point.entries.length) * 4))}px`);
+      button.style.setProperty('--size',`${clusterSize(point.entries.length)}px`);
     } else {
       button.setAttribute('aria-current',String(entry === selected));
       button.style.setProperty('--accent',group.color);
@@ -625,6 +629,17 @@ async function ensureTerrain() {
 el('#map-labels').innerHTML = labelPoints.map(([label]) => `<span class="map-label">${label}</span>`).join('');
 const labels = [...el('#map-labels').children];
 
+// Caja de .control-stack relativa al mapa, con margen de medio marcador.
+const controlStack = el('.control-stack');
+function controlBox() {
+  if (!controlStack || controlStack.offsetParent === null) return null;
+  const box = controlStack.getBoundingClientRect();
+  const frame = map.getBoundingClientRect();
+  if (!box.width) return null;
+  const pad = 16;
+  return {left:box.left - frame.left - pad,right:box.right - frame.left + pad,top:box.top - frame.top - pad,bottom:box.bottom - frame.top + pad};
+}
+
 // Nivel de agrupación: cambia cada ~26 % de zoom, no en cada fotograma.
 const clusterLevel = () => Math.round(Math.log2(camera.z / camera.base) * 3);
 
@@ -641,9 +656,12 @@ function draw() {
     clusterPoints();
     renderMarkers();
   }
+  // Los marcadores que caerían bajo los botones de zoom no se dibujan.
+  const controls = controlBox();
   for (const {button,point} of markerNodes) {
     const [x,y] = fromWorld(point.x,point.y);
-    const outside = x < -40 || y < -40 || x > camera.width + 40 || y > camera.height + 40;
+    const underControls = controls && !point.entries.includes(selected) && x > controls.left && x < controls.right && y > controls.top && y < controls.bottom;
+    const outside = underControls || x < -40 || y < -40 || x > camera.width + 40 || y > camera.height + 40;
     if (button.hidden !== outside) button.hidden = outside;
     if (!outside) button.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
   }
@@ -1022,22 +1040,44 @@ function toggleExpand() {
 
 // Arrastre con inercia, pellizco que acerca hacia los dedos, doble toque y rueda.
 let samples = [];
+let dragStart;
 let lastTap;
 let pinch;
+// Sobre un marcador el arrastre espera a que el puntero se mueva más de 6 px:
+// así un toque sigue abriendo la ficha y un arrastre no la abre.
+let pendingDrag;
+let swallowClick = false;
+const dragSlop = 6;
 const mapInputs = {
   pointerdown(event) {
-    if (event.target.closest('button,a,input,.map-ui') || event.button > 0) return;
+    if (event.button > 0) return;
+    const onMarker = event.target.closest('.map-point');
+    if (!onMarker && event.target.closest('button,a,input,.map-ui')) return;
+    swallowClick = false;
     stopCamera();
-    hidePreview();
+    if (!onMarker) hidePreview();
     pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
-    map.setPointerCapture(event.pointerId);
-    map.classList.add('dragging');
-    drag = {x:event.clientX,y:event.clientY};
+    drag = dragStart = {x:event.clientX,y:event.clientY};
     samples = [{x:event.clientX,y:event.clientY,t:event.timeStamp}];
     pinch = undefined;
+    if (onMarker && pointers.size === 1) {
+      pendingDrag = {id:event.pointerId,x:event.clientX,y:event.clientY};
+      return;
+    }
+    pendingDrag = undefined;
+    map.setPointerCapture(event.pointerId);
+    map.classList.add('dragging');
   },
   pointermove(event) {
     if (!pointers.has(event.pointerId)) return;
+    if (pendingDrag?.id === event.pointerId) {
+      if (Math.hypot(event.clientX - pendingDrag.x,event.clientY - pendingDrag.y) <= dragSlop) return;
+      pendingDrag = undefined;
+      swallowClick = true;
+      hidePreview();
+      map.setPointerCapture(event.pointerId);
+      map.classList.add('dragging');
+    }
     pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
     if (pointers.size >= 2) {
       const [a,b] = [...pointers.values()];
@@ -1070,9 +1110,18 @@ const mapInputs = {
 };
 
 for (const [name,handler] of Object.entries(mapInputs)) map.addEventListener(name,handler);
+// Un arrastre que empezó sobre un marcador no lo abre al soltar.
+map.addEventListener('click',(event) => {
+  if (!swallowClick) return;
+  swallowClick = false;
+  event.preventDefault();
+  event.stopPropagation();
+},true);
 for (const name of ['pointerup','pointercancel','lostpointercapture']) map.addEventListener(name,(event) => {
   if (!pointers.has(event.pointerId)) return;
   const wasPinch = pointers.size > 1 || pinch;
+  const wasPending = pendingDrag?.id === event.pointerId;
+  pendingDrag = undefined;
   pointers.delete(event.pointerId);
   if (pointers.size) {
     drag = [...pointers.values()][0];
@@ -1081,17 +1130,24 @@ for (const name of ['pointerup','pointercancel','lostpointercapture']) map.addEv
   }
   drag = undefined;
   map.classList.remove('dragging');
-  if (name !== 'pointerup' || wasPinch) return;
-  // Inercia: velocidad media de los últimos 100 ms del arrastre.
+  if (name !== 'pointerup' || wasPinch || wasPending) return;
+  // Inercia suave: velocidad media de los últimos 100 ms, con un recorrido
+  // extra de como mucho el 40 % de lo arrastrado (100 px → ≤ 140 px en total).
   const recent = samples.filter((sample) => event.timeStamp - sample.t < 100);
   if (recent.length > 1 && !reduceMotion.matches) {
     const first = recent[0];
     const last = recent.at(-1);
     const time = Math.max(16,last.t - first.t);
-    const vx = (last.x - first.x) / time;
-    const vy = (last.y - first.y) / time;
-    if (Math.hypot(vx,vy) > .25) {
-      inertia = {vx:Math.max(-3,Math.min(3,vx)),vy:Math.max(-3,Math.min(3,vy))};
+    let vx = (last.x - first.x) / time;
+    let vy = (last.y - first.y) / time;
+    const speed = Math.hypot(vx,vy);
+    const dragged = Math.hypot(samples.at(-1).x - dragStart.x,samples.at(-1).y - dragStart.y);
+    const budget = Math.min(dragged * .4,(speed * inertiaTau));
+    if (speed > .25 && budget > 4) {
+      const scale = budget / (speed * inertiaTau);
+      vx *= scale;
+      vy *= scale;
+      inertia = {vx,vy};
       runCamera();
     }
   }
