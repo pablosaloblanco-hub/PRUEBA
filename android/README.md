@@ -5,8 +5,8 @@ Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interac
 La app usa Trusted Web Activity (TWA) para abrir el Atlas en
 `https://atlas.gta6espa.workers.dev/#explorar`, la dirección gratuita de
 Cloudflare para la prueba cerrada de Google Play. El proyecto Android aporta el
-lanzador y la asociación de enlaces. La web gestiona el mapa, el progreso, las
-aportaciones y el service worker, que limpia cachés de versiones anteriores.
+lanzador y la asociación de enlaces. La web gestiona el mapa, el progreso (en esta fase,
+sin aportaciones de la comunidad) y el service worker, que limpia cachés de versiones anteriores.
 
 | Configuración | Valor |
 | --- | --- |

@@ -73,6 +73,8 @@ function serveCloudflare(port) {
 
 // `wrangler deploy --dry-run` compila el Worker y lee wrangler.jsonc sin publicar nada.
 function dryRun() {
+  // Valida la compilación que se publica (sin comunidad), no la local con comunidad.
+  execFileSync(process.execPath,['scripts/build.mjs','--sin-comunidad'],{cwd:root});
   const outdir = join(tmpdir(),'atlas-wrangler-dry-run');
   rmSync(outdir,{recursive:true,force:true});
   try {
