@@ -1,0 +1,84 @@
+id: S14a-reel-de-gameplay-s14a
+titulo: '¿Cuánto aguanto sin chocar en GTA 6? Récord: 20 segundos'
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: revisada
+fecha: 2026-12-14 14:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar su tiempo sin chocar (récord con cronómetro)
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    20 segundos sin chocar… y acabo volando entre palmeras 💀
+
+    Superdeportivo por la autopista en GTA 6: paso junto a un choque en las obras y un camión cisterna me pasa rozando. En la curva de la salida me llevo la señal, el coche da vueltas por el aire y así acaba.
+
+    Récord: 20 s. ¿Lo superas? Comenta tu tiempo 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: '¿Cuánto aguanto sin chocar en GTA 6? ⏱️ 20 segundos… y acabo volando entre palmeras 💀 ¿Lo superas? Comenta
+    tu tiempo 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Cuánto aguanto sin chocar en GTA 6? ⏱️ Superdeportivo por la autopista: 20 segundos esquivando coches hasta que me llevo la señal de la curva y el coche sale volando entre palmeras 💀 ¿Lo superas? Comenta tu tiempo 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Cuánto aguanto sin chocar en GTA 6 con un superdeportivo ⏱️
+medios:
+- S14a-reel-de-gameplay-s14a.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, 14/12; estilo limpio, estrategia 13/12). Formato E (récord con cronómetro «¿cuánto aguanto sin
+  chocar?»), modo limpio, sin crédito en pantalla (todo gameplay de Pablo), música propia sintetizada (guia_reel._musica,
+  124 bpm), sin audio original, 1080x1920. Grabación: trabajo/grabaciones/dic13/g11_1849.mp4 (PS5, 1080p60, 11/12).
+  Tramos usados: 12:04.0-12:07.0, 12:11.0-12:13.5, 12:16.6-12:19.5, 12:21.5-12:30.1 (golpe con la señal de curva
+  12:24.0, vuelo 12:25.3-12:30), repetición 12:23.85-12:24.85 y 12:34.8-12:36.4 (así queda). Gancho: 12:25.3-12:27.3
+  a 0,8x. Cronómetro en tiempo real de juego con saltos en los cortes (valor_inicial = segundos desde 12:04.0):
+  20,0 s hasta el golpe de 12:24.0; sin picos de audio ni contacto visible entre 12:04 y 12:24 (revisado a 4-10
+  fps: pasa junto al choque de las obras con hueco y el camión cisterna de 12:17.0-12:17.4 no le toca). Recorte
+  y1 = 0,78: el subtítulo con palabrota de 12:24.8-12:25.3 («¡Ah, hostia puta!») queda fuera. Nada de personas,
+  sangre ni armas. No usar en otras piezas: g11_1849 11:12-11:16 y 11:56-12:00 (van en S14b).'
+historial:
+- fecha: 2026-12-14 02:01
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-14 02:01
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (14/12): grabaciones nuevas de Pablo (09–11/12), estrategia 13/12'
+- fecha: 2026-12-14 02:23
+  estado: redactada
+  quien: Claude
+  nota: textos del editor de vídeo (redactor.md y lineas-plataformas.md)
+- fecha: 2026-12-14 02:24
+  estado: disenada
+  quien: Claude
+  nota: 'editor: MP4 1080x1920 limpio, hoja_contacto.jpg de fotogramas cada 0,5 s revisada'
+- fecha: 2026-12-14 02:31
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) guion tramo 741.5-745.2: «ADIÓS RÉCORD 💀» de pos y 0,74 a ~0,33 (tapa el coche al
+    volcar, 13,55-14,6 s). 2) guion repetición 743.85-744.85: quitar «LA SEÑAL AVISABA 👀» (y 0,76, tapa el vuelco
+    20,07-21,8 s y coincide con REPETICIÓN) o quitar el rótulo REPETICIÓN y subir el meme a y 0,31. 3) textos.instagram:
+    «un camión cisterna me roza por los pelos» -> «me pasa rozando» (no hay contacto; «roza» choca con «sin chocar»).
+    Volver a renderizar, hoja nueva y mirar el golpe y la repetición a 30 fps. Subtítulos, cronómetro y datos: bien.'
+- fecha: 2026-12-14 02:34
+  estado: disenada
+  quien: Claude
+  nota: 'v2: correcciones del revisor (ADIÓS RÉCORD a y 0,33, repetición solo con rótulo, «me pasa rozando», «así
+    acaba»); render nuevo y hoja nueva'
+- fecha: 2026-12-14 02:34
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (v2). ADIÓS RÉCORD a y 0,33 ya no tapa el coche (13,55-14,6 s, mirado a 30 fps); repetición
+    19,47-21,97 s solo con REPETICIÓN; texto IG «me pasa rozando»/«así acaba». Sin cambios nuevos fuera de lo pedido.'
+titulo_youtube: '¿Cuánto aguanto sin chocar en GTA 6? 20 segundos y a volar 💀 #Shorts'
+portada: portada.jpg

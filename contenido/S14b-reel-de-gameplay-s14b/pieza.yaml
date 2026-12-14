@@ -1,0 +1,72 @@
+id: S14b-reel-de-gameplay-s14b
+titulo: 'Puntúo mis maniobras en GTA 6: césped, trompo y adelantamiento'
+formato: reel
+redes:
+- instagram
+- youtube
+estado: revisada
+fecha: 2026-12-14 20:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar qué nota le dan (formato «Puntúo mis maniobras»)
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    Puntúo mis maniobras en GTA 6 🏎️
+
+    Atajo por el césped: 7/10. Trompo junto a la salida: 5/10. Adelantar entre dos coches en la autopista: 0/10, me llevo los dos por delante y se abre la tapa del motor 💀
+
+    ¿Qué nota le das tú? Comenta 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Puntúo mis maniobras en GTA 6 🏎️ Atajo por el césped 7/10, trompo 5/10 y adelantar entre dos coches 0/10
+    💀 ¿Qué nota le das tú? Comenta 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+    #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Puntúo mis maniobras en GTA 6 🏎️ Atajo por el césped 7/10, trompo junto a la salida 5/10 y adelantar entre dos coches en la autopista 0/10: me llevo los dos por delante y se abre la tapa del motor 💀 ¿Qué nota le das tú? Comenta 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: Puntúo mis maniobras en GTA 6 con un superdeportivo 🏎️
+medios:
+- S14b-reel-de-gameplay-s14b.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, 14/12; estilo limpio, estrategia 13/12). Formato F «Puntúo mis maniobras» (notas en pantalla),
+  modo limpio, sin crédito en pantalla, música propia sintetizada (guia_reel._musica, 132 bpm), sin audio original,
+  1080x1920. Grabación: trabajo/grabaciones/dic13/g11_1849.mp4 (PS5, 1080p60, 11/12). Tramos usados: gancho 11:57.8-11:58.8
+  (0,4x/0,5x); #1 atajo por el césped 11:12.4-11:15.6 (7/10); #2 trompo junto al cartel EXIT y salida a las palmeras
+  13:01.0-13:06.6 a 1,3x (5/10); #3 adelantar entre dos coches 11:56.4-11:59.9 (0/10): roce con chispas contra el
+  sedán gris en 11:58.0, golpe al sedán blanco 11:58.4-11:58.7 y la tapa del motor se abre en 11:59.2-11:59.6 (aviso
+  del juego «Motor dañado» en 12:00.4, fuera del recorte); repetición 11:57.85-11:58.75. Lo que viene después (12:00.6
+  el sedán beige le embiste por detrás) no entra en el recorte 4:5 y no se nombra. Recorte y1 = 0,78: el subtítulo
+  «¡Que te jodan!» de 11:59.2-12:00.2 queda fuera. Nada de personas, sangre ni armas. No usar en otras piezas: g11_1849
+  12:04-12:37 (va en S14a).'
+historial:
+- fecha: 2026-12-14 02:01
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-14 02:01
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (14/12): grabaciones nuevas de Pablo (09–11/12), estrategia 13/12'
+- fecha: 2026-12-14 02:23
+  estado: redactada
+  quien: Claude
+  nota: textos del editor de vídeo (redactor.md y lineas-plataformas.md)
+- fecha: 2026-12-14 02:24
+  estado: disenada
+  quien: Claude
+  nota: 'editor: MP4 1080x1920 limpio, hoja_contacto.jpg de fotogramas cada 0,5 s revisada'
+- fecha: 2026-12-14 02:31
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Subtítulos «¡Que te jodan!» fuera del recorte en todos los fotogramas (30 fps, con temblor
+    y congelado; los puntos blancos del borde inferior en 12,5-14,3 s son captafaros de la calzada). Roce con chispas
+    al coche de la izquierda y golpe al sedán blanco visibles, tapa del motor abierta en 11:59.2-11:59.6, EXIT visible
+    en el trompo, sin personas, sangre ni atropellos; audio solo música y efectos; portada correcta.'
+titulo_youtube: 'Puntúo mis maniobras en GTA 6: ¿cuál es peor? 💀 #Shorts'
+portada: portada.jpg

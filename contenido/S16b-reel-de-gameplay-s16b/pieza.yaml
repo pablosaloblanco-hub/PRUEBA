@@ -1,0 +1,76 @@
+id: S16b-reel-de-gameplay-s16b
+titulo: Expectativa vs realidad llevando un paquete en GTA 6
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: revisada
+fecha: 2026-12-16 14:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar si llega el paquete
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    Expectativa vs realidad llevando un paquete en GTA 6 📦
+
+    Arriba, conducción de manual por el barrio. Abajo, lo que pasó de verdad: me empotro contra un todoterreno blanco en un cruce, con chispas incluidas, y acabo contra la isleta. Y no fue el único golpe.
+
+    ¿Llegará el paquete? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Expectativa vs realidad llevando un paquete en GTA 6 📦 Conducción de manual… hasta el cruce (solo en
+    el juego, eh). ¿Llegará el paquete? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati
+    · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Expectativa vs realidad llevando un paquete en GTA 6 📦 Conducción de manual por el barrio… y en el cruce me empotro contra un todoterreno blanco, con chispas y la isleta incluidas. ¿Llegará el paquete? Comenta 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'Expectativa vs realidad en GTA 6: llevar un paquete 📦'
+medios:
+- S16b-reel-de-gameplay-s16b.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, estrategia 13/12). Formato C «Expectativa vs realidad» (pantalla partida) en un guion limpio,
+  sin crédito en pantalla. Gancho «EXPECTATIVA VS REALIDAD 📦» (2 s) en la línea del corte; desde el fotograma 0
+  abajo ya salen las chispas del choque. Etiquetas EXPECTATIVA ✨ (arriba) y REALIDAD 💀 (abajo) desde 2,0 s. Tramos
+  (dic13, 1080p): #1 dividido 5,9 s: arriba g10_2042 0:19.0-0:24.9 (conducción tranquila por el barrio y el STOP;
+  no se dice que pare), abajo g10_2042 0:43.58-0:49.48 (cámara de choque: el monovolumen se empotra contra un todoterreno
+  blanco con chispas y después golpea la isleta del cruce; el corte de cámara es en 43.56 medido con YAVG); #2 g10_2042
+  0:41.4-0:43.54 «ANTES DEL GOLPE… 👀» (el oscurecido es del propio juego antes del choque, gamma 1,4); #3 repetición
+  0:43.6-0:45.3 a 0,5x; #4 g10_2043a 0:04.0-0:05.35 «Y NO FUE EL ÚNICO 💀» (golpe lateral con un todoterreno oscuro;
+  se corta antes de que el conductor abra la puerta en 0:05.6) + congelado del cierre «¿LLEGARÁ EL PAQUETE? 👇».
+  El paquete sale del objetivo del HUD al inicio de g10_2042 (fuera del vídeo); no se nombra el destino. Recortes
+  y0 0,10-0,11 / y1 0,78: fuera minimapa, GPS, notificaciones del móvil del juego y subtítulos (en g10_2043a hay
+  insultos de NPC). Sin peatones golpeados, sin sangre, matrículas ilegibles. Música propia (musica.py del R20nov,
+  100 bpm, tono -3), sin audio original. Duración 15,4 s, 6,7 MB, 1080x1920. Portada «EXPECTATIVA VS REALIDAD» del
+  original 0:44.6 recortado. Minutos usados: g10_2042 0:19.0-0:24.9 y 0:41.4-0:49.5; g10_2043a 0:04.0-0:05.35.'
+historial:
+- fecha: 2026-12-14 02:01
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-14 02:01
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (14/12): grabaciones nuevas de Pablo (09–11/12), estrategia 13/12'
+- fecha: 2026-12-14 02:17
+  estado: redactada
+  quien: Claude
+  nota: Textos del editor (S16, estrategia 13/12)
+- fecha: 2026-12-14 02:18
+  estado: disenada
+  quien: Claude
+  nota: Reel montado (formato C, 15,4 s, 6,7 MB); hoja_fotogramas.jpg cada 0,5 s
+- fecha: 2026-12-14 02:29
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. 0 errores; hoja 0,5 s y borde inferior a 30 fps sin subtítulos (y1 0,78); todoterreno blanco,
+    chispas e isleta verificados; sin personas en golpes; ''paquete'' aceptable (objetivo real del juego, sin nombres
+    ni spoiler); fecha 16/12 14:30'
+titulo_youtube: 'Expectativa vs realidad llevando un paquete en GTA 6 📦 #Shorts'
+portada: portada.jpg
