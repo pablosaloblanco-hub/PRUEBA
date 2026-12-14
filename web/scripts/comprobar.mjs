@@ -793,6 +793,25 @@ async function ronda3() {
   const enlazadas = [...armas,...vehiculos].filter((item) => item.ficha && !ids.has(item.ficha) && !fichasCatalogo.some(([id]) => id === item.ficha)).map((item) => item.id);
   check(!enlazadas.length,`catálogo: todo «Ver en el mapa» apunta a una ficha que existe${enlazadas.length ? ' → ' + enlazadas.slice(0,5).join(', ') : ''}`);
   check([...armas,...vehiculos].every((item) => item.fuentes?.length && Number.isFinite(item.capitulo ?? 1)),`catálogo: ${armas.length} armas y ${vehiculos.length} vehículos, todos con fuentes y capítulo`);
+  // Capítulo y +18 coherentes: el elemento del catálogo, su ficha del mapa y,
+  // si es botín de una operación ilegal, la operación (capítulo 2 y +18).
+  const {ficha} = await import('../src/data.js');
+  const {emisoras} = await import('../src/radio.js');
+  const mapa = new Map([...fichasCatalogo.map((fila) => [fila[0],ficha(fila)]),...entries.map((entry) => [entry.id,entry])]);
+  const igual = (item,entry) => (item.capitulo ?? 1) === entry.capitulo && Boolean(item.adulto) === entry.adulto;
+  const distintos = [...armas,...vehiculos,...emisoras].filter((item) => {
+    const entry = mapa.get(item.ficha ?? item.id);
+    return entry && (item.ficha || emisoras.includes(item)) && !igual(item,entry);
+  }).map((item) => item.id);
+  check(!distintos.length,`catálogo: cada arma, vehículo o emisora con ficha lleva su mismo capítulo y +18${distintos.length ? ' → ' + distintos.slice(0,5).join(', ') : ''}`);
+  const ilegal = /operaci[oó]n ilegal/i;
+  const operaciones = entries.filter((entry) => entry.id.startsWith('op-'));
+  const capOp = Math.min(...operaciones.map((entry) => entry.capitulo));
+  const botin = [...armas.filter((item) => ilegal.test(item.detalle)),...vehiculos.filter((item) => ilegal.test(item.detalle)),
+    ...[...mapa.values()].filter((entry) => !entry.id.startsWith('op-') && ilegal.test(entry.body))];
+  const sueltos = botin.filter((item) => (item.capitulo ?? 1) < capOp || !item.adulto).map((item) => item.id);
+  check(operaciones.length && operaciones.every((entry) => entry.adulto) && botin.length >= 52 && !sueltos.length,
+    `catálogo: el botín de las operaciones ilegales (${botin.length}) hereda su capítulo ${capOp} y +18${sueltos.length ? ' → ' + sueltos.slice(0,5).join(', ') : ''}`);
 }
 
 // Filtros de contenido con tres fichas ficticias inyectadas solo en la prueba

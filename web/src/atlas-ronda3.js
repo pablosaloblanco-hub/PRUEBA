@@ -470,5 +470,27 @@ export const correccionesRonda3 = {
   'pelican-safe': {x:418,y:843},
   'sunrise-rv': {x:464,y:889},
   'grassrivers-visitor-center': {x:483,y:899},
-  'jason-refugio': {x:504,y:994}
+  'jason-refugio': {x:504,y:994},
+  // Botín de operaciones ilegales y fichas que comparten elemento con el
+  // catálogo: mismo capítulo y +18 que su operación o que su arma o vehículo.
+  'grx-556': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'kolt-556': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'polilla-negra': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'polilla-negra-vfg1': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'janjak-kz59': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'cargo-38': {capitulo:3,capituloNota:'con la herramienta de corte'},
+  'kingfishers-akulus': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'quarter-mile-es9': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'ride-free': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'guardian-es18': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'chromium-w10': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'scrapper': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'laird-350': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'w-22': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'black-eagle-m306': {capitulo:2,capituloNota:'con Lucia'},
+  'black-moth-kamacho': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'gunrunner-kamacho': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'monarch-avarus': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'cherry-bomb-chino': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'devils-rope-gauntlet': {capitulo:2,capituloNota:'según la banda',adulto:true}
 };
