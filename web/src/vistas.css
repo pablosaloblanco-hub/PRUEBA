@@ -20,7 +20,7 @@ main:focus{outline:none}
 ::view-transition-old(root){animation:vista-salir .16s ease-in both}
 ::view-transition-new(root){animation:vista-entrar .34s var(--ease-out) backwards}
 .view-enter{animation:vista-entrar .34s var(--ease-out) backwards}
-@keyframes vista-entrar{from{opacity:0;transform:translateY(14px) scale(.995)}}
+@keyframes vista-entrar{from{opacity:0;transform:translateY(14px)}}
 @keyframes vista-salir{to{opacity:0;transform:translateY(-8px)}}
 dialog[open]{animation:dialogo-entrar .26s var(--ease-out)}
 dialog[open]::backdrop{animation:fondo-entrar .24s ease}
@@ -140,7 +140,7 @@ html[data-view="home"] .navigation{display:flex}
 .catalogo-cargando{padding:30px 0;color:#aab2c9}
 .ocultos{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 12px;border-radius:10px;border:1px dashed #3b4466;color:#b8c0d6;font-size:.82rem}
 .catalogo-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
-.item-card{display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:16px;border:1px solid #262c48;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 7%,#141827),#121626);transition:border-color .2s,transform .25s var(--ease-out),box-shadow .25s;animation:vista-entrar .3s var(--ease-out) backwards}
+.item-card{display:flex;flex-direction:column;gap:9px;padding:14px;border-radius:16px;border:1px solid #262c48;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 7%,#141827),#121626);transition:border-color .2s,transform .25s var(--ease-out),box-shadow .25s}
 .item-card:hover{border-color:color-mix(in srgb,var(--accent) 55%,#262c48);transform:translateY(-2px);box-shadow:0 12px 28px #02040c80}
 .item-card:focus{outline:2px solid var(--grad-a);outline-offset:2px}
 .item-card.is-destacado,.persona-card.is-destacado,.protagonista.is-destacado{box-shadow:0 0 0 2px var(--grad-a),0 0 34px #65efda55}
@@ -197,7 +197,7 @@ html[data-view="home"] .navigation{display:flex}
 
 /* ---------- Personajes ---------- */
 .protagonistas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
-.protagonista{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px;border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 35%,#262c48);background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 12%,#131729),#11152a 60%);animation:vista-entrar .4s var(--ease-out) backwards}
+.protagonista{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px;border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 35%,#262c48);background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 12%,#131729),#11152a 60%)}
 .protagonista:nth-child(2){animation-delay:.06s}
 .protagonista:focus{outline:2px solid var(--grad-a);outline-offset:3px}
 .protagonista-arte{display:flex;flex-direction:column;gap:6px}
@@ -244,7 +244,13 @@ html[data-view="home"] .navigation{display:flex}
 .mejoras span{color:var(--grad-a);font-size:.82rem;font-weight:700}
 .reparto-cabeza p{margin-top:4px;color:#aab2c9;font-size:.88rem}
 .reparto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
-.persona-card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid #262c48;background:#131729;transition:transform .25s var(--ease-out),border-color .2s;animation:vista-entrar .3s var(--ease-out) backwards}
+.persona-card{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:1px solid #262c48;background:#131729;transition:transform .25s var(--ease-out),border-color .2s}
+/* Las tarjetas solo entran animadas la primera vez que se abre cada vista
+   (catalogos.js pone .entrando unos instantes), no al buscar ni filtrar. Sin
+   escala, para que el tamaño medido de cada tarjeta sea el real desde el inicio. */
+.entrando .item-card,.entrando .persona-card{animation:tarjeta-entrar .3s var(--ease-out) backwards}
+.entrando .protagonista{animation:tarjeta-entrar .4s var(--ease-out) backwards}
+@keyframes tarjeta-entrar{from{opacity:0;transform:translateY(12px)}}
 .persona-card:hover{transform:translateY(-3px);border-color:#3e4877}
 .persona-card:focus{outline:2px solid var(--grad-a);outline-offset:2px}
 .persona-avatar{position:relative;aspect-ratio:16/10;background:#191e35;overflow:hidden}

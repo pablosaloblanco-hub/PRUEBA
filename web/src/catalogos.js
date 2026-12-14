@@ -625,8 +625,19 @@ export function iniciarCatalogos(ctx) {
   });
 
   // ---------------------------------------------------------------- Vista activa
+  // La animación de entrada de las tarjetas solo se ve la primera vez que se
+  // abre cada vista; luego buscar, filtrar o marcar niveles repinta sin animar.
+  const vistasVistas = new Set();
+  function animarEntrada(page) {
+    const section = document.getElementById(page);
+    if (!section || vistasVistas.has(page)) return;
+    vistasVistas.add(page);
+    section.classList.add('entrando');
+    setTimeout(() => section.classList.remove('entrando'),900);
+  }
   function renderVista() {
     const page = document.documentElement.dataset.page;
+    if (['armas','vehiculos','emisoras','personajes'].includes(page)) animarEntrada(page);
     if (page === 'armas' || page === 'vehiculos') renderCatalogo(page);
     else if (page === 'emisoras') renderEmisoras();
     else if (page === 'personajes') renderPersonajes();

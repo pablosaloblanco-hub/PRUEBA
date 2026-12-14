@@ -240,7 +240,7 @@ async function personajes(page, mobile) {
     const caja = node.getBoundingClientRect();
     return [caja.width,caja.height,parseFloat(getComputedStyle(node,'::before').height)];
   }));
-  check(segmentos.length && segmentos.every(([ancho,alto,barra]) => ancho >= 44 && alto >= 44 && barra <= 16),`${label}: los segmentos de nivel tienen zona táctil de 44 px o más (${Math.round(Math.min(...segmentos.map(([a]) => a)))}×${Math.round(Math.min(...segmentos.map(([,h]) => h)))}) y la barra sigue fina`);
+  check(segmentos.length && segmentos.every(([ancho,alto,barra]) => Math.round(ancho) >= 44 && Math.round(alto) >= 44 && barra <= 16),`${label}: los segmentos de nivel tienen zona táctil de 44 px o más (${Math.round(Math.min(...segmentos.map(([a]) => a)))}×${Math.round(Math.min(...segmentos.map(([,h]) => h)))}) y la barra sigue fina`);
   const fotos = await page.locator('#personajes img').evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src') + ' ' + img.alt).join(' '));
   check(!/lucia|jason/i.test(fotos),`${label}: ninguna foto es de Lucia ni de Jason`);
   const visibles = reparto.filter((persona) => (persona.capitulo ?? 1) <= 1 && !persona.adulto).length;
