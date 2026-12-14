@@ -1,0 +1,79 @@
+id: S15a-reel-de-gameplay-s15a
+titulo: Puntúo mis maniobras en GTA 6
+formato: reel
+redes:
+- instagram
+- youtube
+estado: programada
+fecha: 2026-12-15 20:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: ''
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    Puntúo mis maniobras en GTA 6 y no salgo bien parado 😬
+
+    Atravieso una valla y me llevo un stop, rozo un autobús y choco con una pickup, derrapo en un cruce… y en otro cruce hago volcar a un coche, me como otro y acabo con las ruedas en el aire 💥
+
+    ¿Qué nota me das tú? Comenta del 0 al 10 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Puntúo mis maniobras en GTA 6: el stop, el autobús, el derrape y el cruce 💥 ¿Qué nota me das? Comenta
+    del 0 al 10 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Puntúo mis maniobras en GTA 6 😬 Una valla y un stop, un autobús y una pickup, un derrape y un cruce que acaba con las ruedas en el aire 💥 ¿Qué nota me das? Comenta del 0 al 10 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'Puntúo mis maniobras en GTA 6: de 6/10 a 0/10 💥'
+medios:
+- S15a-reel-de-gameplay-s15a.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, 14/12; estrategia 13/12). Formato F «Puntúo mis maniobras» (notas en pantalla), modo limpio,
+  16,9 s, música propia (musica.py, 104 BPM), sin audio original. Grabación: trabajo/grabaciones/dic13/g09_0404.mp4
+  (PS5, 1080p60, 09/12), primera mitad. Tramos (min:s del original): gancho 17:54.55-17:55.05 a 0,3x (el sedán gris
+  vuelca al chocar en el cruce, chispas); 13:55.0-13:57.6 (atraviesa una valla de madera y tumba un stop, «EL STOP
+  3/10»); 14:43.9-14:45.3 (roza el autobús) y 14:46.6-14:48.0 (golpe con una pickup, «BUS Y PICKUP 1/10»); 18:07.9-18:10.4
+  (derrape en un cruce junto a un coche azul, «DERRAPE 6/10»); 17:53.6-17:55.05 (el cruce entero) y 17:57.6-17:59.35
+  (cámara de choque del juego: se come un coche oscuro y acaba con las ruedas en el aire, «EL CRUCE 0/10»); cierre
+  «¿QUÉ NOTA ME DAS? 👇». Usados en total: 13:55-13:58, 14:43.9-14:48, 17:53.6-17:59.4 y 18:07.9-18:10.4. Revisado:
+  sin personas en el suelo, sin sangre ni armas; los subtítulos del juego quedan fuera del recorte (y1 0,80). Descartado:
+  18:14-18:17 (subtítulo con datos de testigo) y 18:52-18:55 (sale del coche y se sube a otro con su dueño al lado).
+  Portada: «MI NOTA: 0/10» en 13,0 s.'
+historial:
+- fecha: 2026-12-14 02:01
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-14 02:01
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (14/12): grabaciones nuevas de Pablo (09–11/12), estrategia 13/12'
+- fecha: 2026-12-14 02:23
+  estado: redactada
+  quien: Claude
+  nota: Textos del editor (14/12)
+- fecha: 2026-12-14 02:23
+  estado: disenada
+  quien: Claude
+  nota: Reel montado (g09_0404), hoja de contacto revisada
+- fecha: 2026-12-14 02:29
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. 15/12 20:30. Cámara de choque 17:57.6-17:59.35 a 30 fps: nadie fuera de los coches ni sangre
+    (lo oscuro junto al descapotable es su puerta abierta por el golpe). Valla+stop, roce con el bus, pickup, derrape
+    y vuelco del sedán gris comprobados en el original. Sin audio original. 16,9 s, 6,7 MB'
+- fecha: 2026-12-14 02:38
+  estado: subida
+  quien: Claude
+  nota: MP4 y portada subidos a Drive (carpeta del proyecto)
+- fecha: 2026-12-14 02:38
+  estado: programada
+  quien: Claude
+  nota: 'Programada en Metricool (GTA6ESPA): instagram, youtube'
+portada: portada.jpg

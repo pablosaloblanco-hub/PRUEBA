@@ -1,0 +1,81 @@
+id: S15b-reel-de-gameplay-s15b
+titulo: 'Top 3: cómo no vuelca en GTA 6'
+formato: reel
+redes:
+- instagram
+- tiktok
+- youtube
+estado: programada
+fecha: 2026-12-15 14:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: ''
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    ¿Cómo no vuelca este deportivo en GTA 6? 😳
+
+    Top 3 con el mismo coche: un derrape en plena calle, un sándwich entre un monovolumen y un sedán que se le echa encima, y en el puente se lleva un poste por delante y se queda a dos ruedas 🚗
+
+    ¿Cuál es tu número 1? Comenta el número 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Top 3 de GTA 6: derrape, sándwich entre dos coches y el puente a dos ruedas 😳 ¿Cuál es tu número 1? Comenta
+    👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes: Rockstar
+    Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    ¿Cómo no vuelca? 😳 Top 3 con un deportivo en GTA 6: el derrape, el sándwich entre dos coches y el puente, donde se lleva un poste y se queda a dos ruedas 🚗 ¿Cuál es tu número 1? Comenta 👇 Solo en el juego.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'Top 3 de GTA 6: el deportivo que se queda a dos ruedas 😳'
+medios:
+- S15b-reel-de-gameplay-s15b.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, 14/12; estrategia 13/12). Formato B «Top 3» (cuenta atrás con etiquetas #3-#1), modo limpio,
+  15,9 s, música propia (musica.py, 112 BPM), sin audio original. Grabación: trabajo/grabaciones/dic13/g09_0404.mp4
+  (PS5, 1080p60, 09/12), segunda mitad. Tramos (min:s del original): gancho 27:53.9-27:54.9 a 0,55x (el deportivo
+  a dos ruedas en el puente, «¿CÓMO NO VUELCA?»); #3 25:08.0-25:12.4 a 1,3x (derrape en plena calle, recorte ancho
+  para que entre el coche); #2 27:31.45-27:34.6 (sándwich entre un monovolumen y un sedán blanco que se le echa
+  encima); #1 27:52.6-27:55.9 (se lleva un poste en el puente y se queda a dos ruedas junto a la furgoneta blanca),
+  con repetición a 0,5x de 27:53.9-27:55.0; cierre «¿CUÁL ES TU #1? 👇». Usados en total: 25:08.0-25:12.4, 27:31.45-27:34.6
+  y 27:52.6-27:55.9. Revisado a 10 fps en el puente: lo que sale volando es el poste y su soporte, no hay personas;
+  en 27:31 el peatón de la acera queda fuera del recorte y del tramo (empieza en 31,45). Descartado: 27:36-27:37
+  (el coche se mete en la acera junto a un grupo de peatones), 20:12-20:15 (móvil y caída de moto junto al camión
+  con publicidad) y 26:02-26:08 (salto sin golpe y con plano oscuro). Portada: «¿CÓMO NO VUELCA?» en 10,1 s.'
+historial:
+- fecha: 2026-12-14 02:01
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-14 02:01
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (14/12): grabaciones nuevas de Pablo (09–11/12), estrategia 13/12'
+- fecha: 2026-12-14 02:23
+  estado: redactada
+  quien: Claude
+  nota: Textos del editor (14/12)
+- fecha: 2026-12-14 02:23
+  estado: disenada
+  quien: Claude
+  nota: Reel montado (g09_0404), hoja de contacto revisada
+- fecha: 2026-12-14 02:29
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. 15/12 14:30. Hoja 0,5 s y tramos a 10-30 fps: sándwich 27:31.45-27:34.6 sin peatón en el recorte
+    (el de la acera queda antes y fuera; puntos rojos = chispas), monovolumen oscuro a la izquierda y sedán blanco
+    que se le echa encima; en el puente salen volando la señal de chevrones con su poste y el soporte negro, sin
+    personas. Sin sangre ni audio original. 15,9 s, 6,8 MB'
+- fecha: 2026-12-14 02:37
+  estado: subida
+  quien: Claude
+  nota: MP4 y portada subidos a Drive (carpeta del proyecto)
+- fecha: 2026-12-14 02:38
+  estado: programada
+  quien: Claude
+  nota: 'Programada en Metricool (GTA6ESPA): instagram, tiktok, youtube'
+portada: portada.jpg
