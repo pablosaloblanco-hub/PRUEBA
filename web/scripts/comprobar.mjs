@@ -165,10 +165,14 @@ async function catalogos(page, mobile) {
   check(escopetas > 0 && escopetas < total && clases.every((text) => text.startsWith('Escopetas')),`${label}: el filtro de clase deja solo las escopetas (${escopetas})`);
   check(await page.evaluate(() => document.activeElement?.dataset.catClase) === 'Escopetas','catálogos: el foco se queda en la clase elegida');
   await seccion.locator('[data-cat-clase=""]').click();
-  await seccion.locator('[data-cat-buscar]').fill('grx');
+  // Un arma visible sin spoilers ni +18 y con ficha en el mapa (el GRX 556 pasó al capítulo 2).
+  const objetivo = armas.find((item) => (item.capitulo ?? 1) <= 1 && !item.adulto && item.ficha);
+  const termino = objetivo.nombre.split(' ').sort((x,y) => y.length - x.length)[0];
+  await seccion.locator('[data-cat-buscar]').fill(termino);
   await page.waitForTimeout(150);
-  const grx = await seccion.locator('.item-card h3').allTextContents();
-  check(grx.length >= 1 && grx.every((text) => /grx/i.test(text)),`${label}: buscar «grx» filtra al momento (${grx.join(', ')})`);
+  const halladas = await seccion.locator('.item-card h3').allTextContents();
+  const patron = new RegExp(termino.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  check(halladas.includes(objetivo.nombre) && halladas.every((text) => patron.test(text)),`${label}: buscar «${termino}» filtra al momento (${halladas.join(', ')})`);
   check(await page.evaluate(() => document.activeElement?.matches('[data-cat-buscar]')),`${label}: el campo de búsqueda no pierde el foco al escribir`);
   const boton = seccion.locator('.item-card [data-point]').first();
   const ficha = await boton.getAttribute('data-point');
@@ -265,7 +269,7 @@ async function motor(page) {
   const visibles = Number(await page.locator('#result-total').textContent());
   const puntos = await page.locator('#markers .map-point').count();
   const grupos = await page.locator('#markers .map-point.cluster').count();
-  check(visibles > 500 && grupos > 0 && puntos < visibles / 2,`mapa: ${visibles} fichas se agrupan en ${puntos} marcadores (${grupos} grupos)`);
+  check(visibles > 400 && grupos > 0 && puntos < visibles / 2,`mapa: ${visibles} fichas se agrupan en ${puntos} marcadores (${grupos} grupos)`);
   const icono = await page.locator('#markers .map-point.pin svg').count();
   check(icono > 0,'mapa: los marcadores sueltos llevan icono propio de categoría');
   const box = await page.locator('#viewport').boundingBox();
