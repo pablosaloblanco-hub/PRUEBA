@@ -183,12 +183,3 @@ export const expansion = [
     {approx:true, ...options}
   ])
 ];
-
-export const radioStations = [
-  ['Cocoteo FM', 'Música latina', 'El Martillo y La Gata presentan la emisora de música latina contemporánea.'],
-  ['Back Country', 'Country', 'MW y Delta Dawne ponen el country de los humedales y de la carretera.'],
-  ['AfroBank FM', 'Música africana', 'Burna y Palmsy mezclan clásicos africanos, amapiano y 3-Step.'],
-  ['The Chamber 106.6', 'Metal', 'DJ Kerry y DJ Tom recorren el metal y sus raíces en Leonida.'],
-  ['Flash FM', 'Pop', 'Robyn y Alex conducen la emisora pop de Vice City.'],
-  ['Dirty South Classics', 'Hip-hop', 'Trick y Trina seleccionan clásicos del rap del sur de Estados Unidos.']
-];

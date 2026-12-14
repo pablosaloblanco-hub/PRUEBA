@@ -2,22 +2,77 @@
   "id": "/",
   "name": "Atlas de Leonida · GTA 6 Español",
   "short_name": "Atlas Leonida",
-  "description": "Mapa, rutas y guías de GTA VI en español. Guarda el progreso de tu exploración.",
+  "description": "Guía fan de GTA VI en español: mapa, sitios, armas, vehículos, emisoras y personajes. Cuenta fan, no oficial.",
   "lang": "es",
-  "start_url": "/#explorar",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#10121c",
-  "background_color": "#10121c",
+  "theme_color": "#0d1020",
+  "background_color": "#0d1020",
   "icons": [
-    {"src":"/assets/app-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"/assets/app-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
-    {"src":"/assets/app-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+    {
+      "src": "/assets/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name":"Mapa de Leonida","short_name":"Mapa","url":"/#explorar","icons":[{"src":"/assets/app-192.png","sizes":"192x192"}]},
-    {"name":"Rutas de exploración","short_name":"Rutas","url":"/#rutas","icons":[{"src":"/assets/app-192.png","sizes":"192x192"}]},
-    {"name":"Guías de GTA VI","short_name":"Guías","url":"/#guias","icons":[{"src":"/assets/app-192.png","sizes":"192x192"}]},
-    {"name":"Mi partida","short_name":"Mi partida","url":"/#mi-partida","icons":[{"src":"/assets/app-192.png","sizes":"192x192"}]}
+    {
+      "name": "Mapa de Leonida",
+      "short_name": "Mapa",
+      "url": "/#explorar",
+      "icons": [
+        {
+          "src": "/assets/app-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Buscar sitios",
+      "short_name": "Sitios",
+      "url": "/#guias",
+      "icons": [
+        {
+          "src": "/assets/app-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Armas",
+      "short_name": "Armas",
+      "url": "/#armas",
+      "icons": [
+        {
+          "src": "/assets/app-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Vehículos",
+      "short_name": "Vehículos",
+      "url": "/#vehiculos",
+      "icons": [
+        {
+          "src": "/assets/app-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }

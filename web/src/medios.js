@@ -14,7 +14,11 @@ const regionDelPack = {'Mount Kalaga National Park':'Mount Kalaga'};
 // deja de existir (porque se bloquea), se usa otra de la región o el sustituto
 // SVG; en personas, las iniciales. Boobie Ike y Brian Heder no tienen foto permitida.
 export const destacadas = {
-  hero:'vice-city-27',
+  // Accesos rápidos del inicio (catalogos.js): un paisaje para el mapa, ciudad
+  // para los sitios, etc. Ninguna con Lucia ni Jason, y ninguna de personajes
+  // de capítulos posteriores al 1 (Personajes: vecino anónimo de Places;
+  // Emisoras: Vice City de noche con la noria).
+  accesos:{mapa:'leonida-keys-01',sitios:'vice-city-11',armas:'ambrosia-02',vehiculos:'vice-city-22',personajes:'vice-city-19',emisoras:'vice-city-08'},
   regiones:{
     'Vice City':{fondo:'vice-city-11',postal:'vice-city-15'},
     'Mount Kalaga':{fondo:'mount-kalaga-national-park-04',postal:'mount-kalaga-national-park-06'},
@@ -25,7 +29,7 @@ export const destacadas = {
   },
   personas:{
     'Real Dimez':'real-dimez-04','DreQuan Priest':'drequan-priest-03','Raul Bautista':'raul-bautista-03',
-    'Boobie Ike':null,'Brian Heder':null,'Cal Hampton':'cal-hampton-01'
+    'Boobie Ike':null,'Brian Heder':null,'Cal Hampton':null
   },
   guias:{
     safe:'vice-city-09',weapon:'port-gellhorn-01',vehicle:'mount-kalaga-national-park-01',

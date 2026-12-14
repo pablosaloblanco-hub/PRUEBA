@@ -1,6 +1,7 @@
 import {evidenceLabels, researchSources, researchedEntries, researchFor} from './research.js';
 import { expansion, newSources, officialReferences } from './atlas-update.js';
 import { ampliacion, ampliacionSources, correcciones } from './atlas-ampliacion.js';
+import { retiradas, correccionesRonda3 } from './atlas-ronda3-ajustes.js';
 
 export const groups = {
   place: { label: 'Lugares', one: 'Lugar', color: '#65efda', icon: 'pin', description: 'Ciudades, barrios y paisajes de Leonida.' },
@@ -27,6 +28,7 @@ export const sources = {
   ...newSources,
   ...researchSources,
   ...ampliacionSources
+  // Las fuentes de la ronda 3 se suman con sus fichas (sumarRonda3).
 };
 
 export const regions = ['Vice City', 'Leonida Keys', 'Grassrivers', 'Port Gellhorn', 'Ambrosia', 'Mount Kalaga', 'Leonida Norte', 'Costa Este'];
@@ -103,7 +105,7 @@ export const trustLabels = {
 // - `adulto`: drogas, contenido sexual o violencia. Ocultas salvo con «+18».
 // - `fuentes`: claves de `sources`; con una sola, la ficha queda «Pendiente de
 //   verificación · 1 fuente». Sustituye a `source` y `evidence`.
-function ficha([id,type,title,region,x,y,body,source,options = {}]) {
+export function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   const reference = officialReferences[id];
   const [mapX,mapY] = reference ?? [x,y];
   const [main = source,...rest] = options.fuentes ?? [];
@@ -116,7 +118,7 @@ function ficha([id,type,title,region,x,y,body,source,options = {}]) {
     entry.mapped = true;
   }
   if (entry.mapped || (type === 'place' && entry.source === 'official')) entry.trust = 'official';
-  Object.assign(entry, correcciones[id]?.(entry));
+  Object.assign(entry, correcciones[id]?.(entry), correccionesRonda3[id]);
   entry.capitulo = Math.max(1, Number(entry.capitulo ?? entry.chapter ?? 1) || 1);
   if (options.capitulo) entry.chapter = entry.capitulo;
   entry.adulto = entry.adulto === true;
@@ -125,7 +127,20 @@ function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   return entry;
 }
 
-export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion].map(ficha);
+// `capituloNota`: «estimado» (deducido por la zona), «según la banda»… Se
+// muestra junto al capítulo. `trust: 'single'` en las opciones fuerza la
+// etiqueta de una sola fuente aunque la ficha cite dos páginas.
+const retirada = new Set(retiradas);
+export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion]
+  .filter(([id]) => !retirada.has(id)).map(ficha);
+
+// Las 362 fichas de la ronda 3 (atlas-ronda3.js, ~160 KB) no entran en la
+// primera carga: app.js las trae con el catálogo y las suma con esta función,
+// que también registra sus fuentes.
+export function sumarRonda3({ronda3, ronda3Sources}) {
+  Object.assign(sources, ronda3Sources);
+  return ronda3.filter(([id]) => !retirada.has(id)).map(ficha);
+}
 
 export const featuredGuides = [
   ['safe','Códigos de cajas fuertes y accesos','Busca una combinación para una caja, una puerta o un garaje.'],
@@ -134,15 +149,6 @@ export const featuredGuides = [
   ['collectible','Coleccionables y saltos','Encuentra cartas, escaneos WAiNK y saltos acrobáticos.'],
   ['place','Lugares de Leonida','Consulta barrios, islas, playas y servicios.'],
   ['activity','Circuitos y actividades','Sitúa los circuitos y los recintos de ocio de Leonida.']
-];
-
-export const news = [
-  ['23 NOV 2026','Banda sonora: edición Deluxe','Rockstar publicó la edición Deluxe del álbum oficial de GTA VI.','https://www.rockstargames.com/newswire/article/178ok8411a55o5/grand-theft-auto-vi-the-album-deluxe-edition'],
-  ['23 NOV 2026','Actualizaciones de lanzamiento','Rockstar reúne las correcciones y apuntes de lanzamiento para PS5 y Xbox Series X|S.','https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s'],
-  ['19 NOV 2026','GTA VI ya está disponible','El juego llegó a PS5 y Xbox Series X|S el 19 de noviembre.','https://www.rockstargames.com/es/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available'],
-  ['19 NOV 2026','Mapa imprimible de Leonida','Rockstar publicó el plano de carreteras y el cartel de Leonida para descargar.','https://www.rockstargames.com/VI/media/artwork-wallpapers'],
-  ['5 NOV 2026','Galería de lanzamiento','Descubre Vice City y sus alrededores en las capturas de lanzamiento.','https://www.rockstargames.com/VI/launch-gallery'],
-  ['15 OCT 2026','Tráiler de lanzamiento','El tráiler incluye «Flower in a Hurricane», un tema de la banda sonora original.','https://www.rockstargames.com/VI/launch-trailer']
 ];
 
 export const socials = [
