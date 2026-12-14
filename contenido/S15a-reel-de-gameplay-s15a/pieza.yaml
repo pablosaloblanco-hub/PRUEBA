@@ -1,32 +1,34 @@
 id: S15a-reel-de-gameplay-s15a
-titulo: Puntúo mis maniobras en GTA 6
+titulo: Nico puntúa mis maniobras en GTA 6
 formato: reel
 redes:
 - instagram
 - youtube
 estado: programada
-fecha: 2026-12-15 20:30
+fecha: 2026-12-16 20:30
 tema_hashtag: '#GTA6Gameplay'
+personaje: true
 objetivo: ''
 datos_usados: []
 capturas: []
 textos:
   instagram: |-
-    Puntúo mis maniobras en GTA 6 y no salgo bien parado 😬
+    Nico puntúa mis maniobras en GTA 6 y no salgo bien parado 😬
 
     Atravieso una valla y me llevo un stop, rozo un autobús y choco con una pickup, derrapo en un cruce… y en otro cruce hago volcar a un coche, me como otro y acabo con las ruedas en el aire 💥
 
     ¿Qué nota me das tú? Comenta del 0 al 10 👇 Solo en el juego.
 
-    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa. Nico: Personaje creado con IA.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
   tiktok: 'Puntúo mis maniobras en GTA 6: el stop, el autobús, el derrape y el cruce 💥 ¿Qué nota me das? Comenta
     del 0 al 10 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #parati · Imágenes:
-    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+    Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa. Nico: Personaje creado con
+    IA.'
   youtube: |-
-    Puntúo mis maniobras en GTA 6 😬 Una valla y un stop, un autobús y una pickup, un derrape y un cruce que acaba con las ruedas en el aire 💥 ¿Qué nota me das? Comenta del 0 al 10 👇 Solo en el juego.
+    Nico, el streamer virtual de @gta6espa, puntúa mis maniobras en GTA 6 😬 Una valla y un stop, un autobús y una pickup, un derrape y un cruce que acaba con las ruedas en el aire 💥 ¿Qué nota me das? Comenta del 0 al 10 👇 Solo en el juego.
 
-    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa. Nico: Personaje creado con IA.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
 titulo_tiktok: 'Puntúo mis maniobras en GTA 6: de 6/10 a 0/10 💥'
 medios:
@@ -76,4 +78,33 @@ historial:
   estado: programada
   quien: Claude
   nota: 'Programada en Metricool (GTA6ESPA): instagram, youtube'
+- fecha: 2026-12-14 17:39
+  estado: disenada
+  quien: Claude
+  nota: v2 con Nico (cámara de streamer, gancho «Nico puntúa»)
+- fecha: 2026-12-14 17:44
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: devuelta v2 con Nico. Cámara 13,93-14,23 s tapa el morro y la rueda del coche aterrizando tras
+    el choque del cruce (congelado desde 14,27). Cambio: en trabajo/personaje/v15a.json la última ventana pasa a
+    [14.27, 16.9, 14.64] (mismo gesto, origen desplazado +0,34) y se vuelve a montar. Resto ok: gestos sin números,
+    1 pegatina + cámara, sin logos, sin marcos vacíos ni sin etiqueta, textos ok'
+- fecha: 2026-12-14 17:51
+  estado: disenada
+  quien: Claude
+  nota: 'v3: ventanas de Nico según el revisor'
+- fecha: 2026-12-14 17:53
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok (v3). Ventana final 14.27-16.9: Nico entra en 14,30 s, con el coche ya quieto (congelado desde
+    14,267); recuadro sin movimiento'
+- fecha: 2026-12-14 17:54
+  estado: subida
+  quien: Claude
+  nota: v con Nico
+- fecha: 2026-12-14 17:55
+  estado: programada
+  quien: Claude
+  nota: versión con Nico cambiada en Metricool, marcada IA
 portada: portada.jpg
+titulo_youtube: 'Nico puntúa mis maniobras en GTA 6: de 6/10 a 0/10 💥 #Shorts'

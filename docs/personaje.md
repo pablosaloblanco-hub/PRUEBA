@@ -2,7 +2,13 @@
 
 Pablo ha creado en ChatGPT un personaje tipo streamer para protagonizar las publicaciones. Es **la cara de la cuenta, no el que juega**: el gameplay sigue siendo de Pablo y así se dice en el texto.
 
-> Pendiente de Pablo: nombre, imagen de referencia (3–4 poses), personalidad, forma de hablar y si tiene voz. Hasta que llegue, nada sale con el personaje.
+> **Nico** (Pablo, 14/12): streamer virtual de 25 años, aspecto fotorrealista, lo genera Pablo con ChatGPT/Gemini. Se estrenó el 14/12 a las 20:30 con una guía. **Pablo, 14/12: las publicaciones de Nico se centran sobre todo en explicar contenido y enseñar dónde están armas y coches** (guías «Nico te lo encuentra»); los «Nico puntúa» quedan como secundarios.
+
+## Cámara de Nico (cómo se monta hoy)
+- `scripts/nico_camara.py entrada.mp4 salida.mp4 ventanas.json [y]`: pone a Nico como cámara de streamer (330 px, esquina izquierda, etiqueta «NICO · personaje IA») solo en las ventanas `[inicio, fin, origen]`. Usa el vídeo de gestos de Pablo (`trabajo/personaje/nico_gestos.mp4`, o `NICO_GESTOS`), recortado para que no salgan los pósteres con el logo de GTA y sin su voz.
+- Reels de gameplay: `y` 1190 (abajo). Guías de `guia-reel`: `y` 130 (arriba, entre la cabecera y la tarjeta «SIGUIENTE»).
+- Ventanas: nunca sobre un golpe, humo, cascotes ni transiciones; nada de contar con los dedos un número distinto de la nota. Gestos sin números del vídeo actual: 7,65 s (señala abajo), 12,75 s (se señala), 14,3 s (señala abajo con las dos), 16,95 s (puños), 19,0 s (encoge los hombros).
+- Pendiente de Pablo: clips de reacción sin pósteres y el kit de PNG (prompts del 14/12).
 
 ## Dónde sale
 | Hueco | Qué hace |
