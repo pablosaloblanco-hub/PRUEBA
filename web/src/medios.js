@@ -29,7 +29,7 @@ export const destacadas = {
   },
   personas:{
     'Real Dimez':'real-dimez-04','DreQuan Priest':'drequan-priest-03','Raul Bautista':'raul-bautista-03',
-    'Boobie Ike':null,'Brian Heder':null,'Cal Hampton':'cal-hampton-01'
+    'Boobie Ike':null,'Brian Heder':null,'Cal Hampton':null
   },
   guias:{
     safe:'vice-city-09',weapon:'port-gellhorn-01',vehicle:'mount-kalaga-national-park-01',

@@ -600,8 +600,8 @@ async function photos(browser, mobile) {
     await page.goto(base + '/#personajes');
     await page.reload();
     await page.waitForSelector('#persona-cal-hampton');
-    check(await loaded('#persona-cal-hampton img'),`${label}: Cal Hampton, presentado por Rockstar, carga su foto`);
-    const credited = await page.locator('#personajes .persona-card .foto').evaluateAll((nodes) => nodes.length > 0 && nodes.every((node) => node.querySelector('.foto-credito')?.textContent === 'Imagen: Rockstar Games'));
+    check(await page.locator('#persona-cal-hampton img').count() === 0 && await page.locator('#persona-cal-hampton .persona-iniciales').count() === 1,`${label}: Cal Hampton sale con iniciales (su foto está bloqueada)`);
+    const credited = await page.locator('#personajes .persona-card .foto').evaluateAll((nodes) => nodes.every((node) => node.querySelector('.foto-credito')?.textContent === 'Imagen: Rockstar Games'));
     check(credited,`${label}: cada foto de personaje lleva «${credit}»`);
     const sinFoto = await page.locator('#personajes .persona-card:not(:has(img)) .persona-iniciales').count();
     check(sinFoto === await page.locator('#personajes .persona-card:not(:has(img))').count() && sinFoto > 0,`${label}: los personajes sin foto permitida salen con iniciales (${sinFoto})`);
@@ -703,7 +703,7 @@ async function alteredMedia(browser) {
     const data = await (await route.fetch()).json();
     const find = (id) => data.imagenes.find((image) => image.id === id);
     find('vice-city-27').src[800] = 'https://example.com/vice-city-27-800.webp';
-    find('cal-hampton-01').ancho = 'grande';
+    find('leonida-keys-06').ancho = 'grande';
     data.imagenes = data.imagenes.filter((image) => !['vice-city-09','leonida-keys-01'].includes(image.id));
     data.imagenes.push({id:'falsa',tipo:'lugar',region:'Vice City',alt:'x',ancho:1600,alto:900,src:{800:'/medios/../falsa-800.webp',1600:'/medios/falsa-1600.webp'}});
     await route.fulfill({json:data});
