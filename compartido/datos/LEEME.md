@@ -18,6 +18,6 @@ Las fechas van en hora de Madrid (Europe/Madrid), en formato `AAAA-MM-DD HH:MM`.
 | `formatos.json` | Formatos de Reel del catálogo. Campos: `letra` y `nombre` |
 
 Reglas para mostrar estos datos:
-- Pon siempre el `aviso`. La web y la app no usan imágenes de Rockstar: solo diseños propios (decisión de Pablo, 30/11).
+- Pon siempre el `aviso`. La web y la app usan las capturas oficiales de Places y People (Pablo, 09/12; «Imagen: Rockstar Games») y, de fondo del mapa, el póster oficial de Leonida (Pablo, 14/12; «Mapa: Rockstar Games»). Ninguna imagen de Rockstar entra en el repositorio (ver `COORDINACION.md`).
 - Enseña las publicaciones con `enlaces` o con el reproductor oficial de cada red. No descargues vídeos ni imágenes de las redes para alojarlos tú.
 - En las guías, cita las `fuentes`.
