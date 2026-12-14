@@ -184,6 +184,8 @@ html[data-view="home"] .navigation{display:flex}
 .emisora-datos{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0;font-size:.86rem}
 .emisora-datos dt{color:#8f98b4;font-weight:700}
 .emisora-datos dd{margin:0;color:#dfe5f3}
+.seleccion-nota{display:flex;align-items:center;gap:6px;margin:4px 0 10px;color:#d4ff3a;font-size:.82rem;font-weight:700}
+.seleccion-nota .icon{width:16px;height:16px}
 .emisora-dialog .search{margin-top:12px}
 .canciones{margin:8px 0 0;padding:0;list-style:none;counter-reset:cancion;max-height:min(46vh,420px);overflow:auto;border-radius:12px;border:1px solid #262c48}
 .canciones li{counter-increment:cancion;display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:'n t a' 'n r a';gap:0 10px;padding:8px 12px;border-bottom:1px solid #1e2440}

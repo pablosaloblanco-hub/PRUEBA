@@ -458,8 +458,8 @@ export function iniciarCatalogos(ctx) {
     const lista = todas.filter(visible);
     cuerpo.innerHTML = `${ocultos(todas)}<ul class="emisoras-grid">${lista.map((emisora) => `<li><button type="button" class="emisora" data-emisora="${emisora.id}" aria-haspopup="dialog" style="--hue:${tono(emisora.id)}">
         ${discoArte(emisora)}<span class="emisora-texto"><strong>${escapeText(emisora.nombre)}</strong><small>${escapeText(emisora.genero)}</small>
-        <span class="emisora-meta">${emisora.canciones.length ? `${emisora.canciones.length} canciones` : 'Radio hablada'}${emisora.secreta ? ' · secreta' : ''}${emisora.album ? ' · álbum' : ''}</span></span></button></li>`).join('')}</ul>
-      <p class="section-note">Las listas completas son de ${enlaces([datos.radio.fuenteListas])} y se han cruzado con la muestra de Dexerto. Sin audio: escúchalas en el juego. No incluimos rumores ni frecuencias sin confirmar.</p>`;
+        <span class="emisora-meta">${emisora.canciones.length ? `${emisora.canciones.length} temas verificados` : emisora.hablada ? 'Radio hablada' : 'Lista en las fuentes'}${emisora.secreta ? ' · secreta' : ''}${emisora.album ? ' · álbum' : ''}</span></span></button></li>`).join('')}</ul>
+      <p class="section-note">${datos.radio.notaSeleccion}: en cada emisora solo mostramos los temas que coinciden en la muestra de Dexerto y en la lista de GTABase. La lista completa está enlazada en las fuentes de cada emisora. Sin audio: escúchalas en el juego. No incluimos rumores ni frecuencias sin confirmar.</p>`;
   }
 
   const dialogo = el('#emisora-dialog');
@@ -473,9 +473,11 @@ export function iniciarCatalogos(ctx) {
         <button type="button" class="icon-button" data-close-dialog aria-label="Cerrar emisora">${icon('x')}</button></header>
       <dl class="emisora-datos">${emisora.presentadores ? `<dt>Presentan</dt><dd>${escapeText(emisora.presentadores)}</dd>` : ''}${emisora.como ? `<dt>Cómo se escucha</dt><dd>${escapeText(emisora.como)}</dd>` : ''}</dl>
       <div class="evidence-line">${confianza(emisora)}${badges(emisora)}</div>
-      ${emisora.canciones.length ? `<label class="search"><span>${icon('search')}</span><input type="search" data-cancion-buscar placeholder="Buscar artista o canción" aria-label="Buscar en ${escapeText(emisora.nombre)}" autocomplete="off" value="${escapeText(filtro)}"></label>
-      <p class="catalogo-recuento" role="status" aria-live="polite" data-cancion-recuento></p><ol class="canciones" data-canciones></ol>` : '<p class="empty-hint">Radio hablada: no tiene lista de canciones.</p>'}
-      <p class="section-note">${enlaces(emisora.album ? emisora.fuentes : [...emisora.fuentes,...(emisora.fuentes.some(([,url]) => url === datos.radio.fuenteListas[1]) ? [] : [datos.radio.fuenteListas])])}</p>`;
+      ${emisora.canciones.length ? `<p class="seleccion-nota">${icon('check')} ${datos.radio.notaSeleccion} · ${emisora.canciones.length} temas</p>
+      <label class="search"><span>${icon('search')}</span><input type="search" data-cancion-buscar placeholder="Buscar artista o canción" aria-label="Buscar en ${escapeText(emisora.nombre)}" autocomplete="off" value="${escapeText(filtro)}"></label>
+      <p class="catalogo-recuento" role="status" aria-live="polite" data-cancion-recuento></p><ol class="canciones" data-canciones></ol>`
+        : `<p class="empty-hint">${emisora.hablada ? 'Radio hablada: no tiene lista de canciones.' : 'Todavía no hay temas confirmados en dos fuentes. Consulta la lista en las fuentes.'}</p>`}
+      <p class="section-note">${emisora.hablada ? '' : 'Lista completa: '}${enlaces(emisora.fuentes)}</p>`;
     pintarCanciones();
     dialogo.showModal();
     (el('[data-cancion-buscar]',dialogo) ?? el('[data-close-dialog]',dialogo)).focus();

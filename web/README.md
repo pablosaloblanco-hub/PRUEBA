@@ -48,7 +48,7 @@ sistema). Termina con código 1 si falla alguna comprobación.
   900 fichas sigan fluidas. Los iconos de categoría son propios (`iconos.js`).
 - `#armas` y `#vehiculos`: catálogos con buscador, tipo, clases y «Ver en el
   mapa» cuando la ficha tiene ubicación. `#emisoras`: una tarjeta por emisora
-  y su lista de canciones con buscador, sin audio. `#personajes`: Jason y
+  y su selección de canciones verificadas con buscador, sin audio. `#personajes`: Jason y
   Lucia con ilustración propia (nunca fotos), atributos, cómo subirlos y
   mejoras, y los personajes de la historia (solo rol, sin escenas).
 - El resto (`#guias`, `#regiones`, `#rutas`, `#mi-partida`, `#hallazgos`) se
@@ -68,8 +68,13 @@ pide todo en reposo. `catalogos.js` pinta esas vistas y el buscador.
 293 más de armas, vehículos y aeronaves con posición: 912 en el mapa. Ninguna
 sale «Confirmado»: son «Probable · 2 fuentes» o «Pendiente de verificación ·
 1 fuente», con capítulo y `adulto` cuando toca. El catálogo tiene 228 armas
-y 558 vehículos; la radio, 23 listas con 838 canciones (sin rumores ni
-frecuencias), y `personajes.js`, 47 personajes además de los protagonistas.
+y 558 vehículos, y `personajes.js`, 47 personajes además de los protagonistas.
+La radio (`radio.js`) no copia listas completas de otras webs: de cada
+emisora solo muestra la «Selección verificada en 2 fuentes» (los temas que
+coinciden en la muestra de Dexerto y en la lista de GTABase, unos 10 por
+emisora y 196 en total, sin años) y enlaza las fuentes para la lista
+completa. Las listas secretas y el álbum no tienen aún una segunda fuente
+con sus temas, así que solo enlazan la fuente.
 
 La cartografía de Leonida (`mapa.js`) es un SVG esquemático de diseño propio
 que usan el mapa y las regiones. Sigue el espacio de coordenadas de las fichas y

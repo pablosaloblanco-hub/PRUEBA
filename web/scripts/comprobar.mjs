@@ -200,6 +200,10 @@ async function emisoras(page, mobile) {
   const filtradas = await dialogo.locator('[data-canciones] li').count();
   check(total === todas.find((emisora) => emisora.id === 'flash-fm').canciones.length && filtradas >= 1 && filtradas < total
     && (await dialogo.locator('[data-cancion-recuento]').textContent()).includes(`de ${total} canciones`),`${label}: Flash FM lista ${total} canciones y el buscador las filtra (${filtradas})`);
+  const seleccion = todas.reduce((sum,emisora) => sum + emisora.canciones.length,0);
+  check((await dialogo.textContent()).includes('Selección verificada en 2 fuentes') && await dialogo.locator('a.source').count() >= 2
+    && todas.every((emisora) => emisora.canciones.length <= 12 && emisora.canciones.every((cancion) => cancion.length === 2)),
+    `${label}: solo la selección verificada en 2 fuentes (${seleccion} temas, ≤ 12 por emisora, sin años) y enlaces a la lista completa`);
   if (!mobile) await page.screenshot({path:shot('emisora-abierta.png')});
   await dialogo.locator('[data-close-dialog]').click();
   await page.waitForTimeout(250);
