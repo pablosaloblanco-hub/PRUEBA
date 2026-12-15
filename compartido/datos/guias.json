@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-14 02:39",
+ "generado": "2026-12-15 23:23",
  "aviso": "Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive",
  "datos": [
   {
@@ -136,6 +136,29 @@
     "GamesRadar",
     "Push Square",
     "Vandal"
+   ],
+   "enlaces": {}
+  },
+  {
+   "id": "N14dic-nico-te-lo-encuentra-el-cuchillo-del-exp",
+   "titulo": "Nico te lo encuentra: el cuchillo del explorador",
+   "formato": "reel",
+   "fecha": "2026-12-14 20:30",
+   "redes": [
+    "instagram",
+    "youtube"
+   ],
+   "estado": "programada",
+   "titulo_tiktok": "Dónde está el cuchillo escondido bajo el agua de GTA 6 🤿",
+   "texto": "Os presento a Nico 👋 el streamer virtual de @gta6espa. Desde hoy te enseña dónde están las armas, los coches y los secretos de Leonida.\n\nEmpezamos con el cuchillo del explorador, escondido al fondo de una cueva bajo el agua 🤿 Ve a Selkie Hole, una caseta con cartel en Emerald Springs, y coge el equipo de buceo y la linterna que hay junto a las escaleras. Sumérgete y sigue la cuerda guía amarilla por la cueva: el cuchillo está en la parte profunda de la cueva sumergida 🔦\n\nGuárdalo 📌 y comenta qué arma o coche quieres que Nico te encuentre ahora 👇\n\nFuentes: Dexerto, GTABase y GameSpot.\nImágenes: Rockstar Games · Cuenta fan · No oficial. Nico: Personaje creado con IA.\n#GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia",
+   "pasos_verificados": [
+    "Guía G15dic, solo pasos V (investigador, 12/12; Dexerto, GTABase y GameSpot): ve a Selkie Hole, una caseta con cartel en Emerald Springs; coge el equipo de buceo y la linterna que hay junto a las escaleras; sumérgete y sigue la cuerda guía amarilla por la cueva; el cuchillo del explorador está en la parte profunda de la cueva sumergida; recompensa: el cuchillo del explorador",
+    "LÉEME, Datos verificados 09/12: Cuchillo del explorador (Explorer's Knife) · Dexerto + GTABase (la zona del LÉEME no se usa: nada de «Ambrosia»)"
+   ],
+   "fuentes": [
+    "Dexerto",
+    "GTABase",
+    "GameSpot"
    ],
    "enlaces": {}
   }
