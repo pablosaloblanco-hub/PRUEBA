@@ -195,13 +195,15 @@ la posición sobre la silueta, el filtro, las búsquedas y el progreso.
 
 ### Informe de Gemini del 21 de diciembre
 
-`src/atlas-gemini.js` añade 110 fichas del informe de Gemini que pasó Pablo
-(`investigacion/gemini-21dic.json`, que la web no lee): 64 armas, 30 vehículos
-y 16 armerías (subtipo «Armerías», enlazadas con las armas que venden). Todas
+`src/atlas-gemini.js` añade 107 fichas del informe de Gemini que pasó Pablo
+(`investigacion/gemini-21dic.json`, que la web no lee): 63 armas, 30 vehículos
+y 14 armerías (subtipo «Armerías», enlazadas con las armas que venden). Todas
 están **pendientes de verificación** («1 fuente», el informe, sin enlace),
-salvo el Soldier’s Combat Knife, con dos guías. Cada fila nombra su ancla, la
-ficha del atlas del mismo sitio o barrio, y `fichasGemini()` la sitúa al lado
-con una espiral determinista, sin coordenadas de otras webs.
+salvo el Soldier’s Combat Knife, con dos guías. Solo llevan capítulo las que
+lo tienen dado (Raul’s 1922, capítulo 5); 17 son +18 y 4 se ocultan con «Sin
+spoilers». Cada fila nombra su ancla, la ficha del atlas del mismo sitio o
+barrio, y `fichasGemini()` la sitúa al lado con una espiral determinista, sin
+coordenadas de otras webs. La cabecera del módulo lista lo que no entra y por qué.
 
 ### Capítulos, +18 y fuentes únicas (Pablo, 09/12)
 
@@ -211,7 +213,8 @@ Cada ficha admite estas opciones, que normaliza `ficha()` en `src/data.js`:
   (activado por defecto) oculta las de capítulo 2 en adelante. Sin ese modo
   salen con la etiqueta «Capítulo N · contiene spoilers». Con `spoiler: true`
   (tras la historia o una misión de capítulo desconocido) también se ocultan
-  y la etiqueta dice «Contiene spoilers».
+  y la etiqueta dice «Contiene spoilers»; la llevan igual los hallazgos de la
+  comunidad que se enviaron marcados con spoilers.
 - `adulto: true`: drogas, contenido sexual o violencia del juego. Solo se ven
   con el interruptor «+18» de la barra del mapa o de «Más filtros», que está
   desactivado por defecto. La primera vez pide confirmación. La elección se

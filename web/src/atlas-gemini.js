@@ -2,8 +2,26 @@
 // Los datos están en investigacion/gemini-21dic.json, pero la web no lo lee: cada
 // ficha se redacta aquí a mano. Ninguna está comprobada: salen «Pendiente de
 // verificación · 1 fuente», salvo el Soldier’s Combat Knife, que el investigador
-// contrastó el 15/12 con dos guías. Quedan fuera los duplicados del atlas, lo
-// que no tiene sitio en el mapa y las recompensas sin lugar concreto.
+// contrastó el 15/12 con dos guías. Quedan fuera los duplicados del atlas
+// (`duplicado_de`), las omitidas (`omitir`) y, además, estas:
+// - Sin lugar en el mapa, porque se consiguen durante una misión: Gil’s Kalinga .50,
+//   DWNPLY’s K17, Donnie’s H&L .38, Roxy’s W-10, Bae-Luxe’s W-10 y Bae-Luxe’s Bat.
+// - Monty’s 1922: durante una misión del capítulo 3 o en Rialto Islands, que no
+//   está en el atlas ni tiene región clara.
+// - Recompensas sin sitio concreto: Tyrone’s W-10 (laboratorios Kitty Litter),
+//   Maibatsu Berserker Sanchez (saltos acrobáticos), Buckingham Black Dragon
+//   Maverick (Under the Bridges) y Lapwing Black Dragon Mallard (Knife Flights).
+// - Sitio sin ficha en el atlas ni región clara: Turnt Nipper .38 (Bobcat Bight),
+//   Russo’s 1922 y Brainwasher 1922 (Sharktooth Island), Candy Suxxx Bat (Peacock
+//   Estates), Chronic Vatra (Mariana County, que abarca Goose Key y el Grassrivers
+//   Visitor Center), y Shack Attack W-14 y Cold War 556 (Richardson Hunting
+//   Supplies, «norte de Mariana County»).
+// - Moneymaker W-10: se compra en Tequesta Guns & Ammo, pero el informe no dice
+//   dónde está esa armería.
+// - Gun Nut SMS-01: encuentro aleatorio en Key Lento, Watson Bay o Ambrosia, sin
+//   un sitio único.
+// - Kolt & Associates 556 (el informe pedía compararla con Kolt 556): es la misma
+//   arma en el mismo escondite de Port Gellhorn, la ficha `kolt-556`.
 //
 // Posición: cada fila nombra su ancla, la ficha del atlas que nombra el mismo
 // sitio o barrio (o una armería de esta lista). La ficha cae cerca del ancla,
@@ -13,31 +31,31 @@ export const revisadoGemini = '21 dic 2026';
 
 // [texto, enlace]. El informe es privado de Pablo y no se enlaza.
 export const geminiSources = {
-  geminiArmas: ['Informe de Gemini (21/12/2026), que cita a Eurogamer, GTABase y GameSpot', null],
+  geminiArmas: ['Informe de Gemini (21/12/2026), que cita a Eurogamer, GTABase, GameSpot, gta-top, Retrobroker y Reddit', null],
   geminiVehiculos: ['Informe de Gemini (21/12/2026), que cita a alcasthq, gta-top, rankedboost y leonidaverse', null],
   powerpyxVariantes: ['PowerPyx · Variantes de armas', 'https://www.powerpyx.com/gta-6-all-weapon-variants-locations/'],
   dexertoSoldier: ['Dexerto · Soldier’s Combat Knife', 'https://www.dexerto.com/wikis/gta-6/weapons/melee-weapons/soldiers-combat-knife/']
 };
 
 // [id, título, ancla, subtipo, texto, opciones]
-// Armerías de las armas que se compran («Compra en …»). Black Eagle ya está en
-// el atlas (puerta, caja y almacén de Balsero) y Richardson Hunting Supplies no
-// tiene zona clara (norte de Mariana County), así que no se añaden.
+// Armerías de las armas que se compran («Compra en …»). No se añaden Black Eagle,
+// que ya está en el atlas (puerta, caja y almacén de Balsero); Richardson Hunting
+// Supplies, sin zona clara (norte de Mariana County); Tequesta Guns & Ammo, porque
+// el informe no dice dónde está, ni Rusty Willis Jr. Hunting Supplies, que solo
+// tiene la región y ninguna arma que la enlace.
 const armerias = [
-  ['chucks-tackle-shot', 'Chuck’s Tackle & Shot', 'key-lento', 'Armerías', 'Tienda de pesca y armas de Key Lento. Aquí se compra la pistola Mahi Nipper .38.'],
+  ['chucks-tackle-shot', 'Chuck’s Tackle & Shot', 'key-lento', 'Armerías', 'Armería de Key Lento. Aquí se compra la pistola Mahi Nipper .38.'],
   ['big-shots', 'Big Shots', 'hamlet', 'Armerías', 'Armería de Hamlet donde se compran las pistolas Sand Storm ES9 y The Silver 1922.'],
   ['quickscope', 'Quickscope', 'downtown', 'Armerías', 'Armería de la Kensinger Tower, en Downtown. Vende la pistola Rogue Alpha DRX por 4.410 $.'],
   ['biffs-gun-supply', 'Biff’s Gun Supply', 'ambrosia', 'Armerías', 'Armería de Ambrosia donde se compra el revólver Jack Sheepe H&L .38.'],
   ['iron-oak', 'Iron & Oak', 'stockyard', 'Armerías', 'Armería de Stockyard. Vende el revólver Iron & Oak WCR1 y el subfusil Dazzler DW-9.'],
   ['phils-ammu-nation', 'Phil’s Ammu-Nation', 'southside', 'Armerías', 'Ammu-Nation de Southside, en Vice City. Vende el revólver Honky Tonk Mustang .357 y el rifle Star Spangled 556.'],
   ['jackson-firearms', 'Jackson Firearms', 'balsero', 'Armerías', 'Armería de Balsero donde se compra el subfusil Spangled Vatra.'],
-  ['tequesta-guns', 'Tequesta Guns & Ammo', 'tequesta', 'Armerías', 'Armería de Tequesta donde se compra el subfusil Moneymaker W-10.'],
   ['vice-city-firearms', 'Vice City Firearms', 'salton', 'Armerías', 'Armería de Salton, en Vice City. Vende la Neon Sunset Type 9.'],
   ['woodhatch', 'Woodhatch', 'capri', 'Armerías', 'Armería de Capri donde se compra la escopeta Woodhatch Longshot.'],
   ['tactical-outlet', 'Tactical Outlet Guns', 'belville', 'Armerías', 'Armería de Belville donde se compra la escopeta Watcher Pro Moreland 850.'],
   ['pawn-gun', 'Pawn & Gun', 'port-gellhorn', 'Armerías', 'Casa de empeños con armas de Port Gellhorn. Vende la escopeta Basher Gorse 425.'],
   ['vice-city-gun-pawn', 'Vice City Gun & Pawn', 'rockridge', 'Armerías', 'Casa de empeños y armería de Rockridge. Vende la escopeta Bruiser Super400 por 5.930 $.'],
-  ['rusty-willis', 'Rusty Willis Jr. Hunting Supplies', 'mount-kalaga', 'Armerías', 'Tienda de caza de la zona de Mount Kalaga donde se compran armas.'],
   ['barrage-gun', 'Barrage Gun Supply', 'southwind', 'Armerías', 'Armería de Southwind donde se compra el rifle Mossy Mediator.'],
   ['prestige-firearms', 'Prestige Firearms', 'ocean-beach', 'Armerías', 'Armería del norte de Ocean Beach. Vende el rifle Vice City Heathen por 5.150 $.']
 ];
@@ -54,7 +72,7 @@ const armas = [
   ['mahi-nipper', 'Mahi Nipper .38', 'chucks-tackle-shot', cortas, 'Pistola que se compra en Chuck’s Tackle & Shot, en Key Lento.'],
   ['low-point-nipper', 'Low Point Nipper .38', 'little-cuba', cortas, 'Escondida en un conducto de la azotea que hay junto a Payday Loans, en Little Cuba. Hay que ir con Lucia para cogerla.'],
   ['zodiac-nipper', 'Zodiac Nipper .38', 'ocean-beach', cortas, 'Botín de la operación ilegal del laboratorio de Ocean Beach.', adulto],
-  ['convict-kalinga', 'Convict Kalinga .50', 'state-prison', cortas, 'En un túnel derrumbado al norte de Leonida State Prison. Hay que recorrerlo a pie para encontrarla.'],
+  ['convict-kalinga', 'Convict Kalinga .50', 'state-prison', cortas, 'En un túnel derrumbado al norte de Leonida State Prison.'],
   ['black-eagle-kalinga', 'Black Eagle Import Kalinga .50', 'black-eagle-m306', cortas, 'Botín de la operación ilegal del almacén de Black Eagle, en Balsero.', {...adulto, related:['black-eagle-m306']}],
   ['sand-storm-es9', 'Sand Storm ES9', 'big-shots', cortas, 'Pistola que se compra en Big Shots, en Hamlet.'],
   ['nite-raptor-k17', 'NITE Raptor K17', 'black-eagle-door', cortas, 'Pistola que se compra en Black Eagle, en Balsero, por 2.050 $.', {related:['black-eagle-door']}],
@@ -64,8 +82,8 @@ const armas = [
   ['san4san-k17', 'SAN4SAN K17', 'stockyard', cortas, 'Botín de la operación ilegal del estudio Sound4Sound, en Stockyard.', adulto],
   ['silver-1922', 'The Silver 1922', 'big-shots', cortas, 'Pistola que se compra en Big Shots, en Hamlet.'],
   ['raul-1922', 'Raul’s 1922', 'stockyard', cortas, 'En la sala de planificación de Raul, en Stockyard. Está disponible al final del capítulo 4 o en el capítulo 5.', {capitulo:5}],
-  ['deadringer-1922', 'Deadringer 1922', 'bonanza', cortas, 'Dentro de una caravana del condado de Lummox. En la misma caravana está la Money Bag 1922.', {related:['money-bag-1922']}],
-  ['money-bag-1922', 'Money Bag 1922', 'deadringer-1922', cortas, 'En la misma caravana del condado de Lummox que la Deadringer 1922.', {related:['deadringer-1922']}],
+  ['deadringer-1922', 'Deadringer 1922', 'bonanza', cortas, 'Dentro de una caravana del condado de Lummox.'],
+  ['money-bag-1922', 'Money Bag 1922', 'bonanza', cortas, 'Dentro de una caravana del condado de Lummox.'],
   ['martha-1922', 'Martha’s 1922', 'moreau', cortas, 'En la chimenea de Outlaw’s Cabin, en Moreau, al norte del condado de Lummox.'],
   ['brian-1922', 'Brian’s 1922', 'hamlet', cortas, 'En el garaje de Brian, en Hamlet, cuando ya has terminado la historia.', {spoiler:true}],
   ['rogue-alpha-drx', 'Rogue Alpha DRX', 'quickscope', cortas, 'Pistola que se compra en Quickscope, en la Kensinger Tower de Downtown, por 4.410 $.'],
@@ -79,7 +97,6 @@ const armas = [
   ['spangled-vatra', 'Spangled Vatra', 'jackson-firearms', subfusiles, 'Subfusil que se compra en Jackson Firearms, en Balsero.'],
   ['double-cross-vatra', 'Double Cross Vatra', 'bobcat-key', subfusiles, 'En el fondo del mar, bajo un yate, frente a Bobcat Key. Hay que bucear para cogerla.'],
   ['kolt-vatra', 'Kolt & Associates Vatra', 'port-gellhorn', subfusiles, 'Botín de la operación ilegal de June Warehouse, en Port Gellhorn.', adulto],
-  ['moneymaker-w10', 'Moneymaker W-10', 'tequesta-guns', subfusiles, 'Subfusil que se compra en Tequesta Guns & Ammo.'],
   ['little-friend-w10', 'Little Friend W-10', 'ocean-beach', subfusiles, 'En la escena de un crimen en un motel de Ocean Beach. Es un encuentro aleatorio y no siempre está.', adulto],
   ['pocketblast-dsg', 'Pocketblast DSG', 'griffin-range', subfusiles, 'Se compra en Griffin Shooting Range cuando consigues el oro en todos sus retos.', {related:['griffin-range']}],
   ['neon-sunset-type9', 'Neon Sunset Type 9', 'vice-city-firearms', subfusiles, 'Se compra en Vice City Firearms, en Salton.'],
@@ -109,13 +126,16 @@ const armas = [
   // lo dice una sola y no entra.
   ['soldiers-knife', 'Soldier’s Combat Knife', 'bobcat-key', cuerpo, 'En la orilla oeste de Bobcat Key hay un tanque medio hundido en la playa: el cuchillo está dentro de la escotilla.',
     {fuentes:['powerpyxVariantes', 'dexertoSoldier'], trust:'verified', reviewedAt:'15 dic 2026'}],
-  ['donnies-knife', 'Donnie’s Knife', 'big-pine', cuerpo, 'En una granja de Big Pine.'],
+  // El investigador (15/12) la sitúa después de una misión de la historia.
+  ['donnies-knife', 'Donnie’s Knife', 'big-pine', cuerpo, 'En una granja de Big Pine.', {spoiler:true}],
   ['cursed-knife', 'Cursed Knife', 'st-lucia-lighthouse-scan', cuerpo, 'En un barco hundido junto al faro de St. Lucia, en Little Hardin Island. Hay que bucear para cogerlo.', {related:['st-lucia-lighthouse-scan']}],
   ['tallaloko-knife', 'Tallaloko Knife', 'tallaloko', cuerpo, 'En una habitación cerrada de Tallaloko Lakeside Resort.'],
+  // Kolt & Associates 556 no entra: el informe pedía compararla con Kolt 556 y es
+  // la misma arma en el mismo escondite de Port Gellhorn (`kolt-556`).
   ['star-spangled-556', 'Star Spangled 556', 'phils-ammu-nation', rifles, 'Rifle de asalto que se compra en Phil’s Ammu-Nation, en Southside, por 3.050 $.'],
   ['vice-city-heathen', 'Vice City Heathen', 'prestige-firearms', rifles, 'Rifle de asalto que se compra en Prestige Firearms, al norte de Ocean Beach, por 5.150 $.'],
   ['kingpin-heathen', 'Kingpin Heathen', 'vespucci-island', rifles, 'Botín de un robo en Vespucci Island.', adulto],
-  ['guardia-fra', 'Guardia Brothers FRA', 'casa-guardia', rifles, 'En Casa Guardia, junto a Little Cuba.', {related:['casa-guardia']}],
+  ['guardia-fra', 'Guardia Brothers FRA', 'casa-guardia', rifles, 'En Casa Guardia, en el sector de Little Cuba.', {related:['casa-guardia']}],
   // El informe pedía comprobar si es la KZ-59 de JanJak’s Garage: es otra variante y otro sitio.
   ['marabunta-kz59', 'Marabunta Grande KZ-59', 'nova', rifles, 'En el desguace Nova Auto de Hamlet. No es la KZ-59 de JanJak’s Garage, que está en La Perle.', {related:['nova', 'janjak-kz59']}],
   ['hauners-hat66', 'Hauners H-AT 66mm', 'conspiracist-type9', 'Armas pesadas', 'Lanzacohetes gratis en el búnker bajo una caravana de Balsero, el mismo de la Conspiracist Type 9. En la tienda cuesta 16.000 $.', {related:['conspiracist-type9']}]
@@ -152,7 +172,7 @@ const vehiculos = [
   ['donk-verus', 'Dinka Donk Verus', 'rockridge', 'Motos', 'Dentro de un contenedor de carga en Rockridge.'],
   ['hung-carbon-rs', 'Nagasaki Hung Carbon RS', 'belville', 'Motos', 'Colgada de un árbol cerca de un bar de moteros de Belville.'],
   ['booty-fcr1000', 'Übermacht Booty FCR 1000', 'vcia', 'Motos', 'En el almacén A de los trasteros del aeropuerto de Vice City.'],
-  ['street-art-squalo', 'Shitzu Street Art Squalo', 'key-lento', 'Barcos', 'Lancha amarrada delante de una casa de la zona de Key Lento.'],
+  ['street-art-squalo', 'Shitzu Street Art Squalo', 'key-lento', 'Barcos', 'Lancha delante de una casa de la zona de Key Lento.'],
   ['cold-case-l35p', 'Lure Predator Cold Case L35P', 'watson-bay', 'Barcos', 'Lancha abandonada en los pantanos de la zona de Watson Bay.'],
   ['lacewing-maverick', 'Buckingham Lacewing Maverick', 'crosstown', 'Aeronaves', 'Helicóptero aparcado en una azotea de Crosstown.']
 ];
@@ -196,7 +216,7 @@ export function fichasGemini(atlas) {
     sitios.set(id,{x,y,region:sitio.region});
     const related = [...(tiendas.has(ancla) ? [ancla] : []),...(vende.get(id) ?? []),...(options.related ?? [])];
     return [id,type,title,sitio.region,x,y,body,undefined,{
-      subtype,approx:true,fuentes:[fuente],reviewedAt:revisadoGemini,capitulo:1,...options,
+      subtype,approx:true,fuentes:[fuente],reviewedAt:revisadoGemini,...options,
       ...(related.length ? {related} : {})
     }];
   }));

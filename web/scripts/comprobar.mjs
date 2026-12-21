@@ -862,6 +862,42 @@ async function community(browser) {
   await page.locator('.find-card [data-point^="community-"]').click();
   await page.waitForSelector('#detail:not([hidden])');
   check((await page.locator('#detail').textContent()).includes('Hallazgo ficticio de prueba'),'comunidad: el hallazgo aprobado se abre en el mapa');
+
+  // Un hallazgo marcado con spoilers: oculto con «Sin spoilers» y, sin ese modo,
+  // con la etiqueta «Contiene spoilers».
+  await page.goto(moderatorBase + '/#hallazgos');
+  await page.locator('#new-find').click();
+  await page.waitForSelector('#find-form:not([hidden])');
+  await form.locator('[name="title"]').fill('Hallazgo ficticio con spoilers');
+  await form.locator('[name="region"]').selectOption('Grassrivers');
+  await form.locator('[name="description"]').fill('Descripción ficticia de un hallazgo marcado con spoilers.');
+  await form.locator('[name="x"]').evaluate((node) => { node.value = '430'; });
+  await form.locator('[name="y"]').evaluate((node) => { node.value = '810'; });
+  await form.locator('[name="spoiler"]').check();
+  await form.locator('[name="consent"]').check();
+  await form.locator('[name="terms"]').check();
+  await form.locator('[type="submit"]').click();
+  await page.waitForFunction(() => document.querySelector('#find-status').textContent.includes('Aportación recibida'));
+  await page.goto(moderatorBase + '/revision.html');
+  await page.locator('[data-review="published"]').first().click();
+  await page.waitForTimeout(500);
+  await page.goto(moderatorBase + '/#explorar');
+  await page.reload();
+  await page.waitForSelector('.map-point');
+  const buscar = async () => {
+    await page.locator('#search').fill('Hallazgo ficticio con spoilers');
+    await page.waitForTimeout(300);
+    return page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id));
+  };
+  const oculto = (await buscar()).length === 0;
+  await page.locator('#spoiler').click();
+  await page.waitForFunction(() => [...document.querySelectorAll('#results .result')].some((node) => node.dataset.id.startsWith('community-')));
+  const visible = await buscar();
+  const zona = await page.locator('#results .result .result-area').first().textContent();
+  await page.locator('#results .result').first().click();
+  const etiqueta = await page.locator('#detail .content-badge').allTextContents();
+  check(oculto && visible.length === 1 && zona.includes('Contiene spoilers') && JSON.stringify(etiqueta) === '["Contiene spoilers"]',
+    'comunidad: un hallazgo con spoilers se oculta con «Sin spoilers» y, sin ese modo, lleva «Contiene spoilers»');
   done();
   await context.close();
 }
@@ -993,7 +1029,7 @@ async function gemini(browser) {
   const fichas = Object.keys(anclasGemini).map((id) => byId.get(id));
   const cuenta = (type) => fichas.filter((entry) => entry?.type === type).length;
   check(fichas.every(Boolean) && new Set(entries.map((entry) => entry.id)).size === entries.length
-    && cuenta('place') === 16 && cuenta('weapon') === 64 && cuenta('vehicle') === 30,
+    && cuenta('place') === 14 && cuenta('weapon') === 63 && cuenta('vehicle') === 30,
     `gemini: ${fichas.length} fichas nuevas (${cuenta('place')} armerías, ${cuenta('weapon')} armas y ${cuenta('vehicle')} vehículos) sin ids repetidos en todo el atlas`);
 
   const cuchillo = byId.get('soldiers-knife');
@@ -1027,6 +1063,8 @@ async function gemini(browser) {
   check(!historia.length && ['furry-dw9','cpd-850'].every((id) => byId.get(id).body.includes('Se puede perder')),
     `gemini: solo las fichas ocultas con «Sin spoilers» nombran misiones de la historia, y las que se pueden perder lo dicen${historia.length ? ' → ' + historia.join(', ') : ''}`);
 
+  const conCapitulo = fichas.filter((entry) => entry.chapter !== undefined).map((entry) => entry.id + ' ' + entry.chapter);
+  check(JSON.stringify(conCapitulo) === '["raul-1922 5"]','gemini: solo Raul’s 1922 lleva capítulo (5); en las demás no consta y no se muestra');
   const adultas = fichas.filter((entry) => entry.adulto).map((entry) => entry.id);
   const spoilers = fichas.filter(ocultaSpoiler).map((entry) => entry.id);
   const context = await browser.newContext({viewport:{width:1440,height:900}});
@@ -1037,7 +1075,7 @@ async function gemini(browser) {
   await page.waitForSelector('.map-point');
   const porDefecto = new Set(await lista());
   check(adultas.length === 17 && !adultas.some((id) => porDefecto.has(id)),`gemini: las ${adultas.length} fichas +18 quedan ocultas sin «+18»`);
-  check(spoilers.length === 3 && !spoilers.some((id) => porDefecto.has(id))
+  check(spoilers.length === 4 && !spoilers.some((id) => porDefecto.has(id))
     && fichas.filter((entry) => !entry.adulto && !ocultaSpoiler(entry)).every((entry) => porDefecto.has(entry.id)),
     `gemini: las ${spoilers.length} de capítulo > 1 o con spoiler quedan ocultas con «Sin spoilers» y las demás se ven`);
 
@@ -1058,8 +1096,8 @@ async function gemini(browser) {
   const texto = await ficha.textContent();
   check((await ficha.locator('.trust-badge').textContent()) === 'Pendiente de verificación · 1 fuente' && await ficha.locator('.entry-sources a.source').count() === 0
     && (await ficha.locator('.entry-sources span.source').textContent()).startsWith('Informe de Gemini (21/12/2026)')
-    && texto.includes('Arma única · Armas cortas · Capítulo 1') && (await ficha.locator('.related-entries').textContent()).includes('Chuck’s Tackle & Shot'),
-    'gemini: la Mahi Nipper .38 sale «Pendiente de verificación · 1 fuente», nombra el informe sin enlace y enlaza su armería');
+    && texto.includes('Arma única · Armas cortas') && !texto.includes('Capítulo') && (await ficha.locator('.related-entries').textContent()).includes('Chuck’s Tackle & Shot'),
+    'gemini: la Mahi Nipper .38 sale «Pendiente de verificación · 1 fuente», sin capítulo porque no consta, nombra el informe sin enlace y enlaza su armería');
   await page.waitForTimeout(1200);
   await page.screenshot({path:shot('gemini-ficha.png')});
   await page.locator('#search').fill('Soldier');
@@ -1077,7 +1115,7 @@ async function gemini(browser) {
   await page.locator('#search').fill('Raul’s 1922');
   const raul = await page.locator('#results [data-id="raul-1922"] .result-area').textContent();
   check(spoilers.every((id) => conSpoilers.has(id)) && area.includes('Contiene spoilers') && JSON.stringify(badge) === '["Contiene spoilers"]'
-    && raul.includes('Capítulo 5 · contiene spoilers'),'gemini: sin «Sin spoilers» salen las tres, y las de capítulo 1 con spoiler llevan «Contiene spoilers»');
+    && raul.includes('Capítulo 5 · contiene spoilers'),`gemini: sin «Sin spoilers» salen las ${spoilers.length}, y las de capítulo 1 con spoiler llevan «Contiene spoilers»`);
   await page.locator('#search').fill('');
   await page.locator('#adult').click();
   await page.locator('#adult-dialog #adult-confirm').click();
