@@ -313,7 +313,9 @@ curl -sS https://atlas.gta6espa.workers.dev/api/community   # 404 en JSON
 
 **Publicado el 14/12/2026** en `https://atlas.gta6espa.workers.dev` (Worker
 `atlas`, 106 archivos). Ese mismo día se publicó el mapa oficial de Leonida en
-teselas (338 archivos, versión `0fc433e6`), con el mismo método. En el entorno de Claude Code en la nube, el proxy cambia
+teselas (338 archivos, versión `0fc433e6`), con el mismo método. El 21/12/2026
+se publicaron las 107 fichas del informe de Gemini (339 archivos, versión
+`1b29c34e`; solo cambiaron 4). En el entorno de Claude Code en la nube, el proxy cambia
 la cabecera `Authorization` de todas las peticiones a `api.cloudflare.com` por
 el token guardado, así que la subida de archivos de wrangler (que usa un JWT
 propio) falla con 401. Se hizo así: los archivos se dejaron en un espacio KV
