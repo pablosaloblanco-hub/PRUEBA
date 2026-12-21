@@ -1,6 +1,7 @@
 import {evidenceLabels, researchSources, researchedEntries, researchFor} from './research.js';
 import { expansion, newSources, officialReferences } from './atlas-update.js';
 import { ampliacion, ampliacionSources, correcciones } from './atlas-ampliacion.js';
+import { fichasGemini, geminiSources } from './atlas-gemini.js';
 
 export const groups = {
   place: { label: 'Lugares', one: 'Lugar', color: '#65efda', icon: 'pin', description: 'Ciudades, barrios y paisajes de Leonida.' },
@@ -26,7 +27,8 @@ export const sources = {
   ocean: ['GTA6 Briefing', 'https://gta6briefing.com/map/ocean-beach'],
   ...newSources,
   ...researchSources,
-  ...ampliacionSources
+  ...ampliacionSources,
+  ...geminiSources
 };
 
 export const regions = ['Vice City', 'Leonida Keys', 'Grassrivers', 'Port Gellhorn', 'Ambrosia', 'Mount Kalaga', 'Leonida Norte', 'Costa Este'];
@@ -100,6 +102,8 @@ export const trustLabels = {
 // Opciones de contenido de cada ficha (Pablo, 09/12):
 // - `capitulo`: número de capítulo; sin el campo cuenta como 1. Con «Sin spoilers»
 //   se ocultan las de capítulo 2 en adelante.
+// - `spoiler`: tras la historia o tras una misión de capítulo desconocido. Se
+//   ocultan con «Sin spoilers» aunque sean del capítulo 1.
 // - `adulto`: drogas, contenido sexual o violencia. Ocultas salvo con «+18».
 // - `fuentes`: claves de `sources`; con una sola, la ficha queda «Pendiente de
 //   verificación · 1 fuente». Sustituye a `source` y `evidence`.
@@ -125,7 +129,9 @@ function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   return entry;
 }
 
-export const entries = [...points, ...expansion, ...researchedEntries, ...ampliacion].map(ficha);
+const atlas = [...points, ...expansion, ...researchedEntries, ...ampliacion].map(ficha);
+// Las fichas del informe de Gemini (21/12) se sitúan junto a su ancla del atlas.
+export const entries = [...atlas, ...fichasGemini(atlas).map(ficha)];
 
 export const featuredGuides = [
   ['safe','Códigos de cajas fuertes y accesos','Busca una combinación para una caja, una puerta o un garaje.'],

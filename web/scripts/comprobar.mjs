@@ -875,8 +875,10 @@ async function ampliacion(browser) {
   const byId = new Map(entries.map((entry) => [entry.id,entry]));
   const fichas = [...nuevas].map((id) => byId.get(id));
   const total = (type) => entries.filter((entry) => entry.type === type).length;
-  check(entries.length === 258 && fichas.length === 85 && byId.has('farm-fix') && new Set(entries.map((entry) => entry.id)).size === entries.length,
-    `ampliación: 85 fichas nuevas sin ids repetidos y ninguna antigua borrada (${entries.length} en total)`);
+  const {anclasGemini} = await import('../src/atlas-gemini.js');
+  const previas = entries.length - Object.keys(anclasGemini).length;
+  check(previas === 258 && fichas.length === 85 && byId.has('farm-fix') && new Set(entries.map((entry) => entry.id)).size === entries.length,
+    `ampliación: 85 fichas nuevas sin ids repetidos y ninguna antigua borrada (${previas} antes de las de Gemini)`);
   check(fichas.every((entry) => entry.trust === 'reported' && entry.approx && !entry.mapped),'ampliación: todas las fichas nuevas quedan «Por contrastar» y como zona aproximada');
   const fuentes = fichas.filter((entry) => {
     const refs = [entry.source,...(entry.evidence ?? [])].map((key) => sources[key]);
@@ -981,6 +983,113 @@ async function ampliacion(browser) {
   await context.close();
 }
 
+// Fichas del informe de Gemini (21/12): datos, fuentes, posición respecto a su
+// ancla, filtros «Sin spoilers» y «+18», y ficha abierta en el mapa.
+async function gemini(browser) {
+  const {entries, sources, regions} = await import('../src/data.js');
+  const {anclasGemini} = await import('../src/atlas-gemini.js');
+  const {worldBox} = await import('../src/mapa.js');
+  const byId = new Map(entries.map((entry) => [entry.id,entry]));
+  const fichas = Object.keys(anclasGemini).map((id) => byId.get(id));
+  const cuenta = (type) => fichas.filter((entry) => entry?.type === type).length;
+  check(fichas.every(Boolean) && new Set(entries.map((entry) => entry.id)).size === entries.length
+    && cuenta('place') === 16 && cuenta('weapon') === 64 && cuenta('vehicle') === 30,
+    `gemini: ${fichas.length} fichas nuevas (${cuenta('place')} armerías, ${cuenta('weapon')} armas y ${cuenta('vehicle')} vehículos) sin ids repetidos en todo el atlas`);
+
+  const cuchillo = byId.get('soldiers-knife');
+  const unaFuente = fichas.filter((entry) => entry !== cuchillo);
+  const mal = unaFuente.filter((entry) => entry.trust !== 'single' || entry.evidence.length
+    || entry.source !== (entry.type === 'vehicle' ? 'geminiVehiculos' : 'geminiArmas') || sources[entry.source][1] !== null).map((entry) => entry.id);
+  check(!mal.length,`gemini: todas salen «Pendiente de verificación · 1 fuente» con el informe sin enlace (armerías y armas, geminiArmas; vehículos, geminiVehiculos)${mal.length ? ' → ' + mal.join(', ') : ''}`);
+  const enlaces = [cuchillo.source,...cuchillo.evidence].map((key) => sources[key]?.[1]);
+  check(cuchillo.trust === 'verified' && enlaces.length === 2 && enlaces.every((href) => href?.startsWith('https://'))
+    && /orilla oeste de Bobcat Key/.test(cuchillo.body) && /escotilla/.test(cuchillo.body),'gemini: el Soldier’s Combat Knife lleva sus 2 fuentes enlazadas (PowerPyx y Dexerto) y sale «Contrastado»');
+
+  const {left,top,width,height} = worldBox;
+  const fuera = fichas.filter((entry) => !(entry.x >= left && entry.x <= left + width && entry.y >= top && entry.y <= top + height)).map((entry) => entry.id);
+  check(!fuera.length,`gemini: todas caen dentro del mundo del atlas${fuera.length ? ' → ' + fuera.join(', ') : ''}`);
+  const sitio = fichas.filter((entry) => {
+    const ancla = byId.get(anclasGemini[entry.id]);
+    return !ancla || !entry.approx || !regions.includes(entry.region) || entry.region !== ancla.region || Math.hypot(ancla.x - entry.x,ancla.y - entry.y) > 12;
+  }).map((entry) => entry.id);
+  check(!sitio.length,`gemini: cada ficha es zona aproximada, está a 12 unidades o menos de su ancla y toma de ella la región${sitio.length ? ' → ' + sitio.join(', ') : ''}`);
+  const juntas = fichas.filter((entry) => entries.some((other) => other !== entry && Math.hypot(other.x - entry.x,other.y - entry.y) < 2)).map((entry) => entry.id);
+  check(!juntas.length,`gemini: ninguna ficha nueva cae encima de otra (≥ 2 unidades)${juntas.length ? ' → ' + juntas.join(', ') : ''}`);
+
+  const tiendas = fichas.filter((entry) => entry.type === 'place');
+  const enlazadas = fichas.filter((entry) => (entry.related ?? []).some((id) => !byId.has(id))
+    || (entry.type === 'weapon' && tiendas.some((tienda) => anclasGemini[entry.id] === tienda.id
+      && !(entry.related.includes(tienda.id) && tienda.related.includes(entry.id))))).map((entry) => entry.id);
+  check(!enlazadas.length && tiendas.every((entry) => entry.subtype === 'Armerías'),`gemini: las armerías son «Lugar · Armerías» y cada arma comprada queda enlazada con su armería en los dos sentidos${enlazadas.length ? ' → ' + enlazadas.join(', ') : ''}`);
+
+  const ocultaSpoiler = (entry) => entry.spoiler || entry.capitulo > 1;
+  const historia = fichas.filter((entry) => /misión(?! secundaria)|presidente|vice6map/i.test(entry.body) && !ocultaSpoiler(entry)).map((entry) => entry.id);
+  check(!historia.length && ['furry-dw9','cpd-850'].every((id) => byId.get(id).body.includes('Se puede perder')),
+    `gemini: solo las fichas ocultas con «Sin spoilers» nombran misiones de la historia, y las que se pueden perder lo dicen${historia.length ? ' → ' + historia.join(', ') : ''}`);
+
+  const adultas = fichas.filter((entry) => entry.adulto).map((entry) => entry.id);
+  const spoilers = fichas.filter(ocultaSpoiler).map((entry) => entry.id);
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  const page = await context.newPage();
+  const done = watch(page,'gemini');
+  const lista = () => page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id));
+  await page.goto(base + '/#explorar');
+  await page.waitForSelector('.map-point');
+  const porDefecto = new Set(await lista());
+  check(adultas.length === 17 && !adultas.some((id) => porDefecto.has(id)),`gemini: las ${adultas.length} fichas +18 quedan ocultas sin «+18»`);
+  check(spoilers.length === 3 && !spoilers.some((id) => porDefecto.has(id))
+    && fichas.filter((entry) => !entry.adulto && !ocultaSpoiler(entry)).every((entry) => porDefecto.has(entry.id)),
+    `gemini: las ${spoilers.length} de capítulo > 1 o con spoiler quedan ocultas con «Sin spoilers» y las demás se ven`);
+
+  await page.locator('#hide-all').click();
+  await page.locator('#categories input[data-type="weapon"]').check();
+  const armas = await lista();
+  const visiblesArmas = entries.filter((entry) => entry.type === 'weapon' && !entry.adulto && !ocultaSpoiler(entry)).length;
+  check(armas.length === visiblesArmas && fichas.filter((entry) => entry.type === 'weapon' && porDefecto.has(entry.id)).every((entry) => armas.includes(entry.id)),
+    `gemini: el filtro de armas deja las ${armas.length} visibles, con las nuevas de Gemini`);
+  await page.waitForTimeout(600);
+  await page.screenshot({path:shot('gemini-armas.png')});
+
+  await page.locator('#show-all').click();
+  await page.locator('#search').fill('Mahi Nipper');
+  await page.locator('#results [data-id="mahi-nipper"]').click();
+  await page.waitForSelector('#detail:not([hidden])');
+  const ficha = page.locator('#detail');
+  const texto = await ficha.textContent();
+  check((await ficha.locator('.trust-badge').textContent()) === 'Pendiente de verificación · 1 fuente' && await ficha.locator('.entry-sources a.source').count() === 0
+    && (await ficha.locator('.entry-sources span.source').textContent()).startsWith('Informe de Gemini (21/12/2026)')
+    && texto.includes('Arma única · Armas cortas · Capítulo 1') && (await ficha.locator('.related-entries').textContent()).includes('Chuck’s Tackle & Shot'),
+    'gemini: la Mahi Nipper .38 sale «Pendiente de verificación · 1 fuente», nombra el informe sin enlace y enlaza su armería');
+  await page.waitForTimeout(1200);
+  await page.screenshot({path:shot('gemini-ficha.png')});
+  await page.locator('#search').fill('Soldier');
+  await page.locator('#results [data-id="soldiers-knife"]').click();
+  const cuchilloLinks = await ficha.locator('.entry-sources a.source').evaluateAll((nodes) => nodes.map((node) => node.href));
+  check((await ficha.locator('.trust-badge').textContent()) === 'Contrastado' && cuchilloLinks.length === 2,'gemini: la ficha del Soldier’s Combat Knife enlaza sus 2 fuentes');
+
+  await page.locator('#search').fill('');
+  await page.locator('#spoiler').click();
+  const conSpoilers = new Set(await lista());
+  await page.locator('#search').fill('EJ’s K17');
+  const area = await page.locator('#results [data-id="ejs-k17"] .result-area').textContent();
+  await page.locator('#results [data-id="ejs-k17"]').click();
+  const badge = await ficha.locator('.content-badge').allTextContents();
+  await page.locator('#search').fill('Raul’s 1922');
+  const raul = await page.locator('#results [data-id="raul-1922"] .result-area').textContent();
+  check(spoilers.every((id) => conSpoilers.has(id)) && area.includes('Contiene spoilers') && JSON.stringify(badge) === '["Contiene spoilers"]'
+    && raul.includes('Capítulo 5 · contiene spoilers'),'gemini: sin «Sin spoilers» salen las tres, y las de capítulo 1 con spoiler llevan «Contiene spoilers»');
+  await page.locator('#search').fill('');
+  await page.locator('#adult').click();
+  await page.locator('#adult-dialog #adult-confirm').click();
+  const todas = new Set(await lista());
+  await page.locator('#search').fill('Zodiac Nipper');
+  await page.locator('#results [data-id="zodiac-nipper"]').click();
+  const adultBadge = await ficha.locator('.content-badge').allTextContents();
+  check(fichas.every((entry) => todas.has(entry.id)) && JSON.stringify(adultBadge) === '["+18"]','gemini: con «+18» y sin «Sin spoilers» se ven todas, y las +18 llevan su etiqueta');
+  done();
+  await context.close();
+}
+
 // Filtros de contenido con tres fichas ficticias inyectadas solo en la prueba
 // (no están en los datos): capítulo 3, +18 y una con una sola fuente.
 const fichasPrueba = `
@@ -1016,9 +1125,12 @@ async function contenido(browser, {storageRoto = false} = {}) {
     return [total,secret];
   };
   const secretos = entries.filter((entry) => entry.type === 'secret').length;
+  // Fichas reales visibles con cada combinación de «Spoilers visibles» y «+18».
+  const visibles = (spoilers, adultos) => entries.filter((entry) =>
+    (spoilers || (!entry.spoiler && entry.capitulo <= 1)) && (adultos || !entry.adulto)).length;
   const [total0,secret0] = await portada();
   const panel0 = Number(await page.locator('#categories label:has(input[data-type="secret"]) .category-number').textContent());
-  check(JSON.stringify(await ids()) === '["prueba-una-fuente"]' && total0 === entries.length + 1 && secret0 === secretos && panel0 === secretos
+  check(JSON.stringify(await ids()) === '["prueba-una-fuente"]' && total0 === visibles(false,false) + 1 && secret0 === secretos && panel0 === secretos
     && await page.locator('#spoiler').getAttribute('aria-pressed') === 'true' && await page.locator('#adult').getAttribute('aria-pressed') === 'false',
     `${label}: por defecto no se ven las fichas de capítulo 3 ni las +18, ni cuentan en portada y panel (${total0} fichas)`);
   if (!storageRoto) {
@@ -1035,7 +1147,7 @@ async function contenido(browser, {storageRoto = false} = {}) {
   await page.locator('#results [data-id="prueba-capitulo-3"]').click();
   const badge = await page.locator('#detail .content-badge').allTextContents();
   check(spoilers.includes('prueba-capitulo-3') && !spoilers.includes('prueba-adulto') && area.includes('Capítulo 3 · contiene spoilers')
-    && JSON.stringify(badge) === '["Capítulo 3 · contiene spoilers"]' && panel1 === secretos + 1 && global1.includes(`de ${entries.length + 2}`),
+    && JSON.stringify(badge) === '["Capítulo 3 · contiene spoilers"]' && panel1 === secretos + 1 && global1.includes(`de ${visibles(true,false) + 2}`),
     `${label}: al desactivar «Sin spoilers» sale la ficha de capítulo 3 con «Capítulo 3 · contiene spoilers» y entra en los recuentos (panel ${panel1}, ${global1.trim().replace(/\s+/g,' ')})`);
   await page.locator('#detail [data-action="visit"]').click();
 
@@ -1053,7 +1165,7 @@ async function contenido(browser, {storageRoto = false} = {}) {
   await page.locator('#results [data-id="prueba-adulto"]').click();
   const adultBadge = await page.locator('#detail .content-badge').allTextContents();
   check(adultos.length === 3 && await page.locator('#adult').getAttribute('aria-pressed') === 'true' && await page.locator('#adult-toggle').isChecked()
-    && JSON.stringify(adultBadge) === '["+18"]' && (await page.locator('#progress-global').textContent()).includes(`1 de ${entries.length + 3}`),
+    && JSON.stringify(adultBadge) === '["+18"]' && (await page.locator('#progress-global').textContent()).includes(`1 de ${visibles(true,true) + 3}`),
     `${label}: tras confirmar, «+18» muestra la ficha para adultos con su etiqueta y la suma al progreso`);
 
   if (storageRoto) {
@@ -1075,7 +1187,7 @@ async function contenido(browser, {storageRoto = false} = {}) {
     const global2 = await page.locator('#progress-global').textContent();
     const progreso = await page.locator('#progress-groups .progress-item').filter({hasText:'Secretos y encargos'}).textContent();
     check(!sinAdultos.includes('prueba-adulto') && otraVez && JSON.stringify(conSpoilers) === '["prueba-adulto","prueba-una-fuente"]'
-      && global2.includes(`0 de ${entries.length + 2}`) && progreso.includes(`0 / ${secretos}`),
+      && global2.includes(`0 de ${visibles(false,true) + 2}`) && progreso.includes(`0 / ${secretos}`),
       `contenido: «Más filtros» repite los dos interruptores y «X de Y encontrados» solo cuenta lo visible (${global2.trim().replace(/\s+/g,' ')})`);
     await page.screenshot({path:shot('filtros-contenido.png')});
   }
@@ -1240,6 +1352,7 @@ try {
   }
   await reducedMotion(browser);
   await ampliacion(browser);
+  await gemini(browser);
   await contenido(browser);
   await contenido(browser,{storageRoto:true});
   if (withMedia) {

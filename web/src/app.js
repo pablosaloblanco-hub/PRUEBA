@@ -246,12 +246,22 @@ function contentVisible(entry) {
   return (!safeMode || (!entry.spoiler && (entry.capitulo ?? 1) <= 1)) && (adultMode || !entry.adulto);
 }
 
+// «Capítulo N · contiene spoilers» con capítulo 2 en adelante y «Contiene
+// spoilers» en las de capítulo 1 marcadas con `spoiler` (tras la historia o
+// tras una misión de capítulo desconocido).
+function spoilerText(entry) {
+  if ((entry.capitulo ?? 1) > 1) return `Capítulo ${entry.capitulo} · contiene spoilers`;
+  return entry.spoiler ? 'Contiene spoilers' : '';
+}
+
 function contentNote(entry) {
-  return `${(entry.capitulo ?? 1) > 1 ? ` · Capítulo ${entry.capitulo} · contiene spoilers` : ''}${entry.adulto ? ' · +18' : ''}`;
+  const spoiler = spoilerText(entry);
+  return `${spoiler ? ' · ' + spoiler : ''}${entry.adulto ? ' · +18' : ''}`;
 }
 
 function contentBadges(entry) {
-  return `${(entry.capitulo ?? 1) > 1 ? `<span class="content-badge" data-content="spoiler">Capítulo ${entry.capitulo} · contiene spoilers</span>` : ''}${
+  const spoiler = spoilerText(entry);
+  return `${spoiler ? `<span class="content-badge" data-content="spoiler">${spoiler}</span>` : ''}${
     entry.adulto ? '<span class="content-badge" data-content="adult">+18</span>' : ''}`;
 }
 
