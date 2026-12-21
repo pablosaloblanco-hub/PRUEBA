@@ -13,8 +13,8 @@
 //   Maverick (Under the Bridges) y Lapwing Black Dragon Mallard (Knife Flights).
 // - Sitio sin ficha en el atlas ni región clara: Turnt Nipper .38 (Bobcat Bight),
 //   Russo’s 1922 y Brainwasher 1922 (Sharktooth Island), Candy Suxxx Bat (Peacock
-//   Estates), Chronic Vatra (Mariana County, que abarca Goose Key y el Grassrivers
-//   Visitor Center), y Shack Attack W-14 y Cold War 556 (Richardson Hunting
+//   Estates), Chronic Vatra (Mariana County: el atlas solo sitúa allí el Grassrivers
+//   Visitor Center, que no basta para ubicarla), y Shack Attack W-14 y Cold War 556 (Richardson Hunting
 //   Supplies, «norte de Mariana County»).
 // - Moneymaker W-10: se compra en Tequesta Guns & Ammo, pero el informe no dice
 //   dónde está esa armería.
