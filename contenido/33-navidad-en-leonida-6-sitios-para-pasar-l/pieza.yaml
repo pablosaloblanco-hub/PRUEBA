@@ -4,7 +4,7 @@ formato: carrusel
 redes:
 - instagram
 - tiktok
-estado: revisada
+estado: programada
 fecha: 2026-12-23 10:00
 tema_hashtag: '#NavidadEnLeonida'
 objetivo: comentar el número del plan y guardar (último feed antes de Navidad); bandeja de Notion CAR-20261222
@@ -99,3 +99,11 @@ historial:
   nota: 'revisor: ok. Vice_City_13 vale en la 3/8 (tarima pequeña y vestida, espalda con top tapada por el rótulo,
     botella de fondo sin etiqueta, fuera de primer plano). Márgenes de 54-62 px de la plantilla sin problema en
     IG ni en TikTok foto. Falta confirmar en Metricool que el 23/12 no hay otro feed de IG (sin programado.json)'
+- fecha: 2026-12-22 14:26
+  estado: subida
+  quien: Claude
+  nota: '8 JPG en Drive (Publicaciones). Autorizada por Pablo el 22/12: CAR-20261222 v1, IG + TikTok, 23/12 10:00'
+- fecha: 2026-12-22 14:26
+  estado: programada
+  quien: Claude
+  nota: 'Metricool: carrusel de IG y modo foto de TikTok, 23/12 10:00, ambos PENDING'
