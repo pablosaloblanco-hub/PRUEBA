@@ -19,6 +19,7 @@ Esta sección de Reels enseña ubicaciones escondidas, easter eggs, coches raros
 
 ## Escondites en las grabaciones de Pablo (Pablo, 22/12)
 Cada vez que se analiza una grabación de Pablo, antes que los choques o los momentos graciosos, se buscan los tramos en los que **va a la ubicación de un coche, un reloj o un arma y se lleva el artículo exclusivo**. Cada uno da una guía «dónde encontrar» con su propio gameplay.
+La lista de sitios para grabar, con un código por escondite (E01, E02…), está en `docs/guion-grabacion.md`. Pablo llama a cada archivo con su código.
 1. **Localizar.** Con `python -m gta6espa detectar` y las hojas de fotogramas, se buscan el mapa con la marca, la llegada al sitio, el objeto a la vista y el aviso del juego al cogerlo o el coche ya conducido. Se apuntan el archivo y el tramo exacto (`mm:ss–mm:ss`) de cada paso.
 2. **Identificar.** Se anota el nombre del objeto tal y como sale en pantalla y la zona del juego. Si no se lee en la grabación, se deja como «sin identificar» y se pregunta a Pablo.
 3. **Verificar.** El `investigador` comprueba los pasos, con 2 fuentes serias e independientes o una oficial de Rockstar, y el `coordinador` los apunta en el LÉEME. Lo que no se ve en la grabación ni está verificado no entra en el texto.
