@@ -17,6 +17,14 @@ Esta sección de Reels enseña ubicaciones escondidas, easter eggs, coches raros
 5. **Al llegar,** camina despacio, gira la cámara 360° y acércate al secreto. Interactúa con él y quédate 5 segundos más. Si es de día, mejor.
 6. **Si es una misión secundaria,** graba hasta que aparezca quien la da o el cartel, y para ahí.
 
+## Escondites en las grabaciones de Pablo (Pablo, 22/12)
+Cada vez que se analiza una grabación de Pablo, antes que los choques o los momentos graciosos, se buscan los tramos en los que **va a la ubicación de un coche, un reloj o un arma y se lleva el artículo exclusivo**. Cada uno da una guía «dónde encontrar» con su propio gameplay.
+1. **Localizar.** Con `python -m gta6espa detectar` y las hojas de fotogramas, se buscan el mapa con la marca, la llegada al sitio, el objeto a la vista y el aviso del juego al cogerlo o el coche ya conducido. Se apuntan el archivo y el tramo exacto (`mm:ss–mm:ss`) de cada paso.
+2. **Identificar.** Se anota el nombre del objeto tal y como sale en pantalla y la zona del juego. Si no se lee en la grabación, se deja como «sin identificar» y se pregunta a Pablo.
+3. **Verificar.** El `investigador` comprueba los pasos, con 2 fuentes serias e independientes o una oficial de Rockstar, y el `coordinador` los apunta en el LÉEME. Lo que no se ve en la grabación ni está verificado no entra en el texto.
+4. **Encargar.** Cada escondite va como ficha de la bandeja de Notion, con turno de ChatGPT, archivo y tramos, pasos verificados y la receta de guía de `docs/estilo-reels.md`. Solo se monta aquí si Pablo lo pide para esa pieza.
+5. **Límites.** Las armas se ven y se recogen, nunca se dispara ni se apunta a personas (`docs/normas-gameplay.md`). Nada de cinemáticas ni de nada que dependa de pasar del capítulo 1. No se repiten tramos ya usados (lista en las «Pautas comunes» de Notion y en las `notas` de `contenido/*/pieza.yaml`).
+
 ## Candidatos (lista del investigador, 24/11, SIN VERIFICAR)
 No se ha podido leer ninguna página, por un bloqueo de red: los datos salen de los resúmenes del buscador. Las rutas son orientativas y cada sitio se da por bueno cuando Pablo lo encuentra y lo graba.
 
