@@ -5,7 +5,8 @@
 // en 1440×900 y 390×844, y guarda capturas en CAPTURAS (por defecto, en el
 // directorio temporal del sistema). Con wrangler instalado (`npm install`),
 // sirve además la compilación de Cloudflare sin comunidad con `wrangler dev`
-// y la recorre a 1280, 768 y 360 px. Uso: npm run comprobar
+// y la recorre a 1280, 768 y 360 px. También vigila que ningún arma ni vehículo
+// salga repetido en el mapa y los enlaces antiguos. Uso: npm run comprobar
 import { execFileSync, spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -1245,8 +1246,8 @@ async function ampliacion(browser) {
   const fichas = [...nuevas].map((id) => byId.get(id));
   // Lo visible por defecto («Sin spoilers» activado y «+18» oculto).
   const total = (type) => entries.filter((entry) => entry.type === type && (entry.capitulo ?? 1) <= 1 && !entry.spoiler && !entry.adulto).length;
-  check(entries.length === 619 && fichas.length === 85 && fichas.every(Boolean) && byId.has('farm-fix') && new Set(entries.map((entry) => entry.id)).size === entries.length,
-    `ampliación: 85 fichas nuevas sin ids repetidos y ninguna antigua borrada (${entries.length} en total con la ronda 3)`);
+  check(entries.length === 613 && fichas.length === 85 && fichas.every(Boolean) && byId.has('farm-fix') && new Set(entries.map((entry) => entry.id)).size === entries.length,
+    `ampliación: 85 fichas nuevas sin ids repetidos y ninguna antigua borrada (${entries.length} en total con la ronda 3, sin sus 6 repetidas)`);
   check(fichas.every((entry) => entry.trust === 'reported' && entry.approx && !entry.mapped),'ampliación: todas las fichas nuevas quedan «Por contrastar» y como zona aproximada');
   const fuentes = fichas.filter((entry) => {
     const refs = [entry.source,...(entry.evidence ?? [])].map((key) => sources[key]);
@@ -1355,9 +1356,10 @@ async function ampliacion(browser) {
 // Informe de Gemini (21/12) en el Atlas v4: 105 de sus 107 filas ya están en el
 // catálogo (catalogo.js y atlas-ronda3.js) y no se repiten; las 2 que faltaban
 // llegan con él como «Pendiente de verificación · 1 fuente», junto a su ancla.
-const palabras = (text) => String(text ?? '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[’'`]/g,'')
+const palabras = (text) => String(text ?? '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/\([^)]*\)/g,' ').replace(/[’'`]/g,'')
   .replace(/&/g,' and ').replace(/[^a-z0-9.]+/g,' ').replace(/\b(\w+)s\b/g,'$1').trim().split(' ').filter(Boolean);
-// Mismo nombre: todas las palabras de uno están en el otro (sin marca ni plurales).
+// Mismo nombre: todas las palabras de uno están en el otro (sin plurales ni lo
+// que va entre paréntesis, que en las fichas de Gemini es el sitio).
 const mismoNombre = (a, b) => {
   const [x,y] = [palabras(a),palabras(b)];
   const comunes = y.filter((word) => x.includes(word)).length;
@@ -1403,9 +1405,16 @@ async function gemini(browser) {
   check(ocultaba.length === 4 && !destapadas.length && byId.get('arma-donnies-knife').spoiler && elemento('arma-donnies-knife').spoiler,
     `gemini: las ${ocultaba.length} filas que «Sin spoilers» ocultaba siguen ocultas en el catálogo (Donnie’s Knife lleva su marca de spoiler)${destapadas.length ? ' → ' + destapadas.join(', ') : ''}`);
 
-  const mal = fichas.filter((entry) => entry.trust !== 'single' || entry.evidence.length || entry.chapter !== undefined || entry.adulto || entry.spoiler
+  const mal = fichas.filter((entry) => entry.trust !== 'single' || entry.evidence.length || entry.capitulo !== 1 || entry.capituloNota !== 'estimado' || entry.adulto || entry.spoiler
     || entry.source !== (entry.type === 'vehicle' ? 'geminiVehiculos' : 'geminiArmas') || sources[entry.source][1] !== null).map((entry) => entry.id);
-  check(!mal.length,`gemini: las nuevas salen «Pendiente de verificación · 1 fuente» con el informe sin enlace, sin capítulo (no consta) ni +18${mal.length ? ' → ' + mal.join(', ') : ''}`);
+  check(!mal.length,`gemini: las nuevas salen «Pendiente de verificación · 1 fuente» con el informe sin enlace, capítulo 1 estimado (no consta) y sin +18${mal.length ? ' → ' + mal.join(', ') : ''}`);
+  // Llevan el nombre de su elemento del catálogo con el sitio entre paréntesis, y
+  // ese elemento las enlaza («Ver en el mapa»). El H-AT es un arma de tienda.
+  const enlace = (id) => elementos.find((item) => item.ficha === id);
+  const nombradas = fichas.filter((entry) => !enlace(entry.id) || !entry.title.startsWith(enlace(entry.id).nombre + ' (')).map((entry) => entry.id);
+  check(fichas.length === 2 && !nombradas.length && byId.get('hauners-hat66').etiqueta === 'Arma de tienda' && enlace('hauners-hat66').tipo === 'normal',
+    `gemini: el ’96 Pegassi Infernus y el Hauners H-AT llevan el nombre de su arma o vehículo del catálogo, que las enlaza, y el H-AT sale como «Arma de tienda»${nombradas.length ? ' → ' + nombradas.join(', ') : ''}`);
+  check(!existsSync(join(root,'investigacion')),'gemini: el informe (gemini-21dic.json) no está en web/: vive en trabajo/, fuera del repositorio público');
   const {left,top,width,height} = worldBox;
   const sitio = fichas.filter((entry) => {
     const ancla = byId.get(anclasGemini[entry.id]);
@@ -1434,12 +1443,12 @@ async function gemini(browser) {
   const ficha = page.locator('#detail');
   check(peticiones.length > 0 && infernus.includes('infernus-96') && (await ficha.locator('.trust-badge').textContent()) === 'Pendiente de verificación · 1 fuente'
     && await ficha.locator('.entry-sources a.source').count() === 0 && (await ficha.locator('.entry-sources span.source').textContent()).startsWith('Informe de Gemini (21/12/2026)')
-    && !(await ficha.textContent()).includes('Capítulo'),'gemini: con el catálogo llega el ’96 Infernus, «Pendiente de verificación · 1 fuente», que nombra el informe sin enlace y no lleva capítulo');
+    && (await ficha.textContent()).includes('Capítulo 1 (estimado)'),'gemini: con el catálogo llega el ’96 Pegassi Infernus, «Pendiente de verificación · 1 fuente», que nombra el informe sin enlace, con el capítulo 1 estimado');
   await page.waitForTimeout(800);
   await page.screenshot({path:shot('gemini-ficha.png')});
   await buscar('Hauners');
   await page.locator('#results [data-id="hauners-hat66"]').click();
-  check((await ficha.locator('.related-entries').textContent()).includes('Conspiracist Type 9'),'gemini: el Hauners H-AT 66mm enlaza la Conspiracist Type 9 del catálogo, en el mismo búnker');
+  check((await ficha.locator('.related-entries').textContent()).includes('Conspiracist Type 9'),'gemini: el Hauners H-AT enlaza la Conspiracist Type 9 del catálogo, en el mismo búnker');
   const mahi = await buscar('Mahi Nipper');
   const lacewing = await buscar('Lacewing Maverick');
   check(JSON.stringify(mahi) === '["arma-mahi-nipper-38"]' && !lacewing.includes('lacewing-maverick'),
@@ -1473,6 +1482,158 @@ async function gemini(browser) {
   await shared.close();
 }
 
+// Duplicados (revisión del 22/12): cada arma o vehículo sale en una sola ficha
+// del mapa entre las fijas, la ronda 3, el catálogo y el informe de Gemini. Se
+// comparan los nombres sin marca, calibre, año, «GTA 6» ni lo que va entre
+// paréntesis (salvo una numeración como «(2/4)»), y las fichas del mismo tipo a
+// menos de 20 unidades cuando el nombre de una contiene el de la otra. Y la que
+// queda conserva lo más estricto de cada fuente: si la ficha retirada o la fila
+// de Gemini eran +18, de un capítulo mayor o con spoilers, también lo es.
+const marcas = /\b(hawk and little|vom feuer|fortune and son|mason and keen|deever tech|zhang wu|adb|arras|bzi|duke|fairview|girardi|goodwin|hauners|hillinger|klose|kozlov|schlamm|scorpio|shrewsbury|wortham|albany|annis|benefactor|bf|bravado|brute|buckingham|canis|classique|coil|declasse|dinka|dundreary|emperor|enus|gallivanter|granforma|grotti|hvy|imponte|invetero|jobuilt|karin|lampadati|lure|maibatsu|mammoth|mtl|nagasaki|obey|ocelot|pegassi|pfister|piccia|principe|progen|schyster|shitzu|truffade|ubermacht|vapid|western|willard)\b/g;
+const genericas = new Set(['de','del','la','el','los','las','en','y','and','the','of','pistola','revolver','subfusil','escopeta','rifle','fusil']);
+const nombreObjeto = (text) => [...new Set(String(text ?? '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'')
+  .replace(/\((?!\d+\/\d+\))[^)]*\)/g,' ').replace(/[’'`]\d{2}\b/g,' ').replace(/[’'`]/g,'').replace(/&/g,' and ').replace(/\bgta\s*(6|vi)\b/g,' ')
+  .replace(marcas,' ').replace(/(^|\s)\.\d+\b/g,' ').replace(/\b\d+\s*mm\b/g,' ').replace(/[^a-z0-9/]+/g,' ').trim().split(' ')
+  .map((word) => word.replace(/(?<=\w\w)s$/,'')).filter((word) => word && !genericas.has(word)))].sort();
+
+async function duplicados() {
+  const datos = await import('../src/data.js');
+  const ronda = await import('../src/atlas-ronda3.js');
+  const {fichasCatalogo,armas,vehiculos} = await import('../src/catalogo.js');
+  const informe = await import('../src/atlas-gemini.js');
+  const fijas = await fichasFijas();
+  const ids = new Set(fijas.map((entry) => entry.id));
+  const antes = [...fijas,...fichasCatalogo.filter(([id]) => !ids.has(id)).map(datos.ficha)];
+  const mapa = [...antes,...datos.sumarGemini(informe,antes)];
+  const byId = new Map(mapa.map((entry) => [entry.id,entry]));
+  const claves = mapa.map((entry) => nombreObjeto(entry.title));
+  const contiene = (a, b) => a.length && b.length && (a.every((word) => b.includes(word)) || b.every((word) => a.includes(word)));
+  const repetidas = [];
+  mapa.forEach((a,i) => mapa.slice(i + 1).forEach((b,k) => {
+    const [ka,kb] = [claves[i],claves[i + 1 + k]];
+    if (a.type !== b.type) return;
+    const igual = ka.length && ka.join(' ') === kb.join(' ');
+    const cerca = ['weapon','vehicle'].includes(a.type) && Math.hypot(a.x - b.x,a.y - b.y) < 20 && contiene(ka,kb);
+    if (igual || cerca) repetidas.push(`${a.id} = ${b.id}`);
+  }));
+  check(!repetidas.length,`duplicados: ningún arma ni vehículo sale en dos fichas del mapa (fijas, ronda 3, catálogo y Gemini: ${mapa.length} fichas)${repetidas.length ? ' → ' + repetidas.join(', ') : ''}`);
+
+  // Lo que queda (ficha del mapa y su arma o vehículo del catálogo) frente a cada
+  // fuente que lo nombra: la ficha retirada de la ronda 3 o la fila de Gemini.
+  const elementos = [...armas,...vehiculos];
+  const quedan = (id) => [byId.get(id),elementos.find((item) => item.id === id || (item.ficha && item.ficha === id))].filter(Boolean);
+  const filaRonda3 = new Map(ronda.ronda3.map((fila) => [fila[0],datos.ficha(fila)]));
+  const floja = (origen, cosa) => (origen.adulto && !cosa.adulto) || (origen.capitulo ?? 1) > (cosa.capitulo ?? 1)
+    || (origen.spoiler && !cosa.spoiler && (cosa.capitulo ?? 1) <= 1);
+  const sustituidas = Object.entries(ronda.sustituidas);
+  const malRetiradas = sustituidas.filter(([id,queda]) => byId.has(id) || !byId.has(queda) || !filaRonda3.has(id)
+    || quedan(queda).some((cosa) => floja(filaRonda3.get(id),cosa))).map(([id]) => id);
+  check(sustituidas.length >= 6 && sustituidas.every(([id]) => ronda.retiradas.includes(id)) && !malRetiradas.length,
+    `duplicados: las ${sustituidas.length} fichas de la ronda 3 que repetían el catálogo se retiran, y la que queda (y su arma o vehículo) conserva su +18, su capítulo y sus spoilers${malRetiradas.length ? ' → ' + malRetiradas.join(', ') : ''}`);
+  const malGemini = Object.entries(informe.enCatalogo).filter(([id,queda]) => !quedan(queda).length
+    || quedan(queda).some((cosa) => floja(informe.opcionesGemini[id],cosa))).map(([id]) => id);
+  const adultas = Object.keys(informe.enCatalogo).filter((id) => informe.opcionesGemini[id].adulto).length;
+  check(!malGemini.length,`duplicados: las ${adultas} filas +18 del informe de Gemini que ya están en el catálogo siguen +18 en su ficha y en su arma o vehículo, con su capítulo y sus spoilers${malGemini.length ? ' → ' + malGemini.join(', ') : ''}`);
+  const little = [byId.get('arma-little-friend-w-10'),elementos.find((item) => item.ficha === 'arma-little-friend-w-10')];
+  check(informe.enCatalogo['little-friend-w10'] === 'arma-little-friend-w-10' && !byId.has('scarface-sunlite') && little.every((cosa) => cosa?.adulto && cosa.capitulo === 3)
+    && claves.filter((clave) => clave.join(' ') === nombreObjeto('Little Friend W-10').join(' ')).length === 1,
+    'duplicados: Little Friend W-10 queda en una sola ficha, +18 y del capítulo 3, en el mapa y en el catálogo');
+}
+
+// Enlaces antiguos (?p=) y «Mi partida» con ids del informe de Gemini que se
+// publicaron el 21/12 o de fichas retiradas por repetidas; y la ficha a 360 px.
+async function enlacesAntiguos(browser) {
+  const context = await browser.newContext({viewport:{width:1440,height:900}});
+  const page = await context.newPage();
+  const done = watch(page,'enlaces antiguos');
+  const avisa = (texto) => page.waitForFunction((texto) => document.querySelector('#toast.visible')?.textContent === texto,texto,{timeout:8000}).then(() => true,() => false);
+
+  // Una ficha +18 (y del capítulo 3): pide la confirmación de «+18» como cualquier otra.
+  await page.goto(base + '/?p=little-friend-w10');
+  const aviso18 = await avisa('La ubicación es +18 y tiene spoilers. Activa «+18» y los spoilers en el mapa para verla.');
+  const oculta = await page.locator('#detail').isHidden();
+  await page.locator('#adult').click();
+  const pide = await page.locator('#adult-dialog').isVisible();
+  await page.locator('#adult-confirm').click();
+  const faltanSpoilers = await avisa('La ubicación incluye spoilers. Actívalos en el mapa para verla.');
+  const sigueOculta = await page.locator('#detail').isHidden();
+  await page.locator('#spoiler').click();
+  await page.waitForSelector('#detail:not([hidden])',{timeout:8000}).catch(() => {});
+  const little = await page.locator('#detail').textContent();
+  const marcas18 = await page.locator('#detail .content-badge').allTextContents();
+  check(aviso18 && oculta && pide && faltanSpoilers && sigueOculta && little.includes('Little Friend W-10') && marcas18.includes('+18') && marcas18.some((texto) => texto.includes('Capítulo 3')),
+    `enlaces antiguos: ?p=little-friend-w10 no abre nada hasta confirmar «+18» y, por su capítulo 3, quitar «Sin spoilers»; después abre la Little Friend W-10 del catálogo (${marcas18.join(', ')})`);
+
+  // Sin punto en el mapa: abre la tarjeta del catálogo.
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(base + '/?p=dazzler-dw9');
+  const dazzler = await page.waitForFunction(() => location.hash === '#armas' && document.querySelector('#item-arma-dazzler-dw-9.is-destacado')?.offsetParent,null,{timeout:8000}).then(() => true,() => false);
+  await page.waitForTimeout(400);
+  const foco = await page.evaluate(() => document.activeElement?.id);
+  check(dazzler && foco === 'item-arma-dazzler-dw-9',`enlaces antiguos: ?p=dazzler-dw9 (sin punto en el mapa) abre «Armas» con la tarjeta de la Dazzler DW-9 marcada y con el foco (#${foco})`);
+  await page.goto(base + '/?p=monster-futo');
+  const futoAviso = await avisa('Este vehículo incluye spoilers. Actívalos para verlo.');
+  const enVehiculos = await page.evaluate(() => location.hash);
+  await page.locator('#vehiculos [data-toggle="spoiler"]').click();
+  const futo = await page.waitForSelector('#item-veh-monster-futo.is-destacado',{timeout:8000}).then(() => true,() => false);
+  check(futoAviso && enVehiculos === '#vehiculos' && futo,'enlaces antiguos: ?p=monster-futo (capítulo 3, sin punto) abre «Vehículos», avisa de los spoilers y, al activarlos, marca su tarjeta');
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(base + '/?p=ficha-que-no-existe');
+  check(await avisa('Ese enlace es de una ficha que ya no está en el atlas.'),'enlaces antiguos: un enlace a una ficha que ya no existe lo dice con un aviso breve');
+
+  // «Mi partida»: los ids de Gemini y de las retiradas pasan a los del catálogo.
+  const ruta = {id:'personal-0123456789ab',title:'Ruta antigua',stops:['mahi-nipper','vice-beach']};
+  await page.evaluate((ruta) => localStorage.setItem('gta6espa-atlas:progress',JSON.stringify({
+    saved:['mahi-nipper','little-friend-w10'],visited:['dazzler-dw9','scarface-sunlite','mahi-nipper','vice-beach'],routes:[ruta],savedRoutes:[]})),ruta);
+  await page.goto(base + '/#mi-partida');
+  await page.reload();
+  await page.waitForSelector('html[data-catalogo="listo"]');
+  await page.waitForTimeout(300);
+  const guardado = await page.evaluate(() => JSON.parse(localStorage.getItem('gta6espa-atlas:progress')));
+  const lista = await page.locator('#progress-saved').textContent();
+  check(JSON.stringify(guardado.saved) === '["arma-mahi-nipper-38","arma-little-friend-w-10"]'
+    && JSON.stringify(guardado.visited) === '["arma-dazzler-dw-9","arma-little-friend-w-10","arma-mahi-nipper-38","vice-beach"]'
+    && JSON.stringify(guardado.routes[0]?.stops) === '["arma-mahi-nipper-38","vice-beach"]' && lista.includes('Mahi Nipper .38'),
+    `enlaces antiguos: «Mi partida» pasa a los del catálogo los ids de Gemini y de las retiradas (guardados, encontrados y paradas), los guarda y enseña la Mahi Nipper .38 (${guardado.saved.join(', ')})`);
+
+  // Las 2 fichas nuevas de Gemini, enlazadas desde su arma o vehículo del catálogo.
+  const verEnMapa = async (vista, busqueda, id) => {
+    await page.goto(base + '/#' + vista);
+    await page.waitForSelector(`#${vista} .item-card`);
+    await page.locator(`#${vista} [data-cat-buscar]`).fill(busqueda);
+    await page.waitForTimeout(300);
+    return page.locator(`#item-${id} [data-point]`).getAttribute('data-point',{timeout:3000}).catch(() => null);
+  };
+  const infernus = await verEnMapa('vehiculos','Pegassi Infernus','veh-base-96-pegassi-infernus');
+  const hat = await verEnMapa('armas','Hauners H-AT','arma-hauners-h-at');
+  check(infernus === 'infernus-96' && hat === 'hauners-hat66',`gemini: el ’96 Pegassi Infernus y el Hauners H-AT del catálogo tienen «Ver en el mapa» hacia su ficha nueva (${infernus}, ${hat})`);
+  done();
+  await context.close();
+
+  // A 360 px: botones de la ficha y fichas relacionadas de 44 px, y crédito del mapa de 12 px o más.
+  const movil = await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  const phone = await movil.newPage();
+  const phoneDone = watch(phone,'ficha a 360 px');
+  await phone.goto(base + '/?p=hauners-hat66');
+  await phone.waitForSelector('#detail:not([hidden])',{timeout:10000}).catch(() => {});
+  await phone.waitForTimeout(600);
+  const medidas = await phone.evaluate(() => ({
+    acciones:[...document.querySelectorAll('#detail .detail-actions .minor')].map((node) => Math.round(node.getBoundingClientRect().height)),
+    relacionadas:[...document.querySelectorAll('#detail .related-entries .minor')].map((node) => Math.round(node.getBoundingClientRect().height)),
+    credito:parseFloat(getComputedStyle(document.querySelector('#map-credit')).fontSize),
+    texto:document.querySelector('#detail').textContent
+  }));
+  check(medidas.acciones.length >= 3 && medidas.relacionadas.length >= 1 && [...medidas.acciones,...medidas.relacionadas].every((alto) => alto >= 44),
+    `ficha a 360 px: «Guardar», «Añadir a ruta», «Enlace» y la ficha relacionada miden 44 px de alto o más (${medidas.acciones.join(', ')} · ${medidas.relacionadas.join(', ')})`);
+  check(medidas.credito >= 12,`mapa a 360 px: el crédito «Mapa: Rockstar Games» va a ${medidas.credito} px (12 o más)`);
+  check(medidas.texto.includes('Hauners H-AT (gratis en el búnker de Balsero)') && medidas.texto.includes('Arma de tienda · Armas pesadas · Capítulo 1 (estimado)')
+    && !medidas.texto.includes('Arma única') && medidas.texto.includes('Pendiente de verificación · 1 fuente'),
+    'gemini: el Hauners H-AT sale como «Arma de tienda» (no «Arma única»), con el capítulo 1 estimado y «Pendiente de verificación · 1 fuente»');
+  await phone.screenshot({path:shot('ficha-360.png')});
+  phoneDone();
+  await movil.close();
+}
+
 // Ronda 3 (14 dic): 362 fichas nuevas, ninguna «Confirmado», todas con fuentes
 // y capítulo; y el catálogo de armas, vehículos y aeronaves que se suma al mapa.
 async function ronda3() {
@@ -1483,9 +1644,9 @@ async function ronda3() {
   const {ronda3: filas,retiradas,correccionesRonda3} = await import('../src/atlas-ronda3.js');
   const {fichasCatalogo,catalogoSources,armas,vehiculos} = await import('../src/catalogo.js');
   const byId = new Map(entries.map((entry) => [entry.id,entry]));
-  const fichas = filas.map(([id]) => byId.get(id));
-  check(filas.length === 362 && fichas.every(Boolean) && retiradas.every((id) => !byId.has(id)) && Object.keys(correccionesRonda3).every((id) => byId.has(id)),
-    `ronda 3: 362 fichas nuevas, ${retiradas.length} retirada y ${Object.keys(correccionesRonda3).length} correcciones aplicadas`);
+  const fichas = filas.filter(([id]) => !retiradas.includes(id)).map(([id]) => byId.get(id));
+  check(filas.length === 362 && fichas.length === 356 && fichas.every(Boolean) && retiradas.every((id) => !byId.has(id)) && Object.keys(correccionesRonda3).every((id) => byId.has(id)),
+    `ronda 3: 362 fichas nuevas (${filas.length - fichas.length} retiradas por repetir el catálogo), ${retiradas.length} retiradas en total y ${Object.keys(correccionesRonda3).length} correcciones aplicadas`);
   check(fichas.every((entry) => ['reported','single'].includes(entry.trust) && entry.approx),'ronda 3: ninguna ficha nueva sale como «Confirmado»; son «Probable» o «una fuente» y zona aproximada');
   const sinFuente = fichas.filter((entry) => [entry.source,...(entry.evidence ?? [])].some((key) => !sources[key]) || (entry.trust === 'reported' && 1 + (entry.evidence?.length ?? 0) < 2)).map((entry) => entry.id);
   check(!sinFuente.length,`ronda 3: cada ficha nombra fuentes que existen (2 si es «Probable»)${sinFuente.length ? ' → ' + sinFuente.slice(0,5).join(', ') : ''}`);
@@ -1494,7 +1655,11 @@ async function ronda3() {
   const nuevas = fichasCatalogo.filter(([id]) => !ids.has(id));
   const rotas = nuevas.filter(([,,,,,,,source,options = {}]) => [source,...(options.fuentes ?? [])].filter(Boolean).some((key) => !todas[key])).map(([id]) => id);
   check(nuevas.length > 200 && !rotas.length,`catálogo: ${nuevas.length} fichas de armas, vehículos y aeronaves se suman al mapa con fuentes válidas${rotas.length ? ' → ' + rotas.slice(0,5).join(', ') : ''}`);
-  const enlazadas = [...armas,...vehiculos].filter((item) => item.ficha && !ids.has(item.ficha) && !fichasCatalogo.some(([id]) => id === item.ficha)).map((item) => item.id);
+  // Las 2 fichas nuevas del informe de Gemini también se enlazan desde el catálogo.
+  const datosMapa = await import('../src/data.js');
+  const deGemini = datosMapa.sumarGemini(await import('../src/atlas-gemini.js'),[...entries,...nuevas.map(datosMapa.ficha)]);
+  const enlazadas = [...armas,...vehiculos].filter((item) => item.ficha && !ids.has(item.ficha) && !fichasCatalogo.some(([id]) => id === item.ficha)
+    && !deGemini.some((entry) => entry.id === item.ficha)).map((item) => item.id);
   check(!enlazadas.length,`catálogo: todo «Ver en el mapa» apunta a una ficha que existe${enlazadas.length ? ' → ' + enlazadas.slice(0,5).join(', ') : ''}`);
   check([...armas,...vehiculos].every((item) => item.fuentes?.length && Number.isFinite(item.capitulo ?? 1)),`catálogo: ${armas.length} armas y ${vehiculos.length} vehículos, todos con fuentes y capítulo`);
   // Vehículos: en el mapa solo los destacados con 2 fuentes; los de 1 fuente
@@ -1513,7 +1678,7 @@ async function ronda3() {
   // mapa y, si es botín de una operación ilegal, la operación (capítulo 2 y +18).
   const {ficha} = await import('../src/data.js');
   const {emisoras} = await import('../src/radio.js');
-  const mapa = new Map([...fichasCatalogo.map((fila) => [fila[0],ficha(fila)]),...entries.map((entry) => [entry.id,entry])]);
+  const mapa = new Map([...fichasCatalogo.map((fila) => [fila[0],ficha(fila)]),...entries.map((entry) => [entry.id,entry]),...deGemini.map((entry) => [entry.id,entry])]);
   const igual = (item,entry) => (item.capitulo ?? 1) === entry.capitulo && Boolean(item.adulto) === entry.adulto && Boolean(item.spoiler) === Boolean(entry.spoiler);
   const distintos = [...armas,...vehiculos,...emisoras].filter((item) => {
     const entry = mapa.get(item.ficha ?? item.id);
@@ -1678,6 +1843,10 @@ async function cloudflare(browser) {
   check(signin.status === 302 && signin.headers.get('location') === cloudflareBase + '/','cloudflare: /signin-with-chatgpt redirige a /');
   const hidden = ['/server/index.js','/revision.html','/review.js','/normas-comunidad.html','/privacidad-sin-comunidad.html','/_headers','/.assetsignore'];
   const statuses = await Promise.all(hidden.map(async (path) => (await get(path,'HEAD')).status));
+  const missing = await get('/no-existe-en-el-atlas');
+  const missingText = await missing.text();
+  check(missing.status === 404 && missing.headers.get('content-type')?.startsWith('text/html') && missingText.includes(aviso) && missingText.includes('Volver al atlas'),
+    'cloudflare: la página 404 lleva el aviso «Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive»');
   check(statuses.every((status) => status === 404),`cloudflare: no se publican server/, la revisión, las normas ni la configuración (${statuses.join(', ')})`);
   const home = await get('/');
   const header = (name) => home.headers.get(name) ?? '';
@@ -1754,7 +1923,7 @@ async function cloudflare(browser) {
 
     // En la v4 se llega al mapa desde el acceso «Mapa» del inicio.
     await page.locator('#accesos [data-acceso="mapa"]').click();
-    await page.waitForSelector('.map-point');
+    await page.waitForSelector('.map-point:not([hidden])');
     check(await page.evaluate(() => document.documentElement.dataset.view) === 'map',`${label}: el acceso «Mapa» del inicio abre el mapa`);
     if (withMap) {
       const oficial = await page.waitForSelector('#viewport.official-map',{timeout:10000}).then(() => true,() => false);
@@ -1857,6 +2026,8 @@ try {
   await ronda3();
   await ampliacion(browser);
   await gemini(browser);
+  await duplicados();
+  await enlacesAntiguos(browser);
   await contenido(browser);
   await contenido(browser,{storageRoto:true});
   if (withMedia) {

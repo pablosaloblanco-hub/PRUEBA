@@ -108,7 +108,7 @@ export function iniciarCatalogos(ctx) {
     for (const entry of ctx.entries) {
       fichas.set(entry.id,entry);
       if (!ctx.visible(entry) || enCatalogo.has(entry.id)) continue;
-      out.push({tipo:'ficha',titulo:entry.rawTitle ?? entry.title,sub:`${ctx.groups[entry.type].one} · ${entry.region}`,icono:ctx.glyph(entry),color:ctx.groups[entry.type].color,
+      out.push({tipo:'ficha',titulo:entry.rawTitle ?? entry.title,sub:`${entry.etiqueta ?? ctx.groups[entry.type].one} · ${entry.region}`,icono:ctx.glyph(entry),color:ctx.groups[entry.type].color,
         clave:normal(`${entry.rawTitle ?? entry.title} ${entry.subtype ?? ''} ${entry.region} ${ctx.groups[entry.type].label}`),ref:entry.id});
     }
     if (datos.catalogo) {
@@ -295,18 +295,25 @@ export function iniciarCatalogos(ctx) {
     st.clase = '';
     st.tipo = '';
     st.mapa = false;
-    st.foco = id ?? null;
-    if (location.hash !== '#' + nombre) location.hash = '#' + nombre;
-    cargar('catalogo').then(() => {
-      renderCatalogo(nombre,true);
-      requestAnimationFrame(() => {
-        const card = id && document.getElementById('item-' + id);
-        if (card) {
-          card.scrollIntoView({block:'center',behavior:ctx.reduceMotion.matches ? 'instant' : 'smooth'});
-          card.focus({preventScroll:true});
-        }
+    const mostrar = () => {
+      st.foco = id ?? null;
+      cargar('catalogo').then(() => {
+        renderCatalogo(nombre,true);
+        requestAnimationFrame(() => {
+          const card = id && document.getElementById('item-' + id);
+          if (card) {
+            card.scrollIntoView({block:'center',behavior:ctx.reduceMotion.matches ? 'instant' : 'smooth'});
+            card.focus({preventScroll:true});
+          }
+        });
       });
-    });
+    };
+    // Desde otra vista, la tarjeta se marca y se enfoca cuando la vista ya está
+    // puesta (atlas:view): al ponerla se repinta la lista y se perdería el foco.
+    if (document.documentElement.dataset.page !== nombre) {
+      addEventListener('atlas:view',mostrar,{once:true});
+      if (location.hash !== '#' + nombre) location.hash = '#' + nombre;
+    } else mostrar();
   }
 
   const config = {
@@ -655,6 +662,8 @@ export function iniciarCatalogos(ctx) {
     enfocarBuscador,
     cargarMapa:() => cargar('catalogo'),
     cargarTodo,
+    // Abre la tarjeta de un arma o un vehículo (enlaces antiguos sin punto en el mapa).
+    abrir:abrirCatalogo,
     // Tras cambiar «Sin spoilers» o «+18»: rehace lo que esté a la vista.
     contenidoCambiado() {
       cifras();

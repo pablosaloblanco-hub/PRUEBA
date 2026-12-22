@@ -1,9 +1,10 @@
 // Fichas del informe de Gemini que Pablo pasó el 21 dic 2026 (armas y vehículos).
-// Los datos están en investigacion/gemini-21dic.json, pero la web no lo lee: cada
-// ficha se redacta aquí a mano. Ninguna está comprobada: salen «Pendiente de
-// verificación · 1 fuente», salvo el Soldier’s Combat Knife, que el investigador
-// contrastó el 15/12 con dos guías. Quedan fuera los duplicados del atlas
-// (`duplicado_de`), las omitidas (`omitir`) y, además, estas:
+// Los datos están en trabajo/investigacion/gemini-21dic.json (fuera del
+// repositorio, que es público) y la web no los lee: cada ficha se redacta aquí a
+// mano. Ninguna está comprobada: salen «Pendiente de verificación · 1 fuente»,
+// salvo el Soldier’s Combat Knife, que el investigador contrastó el 15/12 con
+// dos guías. Quedan fuera los duplicados del atlas (`duplicado_de`), las
+// omitidas (`omitir`) y, además, estas:
 // - Sin lugar en el mapa, porque se consiguen durante una misión: Gil’s Kalinga .50,
 //   DWNPLY’s K17, Donnie’s H&L .38, Roxy’s W-10, Bae-Luxe’s W-10 y Bae-Luxe’s Bat.
 // - Monty’s 1922: durante una misión del capítulo 3 o en Rialto Islands, que no
@@ -33,7 +34,9 @@
 // siempre con 2 fuentes y con su capítulo y +18. Para que nada salga repetido
 // manda el catálogo: `enCatalogo` dice qué elemento sustituye a cada fila y
 // fichasGemini() solo devuelve las 2 que el catálogo no tiene (el ’96 Infernus
-// del garaje de Crosstown y el Hauners H-AT 66mm del búnker de Balsero). Este
+// del garaje de Crosstown y el Hauners H-AT del búnker de Balsero). Llevan el
+// nombre de su elemento del catálogo, que las enlaza con «Ver en el mapa», con
+// el sitio entre paréntesis, y el capítulo 1 estimado (el informe no lo da). Este
 // módulo llega bajo demanda con el catálogo (app.js, mergeCatalog).
 export const revisadoGemini = '21 dic 2026';
 
@@ -146,8 +149,10 @@ const armas = [
   ['guardia-fra', 'Guardia Brothers FRA', 'casa-guardia', rifles, 'En Casa Guardia, en el sector de Little Cuba.', {related:['casa-guardia']}],
   // El informe pedía comprobar si es la KZ-59 de JanJak’s Garage: es otra variante y otro sitio.
   ['marabunta-kz59', 'Marabunta Grande KZ-59', 'nova', rifles, 'En el desguace Nova Auto de Hamlet. No es la KZ-59 de JanJak’s Garage, que está en La Perle.', {related:['nova', 'janjak-kz59']}],
-  // Ancla: la Conspiracist Type 9 del catálogo, en el mismo búnker.
-  ['hauners-hat66', 'Hauners H-AT 66mm', 'arma-conspiracist-type-9', 'Armas pesadas', 'Lanzacohetes gratis en el búnker bajo una caravana de Balsero, el mismo de la Conspiracist Type 9. En la tienda cuesta 16.000 $.', {related:['arma-conspiracist-type-9']}]
+  // Ancla: la Conspiracist Type 9 del catálogo, en el mismo búnker. No es una
+  // variante única: es el lanzacohetes de tienda, que aquí se coge gratis.
+  ['hauners-hat66', 'Hauners H-AT (gratis en el búnker de Balsero)', 'arma-conspiracist-type-9', 'Armas pesadas', 'El lanzacohetes que venden las armerías «Expanded» por 16.000 $ está gratis en el búnker bajo una caravana de Balsero, el mismo de la Conspiracist Type 9.',
+    {capitulo:1, capituloNota:'estimado', etiqueta:'Arma de tienda', related:['arma-conspiracist-type-9']}]
 ];
 
 // En los vehículos manda la ubicación concreta, no la «zona» del informe.
@@ -174,7 +179,7 @@ const vehiculos = [
   // El informe pedía compararlo con la Spiderweb Coquette de Key Lento: es otra versión y otro sitio.
   ['enforcer-coquette', 'Invetero Enforcer Coquette', 'capri', 'Coches', 'Expuesto delante de la comisaría central de Capri. No es la Spiderweb Coquette de Key Lento.', {related:['spiderweb-coquette']}],
   ['valiant-tempesta', 'Pegassi Valiant Tempesta', 'vice-beach', 'Coches', 'Expuesto en un acto de reclutamiento de la policía de Vice City, en Vice Beach.'],
-  ['infernus-96', '’96 Infernus', 'crosstown', 'Coches', 'En la planta 7 del garaje de la comisaría de Crosstown, en NW 9th St.'],
+  ['infernus-96', '’96 Pegassi Infernus (garaje de la comisaría de Crosstown)', 'crosstown', 'Coches', 'En la planta 7 del garaje de la comisaría de Crosstown, en NW 9th St.', {capitulo:1, capituloNota:'estimado'}],
   ['gold-rope-infernus', 'Pegassi Gold Rope Infernus', 'ambrosia', 'Coches', 'Delante de una casa de Ambrosia. El informe lo sitúa también en un búnker al norte del lago Leonida.'],
   ['pink-sunset-baller', 'Gallivanter Pink Sunset Baller', 'belville', 'Coches', 'En el garaje de una casa de Belville.'],
   ['blood-moon-bandito', 'Blood Moon Bandito', 'boone-speedway', 'Coches', 'Aparcado en Boone Speedway.', {related:['boone-speedway']}],
@@ -189,7 +194,10 @@ const vehiculos = [
 // Filas que ya están en el catálogo v4 → id del elemento que las sustituye: su
 // ficha del mapa (catalogo.js o atlas-ronda3.js) o, si no tiene, el arma o el
 // vehículo del catálogo. Si el catálogo da otro sitio, otro capítulo u otra
-// marca +18, manda el catálogo.
+// marca +18, manda el catálogo; pero si la fila de Gemini es +18, el elemento
+// del catálogo y su ficha también lo son (`npm run comprobar` lo vigila).
+// Un enlace antiguo (?p=) a una fila sin punto en el mapa abre la tarjeta de su
+// arma o vehículo, y «Mi partida» traduce los ids guardados (app.js).
 export const enCatalogo = {
   // Armerías (14): las del catálogo, con su inventario y su variante exclusiva.
   'chucks-tackle-shot':'ammu-chucks-tackle-shot', 'big-shots':'ammu-big-shots',

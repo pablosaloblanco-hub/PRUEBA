@@ -28,7 +28,14 @@ fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
 390×844, y sin desbordamiento en 1440, 768, 390 y 360 px de ancho. También
 prueba «Sin spoilers» (capítulo 2 en adelante y lo marcado `spoiler`) y «+18»
 en el mapa, el inicio, los catálogos y el buscador, el movimiento reducido y
-las fichas del informe de Gemini (que no repitan nada del catálogo). Con
+las fichas del informe de Gemini (que no repitan nada del catálogo). Vigila
+que ningún arma ni vehículo salga en dos fichas del mapa (mismo nombre sin
+marca, calibre, año, «GTA 6» ni lo que va entre paréntesis, o fichas a menos
+de 20 unidades cuyo nombre contiene el de la otra) y que la que queda conserve
+el +18, el capítulo y los spoilers de la ficha retirada o de la fila de
+Gemini; los enlaces antiguos (`?p=`) a fichas de Gemini, con «+18», sin punto
+en el mapa o que ya no existen; que «Mi partida» traduzca sus ids, y la ficha a
+360 px (botones y fichas relacionadas de 44 px, crédito del mapa de 12 px). Con
 capturas en `dist/medios` prueba las fotos reales de los accesos y de los
 personajes, el crédito (y su contraste), la galería de región, el visor y un
 `medios.json` con datos no válidos; con una vista sin capturas
@@ -43,7 +50,8 @@ vuelta al SVG sin `mapa.json`, con uno no válido o sin teselas. Con o sin
 enorme vuelve al SVG. Con wrangler instalado (`npm ci`) prueba también la
 compilación de Cloudflare sin comunidad en `wrangler dev` (puerto 4179, sin
 red): rutas que no son archivos, cabeceras, `assetlinks.json`, que no se
-publiquen `server/` ni la revisión, la privacidad, y el recorrido a 1280, 768
+publiquen `server/` ni la revisión, la privacidad, la página 404 con el aviso
+de cuenta fan, y el recorrido a 1280, 768
 y 360 px (inicio, acceso «Mapa», catálogos, ficha y «Mi partida») sin
 «Comunidad», «Hallazgos», «Iniciar sesión» ni peticiones a `/api/`; al final
 ejecuta `wrangler deploy --dry-run`. Arranca sus propias vistas locales en los
@@ -88,8 +96,10 @@ necesite. `catalogos.js` pinta esas vistas y el buscador.
 
 ### Datos de la ronda 3 (14/12)
 
-`src/atlas-ronda3.js` añade 362 fichas (619 fijas con las de `data.js`) y `catalogo.js`
-256 más de armas, vehículos y aeronaves con posición: 875 en el mapa. De los
+`src/atlas-ronda3.js` añade 362 fichas, de las que 6 se retiran por repetir un
+arma o un vehículo del catálogo (613 fijas con las de `data.js`), y `catalogo.js`
+255 más de armas, vehículos y aeronaves con posición: 868 en el mapa (870 con
+las 2 del informe de Gemini). De los
 vehículos destacados solo entran en el mapa los que tienen 2 fuentes (192);
 los 66 de una sola fuente quedan en el catálogo como «Pendiente de
 verificación», sin punto en el mapa. El botín de las operaciones ilegales
@@ -246,7 +256,8 @@ la posición sobre la silueta, el filtro, las búsquedas y el progreso.
 ### Informe de Gemini del 21 de diciembre
 
 `src/atlas-gemini.js` recoge las 107 fichas que se redactaron del informe de
-Gemini que pasó Pablo (`investigacion/gemini-21dic.json`, que la web no lee):
+Gemini que pasó Pablo (`trabajo/investigacion/gemini-21dic.json`, fuera del
+repositorio porque es público; la web no lo lee):
 63 armas, 30 vehículos y 14 armerías. Así se publicaron el 21/12 (versión
 `1b29c34e`), antes de la v4.
 
@@ -260,13 +271,31 @@ Donnie’s Knife, que conserva la marca `spoiler` de la fila de Gemini (después
 de una misión de la historia, según el investigador el 15/12). Las 6 fichas
 del catálogo que se completaron el 21/12 con esta misma investigación (Furry
 DW-9, Burning Cypher, Cold Case L35P, Lacewing Maverick, Hung Carbons RS y
-Murica Dominator) son, por tanto, las que quedan.
+Murica Dominator) son, por tanto, las que quedan. Pero si la fila de Gemini
+es +18, el elemento del catálogo y su ficha también lo son (Black Eagle Import
+Kalinga .50, Little Friend W-10, Cruel Huntsman’s SM-69 y Killtelligence
+SM-69, revisión del 22/12). De las 105, 27 apuntan a un arma o un vehículo sin
+punto en el mapa: su enlace antiguo abre la tarjeta del catálogo (si está
+oculta por «Sin spoilers» o «+18», abre su vista y dice qué activar), y un
+enlace a una ficha que ya no existe da un aviso breve. «Mi partida» traduce
+con `enCatalogo` los ids de Gemini guardados, encontrados o en rutas desde el
+21/12 y lo guarda.
 
-Solo entran 2 fichas nuevas, que el catálogo no tiene: el ’96 Infernus de la
-planta 7 del garaje de la comisaría de Crosstown y el Hauners H-AT 66mm gratis
-del búnker de Balsero (el mismo de la Conspiracist Type 9). Llegan bajo demanda
-con el catálogo (`sumarGemini` en `data.js`), **pendientes de verificación**
-(«1 fuente», el informe, sin enlace) y sin capítulo, que el informe no da.
+**Duplicados (revisión del 22/12).** La ronda 3 repetía 6 armas y vehículos
+del catálogo: Little Friend W-10, Hellspawn Comshot 12, Brian’s 1922, Pixel
+Elegy, Vanessa’s Growler y Driveshaft Devanity. Queda la ficha del catálogo,
+con la marca +18 y el capítulo más alto de las dos, y la de la ronda 3 se
+retira (`sustituidas` en `atlas-ronda3-ajustes.js`, que también traduce sus
+ids en los enlaces y en «Mi partida»).
+
+Solo entran 2 fichas nuevas, que el catálogo no tiene en el mapa: «’96 Pegassi
+Infernus (garaje de la comisaría de Crosstown)», en la planta 7, y «Hauners H-AT
+(gratis en el búnker de Balsero)», el mismo de la Conspiracist Type 9. Llevan el
+nombre de su elemento del catálogo (el modelo base y el lanzacohetes de tienda),
+que las enlaza con «Ver en el mapa», y el H-AT sale como «Arma de tienda», no
+como arma única. Llegan bajo demanda con el catálogo (`sumarGemini` en
+`data.js`), **pendientes de verificación** («1 fuente», el informe, sin enlace)
+y con el capítulo 1 estimado, porque el informe no lo da.
 Cada fila nombra su ancla, la ficha del atlas del mismo sitio o barrio, y
 `fichasGemini()` la sitúa al lado con una espiral determinista, sin
 coordenadas de otras webs. La cabecera del módulo lista lo que no entra y por qué.
@@ -289,6 +318,9 @@ Cada ficha admite estas opciones, que normaliza `ficha()` en `src/data.js`:
   el navegador no deja guardar, funciona igual durante la visita.
 - `fuentes`: lista de claves de `sources`, en lugar de `source` y `evidence`.
   Con una sola, la ficha sale «Pendiente de verificación · 1 fuente».
+- `capituloNota`: se muestra junto al capítulo («estimado», «según la banda»…).
+- `etiqueta`: el tipo en singular cuando no es el de su grupo (el Hauners H-AT
+  es «Arma de tienda», no «Arma única»).
 
 Los recuentos del panel, el inicio, los catálogos, el buscador, «Mi partida», las guías y las regiones,
 y el «X de Y encontrados», cuentan solo lo visible con esos filtros.

@@ -508,7 +508,9 @@ body.map-expanded{overflow:hidden}
   .detail{touch-action:pan-y}
   .detail-head{position:sticky;top:-15px;z-index:1;margin:-15px -15px 7px;padding:12px 15px 5px;background:#151b2b}
   .detail-head .icon-button{min-height:40px;width:40px;flex:none}
-  .detail-actions .minor,.code-wrap .quiet{min-height:36px}
+  .code-wrap .quiet{min-height:36px}
+  /* Botones de la ficha y fichas relacionadas: 44 px para el dedo. */
+  .detail-actions .minor,.related-entries .minor{min-height:44px}
 }
 
 /* ===== Versión 2: vistas, mapa a pantalla completa, panel y ficha emergente ===== */
@@ -881,9 +883,9 @@ html{scroll-padding-top:calc(var(--top-h) + 14px)}
 .viewport.official-map:not(.map-contrast) .map-tiles{filter:var(--filtro-noche)}
 .map-tiles img{position:absolute;max-width:none;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .viewport.official-map .compass{color:#e8fbff;filter:drop-shadow(0 1px 2px #031c26)}
-.map-credit{position:absolute;right:0;bottom:0;z-index:5;margin:0;padding:1px 7px 2px;border-radius:6px 0 0 0;background:#0a1523d9;color:#e3ecf3;font-size:.66rem;font-weight:600;line-height:1.2;pointer-events:none}
+.map-credit{position:absolute;right:0;bottom:0;z-index:5;margin:0;padding:1px 7px 2px;border-radius:6px 0 0 0;background:#0a1523d9;color:#e3ecf3;font-size:.75rem;font-weight:600;line-height:1.2;pointer-events:none}
 @media(max-width:760px){
   .map-credit{right:auto;left:0;bottom:var(--sheet-visible,166px);border-radius:0 6px 0 0}
-  /* La ficha deja libre la franja del crédito (unos 16 px) con un margen. */
+  /* La ficha deja libre la franja del crédito (unos 18 px) con un margen. */
   .viewport.official-map .detail{bottom:calc(var(--sheet-visible,166px) + 24px);max-height:calc(100% - var(--sheet-visible,166px) - 82px)}
 }

@@ -10,6 +10,7 @@ import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
 import { avisoImagenes, cargarMedios, destacadas, foto, marcarCargadas } from './medios.js';
 import { avisoMapa, capaMapa, cargarMapa, creditoMapa } from './mapa-oficial.js';
 import { escenaRegion, scene } from './postales.js';
+import { sustituidas } from './atlas-ronda3-ajustes.js';
 
 const icons = {
   phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -104,6 +105,8 @@ let ready = false;
 let cameraFrame;
 let showCode = false;
 let pendingSharedId;
+// Armas y vehículos del catálogo por id ([vista, elemento]): llegan con catalogo.js.
+let elementos = new Map();
 let activeRoute;
 let sheetState = 'peek';
 let panelOpen = true;
@@ -149,7 +152,18 @@ function readProgress() {
   };
 }
 
-const initialProgress = readProgress();
+// Ids que ya no existen → el que los sustituye: las fichas de la ronda 3
+// retiradas por repetidas y, cuando llega el catálogo, las del informe de Gemini
+// publicadas el 21/12 que ya están en él (enCatalogo). Así «Mi partida» no pierde
+// lo guardado, lo encontrado ni las paradas de las rutas.
+let idsAntiguos = new Map(Object.entries(sustituidas));
+function traducirProgreso(progress) {
+  const nuevos = (ids) => [...new Set(ids.map((id) => idsAntiguos.get(id) ?? id))];
+  return {...progress,saved:nuevos(progress.saved),visited:nuevos(progress.visited),
+    routes:progress.routes.map((route) => ({...route,stops:nuevos(route.stops)}))};
+}
+
+const initialProgress = traducirProgreso(readProgress());
 const opened = new Set(initialProgress.visited);
 const bookmarked = new Set(initialProgress.saved);
 let personalRoutes = initialProgress.routes;
@@ -159,13 +173,17 @@ function currentProgress() {
   return {saved:[...bookmarked],visited:[...opened],routes:personalRoutes,savedRoutes:[...savedRoutes]};
 }
 
-function applyProgress(progress) {
+function ponerProgreso(progress) {
   bookmarked.clear();
   opened.clear();
   for (const id of progress.saved) bookmarked.add(id);
   for (const id of progress.visited) opened.add(id);
   personalRoutes = progress.routes;
   savedRoutes = new Set(progress.savedRoutes);
+}
+
+function applyProgress(progress) {
+  ponerProgreso(traducirProgreso(progress));
   buildRouteIndex();
   refresh();
   renderDetail();
@@ -290,7 +308,13 @@ function contentBadges(entry) {
 }
 
 function chapterText(entry) {
-  return entry.chapter && (entry.capitulo ?? 1) <= 1 ? ' · Capítulo ' + entry.chapter : '';
+  return entry.chapter && (entry.capitulo ?? 1) <= 1 ? ` · Capítulo ${entry.chapter}${entry.capituloNota ? ` (${entry.capituloNota})` : ''}` : '';
+}
+
+// Tipo en singular («Arma única»…). `etiqueta` lo cambia en una ficha que no es
+// lo que dice su grupo: el Hauners H-AT es un arma de tienda.
+function unidad(entry) {
+  return entry.etiqueta ?? groups[entry.type].one;
 }
 
 function evidenceMatches(entry, value) {
@@ -583,7 +607,7 @@ function renderMarkers() {
     button.type = 'button';
     button.className = `map-point${isCluster ? ' cluster' : ' pin'}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}${reused || reduceMotion.matches ? '' : ' is-new'}`;
     const step = activeRoute && !isCluster ? activeRoute.points.indexOf(entry) + 1 : 0;
-    button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.title}` : `${entry.title} · ${group.one}`);
+    button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.title}` : `${entry.title} · ${unidad(entry)}`);
     if (isCluster) {
       button.removeAttribute('aria-current');
       const {ring,main} = clusterRing(point);
@@ -718,7 +742,7 @@ function showPreview(point) {
   const [entry] = point.entries;
   previewAt = point;
   preview.innerHTML = point.entries.length === 1 ?
-    `<strong>${entry.title}</strong><small>${groups[entry.type].one} · ${entry.region}<br>${trustLabels[entry.trust][0]} · ${referenceText(entry)}${contentNote(entry)}</small>` :
+    `<strong>${entry.title}</strong><small>${unidad(entry)} · ${entry.region}<br>${trustLabels[entry.trust][0]} · ${referenceText(entry)}${contentNote(entry)}</small>` :
     `<strong>${point.entries.length} ubicaciones</strong><small>${point.entries.slice(0,3).map((item) => item.title).join(' · ')}${point.entries.length > 3 ? '…' : ''}</small>`;
   preview.hidden = false;
   positionPreview();
@@ -796,7 +820,7 @@ function renderDetail() {
   const group = groups[selected.type];
   const saved = bookmarked.has(selected.id);
   const visited = opened.has(selected.id);
-  const kind = `${group.one}${selected.subtype && selected.subtype !== group.one ? ' · ' + selected.subtype : ''}${chapterText(selected)}`;
+  const kind = `${unidad(selected)}${selected.subtype && selected.subtype !== unidad(selected) ? ' · ' + selected.subtype : ''}${chapterText(selected)}`;
   detail.style.setProperty('--accent',group.color);
   const cover = selected.type === 'place' ? medios?.fondo(selected.region) : null;
   // La foto de cabecera se conserva al rehacer la ficha (guardar, encontrado…)
@@ -1046,11 +1070,27 @@ function contentChanged(trigger) {
   updateContentCounts();
   catalogos?.contenidoCambiado();
   communityApp?.render();
+  // Lo que abría un enlace compartido y estaba oculto se abre en cuanto se
+  // puede ver; si aún falta un interruptor, se dice cuál.
   const pending = pendingSharedId && index.get(pendingSharedId);
+  const [vista,item] = (!pending && pendingSharedId && elementos.get(pendingSharedId)) || [];
   if (pending && contentVisible(pending)) {
     pendingSharedId = undefined;
     openOnMap(pending.id,trigger);
-  }
+  } else if (item && itemVisible(item)) {
+    pendingSharedId = undefined;
+    catalogos.abrir(vista,item.id,item.nombre);
+  } else if (pending) toast(avisoOculto(pending));
+  else if (item) toast(avisoOculto(item,vista));
+}
+
+// Por qué no se ve lo que abre un enlace compartido: «+18», spoilers o las dos.
+function avisoOculto(cosa, vista) {
+  const [quien,la,donde] = vista === 'armas' ? ['Esta arma','la',''] : vista === 'vehiculos' ? ['Este vehículo','lo',''] : ['La ubicación','la',' en el mapa'];
+  const adulto = cosa.adulto && !adultMode;
+  const spoilers = safeMode && (cosa.spoiler || (cosa.capitulo ?? 1) > 1);
+  if (adulto && spoilers) return `${quien} es +18 y tiene spoilers. Activa «+18» y los spoilers${donde} para ver${la}.`;
+  return adulto ? `${quien} es +18. Activa «+18»${donde} para ver${la}.` : `${quien} incluye spoilers. Actívalos${donde} para ver${la}.`;
 }
 
 function toggleExpand() {
@@ -2227,14 +2267,35 @@ function showSharedPoint(id) {
   if (!index.has(id)) {
     // Puede ser un arma o un vehículo del catálogo, que llega bajo demanda.
     if (document.documentElement.dataset.catalogo !== 'listo') pendingCatalogId = id;
+    // Los hallazgos de la comunidad llegan aparte (hydrateFinds).
+    else if (!(comunidad && id.startsWith('community-'))) showSharedItem(id);
     return;
   }
   const entry = index.get(id);
   if (!contentVisible(entry)) {
     pendingSharedId = id;
     scrollToMap();
-    toast(entry.adulto && !adultMode ? 'La ubicación es +18. Activa «+18» en el mapa para verla.' : 'La ubicación incluye spoilers. Actívalos en el mapa para verla.');
+    toast(avisoOculto(entry));
   } else openOnMap(id,undefined);
+}
+
+// Un enlace a un arma o un vehículo sin punto en el mapa (como los de las fichas
+// de Gemini que el catálogo tiene sin ubicación) abre su tarjeta del catálogo.
+// Si está oculta, se abre su vista y se dice qué interruptor falta; si ya no
+// existe, un aviso breve.
+function showSharedItem(id) {
+  const [vista,item] = elementos.get(id) ?? [];
+  if (!item) {
+    toast('Ese enlace es de una ficha que ya no está en el atlas.');
+    return;
+  }
+  if (itemVisible(item)) {
+    catalogos.abrir(vista,id,item.nombre);
+    return;
+  }
+  pendingSharedId = id;
+  if (location.hash !== '#' + vista) location.hash = '#' + vista;
+  toast(avisoOculto(item,vista));
 }
 showSharedPoint(sharedId);
 regionFromHash();
@@ -2297,8 +2358,9 @@ let catalogMerge;
 // final, las del informe de Gemini (atlas-gemini.js) que el catálogo no tiene,
 // situadas junto a su ancla entre todas las anteriores.
 const mergeCatalog = () => (catalogMerge ??= Promise.all([import('./catalogo.js'),import('./atlas-ronda3.js'),import('./atlas-gemini.js')]).then(sumarCatalogo));
-function sumarCatalogo([{fichasCatalogo,catalogoSources},ronda,gemini]) {
+function sumarCatalogo([{fichasCatalogo,catalogoSources,armas,vehiculos},ronda,gemini]) {
   Object.assign(sources,catalogoSources);
+  elementos = new Map([...armas.map((item) => [item.id,['armas',item]]),...vehiculos.map((item) => [item.id,['vehiculos',item]])]);
   const firstCommunity = entries.findIndex((entry) => entry.type === 'community');
   const seen = new Set(index.keys());
   const nuevas = [...sumarRonda3(ronda),...fichasCatalogo.map(ficha)];
@@ -2307,6 +2369,13 @@ function sumarCatalogo([{fichasCatalogo,catalogoSources},ronda,gemini]) {
   for (const entry of added) index.set(entry.id,entry);
   // También en la lista de datos: el progreso de «Mi partida» las cuenta.
   catalog.push(...added);
+  // «Mi partida»: los ids de las fichas de Gemini que ya están en el catálogo
+  // (guardados o encontrados desde el 21/12) pasan a la ficha o al elemento que
+  // las sustituye, y se guarda si había alguno.
+  idsAntiguos = new Map([...Object.entries(gemini.enCatalogo),...Object.entries(sustituidas)]);
+  ponerProgreso(traducirProgreso(currentProgress()));
+  const guardado = readProgress();
+  if (JSON.stringify(traducirProgreso(guardado)) !== JSON.stringify(guardado)) write('progress',currentProgress());
   buildRouteIndex();
   progressState = undefined;
   refresh(true);
@@ -2317,8 +2386,10 @@ function sumarCatalogo([{fichasCatalogo,catalogoSources},ronda,gemini]) {
   catalogos.cifras();
   document.documentElement.dataset.catalogo = 'listo';
   if (pendingCatalogId) {
-    // Un enlace a una ficha de Gemini que ya está en el catálogo abre la del catálogo.
-    const id = gemini.enCatalogo[pendingCatalogId] ?? pendingCatalogId;
+    // Un enlace a una ficha de Gemini que ya está en el catálogo (o a una retirada
+    // por repetida) abre la que la sustituye: su ficha del mapa o, si no tiene
+    // punto, la tarjeta de su arma o vehículo.
+    const id = idsAntiguos.get(pendingCatalogId) ?? pendingCatalogId;
     pendingCatalogId = undefined;
     showSharedPoint(id);
   }
@@ -2350,6 +2421,10 @@ else {
     vigia.observe(cifrasInicio);
   }
 }
+// «Mi partida», las rutas, las guías y las regiones cuentan todas las fichas (y
+// «Mi partida» traduce los ids antiguos al llegar el catálogo): si se abren
+// directamente, vista.js ya ha puesto la vista y setView no lo pide.
+if (document.documentElement.dataset.view === 'page' && pagesWithAllEntries.has(document.documentElement.dataset.page)) mergeCatalog();
 
 if (comunidad) communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
