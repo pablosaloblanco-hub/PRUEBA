@@ -17,8 +17,8 @@ Límites (`docs/normas-gameplay.md`): ni disparar ni apuntar a personas, sin san
 
 ## Key Lento y los cayos (Leonida Keys) · 11
 
-- **E01 · Rudolph Tao** (Vehículo, primero · Si no está, guarda y recarga). Barco con adornos navideños frente a una casa decorada en el centro de Key Lento. *Grabar:* Barco con adornos de Navidad: grábalo con la casa decorada detrás y sal del amarre. Sirve para el 24 y 25/12.
-- **E02 · Escaneo WAiNK: Christmas House** (Secreto, primero). Casa con decoración navideña en Key Lento. Escanéalo con la app WAiNK del móvil. *Grabar:* La casa de Navidad de Key Lento: primero un plano general de las luces y después el escaneo.
+- **E01 · Rudolph Tao** (Vehículo, primero · Si no está, guarda y recarga). Barco con adornos navideños frente a una casa decorada en el centro de Key Lento. *Grabar:* Barco con adornos de Navidad sobre un remolque, delante de la casa con Papá Noel y renos. Graba la casa con el barco delante y escanéalo con WAiNK. No intentes llevártelo: tiene alarma y ninguna guía explica cómo. Es para la guía del 24/12.
+- **E02 · Escaneo WAiNK: Christmas House** (Secreto, primero). Casa con decoración navideña en Key Lento. Escanéalo con la app WAiNK del móvil. *Grabar:* Es la misma casa que el barco (E01): grábala en la misma visita. Primero un plano general de las luces y después el escaneo, con el aviso 5 s en pantalla.
 - **E03 · Driveshaft Hustler** (Vehículo · Si no está, guarda y recarga). ’32 Vapid Hustler convertido en hot rod, en una casa de Key Lento. *Grabar:* Da una vuelta de cámara alrededor 3 s, súbete y conduce 15–20 s con la cámara por fuera.
 - **E04 · Flower Child Woodland** (Vehículo · Si no está, guarda y recarga). ’85 Schyster Woodland hippy, junto al local de una vidente en Key Lento. *Grabar:* Da una vuelta de cámara alrededor 3 s, súbete y conduce 15–20 s con la cámara por fuera.
 - **E05 · Street Art Squalo** (Vehículo). Shitzu Squalo con grafitis, amarrado junto a una casa de Key Lento. *Grabar:* Enséñalo amarrado, súbete y sal del amarre unos 15 s.
