@@ -67,3 +67,4 @@ Para volver atrás: `npx wrangler rollback <versión>` desde `web/`, con permiso
 | 14/12 17:46 | `0fc433e6` | esta rama | póster oficial de Leonida como mapa |
 | 21/12 14:03 | `1b29c34e` | `69ff49c` | zoom ampliado y fichas de Gemini; sin el Atlas v4 de `main` |
 | 22/12 13:03 | `2a83db69` | `69ff49c` + 1 línea | arreglo urgente aprobado por Pablo y por `revisor-web`: quita la foto bloqueada `Cal_Hampton_01`, posible Lucia al fondo; Cal Hampton sale con iniciales. Excepción a «nunca sin todo `main`», porque no retira nada de lo publicado |
+| 22/12 14:33 | `908be429` | `91a605a` (lleva todo `main`) | Atlas v4 con el mapa oficial, el informe de Gemini y las correcciones del 22/12 (duplicados, +18 y enlaces antiguos); aprobado por `revisor-web` y por Pablo («Publica y abre PR») |
