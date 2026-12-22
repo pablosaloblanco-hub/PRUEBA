@@ -7,7 +7,7 @@ Todos se montan con `python -m gta6espa efectos guion.json salida.mp4` (`docs/gu
 | A | **Recopilatorio de choques/físicas** | 4–7 golpes, memes y repetición | «ESPERA AL #4 💀» |
 | B | **Top 5 / cuenta atrás** | `contador` del #5 al #1, el mejor al final | «¿CUÁL ES EL #1?» |
 | C | **Expectativa vs realidad** | tramo con `"dividido": {"arriba": {...}, "abajo": {...}}` (modo `llenar`): arriba algo bonito o épico y abajo el desastre. Etiquetas «EXPECTATIVA ✨» y «REALIDAD 💀» | «Lo que creía que iba a pasar…» |
-| D | **¿Lo consigue?** | se congela justo antes del final (`congelar`), «¿LO CONSIGUE? 🤔» y 3-2-1 con pegatinas, y se revela | «Comenta SÍ o NO antes de verlo 👇» |
+| D | **¿Lo consigue?** | se congela justo antes del final (`congelar`), «¿LO CONSIGUE? 🤔» y 3-2-1 con pegatinas, y se revela | «¿Lo ha conseguido? Comenta 👇» al cierre (desde el 13/12, nunca «antes de verlo»: hace saltar el Reel) |
 | E | **Contrarreloj: ¿cuánto duro sin chocar?** | `"cronometro": {"desde": 0, "hasta": <golpe>, "etiqueta": "SIN CHOCAR"}`; el contador se para en el golpe | «Récord: X segundos. ¿Lo superas?» |
 | F | **Nota del 1 al 10** | cada clip con su sello `estilo: "nota"` («3/10», «10/10») | «Puntúo mis peores aparcamientos» |
 | G | **POV narrado** | historia en primera persona con `estilo: "subtitulo"` («POV: tu primer día con el carnet…») | «POV: …» |

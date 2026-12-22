@@ -3,7 +3,7 @@
 Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive.
 
 La app usa Trusted Web Activity (TWA) para abrir el Atlas en
-`https://atlas.gta6espa.workers.dev/#explorar`, la dirección gratuita de
+`https://atlas.gta6espa.workers.dev/`, la dirección gratuita de
 Cloudflare para la prueba cerrada de Google Play. El proyecto Android aporta el
 lanzador y la asociación de enlaces. La web gestiona el mapa, el progreso (en esta fase,
 sin aportaciones de la comunidad) y el service worker, que limpia cachés de versiones anteriores.
@@ -29,7 +29,7 @@ de Cloudflare `atlas.gta6espa.workers.dev`, para la prueba cerrada de Google
 Play (ver «Cuenta de Play personal» más abajo). Cambios respecto a la 2.0.0:
 
 - `versionCode` 3 y `versionName` `2.1.0`.
-- `launch_url`: `https://atlas.gta6espa.workers.dev/#explorar` (misma ruta de
+- `launch_url`: `https://atlas.gta6espa.workers.dev/` (misma ruta de
   arranque, igual que `start_url` de `web/src/app.webmanifest`).
 - `asset_statements`: el sitio asociado pasa a
   `https://atlas.gta6espa.workers.dev`.
@@ -72,7 +72,7 @@ necesita:
    y `android:host` del filtro `autoVerify` en
    `app/src/main/AndroidManifest.xml`. Si se prefiere tenerlo en un solo
    lugar, se puede pasar a `build.gradle` con `manifestPlaceholders` y
-   `resValue`. Si la ruta de arranque cambia (hoy `/#explorar`), coordinarla
+   `resValue`. Si la ruta de arranque cambia (hoy `/`, el inicio del Atlas v4), coordinarla
    con `start_url` del manifiesto de la PWA.
 2. **`assetlinks.json` en el nuevo dominio.** Lo mantiene el agente `web` en
    `web/src/.well-known/assetlinks.json` y debe servirse en
@@ -117,7 +117,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Usa un dispositivo de prueba o emulador con Chrome compatible. Comprueba el
-arranque en `https://atlas.gta6espa.workers.dev/#explorar` sin iniciar sesión,
+arranque en `https://atlas.gta6espa.workers.dev/` sin iniciar sesión,
 los enlaces HTTPS al Atlas, la apertura de los enlaces sociales externos y el
 regreso al Atlas con Atrás. Verifica el progreso y su exportación e importación
 con datos de prueba, y qué muestra la app al recargar sin conexión. El APK de

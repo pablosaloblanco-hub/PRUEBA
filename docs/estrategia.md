@@ -1,4 +1,18 @@
-# Estrategia de @gta6espa (20/11)
+# Estrategia de @gta6espa
+
+## Revisión del 13/12 (datos de Metricool del 17/11 al 12/12; Pablo: «ponla en marcha»)
+Documento completo para Pablo: Claude Doc «Estrategia @gta6espa · diciembre 2026».
+- **YouTube Shorts** es lo que más vistas da (mediana 462; 716 en noviembre y 420 en diciembre). Cada Reel de gameplay sale también como Short.
+- **Instagram**: de 3 a 438 seguidores. Reels con mediana 209 (236 en diciembre). Retienen más «Puntúo mis maniobras», los récords con cronómetro, «Expectativa vs realidad» y los top 3. El gancho «Comenta SÍ o NO antes de ver el final» es el que más se salta (57–63 %): fuera.
+- **Feed de Instagram**: carrusel útil 139 de mediana frente a 67 de la imagen suelta. Mejor: diccionario de 12 nombres (408). Las preguntas sueltas pasan a encuesta en la historia.
+- **TikTok**: modo foto 331 de mediana frente a 150 del vídeo; la guía de Tommy Vercetti en foto hizo 1.610. Solo 27 seguidores. El carrusel del feed y, cuando se pueda, la guía salen también en modo foto.
+- **Horas**: picos de audiencia a las 10:00 y 18:00 entre semana. El Reel de la tarde pasa de 20:30 a 19:30 como prueba desde el 19/12.
+- **Historias**: Metricool no devuelve datos; se miran en la app.
+- **Streamer digital**: presentador fijo de la cuenta, ver `docs/personaje.md`.
+- **Una línea por plataforma** (Pablo, 13/12): Instagram para crecer (carruseles, historias-encuesta y Reels), TikTok en modo foto y con títulos de búsqueda, YouTube con Shorts de golpes y un vídeo largo semanal de prueba. Ver `docs/lineas-plataformas.md`.
+- **Objetivos al 31/12**: 700 seguidores en Instagram, mediana de Reels 250 con salto < 45 %, modo foto de TikTok a 400, Shorts de vuelta a 700 y más de 5 guardados por carrusel.
+
+## Estrategia de partida (20/11)
 
 Sale de analizar dos guías que Pablo pasó el 19/11:
 - el hilo de X de @everestchris6, «playbook para ganar dinero con GTA 6 con agentes»;
@@ -29,7 +43,7 @@ Primera línea que haga comentar · 2 líneas cortas de contexto · pregunta · 
 
 ## 5. Horarios: España y Latinoamérica
 - La mayoría de fans de GTA en español están en España y en Latinoamérica, que va 5–7 h por detrás.
-- Los huecos de las 20:30 y las 22:30 (hora de Madrid) caen en la tarde de México, Colombia y Argentina.
+- Los huecos de las 19:30–22:30 (hora de Madrid) caen en la tarde de México, Colombia y Argentina; desde el 13/12 los datos piden acercar el Reel de la tarde al pico de las 18:00 (prueba a las 19:30).
 - Cada lunes el analista consulta `getBestTimeToPostByNetwork` y propone mover horas si los datos lo piden.
 
 ## 6. Aprender de lo que funciona (outliers)

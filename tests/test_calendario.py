@@ -62,9 +62,9 @@ def test_reels_tienen_su_propio_maximo(tmp_path):
     prog = calendario.leer_programado(ruta)
     assert calendario.excesos(prog) == []
     assert all(h.date() != dt.date(2030, 4, 1) for h in calendario.huecos(prog, dt.date(2030, 4, 1), 2, "reel", ["instagram"]))
-    assert [h.strftime("%d %H:%M") for h in calendario.huecos(prog, dt.date(2030, 4, 2), 1, "reel", ["instagram"])] == ["02 14:30", "02 20:30"]
+    assert [h.strftime("%d %H:%M") for h in calendario.huecos(prog, dt.date(2030, 4, 2), 1, "reel", ["instagram"])] == ["02 14:30", "02 19:30"]
     tt = calendario.huecos([], dt.date(2030, 4, 2), 1, "reel", ["tiktok", "youtube"])
-    assert [h.strftime("%H:%M") for h in tt] == ["14:30", "20:30"]  # 07/12: calidad antes que volumen
+    assert [h.strftime("%H:%M") for h in tt] == ["14:30", "19:30"]  # 07/12: calidad antes que volumen
 
 
 def test_efectos_sonidos_y_filtro():

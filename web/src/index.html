@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10121c">
-  <meta name="description" content="Mapa interactivo de GTA VI en español. Explora los barrios de Vice City y Leonida, encuentra códigos, coches y coleccionables y guarda tu progreso.">
+  <meta name="theme-color" content="#0d1020">
+  <meta name="description" content="Guía fan de GTA VI en español: mapa interactivo, buscador de sitios, armas, vehículos, emisoras con sus canciones y personajes. Encuentra lo que buscas en segundos.">
   <meta name="robots" content="noindex, nofollow, noarchive"><!-- sin-comunidad <meta name="atlas-comunidad" content="no"> -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atlas de Leonida · GTA 6 Español">
@@ -17,74 +17,67 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <script src="vista.js"></script>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="portada.css">
+  <link rel="stylesheet" href="vistas.css">
   <script type="module" src="app.js"></script>
-  <script type="module" src="portada.js"></script>
   <script type="module" src="mobile.js"></script>
 </head>
 <body>
-  <a class="skip" href="#explorar">Saltar al mapa</a>
+  <a class="skip" href="#main">Saltar al contenido</a>
   <header class="top">
     <div class="top-inner">
-      <a class="brand" href="#inicio">
-        <img src="assets/brand.svg" width="34" height="34" alt="">
-        <span><strong>GTA 6 <b>ESPAÑOL</b></strong><small>ATLAS DE LEONIDA</small></span>
+      <a class="brand" href="#inicio" aria-label="Atlas Leonida · GTA 6 Español: ir al inicio">
+        <img src="assets/brand.svg" width="40" height="40" alt="">
+        <span><strong>ATLAS <b>LEONIDA</b></strong><small>GTA 6 ESPAÑOL · FAN</small></span>
       </a>
       <nav aria-label="Principal" class="navigation">
-        <a href="#explorar" class="current" data-icon="map">Mapa</a>
-        <a href="#regiones" data-icon="compass">Regiones</a>
-        <a href="#rutas" data-icon="route">Rutas</a>
-        <a href="#guias" data-icon="book">Guías</a>
+        <a href="#explorar" data-icon="map">Mapa</a>
+        <a href="#guias" data-icon="pin">Sitios</a>
+        <a href="#armas" data-icon="target">Armas</a>
+        <a href="#vehiculos" data-icon="car">Vehículos</a>
+        <a href="#personajes" data-icon="users">Personajes</a>
+        <a href="#emisoras" data-icon="music">Emisoras</a>
         <a href="#mi-partida" data-icon="check">Mi partida</a>
-        <a href="#noticias" data-icon="news">Noticias</a>
       </nav>
-      <!-- comunidad --><a class="top-community" href="#hallazgos" data-icon="users">Comunidad</a><!-- /comunidad -->
-      <div class="top-pills"><a class="pill pill-outline" href="#guias">Guías</a><a class="pill pill-pink" href="#explorar">Abrir mapa</a></div>
+      <div class="top-actions">
+        <a class="top-button" href="#inicio" data-buscar-abrir data-icon="search" aria-label="Buscar en el Atlas"></a>
+        <button type="button" class="top-button" data-app-menu data-icon="menu" aria-haspopup="dialog" aria-label="Más secciones"></button>
+      </div>
     </div>
   </header>
-  <main>
-    <section class="portada" id="inicio" aria-labelledby="portada-title">
-      <div class="story" id="story">
-        <div class="story-stage">
-          <div class="story-hero" id="story-hero" aria-hidden="true"></div>
-          <div class="story-paper" id="story-paper" aria-hidden="true"></div>
-          <div class="story-world" aria-hidden="true"><div class="story-plane" id="story-plane"></div></div>
-          <div class="story-backdrops" id="story-backdrops" aria-hidden="true"></div>
-          <div class="story-intro">
-            <h1 id="portada-title" class="story-title"><small>Atlas de</small> LEONIDA</h1>
-            <div class="story-emblem" id="story-emblem"></div>
-          </div>
-          <p class="story-tagline">Cada GTA trae un mapa. <strong>Este es el tuyo.</strong></p>
-          <ol class="story-stops" id="story-stops" aria-label="Regiones de Leonida"></ol>
-          <div class="story-overview"><h2>Elige tu próxima parada</h2><p>Toca una postal para abrir el mapa en esa región.</p></div>
-          <div class="story-pins" id="story-pins" role="group" aria-label="Abrir el mapa por región"></div>
-          <p class="story-hint" aria-hidden="true">Desliza para desplegar el mapa</p>
-          <p class="story-credit" id="story-credit" hidden>Imágenes: Rockstar Games · Cuenta fan · No oficial</p>
+  <main id="main" tabindex="-1">
+    <section class="inicio" id="inicio" aria-labelledby="inicio-title">
+      <div class="inicio-hero frame">
+        <div class="inicio-copy">
+          <p class="kicker"><span></span> Guía fan de GTA VI en español</p>
+          <h1 id="inicio-title">Encuentra lo que buscas en <em>Leonida</em></h1>
+          <p>Sitios, armas, vehículos, canciones y personajes en un solo buscador. Sin spoilers ni contenido +18 salvo que los actives.</p>
+        </div>
+        <div class="buscador" role="search">
+          <label class="visually-hidden" for="buscar-todo">Buscar en todo el Atlas</label>
+          <div class="buscador-campo"><span data-icon="search"></span><input id="buscar-todo" type="search" role="combobox" aria-expanded="false" aria-controls="buscar-resultados" aria-autocomplete="list" aria-describedby="buscar-ayuda" placeholder="Busca un sitio, arma, coche, canción o personaje" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+          <p id="buscar-ayuda" class="visually-hidden">Escribe para ver resultados al momento. Usa las flechas para moverte y Intro para abrir.</p>
+          <div id="buscar-resultados" class="buscador-resultados" role="listbox" aria-label="Resultados de la búsqueda" hidden></div>
+          <p id="buscar-estado" class="visually-hidden" role="status" aria-live="polite"></p>
+        </div>
+        <div class="inicio-atajos" role="group" aria-label="Búsquedas frecuentes">
+          <button type="button" class="chip" data-busqueda="Pay ’n’ Spray">Pay ’n’ Spray</button>
+          <button type="button" class="chip" data-busqueda="Armería">Armerías</button>
+          <button type="button" class="chip" data-busqueda="Caja fuerte">Cajas fuertes</button>
+          <button type="button" class="chip" data-busqueda="Taller">Talleres</button>
+          <button type="button" class="chip" data-busqueda="Gimnasio">Gimnasios</button>
+          <button type="button" class="chip" data-busqueda="WAiNK">Escaneos WAiNK</button>
         </div>
       </div>
-      <section class="gente" id="gente" aria-labelledby="gente-title">
-        <div class="gente-head">
-          <div><p class="gente-kicker">Presentados por Rockstar Games</p><h2 id="gente-title">La gente de Leonida</h2></div>
-          <div class="gente-controls"><button type="button" class="round-button" id="gente-prev" aria-label="Personas anteriores" data-icon="chevron-left"></button><button type="button" class="round-button" id="gente-next" aria-label="Personas siguientes" data-icon="chevron-right"></button></div>
-        </div>
-        <ul class="gente-track" id="gente-track" tabindex="0" aria-label="Carrusel de personas de Leonida. Usa las flechas para desplazarte."></ul>
-      </section>
-      <section class="encontraras" aria-labelledby="encontraras-title">
-        <div class="ring" id="portada-ring">
-          <div class="ring-center"><h2 id="encontraras-title">Lo que encontrarás</h2><p><strong id="portada-total">0</strong> fichas en el Atlas</p></div>
-          <ul class="ring-items" id="portada-categories"></ul>
-        </div>
-      </section>
-      <section class="cierre" aria-labelledby="cierre-title">
-        <div class="cierre-collage" id="cierre-collage" aria-hidden="true"></div>
-        <h2 id="cierre-title" class="cierre-title">LEONIDA TE ESPERA</h2>
-        <p class="cierre-copy">Explora el mapa, marca lo que encuentres y guarda tus rutas. Tu progreso se queda en tu dispositivo.</p>
-        <div class="cierre-actions">
-          <a class="pill pill-pink" href="#explorar" data-icon="map">Abrir el mapa</a>
-          <button class="pill pill-pink install-shortcut" type="button" data-app-menu data-icon="phone" aria-haspopup="dialog">Instalar app</button>
-        </div>
-        <p class="cierre-notice">Cuenta fan · No oficial · Sin relación con Rockstar Games</p>
-      </section>
+      <nav class="accesos frame" id="accesos" aria-label="Accesos rápidos">
+        <a class="acceso" href="#explorar" data-acceso="mapa" style="--accent:#65efda"><span class="acceso-fondo" aria-hidden="true"></span><span class="acceso-icono" data-icon="map"></span><span class="acceso-texto"><strong>Mapa</strong><small data-acceso-copy>Todo Leonida con sus fichas</small></span><span class="acceso-flecha" data-icon="chevron-right"></span></a>
+        <a class="acceso" href="#guias" data-acceso="sitios" style="--accent:#ffc06b"><span class="acceso-fondo" aria-hidden="true"></span><span class="acceso-icono" data-icon="pin"></span><span class="acceso-texto"><strong>Buscar sitios</strong><small data-acceso-copy>Talleres, armerías, cajas y más</small></span><span class="acceso-flecha" data-icon="chevron-right"></span></a>
+        <a class="acceso" href="#armas" data-acceso="armas" style="--accent:#b7a2ff"><span class="acceso-fondo" aria-hidden="true"></span><span class="acceso-icono" data-icon="target"></span><span class="acceso-texto"><strong>Armas</strong><small data-acceso-copy>Catálogo y variantes únicas</small></span><span class="acceso-flecha" data-icon="chevron-right"></span></a>
+        <a class="acceso" href="#vehiculos" data-acceso="vehiculos" style="--accent:#74b8ff"><span class="acceso-fondo" aria-hidden="true"></span><span class="acceso-icono" data-icon="car"></span><span class="acceso-texto"><strong>Vehículos</strong><small data-acceso-copy>Modelos y coches destacados</small></span><span class="acceso-flecha" data-icon="chevron-right"></span></a>
+        <a class="acceso" href="#personajes" data-acceso="personajes" style="--accent:#ff8fc4"><span class="acceso-fondo" aria-hidden="true"></span><span class="acceso-icono" data-icon="users"></span><span class="acceso-texto"><strong>Personajes</strong><small data-acceso-copy>Atributos y reparto de la historia</small></span><span class="acceso-flecha" data-icon="chevron-right"></span></a>
+        <a class="acceso" href="#emisoras" data-acceso="emisoras" style="--accent:#d4ff3a"><span class="acceso-fondo" aria-hidden="true"></span><span class="acceso-icono" data-icon="music"></span><span class="acceso-texto"><strong>Emisoras</strong><small data-acceso-copy>Qué canciones suenan en cada radio</small></span><span class="acceso-flecha" data-icon="chevron-right"></span></a>
+      </nav>
+      <ul class="inicio-cifras frame" id="inicio-cifras" aria-label="El Atlas en cifras"></ul>
+      <p class="inicio-aviso frame">Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive<span class="inicio-credito" id="inicio-credito" hidden> · Imágenes: Rockstar Games</span></p>
     </section>
 
     <section class="atlas" id="explorar" aria-label="Mapa interactivo de Leonida">
@@ -133,7 +126,7 @@
               <button type="button" class="map-action" id="adult" aria-pressed="false" aria-label="Contenido +18" title="Muestra u oculta las fichas para mayores de 18">+18</button>
             </div>
             <div class="compass" aria-hidden="true"><b>N</b><svg viewBox="0 0 34 34"><path d="M17 2 22 15l10 2-10 3-5 12-4-12-11-3 11-2Z" fill="none" stroke="currentColor"/><path d="M17 3v14h-4zM17 17h5l-5 14z" fill="currentColor"/><circle cx="17" cy="17" r="12" fill="none" opacity=".42" stroke="currentColor"/></svg></div>
-            <div class="control-stack map-ui" aria-label="Controles de mapa">
+            <div class="control-stack map-ui" role="group" aria-label="Controles de mapa">
               <button type="button" id="zoom-in" title="Acercar" aria-label="Acercar" data-icon="plus"></button>
               <button type="button" id="zoom-out" title="Alejar" aria-label="Alejar" data-icon="minus"></button>
               <button type="button" id="reset-map" title="Centrar mapa" aria-label="Centrar mapa" data-icon="locate"></button>
@@ -146,7 +139,7 @@
             <p id="map-credit" class="map-credit" hidden>Mapa: Rockstar Games</p>
           </div>
           <div id="route-dock" class="route-dock" hidden></div>
-          <div class="map-meta"><span id="map-count"></span><span data-map-source="aviso" data-propio="Mapa esquemático de diseño propio · Cuenta fan · No oficial">Cuenta fan · No oficial</span><a href="#fuentes" data-icon="book">Fuentes y precisión</a><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
+          <div class="map-meta"><span id="map-count"></span><span data-map-source="aviso" data-propio="Mapa esquemático de diseño propio · Cuenta fan · No oficial">Cuenta fan · No oficial</span><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
         </div>
       </div>
     </section>
@@ -174,7 +167,7 @@
     </section>
 
     <section class="section frame" id="guias" aria-labelledby="guide-title">
-      <div class="section-head"><div><h2 id="guide-title">Guías de GTA VI</h2><p>Busca por categoría y abre cada ubicación en el mapa.</p></div></div>
+      <div class="section-head"><div><h2 id="guide-title">Buscar sitios</h2><p>Elige qué buscas: cada lista se filtra al momento y abre la ficha en el mapa.</p></div><div class="content-toggles" data-content-toggles></div></div>
       <div id="featured" class="guide-cards"></div>
       <div class="guide-database" hidden id="guide-database">
         <div class="db-head"><div><h3 id="db-title"></h3><p id="db-copy"></p></div><button class="icon-button" id="close-guide" type="button" aria-label="Cerrar guía" data-icon="x"></button></div>
@@ -190,39 +183,6 @@
         <h3 id="publications-title">Publicaciones de GTA 6 Español</h3>
         <!-- publicaciones-editoriales -->
       </section>
-    </section>
-
-    <section class="section frame" id="fuentes" aria-labelledby="sources-title">
-      <div class="section-head"><div><h2 id="sources-title">Fuentes y cobertura</h2><p>Consulta cómo se han comprobado las fichas y qué falta por localizar.</p></div></div>
-      <div class="source-overview">
-        <article class="profile-card">
-          <h3>Cómo leer el mapa</h3>
-          <dl><dt>Oficial</dt><dd>Rockstar documenta el lugar. Si figura «Rotulado en el mapa oficial», su nombre aparece en el mapa imprimible de Rockstar Games.</dd>
-          <dt>Contrastado</dt><dd>Varias guías coinciden en el dato principal. Un marcador de «Zona aproximada» orienta la búsqueda y la ficha enlaza la referencia.</dd>
-          <dt>Pendiente de verificación</dt><dd><!-- comunidad -->Incluye fichas de una sola guía, discrepancias y hallazgos de la comunidad. La moderación revisa las aportaciones antes de mostrarlas.<!-- /comunidad --><!-- sin-comunidad Incluye fichas de una sola guía y datos en los que las fuentes no coinciden. --></dd></dl>
-          <a class="source" href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener">Mapa imprimible de Rockstar</a>
-        </article>
-        <article class="profile-card">
-          <h3>Cobertura de exploración</h3>
-          <p>El atlas registra el progreso de sus propias fichas de exploración.</p>
-          <ul><li>Ubicaciones exactas de comercios y referencias geográficas.</li>
-          <li>Series de cartas, escaneos WAiNK y pecios pendientes de incorporar.</li>
-          <li>Apariciones variables de vehículos.</li></ul>
-          <div class="entry-sources">
-            <a class="source" href="https://www.powerpyx.com/gta-6-all-waink-scan-locations/" target="_blank" rel="noopener">Guía WAiNK</a>
-            <a class="source" href="https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/" target="_blank" rel="noopener">Guía submarina</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section frame" id="radio" aria-labelledby="radio-title">
-      <div class="section-head">
-        <div><h2 id="radio-title">Radio de Leonida</h2><p>Seis emisoras presentadas por Rockstar y pódcasts que puedes escuchar desde el móvil del juego.</p></div>
-        <a class="outline" href="https://www.rockstargames.com/VI/music/flash-fm" target="_blank" rel="noopener" data-icon="music">Escuchar en Rockstar</a>
-      </div>
-      <div class="wiki-grid radio-grid" id="radio-stations"></div>
-      <p class="section-note"><a href="https://www.rockstargames.com/es/newswire/article/o3982oa93a23k4/the-music-of-grand-theft-auto-vi-in-game-radio-stations" target="_blank" rel="noopener">Emisoras y pódcasts anunciados por Rockstar</a></p>
     </section>
 
     <section class="section frame" id="mi-partida" aria-labelledby="progress-title">
@@ -249,33 +209,29 @@
       </div>
     </section>
 
-    <section class="section frame" id="enciclopedia" aria-labelledby="wiki-title">
-      <div class="section-head">
-        <div><h2 id="wiki-title">Personajes y ediciones</h2><p>Conoce a Jason, Lucia y su entorno, y consulta qué trae cada edición.</p></div>
-        <a class="outline" href="https://www.rockstargames.com/VI/only-in-leonida" target="_blank" rel="noopener" data-icon="users">Personajes en Rockstar</a>
-      </div>
-      <div class="wiki-grid" id="characters"></div>
-      <div class="editions-panel"><h3>Ediciones y extras</h3><div class="edition-grid" id="editions"></div></div>
+    <section class="section frame catalogo" id="armas" aria-labelledby="armas-title" data-catalogo="armas">
+      <div class="section-head"><div><h2 id="armas-title">Armas</h2><p>Todas las armas de tienda y las variantes únicas con dónde conseguirlas. Las que tienen ubicación se abren en el mapa.</p></div><div class="content-toggles" data-content-toggles></div></div>
+      <div class="catalogo-cuerpo" data-catalogo-cuerpo><p class="catalogo-cargando" role="status">Cargando el catálogo…</p></div>
     </section>
 
-    <section class="section frame" id="multimedia" aria-labelledby="media-title">
-      <div class="section-head"><div><h2 id="media-title">Multimedia</h2><p>Vídeos, capturas, música y descargas de Rockstar Games.</p></div></div>
-      <div class="media-grid" id="media-grid"></div>
+    <section class="section frame catalogo" id="vehiculos" aria-labelledby="vehiculos-title" data-catalogo="vehiculos">
+      <div class="section-head"><div><h2 id="vehiculos-title">Vehículos</h2><p>Los modelos base que circulan por Leonida y los vehículos destacados con su ubicación.</p></div><div class="content-toggles" data-content-toggles></div></div>
+      <div class="catalogo-cuerpo" data-catalogo-cuerpo><p class="catalogo-cargando" role="status">Cargando el catálogo…</p></div>
     </section>
 
-    <section class="section frame" id="noticias" aria-labelledby="news-title">
-      <div class="section-head"><div><div class="kicker"><span></span> ROCKSTAR GAMES</div><h2 id="news-title">Noticias de Leonida</h2></div><a class="outline" href="https://www.rockstargames.com/newswire?tag=vi" target="_blank" rel="noopener" data-icon="news">Todos los comunicados</a></div>
-      <div id="news" class="news-grid"></div>
+    <section class="section frame" id="personajes" aria-labelledby="personajes-title">
+      <div class="section-head"><div><h2 id="personajes-title">Personajes</h2><p>Los atributos de Jason y Lucia, cómo subirlos y quién es quién en la historia, sin escenas ni giros.</p></div><div class="content-toggles" data-content-toggles></div></div>
+      <div id="personajes-cuerpo"><p class="catalogo-cargando" role="status">Cargando personajes…</p></div>
     </section>
 
-    <section class="section frame" id="ayuda" aria-labelledby="help-title">
-      <div class="section-head"><div><h2 id="help-title">Preguntas frecuentes</h2></div></div>
-      <div class="faq-grid" id="questions"></div>
+    <section class="section frame" id="emisoras" aria-labelledby="emisoras-title">
+      <div class="section-head"><div><h2 id="emisoras-title">Emisoras</h2><p>Qué canciones suenan en cada emisora de radio. Abre una para ver y buscar su lista. Sin audio.</p></div><div class="content-toggles" data-content-toggles></div></div>
+      <div id="emisoras-cuerpo"><p class="catalogo-cargando" role="status">Cargando emisoras…</p></div>
     </section>
 
     <!-- comunidad --><section class="section frame" id="hallazgos" aria-labelledby="finds-title">
       <div class="section-head">
-        <div><h2 id="finds-title">Hallazgos de la comunidad</h2><p>Envía una ubicación o una corrección para revisión. Las aportaciones aprobadas se muestran dentro del atlas privado.</p></div>
+        <div><h2 id="finds-title">Hallazgos de la comunidad</h2><p>Envía una ubicación o una corrección. La moderación la revisa antes de mostrarla aquí, y nada de lo que envías se publica en redes sociales sin la revisión editorial y la aprobación del equipo de GTA 6 Español.</p></div>
         <button class="primary" id="new-find" type="button" data-icon="plus">Enviar hallazgo</button>
       </div>
       <div class="find-toolbar">
@@ -294,16 +250,16 @@
       </div>
     </section><!-- /comunidad -->
 
-    <section id="comunidad" class="community frame" aria-labelledby="community-title">
-      <div><div class="kicker"><span></span> @GTA6ESPA</div><h2 id="community-title">GTA 6 Español</h2><p>Sigue nuestras guías, vídeos y novedades de Leonida.</p></div>
-      <div id="socials" class="socials"></div>
-    </section>
   </main>
-  <footer class="footer frame"><span>Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive<span class="footer-credit" id="footer-credit" hidden><br>Imágenes: Rockstar Games · Cuenta fan · No oficial</span></span><nav aria-label="Enlaces del pie de página"><a href="#enciclopedia">Personajes</a><a href="#multimedia">Multimedia</a><a href="#ayuda">Ayuda</a><a href="/privacidad.html">Privacidad</a><a href="#inicio">Volver al inicio</a></nav></footer>
+  <footer class="footer frame">
+    <div class="footer-brand"><img src="assets/brand.svg" width="32" height="32" alt=""><span>Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive<span class="footer-credit" id="footer-credit" hidden><br>Imágenes: Rockstar Games · Cuenta fan · No oficial</span></span></div>
+    <div id="socials" class="socials" role="group" aria-label="GTA 6 Español en redes"></div>
+    <nav aria-label="Enlaces del pie de página"><!-- comunidad --><a href="#hallazgos">Hallazgos</a><a href="/normas-comunidad.html">Normas</a><!-- /comunidad --><a href="/privacidad.html">Privacidad</a><a href="#inicio">Inicio</a></nav>
+  </footer>
   <nav class="mobile-dock" aria-label="Navegación móvil">
+    <a href="#inicio" data-icon="home">Inicio</a>
     <a href="#explorar" data-icon="map">Mapa</a>
-    <a href="#rutas" data-icon="route">Rutas</a>
-    <a href="#guias" data-icon="book">Guías</a>
+    <a href="#guias" data-icon="pin">Sitios</a>
     <a href="#mi-partida" data-icon="check">Mi partida</a>
     <button type="button" data-app-menu data-icon="menu" aria-haspopup="dialog">Más</button>
   </nav>
@@ -311,8 +267,19 @@
     <div class="app-menu-header">
       <img src="assets/brand.svg" width="44" height="44" alt="">
       <h2 id="app-menu-title">Atlas Leonida</h2>
-      <form method="dialog"><button type="submit" class="icon-button" aria-label="Cerrar menú de la app" data-icon="x"></button></form>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Cerrar menú" data-icon="x"></button></form>
     </div>
+    <nav class="app-menu-links" aria-label="Secciones del atlas">
+      <a href="#armas" data-icon="target">Armas</a>
+      <a href="#vehiculos" data-icon="car">Vehículos</a>
+      <a href="#personajes" data-icon="users">Personajes</a>
+      <a href="#emisoras" data-icon="music">Emisoras</a>
+      <a href="#regiones" data-icon="compass">Regiones</a>
+      <a href="#rutas" data-icon="route">Rutas</a>
+      <!-- comunidad --><a href="#hallazgos" data-icon="flag">Hallazgos de la comunidad</a>
+      <a href="/normas-comunidad.html" data-icon="book">Normas de la comunidad</a><!-- /comunidad -->
+      <a href="/privacidad.html" data-icon="link">Privacidad</a>
+    </nav>
     <div class="app-install" id="app-install">
       <h3>Instalar en el móvil</h3>
       <p>Abre el atlas desde su icono en la pantalla de inicio.</p>
@@ -327,18 +294,8 @@
     </div>
     <p id="app-install-status" role="status" hidden></p>
     <p id="app-offline-status" class="app-offline-status" role="status"><!-- comunidad -->Para abrir el atlas privado necesitas conexión y acceso con tu cuenta.<!-- /comunidad --><!-- sin-comunidad Para abrir el atlas necesitas conexión. --></p>
-    <nav class="app-menu-links" aria-label="Más secciones del atlas">
-      <a href="#regiones" data-icon="compass">Regiones</a>
-      <a href="#enciclopedia" data-icon="users">Personajes y ediciones</a>
-      <a href="#multimedia" data-icon="music">Multimedia</a>
-      <a href="#radio" data-icon="music">Radio</a>
-      <a href="#noticias" data-icon="news">Noticias</a>
-      <!-- comunidad --><a href="#hallazgos" data-icon="users">Hallazgos</a><!-- /comunidad -->
-      <a href="#comunidad" data-icon="users"><!-- comunidad -->Comunidad<!-- /comunidad --><!-- sin-comunidad Redes sociales --></a>
-      <a href="#ayuda" data-icon="book">Ayuda</a>
-      <a href="/privacidad.html" data-icon="link">Privacidad</a>
-    </nav>
   </dialog>
+  <dialog id="emisora-dialog" class="atlas-dialog emisora-dialog" aria-labelledby="emisora-title"></dialog>
   <dialog id="route-editor" class="atlas-dialog" aria-labelledby="route-editor-title">
     <form id="route-form">
       <header class="dialog-heading"><h2 id="route-editor-title">Crear ruta</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>

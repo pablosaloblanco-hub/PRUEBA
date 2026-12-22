@@ -73,3 +73,17 @@ def test_capturas_prohibidas_y_carpeta(tmp_path):
 def test_captura_inexistente(tmp_path):
     e = errores(validar.validar_capturas(["Places/Vice City/no_existe.jpg"], tmp_path))
     assert any("no existe" in m for m in e)
+
+
+def test_personaje_intervalos_y_etiqueta_ia():
+    from gta6espa import efectos
+    from gta6espa.validar import validar_pieza
+    tramos = [{"reacciones": [{"expresion": "susto", "t": 1.0, "dur": 1.0}]}, {"reacciones": []}]
+    iv = efectos._intervalos_personaje({"personaje": {"fija": "neutral"}}, tramos, [0.0, 3.0], 6.0)
+    assert [(e, a, b) for e, a, b, _ in iv] == [("neutral", 0.0, 1.0), ("susto", 1.0, 2.0), ("neutral", 2.0, 6.0)]
+    p = {"id": "_x", "formato": "suelta", "redes": ["instagram"], "personaje": True,
+         "textos": {"instagram": "Comenta SÍ o NO antes de ver el final"}, "medios": []}
+    textos = [x.mensaje for x in validar_pieza(p)]
+    assert any("Personaje creado con IA" in m for m in textos)
+    assert any("carruseles" in m for m in textos)
+    assert any("antes de ver el final" in m for m in textos)

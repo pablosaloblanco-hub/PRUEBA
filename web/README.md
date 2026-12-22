@@ -21,45 +21,96 @@ La vista de desarrollo lo compila y sirve en `http://127.0.0.1:4173/#explorar`,
 con SQLite y los adjuntos en memoria. Reinicia `npm run dev` al cambiar fuentes.
 Puedes elegir otro puerto con `npm run dev -- --port 4174`.
 
-`npm run comprobar` recorre con Playwright (Chromium) la portada, el mapa, las
+`npm run comprobar` recorre con Playwright (Chromium) el inicio, el buscador
+global con teclado, los catálogos de armas y vehículos, las emisoras, los
+personajes, el motor del mapa (grupos y zoom suave hacia el cursor), las
 fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
-390×844, sin desbordamiento en 360×800. Con capturas en `dist/medios` prueba
-las fotos reales, el crédito (y su contraste), «La gente de Leonida», la galería
-de región, el visor y un `medios.json` con datos no válidos. Con `medios/mapa.json`
-prueba el mapa oficial: la capa de teselas, el crédito (también a 360 px con
-una ficha abierta), el nivel de detalle al 2000 % (solo las teselas de la zona
-visible), que se corte la descarga de las teselas que se quitan a medias, el
-marcador de Vice City y la vuelta al SVG sin `mapa.json`, con uno no válido o
-sin teselas. Con o sin `medios/`, simula la lectura de `mapa.json` (sin rótulos
-propios ni pie «esquemático» mientras carga), valida índices de prueba y
-comprueba que uno enorme vuelve al SVG. Con una vista sin capturas (`ATLAS_SIN_MEDIOS=1`) prueba el sustituto
-SVG, y mide el peso de la primera carga (≤ 2,5 MB). Con wrangler instalado
-(`npm ci`) prueba también la compilación de Cloudflare sin comunidad en
-`wrangler dev` (puerto 4179, sin red): rutas que no son archivos, cabeceras,
-`assetlinks.json`, que no se publiquen `server/` ni la revisión, la privacidad,
-y el recorrido a 1280, 768 y 360 px sin «Comunidad», «Hallazgos», «Iniciar
-sesión» ni peticiones a `/api/`, con el mapa, las fichas y «Mi partida»; al
-final ejecuta `wrangler deploy --dry-run`. Arranca sus propias vistas
-locales en los puertos 4176, 4177 y 4178 y guarda
-las capturas en la carpeta indicada en `CAPTURAS` (por defecto, en el
-directorio temporal del sistema). Termina con código 1 si falla alguna
-comprobación.
+390×844, y sin desbordamiento en 1440, 768, 390 y 360 px de ancho. También
+prueba «Sin spoilers» (capítulo 2 en adelante y lo marcado `spoiler`) y «+18»
+en el mapa, el inicio, los catálogos y el buscador, el movimiento reducido y
+las fichas del informe de Gemini (que no repitan nada del catálogo). Con
+capturas en `dist/medios` prueba las fotos reales de los accesos y de los
+personajes, el crédito (y su contraste), la galería de región, el visor y un
+`medios.json` con datos no válidos; con una vista sin capturas
+(`ATLAS_SIN_MEDIOS=1`) prueba los diseños propios, y mide el peso de la
+primera carga (≤ 2,5 MB). Con `medios/mapa.json` prueba el mapa oficial: la
+capa de teselas, el crédito (también a 360 px con una ficha abierta), el nivel
+de detalle al 2000 % (solo las teselas de la zona visible), que se corte la
+descarga de las teselas que se quitan a medias, el marcador de Vice City y la
+vuelta al SVG sin `mapa.json`, con uno no válido o sin teselas. Con o sin
+`medios/`, simula la lectura de `mapa.json` (sin rótulos propios ni pie
+«esquemático» mientras carga), valida índices de prueba y comprueba que uno
+enorme vuelve al SVG. Con wrangler instalado (`npm ci`) prueba también la
+compilación de Cloudflare sin comunidad en `wrangler dev` (puerto 4179, sin
+red): rutas que no son archivos, cabeceras, `assetlinks.json`, que no se
+publiquen `server/` ni la revisión, la privacidad, y el recorrido a 1280, 768
+y 360 px (inicio, acceso «Mapa», catálogos, ficha y «Mi partida») sin
+«Comunidad», «Hallazgos», «Iniciar sesión» ni peticiones a `/api/`; al final
+ejecuta `wrangler deploy --dry-run`. Arranca sus propias vistas locales en los
+puertos 4176, 4177 y 4178 y guarda las capturas en la carpeta indicada en
+`CAPTURAS` (por defecto, en el directorio temporal del sistema). Termina con
+código 1 si falla alguna comprobación.
 
-### Vistas (versión 2)
+### Vistas (versión 4, 14/12)
 
-- `/` o `#inicio`: portada narrativa que avanza con el scroll (`portada.js`,
-  `portada.css`). Con «reducir movimiento» se muestra estática.
+- `/` o `#inicio`: buscador global (fichas, armas, vehículos, canciones,
+  emisoras y personajes; combobox con flechas, Intro y Escape, y `/` para
+  enfocarlo) y seis accesos grandes con foto: Mapa, Buscar sitios, Armas,
+  Vehículos, Personajes y Emisoras. Debajo, las cifras del Atlas.
 - `#explorar`: mapa a pantalla completa con panel lateral plegable; en móvil el
-  panel es una hoja inferior deslizable.
-- El resto de enlaces (`#regiones`, `#rutas`, `#guias`, `#mi-partida`…) abre
-  las secciones como página. `vista.js` elige la vista antes de pintar.
+  panel es una hoja inferior. El motor de cámara (`app.js`) hace el zoom hacia
+  el cursor o el centro del pellizco con suavizado, inercia al arrastrar,
+  vuelos animados a cada ficha y agrupa los puntos cercanos para que más de
+  900 fichas sigan fluidas. El zoom llega al 2000 % (pasos de ×1,6 con los
+  botones y el teclado) y, con `web/medios/`, el fondo es el póster oficial de
+  Leonida (ver «Mapa oficial de Leonida»). Los iconos de categoría son propios
+  (`iconos.js`).
+- `#armas` y `#vehiculos`: catálogos con buscador, tipo, clases y «Ver en el
+  mapa» cuando la ficha tiene ubicación. `#emisoras`: una tarjeta por emisora
+  y su selección de canciones verificadas con buscador, sin audio. `#personajes`: Jason y
+  Lucia con ilustración propia (nunca fotos), atributos, cómo subirlos y
+  mejoras, y los personajes de la historia (solo rol, sin escenas).
+- El resto (`#guias`, `#regiones`, `#rutas`, `#mi-partida`, `#hallazgos`) se
+  abre como página. Los enlaces a secciones retiradas (radio, noticias,
+  multimedia, ayuda, fuentes, enciclopedia) llevan al inicio. `vista.js`
+  elige la vista antes de pintar y los cambios usan View Transitions con
+  una animación de respaldo; con «reducir movimiento» no se anima nada.
+
+Los catálogos grandes se cargan bajo demanda con `import()`: `catalogo.js`
+(armas, vehículos y sus fichas del mapa), `radio.js`, `personajes.js` y las
+362 fichas de `atlas-ronda3.js` (sus retiradas y correcciones de fichas
+antiguas están en `atlas-ronda3-ajustes.js`, que sí entra al principio). El
+mapa suma la ronda 3, las fichas del catálogo y las 2 del informe de Gemini
+que el catálogo no tiene (`atlas-gemini.js`) en cuanto llegan (`sumarRonda3` y
+`sumarGemini` en `data.js`); el inicio los pide cuando sus cifras se acercan a la pantalla,
+al usar el buscador o al abrir una vista o una página de región que los
+necesite. `catalogos.js` pinta esas vistas y el buscador.
+
+### Datos de la ronda 3 (14/12)
+
+`src/atlas-ronda3.js` añade 362 fichas (619 fijas con las de `data.js`) y `catalogo.js`
+256 más de armas, vehículos y aeronaves con posición: 875 en el mapa. De los
+vehículos destacados solo entran en el mapa los que tienen 2 fuentes (192);
+los 66 de una sola fuente quedan en el catálogo como «Pendiente de
+verificación», sin punto en el mapa. El botín de las operaciones ilegales
+hereda de su operación el capítulo 2 y la marca +18, y cada arma, vehículo o
+emisora con ficha lleva su mismo capítulo y +18 (`npm run comprobar` lo vigila). Ninguna
+sale «Confirmado»: son «Probable · 2 fuentes» o «Pendiente de verificación ·
+1 fuente», con capítulo y `adulto` cuando toca. El catálogo tiene 228 armas
+y 558 vehículos, y `personajes.js`, 47 personajes además de los protagonistas.
+La radio (`radio.js`) no copia listas completas de otras webs: de cada
+emisora solo muestra la «Selección verificada en 2 fuentes» (los temas que
+coinciden en la muestra de Dexerto y en la lista de GTABase, unos 10 por
+emisora y 196 en total, sin años) y enlaza las fuentes para la lista
+completa. Las listas secretas y el álbum no tienen aún una segunda fuente
+con sus temas, así que solo enlazan la fuente.
 
 La cartografía propia de Leonida (`mapa.js`) es un SVG esquemático de diseño
-propio que usan la portada y, si no hay mapa oficial (ver «Mapa oficial de
-Leonida»), el mapa. Sigue el espacio de coordenadas de las fichas y no reproduce el mapa
-oficial. El relieve, las playas, los arrecifes y las marismas se dibujan una
-sola vez en un `canvas` (`rasterTerrain`) bajo las carreteras y las etiquetas,
-para que el zoom siga siendo rápido.
+propio que usan las regiones y, si no hay mapa oficial (ver «Mapa oficial de
+Leonida»), el mapa. Sigue el espacio de coordenadas de las fichas y no
+reproduce el mapa oficial. El relieve, las playas, los arrecifes y las
+marismas se dibujan una sola vez en un `canvas` (`rasterTerrain`) bajo las
+carreteras y las etiquetas, para que el zoom siga siendo rápido.
 
 ### Fotos del pack oficial de Rockstar (versión 3)
 
@@ -77,12 +128,12 @@ otra de la misma región o el sustituto SVG (en personas, las iniciales).
 `web/medios/` está en `.gitignore`: el repositorio es público y
 las capturas no se suben. Las fotos no van dentro del Worker; la vista local las
 sirve desde `dist/medios`. Cada foto lleva «Imagen: Rockstar Games» y, con
-fotos, la portada y el pie muestran «Imágenes: Rockstar Games · Cuenta fan · No
-oficial». Sin `medios/` (un clon del repositorio) la web usa las postales y
-escenas SVG propias; `ATLAS_SIN_MEDIOS=1 npm run dev` simula ese caso.
-Las fotos elegidas para cada región, persona y guía están en `src/medios.js`.
+fotos, el inicio y el pie muestran «Imágenes: Rockstar Games · Cuenta fan · No
+oficial». Sin `medios/` (un clon del repositorio) la web usa los accesos,
+iniciales y escenas SVG propias; `ATLAS_SIN_MEDIOS=1 npm run dev` simula ese caso.
+Las fotos elegidas para cada acceso del inicio, región, persona y guía están en `src/medios.js`.
 
-### Mapa oficial de Leonida (versión 4)
+### Mapa oficial de Leonida (Pablo, 14/12)
 
 El mapa de `#explorar` usa de fondo el póster imprimible de Leonida que
 Rockstar Games publicó el 19/11/2026 en
@@ -129,8 +180,8 @@ móvil, la ficha abierta le deja sitio) y el pie dice «Mapa: Rockstar Games ·
 Cuenta fan · No oficial». Mientras se lee `mapa.json` no se ven el SVG ni los
 rótulos de región y el pie dice solo «Cuenta fan · No oficial». Sin `mapa.json` (un clon del
 repositorio), con uno no válido o si no cargan las teselas del fondo, vuelven
-la cartografía propia y el pie «Mapa esquemático de diseño propio». La portada
-sigue con la ilustración propia del SVG.
+la cartografía propia y el pie «Mapa esquemático de diseño propio». Las
+páginas de región siguen con sus escenas SVG propias.
 
 Con la vista local en ejecución, estas peticiones comprueban las rutas de
 arranque y asociación. El fragmento `#explorar` se comprueba en el navegador.
@@ -187,22 +238,37 @@ en tierra o junto a la costa de la silueta de `src/mapa.js`, y separadas de
 las demás fichas. El mismo archivo trae `correcciones`, que retoca fichas
 antiguas sin borrar ninguna: códigos, posiciones y avisos. Los easter eggs y
 los encargos opcionales tienen categoría propia, `secret` («Secretos y
-encargos»), en el grupo «Botín y secretos» del panel y en el anillo de la
-portada. Solo cuentan dónde empieza cada cosa, sin destripar la historia. Las
+encargos»), en el grupo «Botín y secretos» del panel. Solo cuentan dónde empieza cada cosa, sin destripar la historia. Las
 fuentes sin dirección pública (medios que el LÉEME cita sin enlace) aparecen
 como texto junto a la fuente enlazada. `npm run comprobar` revisa los datos,
 la posición sobre la silueta, el filtro, las búsquedas y el progreso.
 
 ### Informe de Gemini del 21 de diciembre
 
-`src/atlas-gemini.js` añade 107 fichas del informe de Gemini que pasó Pablo
-(`investigacion/gemini-21dic.json`, que la web no lee): 63 armas, 30 vehículos
-y 14 armerías (subtipo «Armerías», enlazadas con las armas que venden). Todas
-están **pendientes de verificación** («1 fuente», el informe, sin enlace),
-salvo el Soldier’s Combat Knife, con dos guías. Solo llevan capítulo las que
-lo tienen dado (Raul’s 1922, capítulo 5); 17 son +18 y 4 se ocultan con «Sin
-spoilers». Cada fila nombra su ancla, la ficha del atlas del mismo sitio o
-barrio, y `fichasGemini()` la sitúa al lado con una espiral determinista, sin
+`src/atlas-gemini.js` recoge las 107 fichas que se redactaron del informe de
+Gemini que pasó Pablo (`investigacion/gemini-21dic.json`, que la web no lee):
+63 armas, 30 vehículos y 14 armerías. Así se publicaron el 21/12 (versión
+`1b29c34e`), antes de la v4.
+
+En la v4, el catálogo (`catalogo.js`) y la ronda 3 (`atlas-ronda3.js`), del
+14/12, ya tienen 105 de ellas, casi siempre con 2 fuentes y con su capítulo y
++18. Para que nada salga repetido manda el catálogo: `enCatalogo` dice qué
+arma, vehículo, armería o ficha sustituye a cada fila, y un enlace antiguo a la
+ficha de Gemini abre la del catálogo. Si el catálogo da otro sitio, otro
+capítulo u otra marca +18, se queda el del catálogo; la única excepción es
+Donnie’s Knife, que conserva la marca `spoiler` de la fila de Gemini (después
+de una misión de la historia, según el investigador el 15/12). Las 6 fichas
+del catálogo que se completaron el 21/12 con esta misma investigación (Furry
+DW-9, Burning Cypher, Cold Case L35P, Lacewing Maverick, Hung Carbons RS y
+Murica Dominator) son, por tanto, las que quedan.
+
+Solo entran 2 fichas nuevas, que el catálogo no tiene: el ’96 Infernus de la
+planta 7 del garaje de la comisaría de Crosstown y el Hauners H-AT 66mm gratis
+del búnker de Balsero (el mismo de la Conspiracist Type 9). Llegan bajo demanda
+con el catálogo (`sumarGemini` en `data.js`), **pendientes de verificación**
+(«1 fuente», el informe, sin enlace) y sin capítulo, que el informe no da.
+Cada fila nombra su ancla, la ficha del atlas del mismo sitio o barrio, y
+`fichasGemini()` la sitúa al lado con una espiral determinista, sin
 coordenadas de otras webs. La cabecera del módulo lista lo que no entra y por qué.
 
 ### Capítulos, +18 y fuentes únicas (Pablo, 09/12)
@@ -214,7 +280,8 @@ Cada ficha admite estas opciones, que normaliza `ficha()` en `src/data.js`:
   salen con la etiqueta «Capítulo N · contiene spoilers». Con `spoiler: true`
   (tras la historia o una misión de capítulo desconocido) también se ocultan
   y la etiqueta dice «Contiene spoilers»; la llevan igual los hallazgos de la
-  comunidad que se enviaron marcados con spoilers.
+  comunidad que se enviaron marcados con spoilers y las armas o vehículos del
+  catálogo con `spoiler` (último campo de la fila en `catalogo.js`).
 - `adulto: true`: drogas, contenido sexual o violencia del juego. Solo se ven
   con el interruptor «+18» de la barra del mapa o de «Más filtros», que está
   desactivado por defecto. La primera vez pide confirmación. La elección se
@@ -223,7 +290,7 @@ Cada ficha admite estas opciones, que normaliza `ficha()` en `src/data.js`:
 - `fuentes`: lista de claves de `sources`, en lugar de `source` y `evidence`.
   Con una sola, la ficha sale «Pendiente de verificación · 1 fuente».
 
-Los recuentos del panel, la portada, «Mi partida», las guías y las regiones,
+Los recuentos del panel, el inicio, los catálogos, el buscador, «Mi partida», las guías y las regiones,
 y el «X de Y encontrados», cuentan solo lo visible con esos filtros.
 `npm run comprobar` lo prueba con tres fichas ficticias que inyecta en
 `/data.js` durante la prueba y que no están en los datos.
@@ -231,8 +298,9 @@ y el «X de Y encontrados», cuentan solo lo visible con esos filtros.
 Sin `web/medios/`, los fondos del Atlas son diseños propios: el esquema
 interactivo conserva las posiciones aproximadas y ofrece un enlace al mapa
 oficial externo. Con `web/medios/`, el mapa usa el póster oficial (ver «Mapa
-oficial de Leonida»). Los iconos
-de la PWA usan la brújula de la app. Inter y Space Grotesk se distribuyen con
+oficial de Leonida»). El logotipo (`src/assets/brand.svg`: chincheta con un
+atardecer sobre el mar) es propio y no usa letras ni marcas de Rockstar; los
+iconos PNG de la PWA salen de él. Inter y Space Grotesk se distribuyen con
 sus licencias SIL OFL 1.1 en `src/assets/`.
 
 ## Alojamiento y despliegue
@@ -265,13 +333,12 @@ con `noindex`.
 build`):
 
 - quita de `src/index.html` lo marcado entre `<!-- comunidad -->` y
-  `<!-- /comunidad -->` (el botón «Comunidad», la sección y el enlace
-  «Hallazgos», los diálogos de aportar y de aviso) y pone los textos de
-  `<!-- sin-comunidad … -->`;
+  `<!-- /comunidad -->` (la sección «Hallazgos de la comunidad», sus enlaces
+  y los de las normas en el menú «Más» y en el pie, y los diálogos de aportar
+  y de aviso) y pone los textos de `<!-- sin-comunidad … -->`;
 - añade `<meta name="atlas-comunidad" content="no">`: `app.js` no carga la
-  comunidad (ninguna petición a `/api/community`), no enseña «Sugerir
-  corrección» ni la categoría de hallazgos en la portada, y la ayuda usa el
-  tercer campo de `questions` (`src/editorial.js`; `null` oculta la pregunta);
+  comunidad (ninguna petición a `/api/community`) ni enseña «Sugerir
+  corrección»; `#hallazgos`, que no existe, lleva al inicio;
 - no publica `revision.html`, `review.js` ni `normas-comunidad.html`, y usa
   `src/privacidad-sin-comunidad.html` como `privacidad.html`;
 - falla si en `index.html` quedan enlaces a Hallazgos, al inicio de sesión, a
@@ -315,7 +382,10 @@ curl -sS https://atlas.gta6espa.workers.dev/api/community   # 404 en JSON
 `atlas`, 106 archivos). Ese mismo día se publicó el mapa oficial de Leonida en
 teselas (338 archivos, versión `0fc433e6`), con el mismo método. El 21/12/2026
 se publicaron las 107 fichas del informe de Gemini (339 archivos, versión
-`1b29c34e`; solo cambiaron 4). En el entorno de Claude Code en la nube, el proxy cambia
+`1b29c34e`; solo cambiaron 4). **Lo publicado es la versión anterior a la v4**
+(portada, ayuda y secciones que la v4 retira). La v4 de este README, con la
+ronda 3, el catálogo y las fichas de Gemini sin repetir, **aún no está en
+producción**: se publica con el mismo método cuando Pablo lo apruebe. En el entorno de Claude Code en la nube, el proxy cambia
 la cabecera `Authorization` de todas las peticiones a `api.cloudflare.com` por
 el token guardado, así que la subida de archivos de wrangler (que usa un JWT
 propio) falla con 401. Se hizo así: los archivos se dejaron en un espacio KV
@@ -393,6 +463,8 @@ enviar algo a redes hace falta la revisión editorial y la aprobación de Pablo.
 
 ## Pendiente antes de publicar
 
+- Publicar la v4 en Cloudflare (`npm run publicar:cloudflare`), con permiso de
+  Pablo: en producción sigue la versión `1b29c34e` del 21/12, anterior a la v4.
 - Comprobar `/.well-known/assetlinks.json` en `atlas.gta6espa.workers.dev` y la
   TWA con una versión firmada para distribución. `npm run comprobar` prueba su
   contenido y sus cabeceras en `wrangler dev`.

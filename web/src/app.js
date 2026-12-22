@@ -1,9 +1,11 @@
-import { groups, regions, entries as catalog, sources, featuredGuides, news, socials, directories, trustLabels } from './data.js';
-import { districts, itineraries, characters, editionGuide, media, questions } from './editorial.js';
+import { groups, regions, entries as catalog, sources, featuredGuides, socials, directories, trustLabels, ficha, sumarRonda3, sumarGemini } from './data.js';
+import { districts, itineraries } from './editorial.js';
 import { backupLimit, createBackup, mergeBackup, readBackup } from './progress.js';
 import {cleanRoutes, cleanSavedRoutes, escapeText, routeLimit, stopLimit} from './routes.js';
 import {setupCommunity} from './community.js';
-import { mapRaster, radioStations } from './atlas-update.js';
+import { mapRaster } from './atlas-update.js';
+import { iniciarCatalogos } from './catalogos.js';
+import { glyph, glyphs } from './iconos.js';
 import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
 import { avisoImagenes, cargarMedios, destacadas, foto, marcarCargadas } from './medios.js';
 import { avisoMapa, capaMapa, cargarMapa, creditoMapa } from './mapa-oficial.js';
@@ -18,7 +20,7 @@ const icons = {
   music:'<path d="M9 18V6l11-3v12M9 12l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="15" rx="3" ry="2"/>',
   map:'<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/>',
   book:'<path d="M12 6c-3-3-7-3-10-1v14c3-2 7-2 10 1 3-3 7-3 10-1V5c-3-2-7-2-10 1Zm0 0v14"/>',
-  news:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/>',
+  home:'<path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h4.5v-5.5h4V20h4.5V9.8"/>',
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-3-12a4 4 0 0 1 0 8"/><circle cx="9" cy="7" r="4"/>',
   filter:'<path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/>',
   search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
@@ -51,7 +53,9 @@ const icons = {
   panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
   'chevron-left':'<path d="m15 6-6 6 6 6"/>',
   'chevron-right':'<path d="m9 6 6 6-6 6"/>',
-  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>'
+  image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
+  // Iconos de categoría y de tipo de sitio (iconos.js): sustituyen a los antiguos.
+  ...glyphs
 };
 
 const el = (selector) => document.querySelector(selector);
@@ -113,6 +117,7 @@ let draftStops = [];
 let pickCommunityPoint;
 let pickStart;
 let communityApp;
+let catalogos;
 const routeEditor = el('#route-editor');
 // Compilación sin comunidad (ATLAS_SIN_COMUNIDAD=1, la de Cloudflare): sin
 // aportaciones, avisos ni inicio de sesión. La marca la pone scripts/build.mjs.
@@ -208,6 +213,18 @@ function markControls() {
   el('#layer').setAttribute('aria-pressed',String(!night));
   el('#layer').innerHTML = icon('layers') + (night ? 'Vista clara' : 'Vista nocturna');
   map.classList.toggle('map-contrast',!night);
+  // Interruptores de contenido de las vistas de catálogo: se actualizan en su
+  // sitio para no perder el foco del botón pulsado.
+  for (const box of document.querySelectorAll('[data-content-toggles]')) {
+    if (!box.children.length) {
+      box.innerHTML = '<button type="button" class="map-action" data-toggle="spoiler"></button><button type="button" class="map-action" data-toggle="adult" aria-label="Contenido +18" title="Muestra u oculta el contenido para mayores de 18"></button>';
+    }
+    const [spoiler,adult] = box.children;
+    spoiler.setAttribute('aria-pressed',String(safeMode));
+    spoiler.innerHTML = icon(safeMode ? 'eye-off' : 'eye') + (safeMode ? 'Sin spoilers' : 'Spoilers visibles');
+    adult.setAttribute('aria-pressed',String(adultMode));
+    adult.innerHTML = icon(adultMode ? 'eye' : 'eye-off') + '+18';
+  }
   ensureTerrain();
 }
 
@@ -246,11 +263,18 @@ function contentVisible(entry) {
   return (!safeMode || (!entry.spoiler && (entry.capitulo ?? 1) <= 1)) && (adultMode || !entry.adulto);
 }
 
+// Lo mismo para armas, vehículos, emisoras y personajes de los catálogos.
+function itemVisible(item) {
+  return (!safeMode || (!item.spoiler && (item.capitulo ?? 1) <= 1)) && (adultMode || !item.adulto);
+}
+
+const chapterLabel = (entry) => `${entry.capitulo >= 9 ? 'Tras la historia' : `Capítulo ${entry.capitulo}`}${entry.capituloNota ? ` (${entry.capituloNota})` : ''}`;
+
 // «Capítulo N · contiene spoilers» con capítulo 2 en adelante y «Contiene
-// spoilers» en las de capítulo 1 marcadas con `spoiler` (tras la historia o
-// tras una misión de capítulo desconocido).
+// spoilers» en las de capítulo 1 marcadas con `spoiler` (aportaciones con
+// spoilers o fichas tras una misión de capítulo desconocido).
 function spoilerText(entry) {
-  if ((entry.capitulo ?? 1) > 1) return `Capítulo ${entry.capitulo} · contiene spoilers`;
+  if ((entry.capitulo ?? 1) > 1) return `${chapterLabel(entry)} · contiene spoilers`;
   return entry.spoiler ? 'Contiene spoilers' : '';
 }
 
@@ -279,7 +303,8 @@ function hasMapFilters() {
     officialOnly.checked || active.size !== Object.keys(groups).length);
 }
 
-function refresh() {
+function refresh(keepList = false) {
+  if (!keepList) listLimit = Math.max(listStep,filtered.indexOf(selected) + 20);
   const scope = activeRoute?.points ?? entries;
   const facets = scope.filter((entry) => contentVisible(entry) && (!region.value || entry.region === region.value) &&
     (!onlySaved || bookmarked.has(entry.id)) && (!onlyUnvisited || !opened.has(entry.id)) &&
@@ -308,15 +333,21 @@ function renderList() {
   const visitedVisible = filtered.filter((entry) => opened.has(entry.id)).length;
   el('#map-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'ficha visible' : 'fichas visibles'} · ${visitedVisible} ${visitedVisible === 1 ? 'encontrada' : 'encontradas'}`;
   const scrollTop = results.scrollTop;
-  results.innerHTML = filtered.length ? filtered.map((entry) => {
+  const shown = filtered.slice(0,listLimit);
+  results.innerHTML = filtered.length ? shown.map((entry) => {
     const group = groups[entry.type];
     const status = opened.has(entry.id) ? icon('check') : bookmarked.has(entry.id) ? icon('bookmark') : '';
     return `<button type="button" class="result" data-id="${entry.id}" aria-current="${selected === entry}" style="--accent:${group.color}">
-      <span class="result-icon">${icon(group.icon)}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${trustLabels[entry.trust][0]}${contentNote(entry)}</span></span><span class="status-icon">${status}</span>
+      <span class="result-icon">${icon(glyph(entry,group.icon))}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${trustLabels[entry.trust][0]}${contentNote(entry)}</span></span><span class="status-icon">${status}</span>
     </button>`;
-  }).join('') : `<div class="empty empty-state">${icon('search')}<p>No hay resultados con estos filtros.</p><p class="empty-hint">Prueba con otra palabra o pulsa «Mostrar todo» en las categorías.</p></div>`;
+  }).join('') + (filtered.length > shown.length ? `<button type="button" class="outline results-more" data-more-results>Mostrar ${Math.min(listStep,filtered.length - shown.length)} más (${filtered.length - shown.length} restantes)</button>` : '')
+    : `<div class="empty empty-state">${icon('search')}<p>No hay resultados con estos filtros.</p><p class="empty-hint">Prueba con otra palabra o pulsa «Mostrar todo» en las categorías.</p></div>`;
   results.scrollTop = scrollTop;
 }
+
+// La lista del panel pinta las fichas por tandas para que 900+ no pesen.
+const listStep = 150;
+let listLimit = listStep;
 
 function displayCamera() {
   const bounds = map.getBoundingClientRect();
@@ -329,7 +360,10 @@ function displayCamera() {
   camera.base = Math.min(bounds.width / 678, (bounds.height - 10) / 1100);
   if (!ready) {
     ready = true;
-    resetCamera();
+    camera.z = camera.base;
+    camera.x = camera.width / 2 - worldW * camera.z * .5;
+    camera.y = camera.height / 2 - worldH * camera.z * .5;
+    draw();
     (window.requestIdleCallback ?? setTimeout)(ensureTerrain);
     return;
   }
@@ -351,96 +385,218 @@ function fromWorld(x,y) {
 }
 
 function resetCamera() {
-  stopCamera();
-  camera.z = camera.base;
-  camera.x = camera.width / 2 - worldW * camera.z * .5;
-  camera.y = camera.height / 2 - worldH * camera.z * .5;
+  const z = camera.base;
+  flyTo({x:worldLeft + worldW / 2,y:worldTop + worldH / 2,z});
   hidePreview();
-  draw();
 }
+
+// Cámara animada. Tres movimientos que se pueden combinar en el mismo bucle de
+// requestAnimationFrame: el zoom suave hacia un punto (rueda, botones, doble
+// toque), la inercia al soltar un arrastre y el vuelo hasta una ficha. Solo se
+// toca `transform`, nunca el diseño, y todo se detiene con «reducir movimiento».
+let zoomTarget;
+let anchor;
+let inertia;
+let fly;
+// Constante de frenado de la inercia: el recorrido extra es velocidad × tau.
+const inertiaTau = 180;
+let lastTick;
 
 function stopCamera() {
   cancelAnimationFrame(cameraFrame);
   cameraFrame = undefined;
+  zoomTarget = anchor = inertia = fly = undefined;
 }
 
-function zoom(factor, x = camera.width/2, y = camera.height/2) {
-  stopCamera();
-  const next = Math.min(camera.base * maxZoom,Math.max(camera.base * minZoom,camera.z * factor));
-  const ratio = next / camera.z;
-  camera.x = x - (x - camera.x) * ratio;
-  camera.y = y - (y - camera.y) * ratio;
-  camera.z = next;
+function clampZoom(z) {
+  return Math.min(camera.base * maxZoom,Math.max(camera.base * minZoom,z));
+}
+
+function applyAnchor(z) {
+  camera.z = z;
+  camera.x = anchor.sx - anchor.wx * z;
+  camera.y = anchor.sy - anchor.wy * z;
   limitPan();
-  hidePreview();
+}
+
+function runCamera() {
+  if (cameraFrame) return;
+  lastTick = performance.now();
+  cameraFrame = requestAnimationFrame(tick);
+}
+
+function tick(now) {
+  const dt = Math.min(48,Math.max(1,now - lastTick));
+  lastTick = now;
+  let busy = false;
+  if (fly) {
+    const t = Math.min(1,(now - fly.start) / fly.duration);
+    const e = t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+    const z = Math.exp(Math.log(fly.from.z) + (Math.log(fly.to.z) - Math.log(fly.from.z)) * e) * (1 - fly.arc * Math.sin(Math.PI * t));
+    const wx = fly.from.x + (fly.to.x - fly.from.x) * e;
+    const wy = fly.from.y + (fly.to.y - fly.from.y) * e;
+    camera.z = z;
+    camera.x = fly.fx - (wx - worldLeft) * z;
+    camera.y = fly.fy - (wy - worldTop) * z;
+    limitPan();
+    if (t < 1) busy = true;
+    else fly = undefined;
+  }
+  if (zoomTarget !== undefined) {
+    const k = 1 - Math.exp(-dt / 70);
+    const z = Math.exp(Math.log(camera.z) + (Math.log(zoomTarget) - Math.log(camera.z)) * k);
+    if (Math.abs(Math.log(zoomTarget / z)) < .003) {
+      applyAnchor(zoomTarget);
+      zoomTarget = anchor = undefined;
+    } else {
+      applyAnchor(z);
+      busy = true;
+    }
+  }
+  if (inertia) {
+    camera.x += inertia.vx * dt;
+    camera.y += inertia.vy * dt;
+    const decay = Math.exp(-dt / inertiaTau);
+    inertia.vx *= decay;
+    inertia.vy *= decay;
+    limitPan();
+    if (Math.hypot(inertia.vx,inertia.vy) < .01) inertia = undefined;
+    else busy = true;
+  }
+  cameraFrame = undefined;
   draw();
+  if (busy) {
+    cameraFrame = requestAnimationFrame(tick);
+    lastTick = now;
+  }
+}
+
+// Zoom hacia un punto de la pantalla. Las llamadas seguidas (rueda, pellizco
+// de trackpad) acumulan el destino y la cámara lo alcanza con suavidad.
+function zoom(factor, x = camera.width/2, y = camera.height/2) {
+  fly = undefined;
+  inertia = undefined;
+  const next = clampZoom((zoomTarget ?? camera.z) * factor);
+  anchor = {sx:x,sy:y,wx:(x - camera.x) / camera.z,wy:(y - camera.y) / camera.z};
+  hidePreview();
+  if (reduceMotion.matches) {
+    zoomTarget = undefined;
+    applyAnchor(next);
+    anchor = undefined;
+    draw();
+    return;
+  }
+  zoomTarget = next;
+  runCamera();
+}
+
+// Vuelo a un punto del mundo: en recorridos largos se aleja un poco a mitad de camino.
+function flyTo({x,y,z},panelSpace = 0,drop = 0) {
+  stopCamera();
+  const fx = (camera.width - panelSpace) / 2;
+  const fy = camera.height / 2 + drop;
+  const from = {x:(fx - camera.x) / camera.z + worldLeft,y:(fy - camera.y) / camera.z + worldTop,z:camera.z};
+  const to = {x,y,z:clampZoom(z)};
+  const distance = Math.hypot((to.x - from.x) * camera.z,(to.y - from.y) * camera.z);
+  if (reduceMotion.matches || !ready) {
+    camera.z = to.z;
+    camera.x = fx - (to.x - worldLeft) * to.z;
+    camera.y = fy - (to.y - worldTop) * to.z;
+    limitPan();
+    draw();
+    return;
+  }
+  const arc = Math.min(.32,distance / Math.max(camera.width,camera.height) * .22);
+  fly = {from,to,fx,fy,arc,start:performance.now(),duration:Math.min(820,380 + distance * .45)};
+  runCamera();
 }
 
 function centerOn(x,y,nextZoom,panelSpace = 0,drop = 0) {
-  stopCamera();
-  const start = {x:camera.x,y:camera.y,z:camera.z};
-  const end = {
-    x: (camera.width - panelSpace)/2 - (x - worldLeft)*nextZoom,
-    y: camera.height / 2 + drop - (y - worldTop)*nextZoom,
-    z: nextZoom
-  };
-  const started = performance.now();
-  function frame(time) {
-    const progress = reduceMotion.matches ? 1 : Math.min(1,(time-started)/260);
-    const ease = 1 - (1-progress)**3;
-    for (const prop of ['x','y','z']) camera[prop] = start[prop]+(end[prop]-start[prop])*ease;
-    limitPan();
-    draw();
-    cameraFrame = progress < 1 ? requestAnimationFrame(frame) : undefined;
-  }
-  cameraFrame = requestAnimationFrame(frame);
+  flyTo({x,y,z:nextZoom},panelSpace,drop);
 }
 
+// Agrupación por rejilla: cada marcador se une a los vecinos que caen a menos de
+// `radius` píxeles en pantalla. Es lineal, así que 900+ puntos van fluidos.
+// Radio ≥ diámetro del cluster más grande (34–54 px): dos clusters nunca se pisan.
+const clusterRadius = 56;
+const clusterSize = (count) => Math.round(34 + Math.min(20,Math.log2(count) * 4));
 function clusterPoints() {
-  const distance = (camera.z / camera.base < 4.5 ? 35 : 25) / camera.z;
+  const cell = clusterRadius / camera.z;
+  const grid = new Map();
+  const keyOf = (x,y) => `${Math.floor(x / cell)}:${Math.floor(y / cell)}`;
+  for (const entry of filtered) {
+    const key = keyOf(entry.x,entry.y);
+    if (!grid.has(key)) grid.set(key,[]);
+    grid.get(key).push(entry);
+  }
+  const taken = new Set();
   const next = [];
-  const pool = [...filtered];
-  while (pool.length) {
-    const first = pool.shift();
-    const nearby = [first];
-    for (let i = pool.length - 1; i >= 0; i--) {
-      const point = pool[i];
-      if (point === selected || first === selected) continue;
-      if (Math.hypot(first.x - point.x,first.y - point.y) < distance) nearby.push(...pool.splice(i,1));
+  for (const entry of filtered) {
+    if (taken.has(entry)) continue;
+    taken.add(entry);
+    const nearby = [entry];
+    if (entry !== selected && !activeRoute) {
+      const cx = Math.floor(entry.x / cell);
+      const cy = Math.floor(entry.y / cell);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        for (const other of grid.get(`${cx + dx}:${cy + dy}`) ?? []) {
+          if (taken.has(other) || other === selected) continue;
+          if (Math.hypot(other.x - entry.x,other.y - entry.y) < cell) {
+            taken.add(other);
+            nearby.push(other);
+          }
+        }
+      }
     }
     next.push({
-      key: nearby.map((item) => item.id).join('|'),
-      entries: nearby,
-      x: nearby.reduce((sum,item) => sum + item.x,0) / nearby.length,
-      y: nearby.reduce((sum,item) => sum + item.y,0) / nearby.length
+      key:nearby.length === 1 ? entry.id : nearby.map((item) => item.id).sort().join('|'),
+      entries:nearby,
+      x:nearby.reduce((sum,item) => sum + item.x,0) / nearby.length,
+      y:nearby.reduce((sum,item) => sum + item.y,0) / nearby.length
     });
   }
   clustered = next;
 }
 
+function clusterRing(point) {
+  const counts = new Map();
+  for (const item of point.entries) counts.set(item.type,(counts.get(item.type) ?? 0) + 1);
+  const total = point.entries.length;
+  let at = 0;
+  const stops = [...counts].sort((a,b) => b[1] - a[1]).map(([type,count]) => {
+    const start = at;
+    at += count / total * 100;
+    return `${groups[type].color} ${start}% ${at}%`;
+  });
+  return {ring:`conic-gradient(${stops.join(',')})`,main:[...counts].sort((a,b) => b[1] - a[1])[0][0]};
+}
+
 function renderMarkers() {
   const previous = new Map(markerNodes.map((node) => [node.point.key,node.button]));
   markerNodes = clustered.map((point) => {
-    const button = previous.get(point.key) ?? document.createElement('button');
+    const reused = previous.get(point.key);
+    const button = reused ?? document.createElement('button');
     previous.delete(point.key);
     const [entry] = point.entries;
     const group = groups[entry.type];
     const isCluster = point.entries.length > 1;
     button.type = 'button';
-    button.className = `map-point${isCluster ? ' cluster' : ' pin'}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}`;
-    const mixed = [...new Set(point.entries.map((item) => item.type))];
-    const colors = mixed.map((type) => groups[type].color);
-    button.style.setProperty('--accent',isCluster ? colors[0] : group.color);
-    button.style.setProperty('--ring',mixed.length > 1
-      ? `conic-gradient(${colors.map((color,i) => `${color} ${i/colors.length*100}% ${(i+1)/colors.length*100}%`).join(',')})`
-      : group.color);
+    button.className = `map-point${isCluster ? ' cluster' : ' pin'}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}${reused || reduceMotion.matches ? '' : ' is-new'}`;
     const step = activeRoute && !isCluster ? activeRoute.points.indexOf(entry) + 1 : 0;
-    button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.title}` : entry.title);
-    if (isCluster) button.removeAttribute('aria-current');
-    else button.setAttribute('aria-current',String(entry === selected));
-    const markerContent = isCluster ? String(point.entries.length) : step ? String(step) : icon(group.icon);
+    button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.title}` : `${entry.title} · ${group.one}`);
+    if (isCluster) {
+      button.removeAttribute('aria-current');
+      const {ring,main} = clusterRing(point);
+      button.style.setProperty('--accent',groups[main].color);
+      button.style.setProperty('--ring',ring);
+      button.style.setProperty('--size',`${clusterSize(point.entries.length)}px`);
+    } else {
+      button.setAttribute('aria-current',String(entry === selected));
+      button.style.setProperty('--accent',group.color);
+    }
+    const markerContent = isCluster ? String(point.entries.length) : step ? String(step) : glyph(entry,group.icon);
     if (button.dataset.content !== markerContent) {
-      button.innerHTML = isCluster ? markerContent : pinShape + `<span class="pin-glyph">${markerContent}</span>`;
+      button.innerHTML = isCluster ? `<span class="cluster-count">${markerContent}</span>` : pinShape + `<span class="pin-glyph">${step ? markerContent : icon(markerContent)}</span>`;
       button.dataset.content = markerContent;
     }
     button.classList.toggle('route-stop-marker',Boolean(step));
@@ -454,16 +610,17 @@ function renderMarkers() {
       if (!isCluster) {
         selectEntry(entry,button,false);
       } else {
-        const nextZoom = Math.min(camera.base * maxZoom,camera.z * 1.95);
-        const staysGrouped = point.entries.every((item) => Math.hypot(item.x - entry.x,item.y - entry.y) * nextZoom < 25);
-        if (staysGrouped || camera.z >= camera.base * maxZoom * .95) showCluster(point,button);
-        else centerOn(point.x,point.y,nextZoom);
+        const nextZoom = clampZoom(camera.z * 2.2);
+        const spread = Math.max(...point.entries.map((item) => Math.hypot(item.x - point.x,item.y - point.y)));
+        if (spread * camera.base * maxZoom < 14 || camera.z >= camera.base * maxZoom * .95) showCluster(point,button);
+        else flyTo({x:point.x,y:point.y,z:Math.max(nextZoom,Math.min(camera.base * maxZoom,clusterRadius / Math.max(spread,1) * 1.4))});
       }
     };
     if (!button.parentNode) markers.append(button);
     return {button,point};
   });
   previous.forEach((button) => button.remove());
+  if (!reduceMotion.matches) requestAnimationFrame(() => markerNodes.forEach(({button}) => button.classList.remove('is-new')));
 }
 
 const labelPoints = regionLabels;
@@ -491,6 +648,20 @@ async function ensureTerrain() {
 el('#map-labels').innerHTML = labelPoints.map(([label]) => `<span class="map-label">${label}</span>`).join('');
 const labels = [...el('#map-labels').children];
 
+// Caja de .control-stack relativa al mapa, con margen de medio marcador.
+const controlStack = el('.control-stack');
+function controlBox() {
+  if (!controlStack || controlStack.offsetParent === null) return null;
+  const box = controlStack.getBoundingClientRect();
+  const frame = map.getBoundingClientRect();
+  if (!box.width) return null;
+  const pad = 16;
+  return {left:box.left - frame.left - pad,right:box.right - frame.left + pad,top:box.top - frame.top - pad,bottom:box.bottom - frame.top + pad};
+}
+
+// Nivel de agrupación: cambia cada ~26 % de zoom, no en cada fotograma.
+const clusterLevel = () => Math.round(Math.log2(camera.z / camera.base) * 3);
+
 function draw() {
   if (!ready) return;
   world.style.transform = `translate3d(${camera.x}px,${camera.y}px,0) scale(${camera.z})`;
@@ -499,24 +670,27 @@ function draw() {
     routeLine.setAttribute('points',activeRoute.points.filter(contentVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
   }
   const ratio = camera.z/camera.base;
-  const bucket = Math.round(Math.log2(ratio)*12);
-  if (bucket !== clusterZoom) {
-    clusterZoom = bucket;
+  const level = clusterLevel();
+  if (level !== clusterZoom) {
+    clusterZoom = level;
     clusterPoints();
     renderMarkers();
   }
+  // Los marcadores que caerían bajo los botones de zoom no se dibujan.
+  const controls = controlBox();
   for (const {button,point} of markerNodes) {
     const [x,y] = fromWorld(point.x,point.y);
-    button.style.left = `${x}px`;
-    button.style.top = `${y}px`;
-    button.hidden = x < -15 || y < -15 || x > camera.width + 15 || y > camera.height + 15;
+    const underControls = controls && !point.entries.includes(selected) && x > controls.left && x < controls.right && y > controls.top && y < controls.bottom;
+    const outside = underControls || x < -40 || y < -40 || x > camera.width + 40 || y > camera.height + 40;
+    if (button.hidden !== outside) button.hidden = outside;
+    if (!outside) button.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
   }
   if (!teselas) labelPoints.forEach(([,x,y],i) => {
     const [px,py] = fromWorld(x,y);
-    labels[i].style.left = `${px}px`;
-    labels[i].style.top = `${py}px`;
-    labels[i].hidden = ratio > 2.2 || px < 50 || py < 57 || px > camera.width - 50 || py > camera.height - 26;
+    labels[i].style.translate = `${px.toFixed(1)}px ${py.toFixed(1)}px`;
+    labels[i].classList.toggle('is-faded',ratio > 2.2 || px < 50 || py < 57 || px > camera.width - 50 || py > camera.height - 26);
   });
+  map.style.setProperty('--zoom',ratio.toFixed(3));
   el('#zoom-in').disabled = ratio >= maxZoom - .001;
   el('#zoom-out').disabled = ratio <= minZoom + .001;
   el('#scale').textContent = `${Math.round(ratio*100)} % · Arrastra para explorar`;
@@ -726,16 +900,43 @@ function resetMapFilters() {
 }
 
 const viewFor = (hash) => ['', '#', '#inicio'].includes(hash) ? 'home' : hash === '#explorar' ? 'map' : 'page';
+const pagesWithAllEntries = new Set(['regiones','rutas','guias','mi-partida','armas','vehiculos']);
+const pageFor = (hash) => hash.startsWith('#region-') ? 'regiones' : hash.slice(1) || 'inicio';
 
-function setView(view) {
+// Cambio de vista. Con `animate` usa la View Transitions API si el navegador la
+// tiene (el cambio se aplica un fotograma después); si no, o desde código que
+// necesita la vista ya puesta (abrir el mapa y centrarlo), se aplica al momento
+// con una entrada en CSS. «Reducir movimiento» quita las dos animaciones.
+function setView(view, animate = false) {
   const root = document.documentElement;
-  if (root.dataset.view === view) return false;
-  root.dataset.view = view;
-  if (view === 'map') {
-    scrollTo(0,0);
-    displayCamera();
+  const page = pageFor(location.hash);
+  if (root.dataset.view === view && root.dataset.page === page) return false;
+  const apply = () => {
+    root.dataset.view = view;
+    root.dataset.page = page;
+    scrollTo({top:0,behavior:'instant'});
+    if (view === 'map') {
+      // La hoja inferior se mide con el mapa ya visible (oculto mide 0 y taparía el mapa).
+      updateSheet();
+      displayCamera();
+    }
+    // Las vistas que cuentan o enseñan fichas necesitan la ronda 3 y las del
+    // catálogo (bajo demanda). En una microtarea: setView corre también al
+    // arrancar, antes de declarar mergeCatalog.
+    if (view === 'map' || pagesWithAllEntries.has(page)) queueMicrotask(() => mergeCatalog());
+    dispatchEvent(new CustomEvent('atlas:view',{detail:view}));
+  };
+  if (animate && document.startViewTransition && !reduceMotion.matches && document.visibilityState === 'visible') {
+    document.startViewTransition(apply);
+  } else {
+    apply();
+    if (!reduceMotion.matches) {
+      const shown = view === 'map' ? el('#explorar') : document.getElementById(page);
+      shown?.classList.remove('view-enter');
+      void shown?.offsetWidth;
+      shown?.classList.add('view-enter');
+    }
   }
-  dispatchEvent(new CustomEvent('atlas:view',{detail:view}));
   return true;
 }
 
@@ -816,12 +1017,12 @@ function renderGuide() {
     '<p class="empty">No hay fichas que coincidan con tu búsqueda.</p>';
 }
 
-function changeSpoilers(value) {
+function changeSpoilers(value, trigger = el('#spoiler')) {
   safeMode = value;
   showCode = false;
   write('hideSpoilers',safeMode);
   markControls();
-  contentChanged(el('#spoiler'));
+  contentChanged(trigger);
 }
 
 function changeAdult(value, trigger) {
@@ -843,6 +1044,7 @@ function contentChanged(trigger) {
   renderDetail();
   renderGuide();
   updateContentCounts();
+  catalogos?.contenidoCambiado();
   communityApp?.render();
   const pending = pendingSharedId && index.get(pendingSharedId);
   if (pending && contentVisible(pending)) {
@@ -863,32 +1065,71 @@ function toggleExpand() {
   button.innerHTML = icon(expanded ? 'shrink' : 'expand');
 }
 
+// Arrastre con inercia, pellizco que acerca hacia los dedos, doble toque y rueda.
+let samples = [];
+let dragStart;
+let lastTap;
+let pinch;
+// Sobre un marcador el arrastre espera a que el puntero se mueva más de 6 px:
+// así un toque sigue abriendo la ficha y un arrastre no la abre.
+let pendingDrag;
+let swallowClick = false;
+const dragSlop = 6;
 const mapInputs = {
   pointerdown(event) {
-    if (event.target.closest('button,a,input,.map-ui') || event.button > 0) return;
+    if (event.button > 0) return;
+    const onMarker = event.target.closest('.map-point');
+    if (!onMarker && event.target.closest('button,a,input,.map-ui')) return;
+    swallowClick = false;
     stopCamera();
-    hidePreview();
+    if (!onMarker) hidePreview();
     pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+    drag = dragStart = {x:event.clientX,y:event.clientY};
+    samples = [{x:event.clientX,y:event.clientY,t:event.timeStamp}];
+    pinch = undefined;
+    if (onMarker && pointers.size === 1) {
+      pendingDrag = {id:event.pointerId,x:event.clientX,y:event.clientY};
+      return;
+    }
+    pendingDrag = undefined;
     map.setPointerCapture(event.pointerId);
     map.classList.add('dragging');
-    drag = {x:event.clientX,y:event.clientY};
   },
   pointermove(event) {
     if (!pointers.has(event.pointerId)) return;
-    const old = pointers.get(event.pointerId);
+    if (pendingDrag?.id === event.pointerId) {
+      if (Math.hypot(event.clientX - pendingDrag.x,event.clientY - pendingDrag.y) <= dragSlop) return;
+      pendingDrag = undefined;
+      swallowClick = true;
+      hidePreview();
+      map.setPointerCapture(event.pointerId);
+      map.classList.add('dragging');
+    }
     pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
-    if (pointers.size === 2) {
-      const other = [...pointers].find(([key]) => key !== event.pointerId)[1];
-      const before = Math.hypot(old.x-other.x,old.y-other.y);
-      const after = Math.hypot(event.clientX-other.x,event.clientY-other.y);
+    if (pointers.size >= 2) {
+      const [a,b] = [...pointers.values()];
       const bounds = map.getBoundingClientRect();
-      if (before > 1 && after > 1) zoom(after/before,(event.clientX+other.x)/2-bounds.left,(event.clientY+other.y)/2-bounds.top);
+      const mid = {x:(a.x + b.x) / 2 - bounds.left,y:(a.y + b.y) / 2 - bounds.top};
+      const distance = Math.hypot(a.x - b.x,a.y - b.y);
+      if (pinch && distance > 1) {
+        const next = clampZoom(camera.z * distance / pinch.distance);
+        const ratio = next / camera.z;
+        camera.x = mid.x - (pinch.mid.x - camera.x) * ratio;
+        camera.y = mid.y - (pinch.mid.y - camera.y) * ratio;
+        camera.z = next;
+        limitPan();
+        draw();
+      }
+      pinch = {mid,distance};
+      samples = [];
       return;
     }
     if (drag) {
       camera.x += event.clientX - drag.x;
       camera.y += event.clientY - drag.y;
       drag = {x:event.clientX,y:event.clientY};
+      samples.push({x:event.clientX,y:event.clientY,t:event.timeStamp});
+      if (samples.length > 6) samples.shift();
       limitPan();
       draw();
     }
@@ -896,38 +1137,96 @@ const mapInputs = {
 };
 
 for (const [name,handler] of Object.entries(mapInputs)) map.addEventListener(name,handler);
+// Un arrastre que empezó sobre un marcador no lo abre al soltar.
+map.addEventListener('click',(event) => {
+  if (!swallowClick) return;
+  swallowClick = false;
+  event.preventDefault();
+  event.stopPropagation();
+},true);
 for (const name of ['pointerup','pointercancel','lostpointercapture']) map.addEventListener(name,(event) => {
+  if (!pointers.has(event.pointerId)) return;
+  const wasPinch = pointers.size > 1 || pinch;
+  const wasPending = pendingDrag?.id === event.pointerId;
+  pendingDrag = undefined;
   pointers.delete(event.pointerId);
-  drag = pointers.size ? [...pointers.values()][0] : undefined;
-  map.classList.toggle('dragging',pointers.size > 0);
+  if (pointers.size) {
+    drag = [...pointers.values()][0];
+    pinch = undefined;
+    return;
+  }
+  drag = undefined;
+  map.classList.remove('dragging');
+  if (name !== 'pointerup' || wasPinch || wasPending) return;
+  // Inercia suave: velocidad media de los últimos 100 ms, con un recorrido
+  // extra de como mucho el 40 % de lo arrastrado (100 px → ≤ 140 px en total).
+  const recent = samples.filter((sample) => event.timeStamp - sample.t < 100);
+  if (recent.length > 1 && !reduceMotion.matches) {
+    const first = recent[0];
+    const last = recent.at(-1);
+    const time = Math.max(16,last.t - first.t);
+    let vx = (last.x - first.x) / time;
+    let vy = (last.y - first.y) / time;
+    const speed = Math.hypot(vx,vy);
+    const dragged = Math.hypot(samples.at(-1).x - dragStart.x,samples.at(-1).y - dragStart.y);
+    const budget = Math.min(dragged * .4,(speed * inertiaTau));
+    if (speed > .25 && budget > 4) {
+      const scale = budget / (speed * inertiaTau);
+      vx *= scale;
+      vy *= scale;
+      inertia = {vx,vy};
+      runCamera();
+    }
+  }
+  // Doble toque en pantallas táctiles: acerca hacia el dedo.
+  if (event.pointerType === 'touch' && !event.target.closest('button,a,.map-ui')) {
+    const moved = samples.length > 1 && Math.hypot(samples.at(-1).x - samples[0].x,samples.at(-1).y - samples[0].y) > 8;
+    if (!moved && lastTap && event.timeStamp - lastTap.t < 320 && Math.hypot(event.clientX - lastTap.x,event.clientY - lastTap.y) < 30) {
+      const box = map.getBoundingClientRect();
+      zoom(2,event.clientX - box.left,event.clientY - box.top);
+      lastTap = undefined;
+    } else if (!moved) lastTap = {x:event.clientX,y:event.clientY,t:event.timeStamp};
+  }
+});
+map.addEventListener('dblclick',(event) => {
+  if (event.target.closest('button,a,input,.map-ui,.detail')) return;
+  const box = map.getBoundingClientRect();
+  zoom(event.shiftKey ? .5 : 2,event.clientX - box.left,event.clientY - box.top);
 });
 map.addEventListener('wheel',(event) => {
   if (event.target.closest('.detail,.map-preview')) return;
   event.preventDefault();
   const box = map.getBoundingClientRect();
-  const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaY;
-  zoom(Math.min(1.25,Math.max(.8,Math.pow(1.0018,-delta))),event.clientX-box.left,event.clientY-box.top);
+  const delta = event.deltaMode === 1 ? event.deltaY * 33 : event.deltaMode === 2 ? event.deltaY * 400 : event.deltaY;
+  // El pellizco del trackpad llega como rueda con Ctrl y deltas pequeños.
+  const strength = event.ctrlKey ? .012 : .0022;
+  zoom(Math.min(2,Math.max(.5,Math.exp(-delta * strength))),event.clientX - box.left,event.clientY - box.top);
 },{passive:false});
 map.addEventListener('keydown',(event) => {
   if (event.target !== map) return;
-  const delta = {ArrowLeft:[45,0],ArrowRight:[-45,0],ArrowUp:[0,45],ArrowDown:[0,-45]}[event.key];
+  const delta = {ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[event.key];
   if (delta) {
     event.preventDefault();
     stopCamera();
-    camera.x += delta[0];
-    camera.y += delta[1];
-    limitPan();
-    draw();
+    if (reduceMotion.matches) {
+      camera.x += delta[0] * 60;
+      camera.y += delta[1] * 60;
+      limitPan();
+      draw();
+    } else {
+      inertia = {vx:delta[0] * .9,vy:delta[1] * .9};
+      runCamera();
+    }
   }
   if (['+','=','-','Home'].includes(event.key)) {
     event.preventDefault();
     if (event.key === 'Home') resetCamera();
-    else zoom(event.key === '-' ? 1/1.5 : 1.5);
+    else zoom(event.key === '-' ? 1/1.6 : 1.6);
   }
 });
 
-el('#zoom-in').onclick = () => zoom(1.5);
-el('#zoom-out').onclick = () => zoom(1/1.5);
+el('#zoom-in').onclick = () => zoom(1.6);
+el('#zoom-out').onclick = () => zoom(1/1.6);
 el('#reset-map').onclick = () => activeRoute ? centerRoute() : resetCamera();
 el('#expand-map').onclick = toggleExpand;
 el('#spoiler').onclick = () => changeSpoilers(!safeMode);
@@ -985,6 +1284,13 @@ region.onchange = () => {
   }
 };
 results.onclick = (event) => {
+  if (event.target.closest('[data-more-results]')) {
+    const before = listLimit;
+    listLimit += listStep;
+    renderList();
+    results.querySelectorAll('.result')[before]?.focus({preventScroll:true});
+    return;
+  }
   const button = event.target.closest('[data-id]');
   if (!button) return;
   selectEntry(index.get(button.dataset.id),button);
@@ -1094,9 +1400,16 @@ document.addEventListener('keydown',(event) => {
     if (selected || selectedCluster) closeDetail(true);
     else if (el('#explorar').classList.contains('expanded')) toggleExpand();
   }
-  if (event.key === '/' && !routeEditor.open && !el('#find-dialog')?.open && !event.altKey && !event.metaKey && !event.ctrlKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
+  // Con cualquier diálogo abierto (menú, emisora, ruta, aportación…) «/» no hace nada.
+  if (event.key === '/' && !document.querySelector('dialog[open]') && !event.altKey && !event.metaKey && !event.ctrlKey && !event.target.closest('input,textarea,select,[contenteditable]')) {
     event.preventDefault();
-    input.focus();
+    if (document.documentElement.dataset.view === 'map') input.focus();
+    else {
+      if (location.hash && location.hash !== '#inicio') history.pushState(null,'','#inicio');
+      setView('home');
+      updateNavigation();
+      catalogos?.enfocarBuscador();
+    }
   }
 });
 function showRegion(name, pending = false) {
@@ -1341,7 +1654,7 @@ function renderProgress() {
     <button class="outline" type="button" data-map-pending>${icon('pin')} Ver pendientes</button>`;
   el('#progress-global').innerHTML = `<div class="progress-global-text"><strong>${visitedCount} de ${visible.length}</strong> encontrados <span>${percent} %</span></div>
     <progress max="${visible.length}" value="${visitedCount}" aria-label="Progreso global: ${visitedCount} de ${visible.length} encontrados"></progress>`;
-  renderPortada(visible);
+  catalogos?.cifras();
   el('#progress-groups').innerHTML = Object.entries(groups)
     .filter(([type]) => visible.some((entry) => entry.type === type))
     .map(([type, group]) => {
@@ -1518,23 +1831,6 @@ mobileLayout.addEventListener('change',() => {
   updatePanel();
 });
 
-// Recuento real de la portada «Lo que encontrarás».
-const portadaTypes = ['safe','weapon','vehicle','collectible','secret','activity',...(comunidad ? ['community'] : [])];
-let portadaState;
-function renderPortada(visible) {
-  const counts = byGroup(entries.filter(contentVisible));
-  const state = JSON.stringify([counts,visible.length]);
-  if (state === portadaState) return;
-  portadaState = state;
-  el('#portada-total').textContent = entries.filter(contentVisible).length;
-  el('#portada-categories').style.setProperty('--n',portadaTypes.length);
-  el('#portada-categories').innerHTML = portadaTypes.map((type,i) => {
-    const group = groups[type];
-    return `<li style="--i:${i};--accent:${group.color}"><button type="button" class="ring-item" data-portada-type="${type}">
-      <span class="ring-icon">${icon(group.icon)}</span><strong>${counts[type]}</strong><span>${group.label}</span></button></li>`;
-  }).join('');
-}
-
 function regionArt(name, id, {sizes = '(max-width: 760px) 92vw, 25vw',hero = false} = {}) {
   const image = medios?.fondo(name);
   return image ? foto(image,{sizes,alt:'',loading:hero ? 'eager' : 'lazy',priority:hero})
@@ -1596,6 +1892,10 @@ function openRegionPage(id, focus = true) {
   if (!districts.some(([,district]) => district === id)) return;
   regionPageId = id;
   renderRegionPage();
+  // Los recuentos incluyen las fichas que llegan con el catálogo: se piden y
+  // la página se repinta al sumarlas (sumarCatalogo). En una microtarea, porque
+  // con #region-… en la dirección esto corre antes de declarar mergeCatalog.
+  queueMicrotask(() => mergeCatalog());
   const page = el('#region-page');
   page.scrollIntoView({block:'start',behavior:reduceMotion.matches ? 'instant' : 'smooth'});
   if (focus) page.focus({preventScroll:true});
@@ -1662,26 +1962,24 @@ function renderFeatured() {
 
 function renderEditorial() {
   renderDistricts();
-  el('#characters').innerHTML = characters.map(([name,role,bio,id]) => `
-    <article class="profile-card"><span class="profile-role">${role}</span><h3>${name}</h3><p>${bio}</p>
-      ${id ? `<button type="button" class="quiet" data-point="${id}" aria-label="Ver región de ${name} en el mapa">${icon('pin')} Ver región</button>` : ''}
-    </article>`).join('');
-  el('#editions').innerHTML = editionGuide.map(([name,body,href,id]) => `
-    <article><h4>${name}</h4><p>${body}</p>
-      <div class="edition-actions"><a class="quiet" href="${href}" target="_blank" rel="noopener">${icon('external')} Ficha oficial</a>
-      ${id ? `<button class="quiet" type="button" data-point="${id}">${icon('pin')} Ocean Beach</button>` : ''}</div>
-    </article>`).join('');
-  el('#media-grid').innerHTML = media.map(([symbol,title,body,href]) => `
-    <a href="${href}" class="media-card" target="_blank" rel="noopener noreferrer">
-      <span class="media-icon">${icon(symbol)}</span><div><h3>${title}</h3><p>${body}</p></div>
-    </a>`).join('');
-  el('#questions').innerHTML = questions.filter((item) => comunidad || item[2] !== null).map(([question,answer,sinComunidad]) => `
-    <details class="faq-item"><summary>${question}${icon('chevron')}</summary><p>${comunidad ? answer : sinComunidad ?? answer}</p></details>`).join('');
-  el('#radio-stations').innerHTML = radioStations.map(([name,genre,body]) => `
-    <article class="profile-card"><span class="profile-role">${genre}</span><h3>${name}</h3><p>${body}</p></article>`).join('');
 }
 
 document.addEventListener('click',(event) => {
+  const search = event.target.closest('[data-buscar-abrir]');
+  if (search) {
+    event.preventDefault();
+    if (location.hash !== '#inicio') history.pushState(null,'','#inicio');
+    setView('home');
+    updateNavigation();
+    catalogos?.enfocarBuscador();
+    return;
+  }
+  const toggle = event.target.closest('[data-toggle]');
+  if (toggle) {
+    if (toggle.dataset.toggle === 'spoiler') changeSpoilers(!safeMode,toggle);
+    else changeAdult(!adultMode,toggle);
+    return;
+  }
   const button = event.target.closest('button');
   if (!button) return;
   const {district, route, point, routeSave, routeEdit, progressRegion, portadaType, regionPage} = button.dataset;
@@ -1690,6 +1988,8 @@ document.addEventListener('click',(event) => {
     regionOpener = button;
     if (!location.hash.startsWith('#region-')) regionReturn = location.hash || '#regiones';
     if (location.hash !== '#region-' + regionPage) history.pushState(null,'','#region-' + regionPage);
+    // pushState no lanza hashchange: la vista (página «regiones») se pone aquí.
+    setView(viewFor(location.hash));
     openRegionPage(regionPage);
   }
   else if (button.hasAttribute('data-region-close')) {
@@ -1697,6 +1997,7 @@ document.addEventListener('click',(event) => {
     regionPageId = undefined;
     el('#region-page').hidden = true;
     history.pushState(null,'',regionReturn);
+    setView(viewFor(location.hash));
     updateNavigation();
     const opener = regionOpener?.isConnected && !regionOpener.closest('[hidden]') ? regionOpener
       : document.getElementById(regionReturn.slice(1))?.querySelector(`[data-region-page="${id}"]`) ?? el(`#districts [data-region-page="${id}"]`);
@@ -1808,14 +2109,21 @@ function regionFromHash() {
   return Boolean(match);
 }
 
-addEventListener('hashchange',() => {
-  const view = viewFor(location.hash);
-  const changed = setView(view);
+// Enlaces antiguos a secciones retiradas (radio, noticias, ayuda…) van al inicio.
+function knownHash() {
+  if (viewFor(location.hash) !== 'page' || document.getElementById(pageFor(location.hash))?.matches('main>section')) return true;
+  history.replaceState(null,'',location.pathname + location.search + '#inicio');
+  setView('home');
   updateNavigation();
-  if (regionFromHash()) return;
-  if (!changed) return;
-  if (view === 'home') scrollTo(0,0);
-  else if (view === 'page') document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:'start'});
+  return false;
+}
+knownHash();
+addEventListener('hashchange',() => {
+  knownHash();
+  const view = viewFor(location.hash);
+  setView(view,!location.hash.startsWith('#region-'));
+  updateNavigation();
+  regionFromHash();
 });
 updateNavigation();
 document.querySelectorAll('[data-icon]').forEach((node) => node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon)));
@@ -1825,8 +2133,6 @@ buildRouteIndex();
 updateSheet();
 updatePanel();
 renderFeatured();
-el('#news').innerHTML = news.map(([date,title,copy,url]) => `<a class="news-card" href="${url}" target="_blank" rel="noopener">
-  <small>${date}</small><h3>${title}</h3><p>${copy}</p></a>`).join('');
 el('#socials').innerHTML = socials.map(([name,symbol,url,handle]) => `<a class="social" aria-label="${name} ${handle}" href="${url}" target="_blank" rel="noopener">${icon(symbol)} ${name}</a>`).join('');
 function finishCommunityPick(point) {
   if (!pickCommunityPoint) return;
@@ -1882,7 +2188,11 @@ map.addEventListener('click',(event) => {
 
 function hydrateFinds(rows) {
   const selectedId = selected?.id;
-  for (const entry of entries.splice(catalog.length)) index.delete(entry.id);
+  for (let i = entries.length - 1; i >= 0; i--) {
+    if (entries[i].type !== 'community') continue;
+    index.delete(entries[i].id);
+    entries.splice(i,1);
+  }
   for (const row of rows) {
     if (row.kind !== 'find' || !Number.isInteger(row.x) || !Number.isInteger(row.y)) continue;
     const entry = {id:'community-' + row.id,type:'community',title:escapeText(row.title),rawTitle:row.title,
@@ -1911,8 +2221,14 @@ refresh();
 new ResizeObserver(displayCamera).observe(map);
 const sharedId = new URLSearchParams(location.search).get('p');
 let openedSharedFind = false;
+let pendingCatalogId;
 function showSharedPoint(id) {
-  if (!index.has(id)) return;
+  if (!id) return;
+  if (!index.has(id)) {
+    // Puede ser un arma o un vehículo del catálogo, que llega bajo demanda.
+    if (document.documentElement.dataset.catalogo !== 'listo') pendingCatalogId = id;
+    return;
+  }
   const entry = index.get(id);
   if (!contentVisible(entry)) {
     pendingSharedId = id;
@@ -1935,6 +2251,7 @@ cargarMedios().then((loaded) => {
   renderProgress();
   if (selected) renderDetail();
   if (regionPageId) renderRegionPage();
+  catalogos.fotos(loaded);
 });
 // Mapa oficial (póster de Rockstar en teselas): solo si esta copia tiene
 // medios/mapa.json. Mientras se lee, el SVG propio y sus rótulos esperan
@@ -1971,6 +2288,69 @@ cargarMapa().then((loaded) => {
   mapSource(true);
   draw();
 });
+// Armas únicas, vehículos destacados y aeronaves con posición: llegan con
+// catalogo.js (bajo demanda) y se suman al mapa sin bloquear la primera carga.
+// Devuelve siempre la misma promesa: quien la espera ya tiene las fichas sumadas.
+let catalogMerge;
+// Con él llegan también las 362 fichas de la ronda 3 (atlas-ronda3.js), que
+// van antes: si comparten id con una del catálogo, manda la de la ronda 3. Al
+// final, las del informe de Gemini (atlas-gemini.js) que el catálogo no tiene,
+// situadas junto a su ancla entre todas las anteriores.
+const mergeCatalog = () => (catalogMerge ??= Promise.all([import('./catalogo.js'),import('./atlas-ronda3.js'),import('./atlas-gemini.js')]).then(sumarCatalogo));
+function sumarCatalogo([{fichasCatalogo,catalogoSources},ronda,gemini]) {
+  Object.assign(sources,catalogoSources);
+  const firstCommunity = entries.findIndex((entry) => entry.type === 'community');
+  const seen = new Set(index.keys());
+  const nuevas = [...sumarRonda3(ronda),...fichasCatalogo.map(ficha)];
+  const added = [...nuevas,...sumarGemini(gemini,[...catalog,...nuevas])].filter((entry) => !seen.has(entry.id) && seen.add(entry.id));
+  entries.splice(firstCommunity < 0 ? entries.length : firstCommunity,0,...added);
+  for (const entry of added) index.set(entry.id,entry);
+  // También en la lista de datos: el progreso de «Mi partida» las cuenta.
+  catalog.push(...added);
+  buildRouteIndex();
+  progressState = undefined;
+  refresh(true);
+  updateContentCounts();
+  if (guide) renderGuide();
+  renderDistricts();
+  if (regionPageId) renderRegionPage();
+  catalogos.cifras();
+  document.documentElement.dataset.catalogo = 'listo';
+  if (pendingCatalogId) {
+    // Un enlace a una ficha de Gemini que ya está en el catálogo abre la del catálogo.
+    const id = gemini.enCatalogo[pendingCatalogId] ?? pendingCatalogId;
+    pendingCatalogId = undefined;
+    showSharedPoint(id);
+  }
+}
+
+catalogos = iniciarCatalogos({
+  icon,groups,entries,reduceMotion,
+  visible:contentVisible,
+  visibleItem:itemVisible,
+  fichaVisible:(id) => index.has(id) && contentVisible(index.get(id)),
+  glyph:(entry) => glyph(entry,groups[entry.type].icon),
+  openOnMap:(id,trigger) => openOnMap(id,trigger),
+  catalogoCargado:mergeCatalog
+});
+if (sharedId && !index.has(sharedId) || document.documentElement.dataset.view === 'map') catalogos.cargarMapa().then(mergeCatalog);
+// El catálogo, la radio y los personajes solo se traen cuando hacen falta: al
+// abrir su vista, al usar el buscador o cuando las cifras del inicio (que los
+// cuentan) se acercan a la pantalla. Así no pesan en la primera carga.
+else {
+  const cifrasInicio = el('#inicio-cifras');
+  const cargarCifras = () => (window.requestIdleCallback ?? ((done) => setTimeout(done,200)))(() => catalogos.cargarTodo(),{timeout:1500});
+  if (!cifrasInicio || !('IntersectionObserver' in window)) cargarCifras();
+  else {
+    const vigia = new IntersectionObserver((vistas) => {
+      if (!vistas.some((vista) => vista.isIntersecting)) return;
+      vigia.disconnect();
+      cargarCifras();
+    },{rootMargin:'0px 0px 120px 0px'});
+    vigia.observe(cifrasInicio);
+  }
+}
+
 if (comunidad) communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
   hydrate:hydrateFinds,canOpen:(id) => index.has(id) && contentVisible(index.get(id))

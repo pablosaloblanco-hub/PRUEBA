@@ -27,6 +27,14 @@
 // sitio o barrio (o una armería de esta lista). La ficha cae cerca del ancla,
 // en unidades del atlas de data.js y como zona aproximada. No se usan
 // coordenadas de otras webs.
+//
+// Atlas v4 (fusión del 22/12): el catálogo de armas y vehículos (catalogo.js) y
+// la ronda 3 (atlas-ronda3.js), del 14/12, ya traen 105 de estas 107 filas, casi
+// siempre con 2 fuentes y con su capítulo y +18. Para que nada salga repetido
+// manda el catálogo: `enCatalogo` dice qué elemento sustituye a cada fila y
+// fichasGemini() solo devuelve las 2 que el catálogo no tiene (el ’96 Infernus
+// del garaje de Crosstown y el Hauners H-AT 66mm del búnker de Balsero). Este
+// módulo llega bajo demanda con el catálogo (app.js, mergeCatalog).
 export const revisadoGemini = '21 dic 2026';
 
 // [texto, enlace]. El informe es privado de Pablo y no se enlaza.
@@ -138,7 +146,8 @@ const armas = [
   ['guardia-fra', 'Guardia Brothers FRA', 'casa-guardia', rifles, 'En Casa Guardia, en el sector de Little Cuba.', {related:['casa-guardia']}],
   // El informe pedía comprobar si es la KZ-59 de JanJak’s Garage: es otra variante y otro sitio.
   ['marabunta-kz59', 'Marabunta Grande KZ-59', 'nova', rifles, 'En el desguace Nova Auto de Hamlet. No es la KZ-59 de JanJak’s Garage, que está en La Perle.', {related:['nova', 'janjak-kz59']}],
-  ['hauners-hat66', 'Hauners H-AT 66mm', 'conspiracist-type9', 'Armas pesadas', 'Lanzacohetes gratis en el búnker bajo una caravana de Balsero, el mismo de la Conspiracist Type 9. En la tienda cuesta 16.000 $.', {related:['conspiracist-type9']}]
+  // Ancla: la Conspiracist Type 9 del catálogo, en el mismo búnker.
+  ['hauners-hat66', 'Hauners H-AT 66mm', 'arma-conspiracist-type-9', 'Armas pesadas', 'Lanzacohetes gratis en el búnker bajo una caravana de Balsero, el mismo de la Conspiracist Type 9. En la tienda cuesta 16.000 $.', {related:['arma-conspiracist-type-9']}]
 ];
 
 // En los vehículos manda la ubicación concreta, no la «zona» del informe.
@@ -177,14 +186,78 @@ const vehiculos = [
   ['lacewing-maverick', 'Buckingham Lacewing Maverick', 'crosstown', 'Aeronaves', 'Helicóptero aparcado en una azotea de Crosstown.']
 ];
 
+// Filas que ya están en el catálogo v4 → id del elemento que las sustituye: su
+// ficha del mapa (catalogo.js o atlas-ronda3.js) o, si no tiene, el arma o el
+// vehículo del catálogo. Si el catálogo da otro sitio, otro capítulo u otra
+// marca +18, manda el catálogo.
+export const enCatalogo = {
+  // Armerías (14): las del catálogo, con su inventario y su variante exclusiva.
+  'chucks-tackle-shot':'ammu-chucks-tackle-shot', 'big-shots':'ammu-big-shots',
+  'quickscope':'ammu-quickscope', 'biffs-gun-supply':'ammu-biffs-gun-supply', 'iron-oak':'ammu-iron-oak',
+  'phils-ammu-nation':'ammu-phils-ammu-nation', 'jackson-firearms':'ammu-jackson-firearms',
+  'vice-city-firearms':'ammu-vice-city-firearms', 'woodhatch':'ammu-woodhatch',
+  'tactical-outlet':'ammu-tactical-outlet-guns', 'pawn-gun':'ammu-pawn-gun-port-gellhorn',
+  'vice-city-gun-pawn':'ammu-vice-city-gun-pawn', 'barrage-gun':'ammu-barrage-gun-supply',
+  'prestige-firearms':'ammu-prestige-firearms',
+  // Armas (62).
+  'mahi-nipper':'arma-mahi-nipper-38', 'low-point-nipper':'arma-low-point-nipper-38',
+  'zodiac-nipper':'arma-zodiac-nipper-38', 'convict-kalinga':'arma-convict-kalinga-50',
+  'black-eagle-kalinga':'arma-black-eagle-import-kalinga', 'sand-storm-es9':'arma-sand-storm-es9',
+  'nite-raptor-k17':'arma-nite-raptor-k17', 'stoner-k17':'arma-stoner-k17-mcd', 'ejs-k17':'arma-ejs-k17',
+  'ptt-youngins-k17':'arma-ptt-youngin-k17', 'san4san-k17':'arma-san4san-k17',
+  'silver-1922':'arma-the-silver-1922', 'raul-1922':'arma-rauls-1922',
+  'deadringer-1922':'arma-deadringer-1922', 'money-bag-1922':'arma-money-bag-1922',
+  'martha-1922':'arma-marthas-1922', 'brian-1922':'arma-brians-1922',
+  'rogue-alpha-drx':'arma-rogue-alpha-drx', 'jack-sheepe-38':'arma-jack-sheepe-h-l-38',
+  'iron-oak-wcr1':'arma-iron-oak-wcr1', 'honky-tonk-357':'arma-honky-tonk-mustang-357',
+  'dazzler-dw9':'arma-dazzler-dw-9', 'furry-dw9':'arma-furry-dw-9',
+  'midlife-crisis-vf5':'arma-midlife-crisis-vf5', 'guardia-vf5':'arma-guardia-brothers-vf5',
+  'spangled-vatra':'arma-spangled-vatra', 'double-cross-vatra':'arma-double-cross-vatra',
+  'kolt-vatra':'arma-kolt-associates-vatra', 'little-friend-w10':'arma-little-friend-w-10',
+  'pocketblast-dsg':'arma-pocketblast-dsg', 'neon-sunset-type9':'arma-neon-sunset-type-9',
+  'marabunta-type9':'arma-marabunta-grande-type-9', 'conspiracist-type9':'arma-conspiracist-type-9',
+  'final-chapter-kvga12':'arma-final-chapter-kvga-12', 'woodhatch-longshot':'arma-woodhatch-longshot',
+  'final-chapter-shortstraw':'arma-final-chapter-shortstraw',
+  'watcher-pro-850':'arma-watcher-pro-moreland-850', 'basher-gorse':'arma-basher-gorse-425',
+  'gutterball-850':'arma-gutterball-moreland-850', 'cpd-850':'arma-cpd-moreland-850',
+  'san4san-gorse':'arma-san4san-gorse-425', 'bruiser-super400':'arma-bruiser-super400',
+  'hostile-super400':'arma-hostile-super400', 'iaa-sms01':'arma-iaa-sms-01',
+  'cruel-huntsman-sm69':'arma-cruel-huntsmans-sm-69', 'fib-sm69':'arma-fib-sm-69',
+  'killtelligence-sm69':'arma-killtelligence-sm-69', 'internal-affairs-ffsr':'arma-internal-affairs-ff-sr',
+  'island-poacher-ff50':'w-island-poacher', 'mossy-mediator':'arma-mossy-mediator',
+  'redneck-w22':'arma-redneck-w-22', 'copperheads-w14':'arma-copperheads-w-14',
+  'buntosaurus-bat':'arma-brontasaurus-bat', 'soldiers-knife':'arma-soldiers-combat-knife',
+  'donnies-knife':'arma-donnies-knife', 'cursed-knife':'arma-cursed-knife',
+  'tallaloko-knife':'arma-tallaloko-knife', 'star-spangled-556':'arma-star-spangled-556',
+  'vice-city-heathen':'arma-vice-city-heathen', 'kingpin-heathen':'arma-kingpin-heathen',
+  'guardia-fra':'arma-guardia-brothers-fra', 'marabunta-kz59':'arma-marabunta-grande-kz-59',
+  // Vehículos (29): destacados del catálogo; en el mapa solo los de 2 fuentes.
+  'battler-picador':'veh-battler-picador', 'status-rsx':'veh-status-rsx',
+  'blue-drake-penumbra':'veh-blue-drake-penumbra', 'seaspray-emerus':'veh-seaspray-emerus',
+  'darkling-dominator':'veh-darkling-dominator', 'murica-dominator':'veh-murica-dominator',
+  'burning-cypher':'veh-burning-cypher', 'beer-nuts-yosemite':'veh-beer-nuts-yosemite',
+  'flamingo-bobcat':'veh-flamingo-bobcat', 'ghosts-parkland':'veh-ghosts-exposed-parkland',
+  'truther-burrito':'veh-truther-burrito', 'diy-chavos':'veh-diy-chavos',
+  'busted-cheater-rebel':'veh-busted-cheater-rebel', 'monster-futo':'veh-monster-futo',
+  'splattered-vitello':'veh-splattered-vitello', 'flower-child-woodland':'veh-flower-child-woodland',
+  'pop-art-cypher':'veh-pop-art-cypher', 'alpha-bison':'veh-alpha-bison',
+  'enforcer-coquette':'veh-enforcer-coquette', 'valiant-tempesta':'veh-valiant-tempesta',
+  'gold-rope-infernus':'veh-gold-rope-infernus', 'pink-sunset-baller':'veh-pink-sunset-baller',
+  'blood-moon-bandito':'veh-blood-moon-bandito', 'donk-verus':'veh-donk-versus',
+  'hung-carbon-rs':'veh-hung-carbons-rs', 'booty-fcr1000':'veh-booty-fcr-1000',
+  'street-art-squalo':'veh-street-art-squalo', 'cold-case-l35p':'veh-cold-case-l35p',
+  'lacewing-maverick':'veh-lacewing-maverick'
+};
+
 const tablas = [
   ['place', armerias, 'geminiArmas'],
   ['weapon', armas, 'geminiArmas'],
   ['vehicle', vehiculos, 'geminiVehiculos']
 ];
 
-// Ancla de cada ficha, para las comprobaciones.
+// Ancla y opciones (capítulo, +18, spoiler) de cada fila, para las comprobaciones.
 export const anclasGemini = Object.fromEntries(tablas.flatMap(([,filas]) => filas.map(([id,,ancla]) => [id,ancla])));
+export const opcionesGemini = Object.fromEntries(tablas.flatMap(([,filas]) => filas.map(([id,,,,,options = {}]) => [id,options])));
 
 // Espiral de Vogel alrededor del ancla: el paso k está a 3·√(k+1) unidades y
 // gira el ángulo áureo. Se queda el primer paso que deja 2,5 unidades libres
@@ -200,15 +273,16 @@ function situar([x0,y0], ocupadas) {
   return punto;
 }
 
-// Recibe las fichas del atlas ya normalizadas y devuelve las filas nuevas en el
-// formato de ficha() de data.js. La región sale del ancla.
+// Recibe las fichas del atlas ya normalizadas (con la ronda 3 y el catálogo) y
+// devuelve en el formato de ficha() de data.js las filas que no están en
+// `enCatalogo`. La región sale del ancla.
 export function fichasGemini(atlas) {
   const sitios = new Map(atlas.map((entry) => [entry.id,entry]));
   const ocupadas = atlas.map(({x,y}) => [x,y]);
-  const tiendas = new Set(armerias.map(([id]) => id));
+  const tiendas = new Set(armerias.map(([id]) => id).filter((id) => !(id in enCatalogo)));
   const vende = new Map();
-  for (const [id,,ancla] of armas) if (tiendas.has(ancla)) vende.set(ancla,[...(vende.get(ancla) ?? []),id]);
-  return tablas.flatMap(([type,filas,fuente]) => filas.map(([id,title,ancla,subtype,body,options = {}]) => {
+  for (const [id,,ancla] of armas) if (tiendas.has(ancla) && !(id in enCatalogo)) vende.set(ancla,[...(vende.get(ancla) ?? []),id]);
+  return tablas.flatMap(([type,filas,fuente]) => filas.filter(([id]) => !(id in enCatalogo)).map(([id,title,ancla,subtype,body,options = {}]) => {
     const sitio = sitios.get(ancla);
     if (!sitio) throw new Error(`atlas-gemini: no existe el ancla «${ancla}» de ${id}`);
     const [x,y] = situar([sitio.x,sitio.y],ocupadas);

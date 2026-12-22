@@ -1,0 +1,84 @@
+id: S16a-reel-de-gameplay-s16a
+titulo: Puntúo mis maniobras con el buggy en GTA 6
+formato: reel
+redes:
+- instagram
+- youtube
+estado: programada
+fecha: 2026-12-16 20:30
+tema_hashtag: '#GTA6Gameplay'
+objetivo: comentar qué nota le dan a cada maniobra
+datos_usados: []
+capturas: []
+textos:
+  instagram: |-
+    Puntúo mis maniobras con el buggy en GTA 6 📝
+
+    Me llevo por delante el semáforo de la esquina (0/10), golpeo a un coche blanco al cambiar de carril (2/10), atajo por una valla metálica (1/10), adelanto con contacto (3/10) y aparco en los arbustos (0/10).
+
+    ¿Qué nota le das tú? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
+  tiktok: 'Puntúo mis maniobras con el buggy en GTA 6 📝 Semáforo al suelo, una valla metálica fuera y aparcamiento
+    en los arbustos (solo en el juego, eh). ¿Qué nota le das tú? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
+    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+  youtube: |-
+    Puntúo mis maniobras con el buggy en GTA 6 📝 Me llevo un semáforo, golpeo a un coche al cambiar de carril, atajo por una valla y aparco en los arbustos. ¿Qué nota le das tú? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
+titulo_tiktok: 'Puntúo mis maniobras en GTA 6: choques con el buggy 📝'
+medios:
+- S16a-reel-de-gameplay-s16a.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'v1 (editor, estrategia 13/12). Formato F «Puntúo mis maniobras» (sello nota), modo limpio sin crédito en
+  pantalla, gancho «PUNTÚO MIS MANIOBRAS CON EL BUGGY 📝» (2 s) sobre el golpe al semáforo desde el fotograma 0;
+  cierre «¿QUÉ NOTA LE DAS TÚ? 👇». Tramos (grabaciones de Pablo dic13, 1080p): #1 g09_0243 2:46.15-2:48.7 (el buggy
+  se lleva el poste del semáforo de la esquina; el brazo cae por delante de la cámara, ESQUINA 0/10) + congelado
+  0,5 s; #2 g09_0243 2:43.6-2:44.5 (golpea al sedán blanco al cambiar de carril, CARRIL 2/10); #3 g09_0243 2:38.2-2:40.3
+  (atraviesa la valla metálica del aparcamiento, ATAJO 1/10); #4 g09_0243 2:52.4-2:54.0 (adelanta y golpea a un
+  todoterreno blanco, ADELANTAR 3/10); #5 g09_0252 0:21.1-0:22.6 (acaba en el parterre de arbustos y tumba la señal
+  de paso de peatones, APARCAR 0/10; gamma 1,25); #6 repetición 2:46.4-2:47.2 a 0,4x + congelado del cierre. Recortes
+  y0 0,10 / y1 0,78: fuera el icono PTT de arriba, el GPS, el minimapa y los subtítulos (hay insultos de los NPC
+  en y≈0,88). Descartados: g09_0237 0:32.5-0:34.8 (choque en el cruce: el buggy arrolla a un hombre en patinete
+  en el impacto, 0:33.2-0:33.6); g09_0243 2:22.6-2:24.3 (persona entre el buggy y el coche aparcado); g09_0243 2:36.8-2:37.8
+  (patinadora junto al buggy). Pegatinas: como mucho 1 a la vez (gancho, 5 notas, REPETICIÓN, cierre). Música propia
+  (musica.py del R20nov, 112 bpm, tono +2), sin audio original. Duración 15,2 s, 6,6 MB, 1080x1920. Portada «NOTA:
+  0/10» del original 2:46.68 con el mismo recorte (sin HUD). Minutos usados: g09_0243 2:38.2-2:40.3, 2:43.6-2:44.5,
+  2:46.15-2:48.7, 2:52.4-2:54.0; g09_0252 0:21.1-0:22.6.'
+historial:
+- fecha: 2026-12-14 02:01
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-14 02:01
+  estado: aprobada
+  quien: Claude
+  nota: 'Aprobada por el director (14/12): grabaciones nuevas de Pablo (09–11/12), estrategia 13/12'
+- fecha: 2026-12-14 02:17
+  estado: redactada
+  quien: Claude
+  nota: Textos del editor (S16, estrategia 13/12)
+- fecha: 2026-12-14 02:18
+  estado: disenada
+  quien: Claude
+  nota: Reel montado (formato F, 15,2 s, 6,6 MB); hoja_fotogramas.jpg cada 0,5 s
+- fecha: 2026-12-14 02:29
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. 0 errores; hoja 0,5 s y borde inferior a 30 fps sin subtítulos (y1 0,78); semáforo, coche
+    blanco, valla, adelantamiento y arbustos verificados; 2:22-2:24 y 2:36.8-2:37.8 fuera; sin personas en golpes;
+    fecha 16/12 20:30'
+- fecha: 2026-12-14 02:39
+  estado: subida
+  quien: Claude
+  nota: MP4 y portada subidos a Drive (carpeta del proyecto)
+- fecha: 2026-12-14 02:39
+  estado: programada
+  quien: Claude
+  nota: 'Programada en Metricool (GTA6ESPA): instagram, youtube'
+titulo_youtube: 'Puntúo mis maniobras con el buggy en GTA 6 📝 #Shorts'
+portada: portada.jpg

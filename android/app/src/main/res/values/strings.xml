@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Atlas de Leonida</string>
     <!-- Origen de pruebas actual. Al cambiar de dominio, actualiza también el host del AndroidManifest.xml. -->
-    <string name="launch_url" translatable="false">https://atlas.gta6espa.workers.dev/#explorar</string>
+    <string name="launch_url" translatable="false">https://atlas.gta6espa.workers.dev/</string>
     <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://atlas.gta6espa.workers.dev\"}}]</string>
     <string name="provider_authority" translatable="false">es.gta6espa.atlasleonida.fileprovider</string>
     <!-- Igual que theme_color y background_color de web/src/app.webmanifest (variable bg de web/src/style.css). -->

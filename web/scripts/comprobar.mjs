@@ -1,6 +1,7 @@
 // Comprobación de los flujos principales con Playwright (Chromium).
-// Arranca dos vistas locales propias (normal y con moderación simulada),
-// recorre la portada, el mapa, las fichas, las rutas, las guías y la comunidad
+// Arranca tres vistas locales propias (normal, con moderación simulada y sin
+// capturas), recorre el inicio, el buscador, los catálogos, las emisoras, los
+// personajes, el mapa, las fichas, las rutas, las guías y la comunidad
 // en 1440×900 y 390×844, y guarda capturas en CAPTURAS (por defecto, en el
 // directorio temporal del sistema). Con wrangler instalado (`npm install`),
 // sirve además la compilación de Cloudflare sin comunidad con `wrangler dev`
@@ -30,7 +31,6 @@ const withMedia = existsSync(new URL('../dist/medios/medios.json',import.meta.ur
 const withMap = existsSync(new URL('../medios/mapa.json',import.meta.url));
 const mapNotice = 'Mapa: Rockstar Games · Cuenta fan · No oficial';
 const ownMapNotice = 'Mapa esquemático de diseño propio · Cuenta fan · No oficial';
-const people = ['Real Dimez','DreQuan Priest','Raul Bautista','Boobie Ike','Brian Heder','Cal Hampton'];
 const credit = 'Imagen: Rockstar Games';
 const notice = 'Imágenes: Rockstar Games · Cuenta fan · No oficial';
 
@@ -110,38 +110,367 @@ function watch(page, label) {
   };
 }
 
-async function story(page, mobile) {
+const numero = (text) => Number(String(text).replace(/\D/g,''));
+const aviso = 'Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive';
+
+// El catálogo, la radio y los personajes ya no entran en la primera carga: se
+// traen cuando las cifras del inicio se acercan a la pantalla. La prueba baja
+// hasta ellas, espera al catálogo y vuelve arriba.
+async function inicioListo(page) {
+  await page.waitForSelector('#inicio-cifras li');
+  await page.locator('#inicio-cifras').scrollIntoViewIfNeeded();
+  await page.waitForSelector('html[data-catalogo="listo"]');
+  await page.evaluate(() => scrollTo(0,0));
+}
+
+// Inicio: accesos rápidos, cifras reales y aviso de cuenta fan.
+async function inicio(page, mobile) {
+  const label = mobile ? 'inicio móvil' : 'inicio';
   await page.goto(base + '/');
-  await page.waitForSelector('.story-stop',{state:'attached'});
-  check(await page.evaluate(() => document.documentElement.dataset.view) === 'home','portada: / abre la portada narrativa');
-  const total = await page.evaluate(() => document.querySelector('#story').offsetHeight - innerHeight);
-  const points = mobile ? [[.47,'movil-portada.png']] : [[0,'portada-1.png'],[.1,'portada-2.png'],[.2,'portada-3.png'],[.38,'portada-4.png'],[.97,'portada-5.png']];
-  for (const [fraction,file] of points) {
-    await page.evaluate((y) => scrollTo(0,y),Math.round(total * fraction));
-    await page.waitForTimeout(fraction ? 1100 : 1500);
-    await page.screenshot({path:shot(file)});
-    if (!mobile && fraction === .38) check(await page.locator('.story-stop.is-active').count() === 1,'portada: hay una parada de región activa al bajar');
+  await page.reload();
+  if (mobile) {
+    await page.waitForSelector('#inicio-cifras li');
+    await page.waitForTimeout(600);
+    const pesados = await page.evaluate(() => performance.getEntriesByType('resource').map((item) => item.name.split('/').pop()).filter((name) => /^(catalogo|radio|personajes|atlas-ronda3)\.js/.test(name)));
+    check(!pesados.length,`${label}: la primera carga no trae catálogo, radio, personajes ni la ronda 3${pesados.length ? ' → ' + pesados.join(', ') : ''}`);
   }
+  await inicioListo(page);
+  check(await page.evaluate(() => document.documentElement.dataset.view) === 'home' && await page.locator('#inicio').isVisible(),`${label}: / abre el inicio`);
+  const accesos = await page.locator('#accesos .acceso').evaluateAll((nodes) => nodes.map((node) => [node.dataset.acceso,node.getAttribute('href'),node.getBoundingClientRect().height]));
+  check(JSON.stringify(accesos.map(([id]) => id)) === '["mapa","sitios","armas","vehiculos","personajes","emisoras"]' && accesos.every(([,,height]) => height >= 88),
+    `${label}: hay 6 accesos grandes (Mapa, Sitios, Armas, Vehículos, Personajes, Emisoras), de ${Math.round(Math.min(...accesos.map(([,,h]) => h)))} px de alto o más`);
+  check(await page.locator('#buscar-todo').isVisible() && await page.locator('#buscar-todo').getAttribute('role') === 'combobox',`${label}: el buscador global se ve arriba y es un combobox`);
+  check((await page.locator('#inicio .inicio-aviso').textContent()).includes(aviso),`${label}: el inicio lleva «${aviso}»`);
+  await page.waitForFunction(() => !document.querySelector('#inicio-cifras').textContent.includes('—'),null,{timeout:8000}).catch(() => {});
+  const cifras = await page.locator('#inicio-cifras strong').allTextContents();
+  check(cifras.length === 5 && cifras.every((n) => numero(n) > 0),`${label}: las cifras del inicio cargan solas (${cifras.join(' · ')})`);
+  await page.waitForTimeout(400);
+  await page.screenshot({path:shot(mobile ? 'movil-inicio.png' : 'inicio.png'),fullPage:!mobile});
+  await page.locator('#accesos [data-acceso="armas"]').click();
+  await page.waitForSelector('#armas .item-card');
+  check(await page.evaluate(() => location.hash === '#armas' && document.documentElement.dataset.page === 'armas') && await page.locator('#inicio').isHidden(),`${label}: el acceso «Armas» abre el catálogo de armas como página`);
+  if (mobile) {
+    const dock = await page.locator('.mobile-dock').isVisible();
+    const nav = await page.locator('.top .navigation').isVisible();
+    check(dock && !nav,`${label}: en móvil se usa la barra inferior y el menú superior se recoge`);
+  }
+}
+
+// Buscador global con teclado: flechas, Intro y Escape.
+async function buscador(page) {
+  await page.goto(base + '/');
+  await page.reload();
+  await page.waitForSelector('#inicio-cifras li');
+  await inicioListo(page);
+  await page.keyboard.press('/');
+  check(await page.evaluate(() => document.activeElement?.id) === 'buscar-todo','buscador: «/» lleva el foco al buscador del inicio');
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.evaluate(() => document.querySelector('#app-menu').showModal());
+  await page.keyboard.press('/');
+  const conMenu = await page.evaluate(() => [document.querySelector('#app-menu').open,document.activeElement?.id]);
+  check(conMenu[0] && conMenu[1] !== 'buscar-todo','buscador: con el menú abierto «/» no hace nada');
+  await page.evaluate(() => document.querySelector('#app-menu').close());
+  await page.locator('#buscar-todo').focus();
+  await page.keyboard.type('infernus');
+  await page.waitForSelector('#buscar-resultados [role="option"]');
+  const caja = page.locator('#buscar-todo');
+  check(await caja.getAttribute('aria-expanded') === 'true' && await page.locator('#buscar-resultados [role="option"]').count() >= 1,'buscador: «infernus» muestra resultados al momento');
+  const textos = await page.locator('#buscar-resultados [role="option"]').allTextContents();
+  const repetidos = (await page.locator('#buscar-resultados [role="option"] strong').allTextContents()).filter((titulo,i,lista) => lista.indexOf(titulo) !== i);
+  check(!repetidos.length && textos.some((texto) => /Gold Rope Infernus/.test(texto) && texto.includes('Ver en el mapa')),`buscador: cada sitio sale una vez; el vehículo con ficha lo dice («Ver en el mapa»)${repetidos.length ? ' → ' + repetidos.join(', ') : ''}`);
+  await page.keyboard.press('ArrowDown');
+  const activa = await caja.getAttribute('aria-activedescendant');
+  check(activa === 'opcion-0' && await page.locator('#opcion-0').getAttribute('aria-selected') === 'true','buscador: la flecha marca la primera opción con aria-activedescendant');
+  await page.keyboard.press('ArrowDown');
+  const marcada = await page.locator('#buscar-resultados [aria-selected="true"]').textContent();
+  await page.locator('#buscar-todo').evaluate((node) => node.dispatchEvent(new Event('input',{bubbles:true})));
+  await page.waitForTimeout(150);
+  check(await page.locator('#buscar-resultados [aria-selected="true"]').textContent() === marcada && Boolean(await caja.getAttribute('aria-activedescendant')),'buscador: al rehacer la lista se conserva la opción marcada');
+  await page.keyboard.press('ArrowUp');
+  await page.screenshot({path:shot('buscador.png')});
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#detail:not([hidden])');
+  check(await page.evaluate(() => document.documentElement.dataset.view) === 'map' && /Infernus/i.test(await page.locator('#detail').textContent()),'buscador: Intro abre la ficha en el mapa');
+
+  await page.goto(base + '/');
+  await page.waitForSelector('#inicio-cifras li');
+  await inicioListo(page);
+  await page.locator('#buscar-todo').fill('master of puppets');
+  await page.waitForFunction(() => [...document.querySelectorAll('#buscar-resultados [role="option"]')].some((node) => /Master of Puppets/i.test(node.textContent)),null,{timeout:8000});
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('#emisora-dialog[open]');
+  const dialogo = await page.locator('#emisora-dialog').textContent();
+  check(dialogo.includes('The Chamber') && /Master of Puppets/i.test(await page.locator('#emisora-dialog [data-canciones]').textContent()),'buscador: una canción abre su emisora con la canción a la vista');
+  // El primer Escape vacía el filtro de canciones (campo de búsqueda); el segundo cierra.
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(150);
+  const limpio = await page.locator('#emisora-dialog [data-cancion-buscar]').inputValue();
+  if (await page.locator('#emisora-dialog').evaluate((node) => node.open)) await page.keyboard.press('Escape');
+  await page.waitForTimeout(200);
+  check(!(await page.locator('#emisora-dialog').evaluate((node) => node.open)) && limpio === '','buscador: Escape vacía el filtro de canciones y después cierra la emisora');
+
+  await page.goto(base + '/');
+  await page.waitForSelector('#inicio-cifras li');
+  await inicioListo(page);
+  await page.locator('#buscar-todo').fill('zzqx');
+  await page.waitForTimeout(300);
+  check((await page.locator('#buscar-resultados').textContent()).includes('No hay resultados'),'buscador: sin coincidencias lo dice claramente');
+  await page.keyboard.press('Escape');
+  check(await page.locator('#buscar-resultados').isHidden() && await page.locator('#buscar-todo').getAttribute('aria-expanded') === 'false','buscador: Escape cierra la lista de resultados');
+}
+
+// Catálogos de armas y vehículos: búsqueda, clases, «Ver en el mapa» y «Mostrar más».
+async function catalogos(page, mobile) {
+  const label = mobile ? 'catálogos móvil' : 'catálogos';
+  const {armas,vehiculos} = await import('../src/catalogo.js');
+  const visibles = (lista) => lista.filter((item) => !item.spoiler && (item.capitulo ?? 1) <= 1 && !item.adulto).length;
+  await page.goto(base + '/#armas');
+  await page.reload();
+  await page.waitForSelector('#armas .item-card');
+  const seccion = page.locator('#armas');
+  const total = numero(await seccion.locator('[data-cat-recuento]').textContent());
+  check(total === visibles(armas),`${label}: el catálogo de armas cuenta ${total} armas visibles sin spoilers ni +18 (de ${armas.length})`);
+  check((await seccion.textContent()).includes('ocultos por «Sin spoilers»'),`${label}: el catálogo avisa de cuántas armas oculta «Sin spoilers»`);
+  if (!mobile) await page.screenshot({path:shot('armas.png')});
+  else await page.screenshot({path:shot('movil-armas.png')});
+  await seccion.locator('[data-cat-clase="Escopetas"]').click();
+  const escopetas = numero(await seccion.locator('[data-cat-recuento]').textContent());
+  const clases = await seccion.locator('.item-card .item-nombre p').allTextContents();
+  check(escopetas > 0 && escopetas < total && clases.every((text) => text.startsWith('Escopetas')),`${label}: el filtro de clase deja solo las escopetas (${escopetas})`);
+  check(await page.evaluate(() => document.activeElement?.dataset.catClase) === 'Escopetas','catálogos: el foco se queda en la clase elegida');
+  await seccion.locator('[data-cat-clase=""]').click();
+  // Un arma visible sin spoilers ni +18 y con ficha en el mapa (el GRX 556 pasó al capítulo 2).
+  const objetivo = armas.find((item) => (item.capitulo ?? 1) <= 1 && !item.adulto && item.ficha);
+  const termino = objetivo.nombre.split(' ').sort((x,y) => y.length - x.length)[0];
+  await seccion.locator('[data-cat-buscar]').fill(termino);
+  await page.waitForTimeout(150);
+  const halladas = await seccion.locator('.item-card h3').allTextContents();
+  const patron = new RegExp(termino.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+  check(halladas.includes(objetivo.nombre) && halladas.every((text) => patron.test(text)),`${label}: buscar «${termino}» filtra al momento (${halladas.join(', ')})`);
+  check(await page.evaluate(() => document.activeElement?.matches('[data-cat-buscar]')),`${label}: el campo de búsqueda no pierde el foco al escribir`);
+  const boton = seccion.locator('.item-card [data-point]').first();
+  const ficha = await boton.getAttribute('data-point');
+  await boton.click();
+  await page.waitForSelector('#detail:not([hidden])');
+  check(await page.evaluate(() => document.documentElement.dataset.view) === 'map' && await page.evaluate(() => location.hash) === '#explorar' && Boolean(ficha),`${label}: «Ver en el mapa» abre la ficha ${ficha} en el mapa`);
+
+  await page.goto(base + '/#vehiculos');
+  await page.reload();
+  await page.waitForSelector('#vehiculos .item-card');
+  const coches = page.locator('#vehiculos');
+  const totalVeh = numero(await coches.locator('[data-cat-recuento]').textContent());
+  check(totalVeh === visibles(vehiculos) && await coches.locator('.item-card').count() === 60,`${label}: el catálogo de vehículos cuenta ${totalVeh} y pinta los primeros 60`);
+  await coches.locator('[data-cat-mas]').click();
+  check(await coches.locator('.item-card').count() === 120 && await page.evaluate(() => document.activeElement?.classList.contains('item-card')),`${label}: «Mostrar más» añade 60 y lleva el foco a la primera nueva`);
+  await coches.locator('[data-cat-mapa]').check();
+  const conMapa = numero(await coches.locator('[data-cat-recuento]').textContent());
+  const botones = await coches.locator('.item-card').evaluateAll((nodes) => nodes.every((node) => node.querySelector('[data-point]')));
+  check(conMapa > 0 && conMapa < totalVeh && botones,`${label}: «Solo con ubicación en el mapa» deja ${conMapa} vehículos, todos con «Ver en el mapa»`);
+  if (!mobile) await page.screenshot({path:shot('vehiculos.png')});
+}
+
+// Emisoras: tarjetas por emisora y lista de canciones con buscador, sin audio.
+async function emisoras(page, mobile) {
+  const label = mobile ? 'emisoras móvil' : 'emisoras';
+  const {emisoras: todas} = await import('../src/radio.js');
+  await page.goto(base + '/#emisoras');
+  await page.reload();
+  await page.waitForSelector('#emisoras-cuerpo [data-emisora]');
+  const tarjetas = await page.locator('#emisoras-cuerpo [data-emisora]').count();
+  const visibles = todas.filter((emisora) => (emisora.capitulo ?? 1) <= 1 && !emisora.adulto).length;
+  check(tarjetas === visibles && await page.locator('#emisoras audio, #emisoras video').count() === 0,`${label}: ${tarjetas} emisoras visibles, sin audio ni vídeo`);
+  check(!(await page.locator('#emisoras-cuerpo').textContent()).includes('Sniper of La Perle'),`${label}: la emisora del capítulo 3 queda oculta con «Sin spoilers»`);
+  await page.screenshot({path:shot(mobile ? 'movil-emisoras.png' : 'emisoras.png')});
+  await page.locator('#emisoras-cuerpo [data-emisora="flash-fm"]').click();
+  await page.waitForSelector('#emisora-dialog[open]');
+  const dialogo = page.locator('#emisora-dialog');
+  const total = await dialogo.locator('[data-canciones] li').count();
+  await dialogo.locator('[data-cancion-buscar]').fill('fame');
+  await page.waitForTimeout(150);
+  const filtradas = await dialogo.locator('[data-canciones] li').count();
+  check(total === todas.find((emisora) => emisora.id === 'flash-fm').canciones.length && filtradas >= 1 && filtradas < total
+    && (await dialogo.locator('[data-cancion-recuento]').textContent()).includes(`de ${total} canciones`),`${label}: Flash FM lista ${total} canciones y el buscador las filtra (${filtradas})`);
+  const seleccion = todas.reduce((sum,emisora) => sum + emisora.canciones.length,0);
+  check((await dialogo.textContent()).includes('Selección verificada en 2 fuentes') && await dialogo.locator('a.source').count() >= 2
+    && todas.every((emisora) => emisora.canciones.length <= 12 && emisora.canciones.every((cancion) => cancion.length === 2)),
+    `${label}: solo la selección verificada en 2 fuentes (${seleccion} temas, ≤ 12 por emisora, sin años) y enlaces a la lista completa`);
+  if (!mobile) await page.screenshot({path:shot('emisora-abierta.png')});
+  await dialogo.locator('[data-close-dialog]').click();
+  await page.waitForTimeout(250);
+  check(await page.evaluate(() => document.activeElement?.dataset.emisora === 'flash-fm'),`${label}: al cerrar, el foco vuelve a la tarjeta de la emisora`);
+}
+
+// Personajes: protagonistas sin fotos, atributos guardados y reparto sin spoilers.
+async function personajes(page, mobile) {
+  const label = mobile ? 'personajes móvil' : 'personajes';
+  const {personajes: reparto} = await import('../src/personajes.js');
+  await page.goto(base + '/#personajes');
+  await page.reload();
+  await page.waitForSelector('#persona-jason');
+  const protas = page.locator('#personajes .protagonista');
+  check(await protas.count() === 2 && await protas.locator('img').count() === 0 && await protas.locator('svg.retrato').count() === 2,`${label}: Jason y Lucia salen con ilustración propia, sin fotos`);
+  check(await page.locator('#persona-jason .atributo').count() === 3 && (await page.locator('#personajes .como-subir').textContent()).length > 200,`${label}: cada protagonista tiene 3 atributos y la guía de cómo subirlos`);
+  const segmentos = await page.locator('#personajes .nivel').evaluateAll((nodes) => nodes.map((node) => {
+    const caja = node.getBoundingClientRect();
+    return [caja.width,caja.height,parseFloat(getComputedStyle(node,'::before').height)];
+  }));
+  check(segmentos.length && segmentos.every(([ancho,alto,barra]) => Math.round(ancho) >= 44 && Math.round(alto) >= 44 && barra <= 16),`${label}: los segmentos de nivel tienen zona táctil de 44 px o más (${Math.round(Math.min(...segmentos.map(([a]) => a)))}×${Math.round(Math.min(...segmentos.map(([,h]) => h)))}) y la barra sigue fina`);
+  const fotos = await page.locator('#personajes img').evaluateAll((imgs) => imgs.map((img) => img.getAttribute('src') + ' ' + img.alt).join(' '));
+  check(!/lucia|jason/i.test(fotos),`${label}: ninguna foto es de Lucia ni de Jason`);
+  const visibles = reparto.filter((persona) => (persona.capitulo ?? 1) <= 1 && !persona.adulto).length;
+  const tarjetas = await page.locator('#personajes .persona-card').count();
+  check(tarjetas === visibles && (await page.locator('#personajes .reparto').textContent()).includes('ocultos por «Sin spoilers»'),`${label}: el reparto enseña ${tarjetas} personajes del capítulo 1 y avisa de los ocultos`);
+  await page.screenshot({path:shot(mobile ? 'movil-personajes.png' : 'personajes.png')});
   if (!mobile) {
-    check(await page.locator('.story-stage.overview').count() === 1,'portada: la vista general muestra las postales clavadas');
-    check(await page.evaluate(() => document.querySelector('.story-stop.is-active') === null),'portada: ninguna parada activa en la vista general');
-  } else check(await page.locator('.story-stop.is-active').count() === 1,'portada: hay una parada de región activa al bajar');
-  const counts = await page.locator('#portada-categories strong').allTextContents();
-  const ringLabels = await page.locator('#portada-categories .ring-item span:last-child').allTextContents();
-  check(counts.length === 7 && counts.slice(0,6).every((n) => Number(n) > 0) && ringLabels.includes('Secretos y encargos'),'portada: «Lo que encontrarás» muestra el recuento real de las 7 categorías, con «Secretos y encargos»');
-  check((await page.locator('.cierre-notice').textContent()).includes('Cuenta fan · No oficial'),'portada: el cierre lleva el aviso de cuenta fan');
-  await page.evaluate((y) => scrollTo(0,y),Math.round(total * .97));
-  await page.waitForTimeout(800);
-  await page.locator('#story-pins [data-district="grassrivers"]').click();
-  await page.waitForTimeout(500);
-  check(await page.evaluate(() => location.hash === '#explorar' && document.querySelector('#region').value === 'Grassrivers'),'portada: una región abre #explorar centrado en ella');
+    await page.locator('[data-nivel="lucia:cardio:3"]').click();
+    const guardado = await page.evaluate(() => JSON.parse(localStorage.getItem('gta6espa-atlas:niveles') ?? '{}'));
+    const pulsados = await page.locator('#persona-lucia [data-nivel^="lucia:cardio:"][aria-pressed="true"]').count();
+    check(pulsados === 3 && JSON.stringify(guardado).includes('3') && await page.evaluate(() => document.activeElement?.dataset.nivel === 'lucia:cardio:3'),'personajes: marcar el nivel 3 de cardio rellena 3 segmentos, se guarda y conserva el foco');
+    await page.locator('#personajes [data-persona-buscar]').fill('kat');
+    await page.waitForTimeout(150);
+    const nombres = await page.locator('#personajes .persona-card h4').allTextContents();
+    check(nombres.length >= 1 && nombres.length < tarjetas && nombres.some((nombre) => /kat/i.test(nombre)),`personajes: el buscador del reparto filtra (${nombres.join(', ')})`);
+  }
+}
+
+// Mapa: agrupación de puntos y zoom suave hacia el cursor.
+async function motor(page) {
+  await page.goto(base + '/#explorar');
+  await page.reload();
+  await page.waitForSelector('html[data-catalogo="listo"] .map-point');
+  await page.locator('#reset-map').click();
+  await page.waitForTimeout(1400);
+  const visibles = Number(await page.locator('#result-total').textContent());
+  const puntos = await page.locator('#markers .map-point').count();
+  const grupos = await page.locator('#markers .map-point.cluster').count();
+  check(visibles > 400 && grupos > 0 && puntos < visibles / 2,`mapa: ${visibles} fichas se agrupan en ${puntos} marcadores (${grupos} grupos)`);
+  const icono = await page.locator('#markers .map-point.pin svg').count();
+  check(icono > 0,'mapa: los marcadores sueltos llevan icono propio de categoría');
+  const box = await page.locator('#viewport').boundingBox();
+  const sx = box.x + box.width * .62;
+  const sy = box.y + box.height * .45;
+  const leer = () => page.evaluate(() => {
+    const matrix = new DOMMatrix(getComputedStyle(document.querySelector('#world')).transform);
+    return {x:matrix.e,y:matrix.f,z:matrix.a};
+  });
+  const antes = await leer();
+  const mundo = {x:(sx - box.x - antes.x) / antes.z,y:(sy - box.y - antes.y) / antes.z};
+  await page.mouse.move(sx,sy);
+  await page.mouse.wheel(0,-240);
+  const pasos = [];
+  for (let i = 0; i < 12; i++) {
+    await page.waitForTimeout(16);
+    pasos.push((await leer()).z);
+  }
+  await page.waitForTimeout(900);
+  const despues = await leer();
+  const intermedios = new Set(pasos.map((z) => z.toFixed(3))).size;
+  const deriva = Math.hypot(despues.x + mundo.x * despues.z - (sx - box.x),despues.y + mundo.y * despues.z - (sy - box.y));
+  check(despues.z > antes.z * 1.3 && intermedios >= 4 && pasos.every((z,i) => i === 0 || z >= pasos[i - 1] - 1e-6),`mapa: la rueda acerca con suavidad (${intermedios} pasos intermedios, ×${(despues.z / antes.z).toFixed(2)})`);
+  check(deriva < 3,`mapa: el zoom se centra en el cursor (el punto bajo el ratón se mueve ${deriva.toFixed(1)} px)`);
+  const marcadores = await page.locator('#markers .map-point').count();
+  check(marcadores > puntos,`mapa: al acercar se separan los grupos (${puntos} → ${marcadores} marcadores)`);
+  await page.locator('#markers .map-point.cluster').first().click();
+  await page.waitForTimeout(1200);
+  check((await leer()).z > despues.z,'mapa: pulsar un grupo vuela hacia él y lo abre');
+  await page.keyboard.press('Escape');
+
+  // Clusters que no se pisan y nada dibujado bajo los botones de zoom.
+  await page.locator('#reset-map').click();
+  await page.waitForTimeout(1400);
+  const marcas = await page.locator('#markers .map-point:not([hidden])').evaluateAll((nodes) => nodes.map((node) => {
+    const caja = node.getBoundingClientRect();
+    return {x:caja.x + caja.width / 2,y:caja.y + caja.height / 2,r:caja.width / 2,cluster:node.classList.contains('cluster')};
+  }));
+  const grupos2 = marcas.filter((marca) => marca.cluster);
+  let pisados = 0;
+  for (let i = 0; i < grupos2.length; i++) for (let j = i + 1; j < grupos2.length; j++) {
+    if (Math.hypot(grupos2[i].x - grupos2[j].x,grupos2[i].y - grupos2[j].y) < (grupos2[i].r + grupos2[j].r) * .8) pisados++;
+  }
+  check(grupos2.length > 3 && pisados === 0,`mapa: los ${grupos2.length} grupos no se pisan entre sí (${pisados} solapados)`);
+  const controles = await page.locator('.control-stack').boundingBox();
+  const debajo = marcas.filter((marca) => marca.x > controles.x && marca.x < controles.x + controles.width && marca.y > controles.y && marca.y < controles.y + controles.height).length;
+  check(debajo === 0,`mapa: ningún marcador queda dibujado bajo los botones de zoom (${debajo})`);
+
+  // Arrastrar empezando sobre un marcador mueve el mapa y no abre la ficha.
+  const pin = marcas.find((marca) => !marca.cluster && marca.x > box.x + 140 && marca.x < box.x + box.width - 200 && marca.y > box.y + 120 && marca.y < box.y + box.height - 160);
+  if (pin) {
+    const origen = await leer();
+    await page.mouse.move(pin.x,pin.y);
+    await page.mouse.down();
+    for (let i = 1; i <= 10; i++) {
+      await page.mouse.move(pin.x - i * 12,pin.y - i * 6);
+      await page.waitForTimeout(16);
+    }
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+    const fin = await leer();
+    const abierta = await page.locator('#detail').isVisible();
+    check(Math.hypot(fin.x - origen.x,fin.y - origen.y) > 100 && !abierta,`mapa: arrastrar desde un marcador desplaza el mapa (${Math.round(Math.hypot(fin.x - origen.x,fin.y - origen.y))} px) sin abrir su ficha`);
+  } else check(false,'mapa: hay un marcador suelto para probar el arrastre');
+
+  // Inercia suave: un arrastre rápido de 100 px no lleva el mapa más de ~140 px.
+  const vacio = {x:box.x + box.width * .5,y:box.y + box.height * .5};
+  const inicioInercia = await leer();
+  await page.mouse.move(vacio.x,vacio.y);
+  await page.mouse.down();
+  for (let i = 1; i <= 5; i++) {
+    await page.mouse.move(vacio.x + i * 20,vacio.y);
+    await page.waitForTimeout(12);
+  }
+  await page.mouse.up();
+  await page.waitForTimeout(1200);
+  const finInercia = await leer();
+  const recorrido = Math.abs(finInercia.x - inicioInercia.x);
+  check(recorrido >= 100 && recorrido <= 145,`mapa: un arrastre rápido de 100 px desplaza ${Math.round(recorrido)} px en total (inercia suave, ≤ 140)`);
+  await page.keyboard.press('Escape');
+}
+
+// Móvil a 360 px: entrar al mapa desde el inicio (acceso y barra inferior)
+// deja la hoja del panel abajo y los controles del mapa a mano.
+async function mapaDesdeInicio(browser) {
+  const context = await browser.newContext({viewport:{width:360,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  const page = await context.newPage();
+  for (const [via,selector] of [['el acceso «Mapa»','#accesos [data-acceso="mapa"]'],['la barra inferior','.mobile-dock a[href="#explorar"]']]) {
+    await page.goto(base + '/');
+    await page.reload();
+    await page.waitForSelector('#inicio-cifras li');
+    await page.locator(selector).click();
+    await page.waitForFunction(() => document.documentElement.dataset.view === 'map');
+    await page.waitForFunction(() => {
+      const zoom = document.querySelector('#zoom-in').getBoundingClientRect();
+      return document.elementFromPoint(zoom.x + zoom.width / 2,zoom.y + zoom.height / 2)?.closest('#zoom-in');
+    },null,{timeout:3000}).catch(() => {});
+    await page.waitForTimeout(300);
+    const hoja = await page.evaluate(() => {
+      const panel = document.querySelector('#map-panel').getBoundingClientRect();
+      const zoom = document.querySelector('#zoom-in').getBoundingClientRect();
+      const encima = document.elementFromPoint(zoom.x + zoom.width / 2,zoom.y + zoom.height / 2);
+      return {visible:innerHeight - panel.top,alto:innerHeight,zoomLibre:Boolean(encima?.closest('#zoom-in'))};
+    });
+    check(hoja.visible > 0 && hoja.visible <= hoja.alto * .45 && hoja.zoomLibre,`móvil 360: al abrir el mapa desde ${via} el panel queda abajo (${Math.round(hoja.visible)} px de ${hoja.alto}) y «Acercar» se puede pulsar`);
+    // El catálogo y la ronda 3 ya no se piden en reposo: los trae la propia vista del mapa.
+    const listo = await page.waitForSelector('html[data-catalogo="listo"]',{timeout:10000}).then(() => true,() => false);
+    check(listo,`móvil 360: al entrar al mapa desde ${via} llegan las fichas del catálogo y de la ronda 3`);
+    if (selector.startsWith('#accesos')) {
+      await page.waitForTimeout(600);
+      await page.screenshot({path:shot('mapa-360.png')});
+      const zoom = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#world')).transform).a);
+      const antes = await zoom();
+      await page.locator('#zoom-in').click();
+      await page.waitForTimeout(700);
+      check(await zoom() > antes * 1.1,'móvil 360: «Acercar» acerca el mapa al pulsarlo');
+    }
+  }
+  await context.close();
 }
 
 async function mapFlow(page, mobile) {
   const label = mobile ? 'móvil' : 'escritorio';
   await page.goto(base + '/#explorar');
   await page.reload();
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   await page.waitForTimeout(500);
   check(await page.evaluate(() => document.documentElement.dataset.view) === 'map' && await page.locator('#viewport').isVisible(),`${label}: /#explorar arranca en el mapa a pantalla completa`);
   if (withMap) {
@@ -198,7 +527,7 @@ async function mapFlow(page, mobile) {
   await page.locator('#detail [data-action="visit"]').click();
   if (!mobile) await page.screenshot({path:shot('ficha.png')});
   await page.reload();
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('gta6espa-atlas:progress')));
   check(stored.visited.includes('vice-beach'),`${label}: «Marcar como encontrado» se guarda con la clave antigua de localStorage`);
   check((await page.locator('#progress-global').textContent()).includes('1 de'),`${label}: el progreso global cuenta el hallazgo tras recargar`);
@@ -222,42 +551,38 @@ async function mapFlow(page, mobile) {
   check(await guides.isVisible() && (await guides.textContent()).includes('Cuenta fan · No oficial'),`${label}: #guias muestra el aviso de cuenta fan`);
   const links = await guides.locator('.publication-links a').evaluateAll((nodes) => nodes.map((node) => node.href));
   check(links.length > 0 && links.every((href) => href.startsWith('https://')),`${label}: #guias enlaza las publicaciones (${links.length})`);
-  check(await page.locator('#explorar').isHidden() && await page.locator('#inicio').isHidden(),`${label}: #guias se muestra como página, sin mapa ni portada`);
+  check(await page.locator('#explorar').isHidden() && await page.locator('#inicio').isHidden(),`${label}: #guias se muestra como página, sin mapa ni inicio`);
 }
 
+// Teclado: el foco recorre cabecera, buscador y accesos, y siempre se ve.
 async function keyboard(page) {
   await page.goto(base + '/');
   await page.reload();
-  await page.waitForSelector('.story-stop',{state:'attached'});
-  await page.locator('.top-pills .pill-pink').focus();
+  await page.waitForSelector('#inicio-cifras li');
+  await page.locator('.top [data-app-menu]').focus();
   await page.keyboard.press('Tab');
-  await page.waitForTimeout(600);
-  const first = await page.evaluate(() => {
-    const node = document.activeElement;
-    const box = node.getBoundingClientRect();
-    return {inPins:Boolean(node.closest('#story-pins')),inStop:Boolean(node.closest('.story-stop')),
-      visible:Number(getComputedStyle(node.closest('#story-pins') ?? node).opacity) > .9 && box.top >= 0 && box.bottom <= innerHeight};
-  });
-  check(first.inPins && !first.inStop && first.visible,'teclado: tras la cabecera el foco llega a la barra de regiones y se ve');
-  let ring;
-  for (let i = 0; i < 8 && !ring; i++) {
+  check(await page.evaluate(() => document.activeElement?.id) === 'buscar-todo','teclado: tras la cabecera el foco llega al buscador');
+  let acceso;
+  for (let i = 0; i < 10 && !acceso; i++) {
     await page.keyboard.press('Tab');
-    ring = await page.evaluate(() => document.activeElement.classList.contains('ring-item'));
+    acceso = await page.evaluate(() => document.activeElement?.dataset.acceso);
   }
-  await page.waitForTimeout(900);
-  const shown = await page.evaluate(() => {
-    const box = document.activeElement.getBoundingClientRect();
-    return document.activeElement.classList.contains('ring-item') && box.top >= 0 && box.bottom <= innerHeight;
+  const anillo = await page.evaluate(() => {
+    const node = document.activeElement;
+    const style = getComputedStyle(node);
+    const box = node.getBoundingClientRect();
+    return {outline:style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2,shadow:style.boxShadow !== 'none',visible:box.top >= 0 && box.bottom <= innerHeight + 1};
   });
-  check(ring && shown,'teclado: las tarjetas de «Lo que encontrarás» entran en pantalla al enfocarlas');
-  const hiddenStops = await page.evaluate(() => [...document.querySelectorAll('.story-stop:not(.is-active) button')].every((node) => getComputedStyle(node).visibility === 'hidden'));
-  check(hiddenStops,'teclado: las paradas ocultas no pueden recibir el foco');
+  check(acceso === 'mapa' && (anillo.outline || anillo.shadow),`teclado: el primer acceso recibe el foco con un anillo visible`);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(500);
+  check(await page.evaluate(() => document.documentElement.dataset.view) === 'map','teclado: Intro en el acceso «Mapa» abre el mapa');
 }
 
 async function overflow(browser, viewport, label) {
   const context = await browser.newContext({viewport});
   const page = await context.newPage();
-  for (const path of ['/','/#explorar','/#guias']) {
+  for (const path of ['/','/#explorar','/#guias','/#armas','/#vehiculos','/#emisoras','/#personajes','/#mi-partida']) {
     await page.goto(base + path);
     await page.reload();
     await page.waitForTimeout(500);
@@ -298,26 +623,6 @@ async function contrast(locator) {
   },png.toString('base64'));
 }
 
-// Al salir de la portada, el crédito no puede verse por encima de la cabecera.
-async function creditLeaving(page, label) {
-  const {end,height} = await page.evaluate(() => {
-    const story = document.querySelector('#story');
-    return {end:story.offsetTop + story.offsetHeight - innerHeight,height:innerHeight};
-  });
-  const overlaps = [];
-  for (let y = end - 30; y < end + height; y += Math.round(height / 18)) {
-    await page.evaluate((top) => scrollTo({top,behavior:'instant'}),y);
-    await page.waitForTimeout(280);
-    const box = await page.evaluate(() => {
-      const credit = document.querySelector('#story-credit');
-      const rect = credit.getBoundingClientRect();
-      return {top:rect.top,bottom:rect.bottom,header:document.querySelector('.top').getBoundingClientRect().bottom,opacity:Number(getComputedStyle(credit).opacity)};
-    });
-    if (box.bottom > 0 && box.top < box.header && box.opacity > .05) overlaps.push(y);
-  }
-  check(!overlaps.length,`${label}: al salir de la portada el crédito no se superpone a la cabecera${overlaps.length ? ' → en ' + overlaps.join(', ') : ''}`);
-}
-
 // Con capturas: fotos reales, crédito visible, personas y galería de región.
 async function photos(browser, mobile) {
   const label = mobile ? 'fotos móvil' : 'fotos';
@@ -328,45 +633,39 @@ async function photos(browser, mobile) {
   const loaded = (selector) => page.waitForFunction((css) => [...document.querySelectorAll(css)].some((img) => img.complete && img.naturalWidth > 0
     && Number(getComputedStyle(img).opacity) >= .99),selector,{timeout:8000}).then(() => true,() => false);
   await page.goto(base + '/');
-  check(await loaded('#story-hero img'),`${label}: la portada carga la foto de Vice City detrás del mapa de papel`);
-  const storyCredit = page.locator('#story-credit');
-  check(await storyCredit.isVisible() && (await storyCredit.textContent()).includes(notice),`${label}: la portada muestra «${notice}»`);
-  const markup = await page.locator('#story-hero img').evaluate((img) => ({srcset:img.getAttribute('srcset'),w:img.getAttribute('width'),h:img.getAttribute('height')}));
-  check(/800w/.test(markup.srcset) && /1600w/.test(markup.srcset) && markup.w && markup.h,`${label}: las fotos usan srcset 800/1600 con ancho y alto`);
+  check(await loaded('#accesos .acceso img'),`${label}: los accesos del inicio cargan su foto oficial`);
+  const accesos = await page.locator('#accesos .acceso').evaluateAll((nodes) => nodes.map((node) => [node.classList.contains('has-photo'),node.querySelector('.foto-credito')?.textContent]));
+  check(accesos.length === 6 && accesos.every(([photo,text]) => photo && text === credit),`${label}: los 6 accesos llevan foto y «${credit}»`);
+  const inicioCredit = page.locator('#inicio-credito');
+  check(await inicioCredit.isVisible() && (await page.locator('#inicio .inicio-aviso').textContent()).includes('Imágenes: Rockstar Games'),`${label}: el aviso del inicio suma «Imágenes: Rockstar Games»`);
+  const markup = await page.locator('#accesos img').first().evaluate((img) => ({srcset:img.getAttribute('srcset'),w:img.getAttribute('width'),h:img.getAttribute('height'),alt:img.getAttribute('alt')}));
+  check(/800w/.test(markup.srcset) && /1600w/.test(markup.srcset) && markup.w && markup.h && markup.alt === '',`${label}: las fotos usan srcset 800/1600 con ancho y alto (y alt vacío porque son decorativas)`);
+  const accesoContrast = await contrast(page.locator('#accesos .acceso .foto-credito').first());
+  check(accesoContrast >= 4.5,`${label}: el crédito de los accesos se lee (contraste ${accesoContrast.toFixed(1)}:1)`);
+  const tituloContrast = await contrast(page.locator('#accesos .acceso strong').first());
+  check(tituloContrast >= 4.5,`${label}: el título de los accesos se lee sobre la foto (contraste ${tituloContrast.toFixed(1)}:1)`);
   if (!mobile) {
     const missing = await page.evaluate(async () => {
       const {destacadas} = await import('/medios.js');
       const ids = new Set((await (await fetch('/medios/medios.json')).json()).imagenes.map((image) => image.id));
-      const refs = [destacadas.hero,...Object.values(destacadas.regiones).flatMap((region) => [region.fondo,region.postal]),
+      const refs = [...Object.values(destacadas.accesos),...Object.values(destacadas.regiones).flatMap((region) => [region.fondo,region.postal]),
         ...Object.values(destacadas.personas),...Object.values(destacadas.guias)].filter(Boolean);
       return refs.filter((id) => !ids.has(id));
     });
     check(!missing.length,`${label}: todas las fotos destacadas existen en medios.json${missing.length ? ' → faltan ' + missing.join(', ') : ''}`);
-  }
-  await creditLeaving(page,label);
-  if (!mobile) {
-    const gente = page.locator('#gente');
-    await gente.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(400);
-    const names = await page.locator('#gente-track .persona h3').allTextContents();
-    check(JSON.stringify(names) === JSON.stringify(people),`${label}: «La gente de Leonida» muestra las 6 personas (${names.join(', ')})`);
-    const text = await gente.textContent();
-    const sources = await page.locator('#gente img').evaluateAll((imgs) => imgs.map((img) => img.src + ' ' + img.alt).join(' '));
-    check(!/lucia|jason/i.test(text + sources),`${label}: la sección de personas no incluye a Lucia ni a Jason`);
-    check((text.match(/Personaje presentado por Rockstar Games/g) ?? []).length === 6,`${label}: cada persona lleva solo «Personaje presentado por Rockstar Games»`);
-    check(await loaded('#gente-track .persona img'),`${label}: las personas cargan su foto`);
-    const credited = await page.locator('#gente .persona-foto.foto').evaluateAll((nodes) => nodes.length > 0 && nodes.every((node) => node.querySelector('.foto-credito')?.textContent === 'Imagen: Rockstar Games'));
-    check(credited,`${label}: cada foto de persona lleva «${credit}»`);
-    const initials = await page.locator('#gente .persona:has(.persona-sustituto) h3').allTextContents();
-    check(JSON.stringify(initials) === JSON.stringify(['Boobie Ike','Brian Heder']),`${label}: sin foto permitida, Boobie Ike y Brian Heder salen con iniciales (${initials.join(', ')})`);
-    const personaContrast = await contrast(page.locator('#gente .persona .foto-credito').first());
-    check(personaContrast >= 4.5,`${label}: el crédito de las personas se lee (contraste ${personaContrast.toFixed(1)}:1)`);
-    await page.evaluate(() => document.querySelector('#gente').scrollIntoView({block:'start',behavior:'instant'}));
-    await page.waitForTimeout(500);
-    await page.screenshot({path:shot('gente.png')});
-    await page.locator('#gente-next').click();
-    await page.waitForTimeout(700);
-    check(await page.locator('#gente-track').evaluate((node) => node.scrollLeft > 0),`${label}: el carrusel avanza con su botón`);
+    const blocked = await page.evaluate(async () => {
+      const {destacadas} = await import('/medios.js');
+      return Object.values(destacadas.accesos).filter((id) => /lucia|jason/i.test(id));
+    });
+    check(!blocked.length,`${label}: ningún acceso usa fotos de Lucia ni de Jason`);
+    await page.goto(base + '/#personajes');
+    await page.reload();
+    await page.waitForSelector('#persona-cal-hampton');
+    check(await page.locator('#persona-cal-hampton img').count() === 0 && await page.locator('#persona-cal-hampton .persona-iniciales').count() === 1,`${label}: Cal Hampton sale con iniciales (su foto está bloqueada)`);
+    const credited = await page.locator('#personajes .persona-card .foto').evaluateAll((nodes) => nodes.every((node) => node.querySelector('.foto-credito')?.textContent === 'Imagen: Rockstar Games'));
+    check(credited,`${label}: cada foto de personaje lleva «${credit}»`);
+    const sinFoto = await page.locator('#personajes .persona-card:not(:has(img)) .persona-iniciales').count();
+    check(sinFoto === await page.locator('#personajes .persona-card:not(:has(img))').count() && sinFoto > 0,`${label}: los personajes sin foto permitida salen con iniciales (${sinFoto})`);
   }
   await page.goto(base + '/#regiones');
   await page.reload();
@@ -465,21 +764,25 @@ async function alteredMedia(browser) {
     const data = await (await route.fetch()).json();
     const find = (id) => data.imagenes.find((image) => image.id === id);
     find('vice-city-27').src[800] = 'https://example.com/vice-city-27-800.webp';
-    find('real-dimez-04').ancho = 'grande';
-    data.imagenes = data.imagenes.filter((image) => image.id !== 'vice-city-09');
+    find('leonida-keys-06').ancho = 'grande';
+    data.imagenes = data.imagenes.filter((image) => !['vice-city-09','leonida-keys-01'].includes(image.id));
     data.imagenes.push({id:'falsa',tipo:'lugar',region:'Vice City',alt:'x',ancho:1600,alto:900,src:{800:'/medios/../falsa-800.webp',1600:'/medios/falsa-1600.webp'}});
     await route.fulfill({json:data});
   });
   const page = await context.newPage();
   const done = watch(page,'medios no válidos');
   await page.goto(base + '/');
-  await page.waitForSelector('#story-hero img');
+  await page.waitForSelector('#accesos .acceso img');
   await page.waitForTimeout(800);
   const sources = await page.evaluate(() => [...document.querySelectorAll('img')].map((img) => img.getAttribute('src')).filter(Boolean));
   check(sources.every((src) => /^\/medios\/[a-z0-9-]+-(800|1600)\.webp$/.test(src) || !src.includes('medios')) && !sources.some((src) => /example\.com|\.\./.test(src)),'medios no válidos: se descartan rutas ajenas a /medios/ y tamaños que no son números');
-  check(/\/medios\/vice-city-\d+-800\.webp$/.test(await page.locator('#story-hero img').getAttribute('src')),'medios no válidos: sin la foto de portada se usa otra de Vice City');
-  const dimez = page.locator('#gente .persona').filter({has:page.locator('h3',{hasText:/^Real Dimez$/})});
-  check(await dimez.locator('.persona-sustituto').count() === 1,'medios no válidos: sin foto válida, Real Dimez pasa a iniciales');
+  const mapa = await page.locator('#accesos [data-acceso="mapa"]').evaluate((node) => ({photo:node.classList.contains('has-photo'),images:node.querySelectorAll('img').length}));
+  check(!mapa.photo && !mapa.images && await page.locator('#accesos .acceso.has-photo').count() === 5,'medios no válidos: el acceso sin foto usa su diseño propio y el resto mantiene la suya');
+  await page.goto(base + '/#personajes');
+  await page.reload();
+  await page.waitForSelector('#persona-cal-hampton');
+  await page.waitForTimeout(500);
+  check(await page.locator('#persona-cal-hampton .persona-iniciales').count() === 1 && await page.locator('#persona-cal-hampton img').count() === 0,'medios no válidos: sin foto válida, Cal Hampton pasa a iniciales');
   await page.goto(base + '/#guias');
   await page.reload();
   await page.waitForTimeout(800);
@@ -497,11 +800,14 @@ async function fallback(browser) {
   const done = watch(page,'sin fotos');
   await page.goto(fallbackBase + '/');
   await page.waitForTimeout(1200);
-  check(await page.locator('img[src^="/medios/"]').count() === 0,'sin fotos: la portada no pide capturas que no existen');
-  check(await page.locator('.story-card .postal svg').count() >= 6 && await page.locator('#story-credit').isHidden(),'sin fotos: la portada usa las postales SVG y no muestra el crédito de imágenes');
-  const names = await page.locator('#gente-track .persona h3').allTextContents();
-  check(JSON.stringify(names) === JSON.stringify(people) && await page.locator('#gente .persona-sustituto').count() === 6,'sin fotos: las personas se muestran con iniciales');
-  check(!/lucia|jason/i.test(await page.locator('#gente').textContent()),'sin fotos: la sección de personas no incluye a Lucia ni a Jason');
+  check(await page.locator('img[src^="/medios/"]').count() === 0,'sin fotos: el inicio no pide capturas que no existen');
+  check(await page.locator('#accesos .acceso.has-photo').count() === 0 && await page.locator('#accesos .acceso').count() === 6 && await page.locator('#inicio-credito').isHidden(),'sin fotos: los accesos usan su diseño propio y no se muestra el crédito de imágenes');
+  await page.screenshot({path:shot('sin-fotos-inicio.png')});
+  await page.goto(fallbackBase + '/#personajes');
+  await page.reload();
+  await page.waitForSelector('#persona-cal-hampton');
+  const cards = await page.locator('#personajes .persona-card').count();
+  check(cards > 0 && await page.locator('#personajes .persona-iniciales').count() === cards && await page.locator('#personajes img').count() === 0,'sin fotos: los personajes se muestran con iniciales');
   await page.goto(fallbackBase + '/#regiones');
   await page.reload();
   await page.waitForTimeout(500);
@@ -511,7 +817,7 @@ async function fallback(browser) {
   check(await page.locator('#region-page .empty-state').isVisible() && await page.locator('#region-page .region-stat').count() >= 3,'sin fotos: la página de región muestra recuentos y un estado vacío en la galería');
   await page.goto(fallbackBase + '/#explorar');
   await page.reload();
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   check(await page.locator('.map-point').count() > 0,'sin fotos: el mapa funciona igual');
   await page.waitForFunction(() => document.querySelector('#world.terrain-ready canvas.map-terrain'),null,{timeout:10000}).catch(() => {});
   check(await page.locator('.map-tiles').count() === 0 && await page.locator('#world > svg.layers-top').isVisible()
@@ -619,13 +925,25 @@ const viceCity = async (page) => {
   await page.waitForTimeout(700);
   return page.evaluate(async () => {
     const entry = (await import('/data.js')).entries.find((item) => item.id === 'vice-city');
-    const pin = document.querySelector('.map-point[aria-label="Vice City"]');
+    // v4: la ficha abierta es un marcador suelto (aria-current) colocado con `translate`.
+    const pin = document.querySelector('.map-point[aria-current="true"]');
+    const [left,top] = pin.style.translate.split(' ').map(parseFloat);
     const markers = document.querySelector('#markers').getBoundingClientRect();
     const layer = (document.querySelector('.map-tiles') ?? document.querySelector('#world')).getBoundingClientRect();
-    return {left:parseFloat(pin.style.left),top:parseFloat(pin.style.top),
-      x:markers.left + parseFloat(pin.style.left),y:markers.top + parseFloat(pin.style.top),
+    return {left,top,x:markers.left + left,y:markers.top + top,
       expectedX:layer.left + (entry.x - 29) / 818 * layer.width,expectedY:layer.top + (entry.y - 30) / 1139 * layer.height};
   });
+};
+// Pulsa «Acercar» hasta el 2000 %. En la v4 el zoom se anima: el botón se
+// desactiva al llegar al máximo y, si un marcador o su vista previa pasa por
+// encima durante la animación, el clic de Playwright desplaza #viewport
+// (overflow: hidden) para alcanzarlo y descoloca el mapa. Se pulsa desde la
+// página, sin mover el ratón.
+const alMaximo = async (page, pausa) => {
+  for (let i = 0; i < 12 && await page.locator('#zoom-in').isEnabled(); i++) {
+    await page.locator('#zoom-in').evaluate((button) => button.click());
+    await page.waitForTimeout(pausa);
+  }
 };
 const tileState = (page) => page.evaluate(() => {
   const view = document.querySelector('#viewport').getBoundingClientRect();
@@ -646,7 +964,7 @@ async function officialMap(browser) {
   page.on('request',(request) => { if (/\/medios\/mapa-[0-9a-f]{8}\//.test(request.url())) tileRequests.push(new URL(request.url()).pathname); });
   await page.goto(base + '/');
   await page.waitForTimeout(1500);
-  check(!tileRequests.length,`mapa oficial: la portada no descarga teselas del mapa (${tileRequests.length})`);
+  check(!tileRequests.length,`mapa oficial: el inicio no descarga teselas del mapa (${tileRequests.length})`);
   await page.goto(base + '/#explorar');
   await page.reload();
   await page.waitForSelector('#viewport.official-map');
@@ -689,10 +1007,7 @@ async function officialMap(browser) {
   check(Math.abs(vice.x - vice.expectedX) < 1 && Math.abs(vice.y - vice.expectedY) < 1,
     `mapa oficial: el marcador de Vice City cae en su sitio del póster (${vice.x.toFixed(1)}, ${vice.y.toFixed(1)} frente a ${vice.expectedX.toFixed(1)}, ${vice.expectedY.toFixed(1)})`);
   await page.keyboard.press('Escape');
-  for (let i = 0; i < 9 && await page.locator('#zoom-in').isEnabled(); i++) {
-    await page.locator('#zoom-in').click();
-    await page.waitForTimeout(120);
-  }
+  await alMaximo(page,120);
   const loaded = await page.waitForFunction(() => {
     const view = document.querySelector('#viewport').getBoundingClientRect();
     const tiles = [...document.querySelectorAll('.map-tiles img[data-z="4"]')];
@@ -711,7 +1026,8 @@ async function officialMap(browser) {
   const back = await tileState(page);
   check(back.detail === 0 && back.fondo === 12,`mapa oficial: al volver al 100 % se quitan las teselas de detalle (${back.detail})`);
   const total = new Set(tileRequests).size;
-  check(total < 80,`mapa oficial: el recorrido descarga ${total} teselas de 230`);
+  // v4: el zoom animado (pasos de ×1,6) pasa por z = 3 al acercar y al volver al 100 %.
+  check(total < 100,`mapa oficial: el recorrido descarga ${total} teselas de 230`);
   await page.screenshot({path:shot('mapa-oficial.png')});
   done();
   await context.close();
@@ -732,17 +1048,15 @@ async function officialMap(browser) {
     window.__teselasQuitadas = [];
     new MutationObserver((records) => {
       for (const record of records) for (const node of record.removedNodes) {
-        if (node.nodeType !== 1) continue;
+        // Una capa que solo se reordena (append de un nodo que ya estaba) sigue en el DOM.
+        if (node.nodeType !== 1 || node.isConnected) continue;
         for (const img of node.matches('img') ? [node] : node.querySelectorAll('img')) {
           window.__teselasQuitadas.push({z:img.dataset.z,src:img.hasAttribute('src'),complete:img.complete});
         }
       }
     }).observe(document.querySelector('.map-tiles'),{childList:true,subtree:true});
   });
-  for (let i = 0; i < 9 && await slowPage.locator('#zoom-in').isEnabled(); i++) {
-    await slowPage.locator('#zoom-in').click();
-    await slowPage.waitForTimeout(80);
-  }
+  await alMaximo(slowPage,80);
   await slowPage.waitForTimeout(300);
   await slowPage.locator('#reset-map').click();
   await slowPage.waitForTimeout(600);
@@ -761,6 +1075,10 @@ async function officialMap(browser) {
   const phoneDone = watch(phonePage,'mapa oficial 360 px');
   await phonePage.goto(base + '/#explorar');
   await phonePage.waitForSelector('#viewport.official-map');
+  // v4: la hoja inferior se coloca cuando ya hay marcadores; antes, el clic
+  // de Playwright desplazaría la rejilla para alcanzarla.
+  await phonePage.waitForSelector('.map-point:not([hidden])');
+  await phonePage.waitForTimeout(500);
   await phonePage.locator('#mobile-filters').click();
   await phonePage.waitForTimeout(400);
   await phonePage.locator('#search').fill('Vice City');
@@ -780,7 +1098,14 @@ async function officialMap(browser) {
     return {
       visible:!node.hidden && box.width > 0,onTop,
       detail:overlap(box,document.querySelector('#detail').getBoundingClientRect()),
-      buttons:[...document.querySelectorAll('button,a')].filter((item) => item.offsetParent && overlap(box,item.getBoundingClientRect())).map((item) => item.id || item.textContent.trim())
+      // Lo que la ficha recorta al desplazarse (overflow: auto) no se ve: cuenta solo la parte visible.
+      buttons:[...document.querySelectorAll('button,a')].filter((item) => {
+        if (!item.offsetParent) return false;
+        const own = item.getBoundingClientRect();
+        const clip = item.closest('#detail')?.getBoundingClientRect();
+        const seen = clip ? {left:Math.max(own.left,clip.left),right:Math.min(own.right,clip.right),top:Math.max(own.top,clip.top),bottom:Math.min(own.bottom,clip.bottom)} : own;
+        return seen.top < seen.bottom && overlap(box,seen);
+      }).map((item) => item.id || item.textContent.trim())
     };
   });
   check(mobileCredit.visible && mobileCredit.onTop && !mobileCredit.detail && !mobileCredit.buttons.length,
@@ -904,17 +1229,24 @@ async function community(browser) {
 
 // Ampliación del 9 dic: datos, posiciones sobre la silueta, categoría «secret»,
 // búsquedas, progreso y correcciones de fichas antiguas.
+// Todas las fichas fijas: las de la primera carga más las de la ronda 3, que
+// llegan con el catálogo (app.js las suma igual, con sumarRonda3).
+async function fichasFijas() {
+  const datos = await import('../src/data.js');
+  return [...datos.entries,...datos.sumarRonda3(await import('../src/atlas-ronda3.js'))];
+}
+
 async function ampliacion(browser) {
-  const {entries, sources, groups} = await import('../src/data.js');
+  const {sources, groups} = await import('../src/data.js');
+  const entries = await fichasFijas();
   const {ampliacion: filas, correcciones} = await import('../src/atlas-ampliacion.js');
   const nuevas = new Set(filas.map(([id]) => id));
   const byId = new Map(entries.map((entry) => [entry.id,entry]));
   const fichas = [...nuevas].map((id) => byId.get(id));
-  const total = (type) => entries.filter((entry) => entry.type === type).length;
-  const {anclasGemini} = await import('../src/atlas-gemini.js');
-  const previas = entries.length - Object.keys(anclasGemini).length;
-  check(previas === 258 && fichas.length === 85 && byId.has('farm-fix') && new Set(entries.map((entry) => entry.id)).size === entries.length,
-    `ampliación: 85 fichas nuevas sin ids repetidos y ninguna antigua borrada (${previas} antes de las de Gemini)`);
+  // Lo visible por defecto («Sin spoilers» activado y «+18» oculto).
+  const total = (type) => entries.filter((entry) => entry.type === type && (entry.capitulo ?? 1) <= 1 && !entry.spoiler && !entry.adulto).length;
+  check(entries.length === 619 && fichas.length === 85 && fichas.every(Boolean) && byId.has('farm-fix') && new Set(entries.map((entry) => entry.id)).size === entries.length,
+    `ampliación: 85 fichas nuevas sin ids repetidos y ninguna antigua borrada (${entries.length} en total con la ronda 3)`);
   check(fichas.every((entry) => entry.trust === 'reported' && entry.approx && !entry.mapped),'ampliación: todas las fichas nuevas quedan «Por contrastar» y como zona aproximada');
   const fuentes = fichas.filter((entry) => {
     const refs = [entry.source,...(entry.evidence ?? [])].map((key) => sources[key]);
@@ -939,7 +1271,7 @@ async function ampliacion(browser) {
   const done = watch(page,'ampliación');
   await page.goto(base + '/#explorar');
   await page.reload();
-  await page.waitForSelector('.map-point');
+  await page.waitForSelector('.map-point:not([hidden])');
   // Sobre la silueta de mapa.js: en tierra o junto a la costa (≤ 4 unidades).
   // El perro de la moto de agua está mar adentro a propósito.
   const agua = await page.evaluate(async (points) => {
@@ -1012,120 +1344,190 @@ async function ampliacion(browser) {
   await page.reload();
   await page.locator('#districts [data-region-page="leonida-keys"]').click();
   await page.waitForSelector('#region-page:not([hidden])');
+  await page.waitForSelector('html[data-catalogo="listo"]');
   const region = await page.locator('#region-page .region-stat').filter({hasText:'Secretos y encargos'}).textContent();
-  const enCayos = entries.filter((entry) => entry.region === 'Leonida Keys' && entry.type === 'secret').length;
+  const enCayos = entries.filter((entry) => entry.region === 'Leonida Keys' && entry.type === 'secret' && (entry.capitulo ?? 1) <= 1 && !entry.adulto).length;
   check(region.includes(String(enCayos)),`ampliación: la página de Leonida Keys cuenta sus ${enCayos} secretos`);
   done();
   await context.close();
 }
 
-// Fichas del informe de Gemini (21/12): datos, fuentes, posición respecto a su
-// ancla, filtros «Sin spoilers» y «+18», y ficha abierta en el mapa.
+// Informe de Gemini (21/12) en el Atlas v4: 105 de sus 107 filas ya están en el
+// catálogo (catalogo.js y atlas-ronda3.js) y no se repiten; las 2 que faltaban
+// llegan con él como «Pendiente de verificación · 1 fuente», junto a su ancla.
+const palabras = (text) => String(text ?? '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[’'`]/g,'')
+  .replace(/&/g,' and ').replace(/[^a-z0-9.]+/g,' ').replace(/\b(\w+)s\b/g,'$1').trim().split(' ').filter(Boolean);
+// Mismo nombre: todas las palabras de uno están en el otro (sin marca ni plurales).
+const mismoNombre = (a, b) => {
+  const [x,y] = [palabras(a),palabras(b)];
+  const comunes = y.filter((word) => x.includes(word)).length;
+  return y.length > 0 && (comunes === y.length || comunes === x.length);
+};
+
 async function gemini(browser) {
-  const {entries, sources, regions} = await import('../src/data.js');
-  const {anclasGemini} = await import('../src/atlas-gemini.js');
+  const datos = await import('../src/data.js');
+  const {sources, regions} = datos;
+  const fijas = await fichasFijas();
+  const {fichasCatalogo,armas,vehiculos,armerias} = await import('../src/catalogo.js');
+  const {ronda3: filasRonda3} = await import('../src/atlas-ronda3.js');
+  const informe = await import('../src/atlas-gemini.js');
+  const {anclasGemini,opcionesGemini,enCatalogo} = informe;
   const {worldBox} = await import('../src/mapa.js');
+  const ids = new Set(fijas.map((entry) => entry.id));
+  const antes = [...fijas,...fichasCatalogo.filter(([id]) => !ids.has(id)).map(datos.ficha)];
+  const fichas = datos.sumarGemini(informe,antes);
+  const entries = [...antes,...fichas];
   const byId = new Map(entries.map((entry) => [entry.id,entry]));
-  const fichas = Object.keys(anclasGemini).map((id) => byId.get(id));
-  const cuenta = (type) => fichas.filter((entry) => entry?.type === type).length;
-  check(fichas.every(Boolean) && new Set(entries.map((entry) => entry.id)).size === entries.length
-    && cuenta('place') === 14 && cuenta('weapon') === 63 && cuenta('vehicle') === 30,
-    `gemini: ${fichas.length} fichas nuevas (${cuenta('place')} armerías, ${cuenta('weapon')} armas y ${cuenta('vehicle')} vehículos) sin ids repetidos en todo el atlas`);
+  const filas = Object.keys(anclasGemini);
+  check(filas.length === 107 && Object.keys(enCatalogo).length === 105 && fichas.length === 2
+    && filas.every((id) => (id in enCatalogo) !== fichas.some((entry) => entry.id === id)) && new Set(entries.map((entry) => entry.id)).size === entries.length,
+    `gemini: de sus 107 filas, ${Object.keys(enCatalogo).length} ya están en el catálogo v4 y ${fichas.length} entran en el mapa (${fichas.map((entry) => entry.id).join(', ')}), sin ids repetidos`);
+  check(!datos.entries.some((entry) => entry.source?.startsWith('gemini')),'gemini: sus fichas no entran en la primera carga; llegan con el catálogo');
+  const elementos = [...armas,...vehiculos];
+  const destinos = new Set([...elementos.map((item) => item.id),...fichasCatalogo.map(([id]) => id),...filasRonda3.map(([id]) => id)]);
+  const sinDestino = Object.entries(enCatalogo).filter(([,id]) => !destinos.has(id)).map(([id]) => id);
+  check(!sinDestino.length,`gemini: cada fila que ya está en el catálogo apunta a un arma, vehículo o ficha que existe${sinDestino.length ? ' → ' + sinDestino.join(', ') : ''}`);
 
-  const cuchillo = byId.get('soldiers-knife');
-  const unaFuente = fichas.filter((entry) => entry !== cuchillo);
-  const mal = unaFuente.filter((entry) => entry.trust !== 'single' || entry.evidence.length
+  // Que nada salga repetido: ninguna ficha de Gemini que entra se llama como
+  // una variante única, un vehículo destacado, una armería o una ficha del mapa.
+  const nombres = [...armas.filter((item) => item.tipo === 'unica'),...vehiculos.filter((item) => item.tipo === 'destacado')].map((item) => item.nombre)
+    .concat(armerias.map((item) => item.nombre),antes.map((entry) => entry.title));
+  const repetidas = fichas.filter((entry) => nombres.some((nombre) => mismoNombre(entry.title,nombre))).map((entry) => entry.id);
+  check(!repetidas.length,`gemini: ninguna ficha nueva repite un arma, vehículo, armería o ficha del catálogo${repetidas.length ? ' → ' + repetidas.join(', ') : ''}`);
+
+  // Quitar una fila de Gemini no deja ver nada que ella ocultaba con «Sin spoilers».
+  const elemento = (id) => elementos.find((item) => item.id === id || item.ficha === id);
+  const ocultaba = Object.keys(enCatalogo).filter((id) => opcionesGemini[id].spoiler || (opcionesGemini[id].capitulo ?? 1) > 1);
+  const destapadas = ocultaba.filter((id) => [byId.get(enCatalogo[id]),elemento(enCatalogo[id])].filter(Boolean)
+    .some((cosa) => !cosa.spoiler && (cosa.capitulo ?? 1) <= 1));
+  check(ocultaba.length === 4 && !destapadas.length && byId.get('arma-donnies-knife').spoiler && elemento('arma-donnies-knife').spoiler,
+    `gemini: las ${ocultaba.length} filas que «Sin spoilers» ocultaba siguen ocultas en el catálogo (Donnie’s Knife lleva su marca de spoiler)${destapadas.length ? ' → ' + destapadas.join(', ') : ''}`);
+
+  const mal = fichas.filter((entry) => entry.trust !== 'single' || entry.evidence.length || entry.chapter !== undefined || entry.adulto || entry.spoiler
     || entry.source !== (entry.type === 'vehicle' ? 'geminiVehiculos' : 'geminiArmas') || sources[entry.source][1] !== null).map((entry) => entry.id);
-  check(!mal.length,`gemini: todas salen «Pendiente de verificación · 1 fuente» con el informe sin enlace (armerías y armas, geminiArmas; vehículos, geminiVehiculos)${mal.length ? ' → ' + mal.join(', ') : ''}`);
-  const enlaces = [cuchillo.source,...cuchillo.evidence].map((key) => sources[key]?.[1]);
-  check(cuchillo.trust === 'verified' && enlaces.length === 2 && enlaces.every((href) => href?.startsWith('https://'))
-    && /orilla oeste de Bobcat Key/.test(cuchillo.body) && /escotilla/.test(cuchillo.body),'gemini: el Soldier’s Combat Knife lleva sus 2 fuentes enlazadas (PowerPyx y Dexerto) y sale «Contrastado»');
-
+  check(!mal.length,`gemini: las nuevas salen «Pendiente de verificación · 1 fuente» con el informe sin enlace, sin capítulo (no consta) ni +18${mal.length ? ' → ' + mal.join(', ') : ''}`);
   const {left,top,width,height} = worldBox;
-  const fuera = fichas.filter((entry) => !(entry.x >= left && entry.x <= left + width && entry.y >= top && entry.y <= top + height)).map((entry) => entry.id);
-  check(!fuera.length,`gemini: todas caen dentro del mundo del atlas${fuera.length ? ' → ' + fuera.join(', ') : ''}`);
   const sitio = fichas.filter((entry) => {
     const ancla = byId.get(anclasGemini[entry.id]);
-    return !ancla || !entry.approx || !regions.includes(entry.region) || entry.region !== ancla.region || Math.hypot(ancla.x - entry.x,ancla.y - entry.y) > 12;
+    return !ancla || !entry.approx || !regions.includes(entry.region) || entry.region !== ancla.region || Math.hypot(ancla.x - entry.x,ancla.y - entry.y) > 12
+      || !(entry.x >= left && entry.x <= left + width && entry.y >= top && entry.y <= top + height)
+      || entries.some((other) => other !== entry && Math.hypot(other.x - entry.x,other.y - entry.y) < 2)
+      || (entry.related ?? []).some((id) => !byId.has(id)) || /misión(?! secundaria)|vice6map/i.test(entry.body);
   }).map((entry) => entry.id);
-  check(!sitio.length,`gemini: cada ficha es zona aproximada, está a 12 unidades o menos de su ancla y toma de ella la región${sitio.length ? ' → ' + sitio.join(', ') : ''}`);
-  const juntas = fichas.filter((entry) => entries.some((other) => other !== entry && Math.hypot(other.x - entry.x,other.y - entry.y) < 2)).map((entry) => entry.id);
-  check(!juntas.length,`gemini: ninguna ficha nueva cae encima de otra (≥ 2 unidades)${juntas.length ? ' → ' + juntas.join(', ') : ''}`);
+  check(!sitio.length,`gemini: cada ficha nueva es zona aproximada, a 12 unidades o menos de su ancla y de su región, sin pisar otra, con enlaces que existen y sin misiones de la historia${sitio.length ? ' → ' + sitio.join(', ') : ''}`);
 
-  const tiendas = fichas.filter((entry) => entry.type === 'place');
-  const enlazadas = fichas.filter((entry) => (entry.related ?? []).some((id) => !byId.has(id))
-    || (entry.type === 'weapon' && tiendas.some((tienda) => anclasGemini[entry.id] === tienda.id
-      && !(entry.related.includes(tienda.id) && tienda.related.includes(entry.id))))).map((entry) => entry.id);
-  check(!enlazadas.length && tiendas.every((entry) => entry.subtype === 'Armerías'),`gemini: las armerías son «Lugar · Armerías» y cada arma comprada queda enlazada con su armería en los dos sentidos${enlazadas.length ? ' → ' + enlazadas.join(', ') : ''}`);
-
-  const ocultaSpoiler = (entry) => entry.spoiler || entry.capitulo > 1;
-  const historia = fichas.filter((entry) => /misión(?! secundaria)|presidente|vice6map/i.test(entry.body) && !ocultaSpoiler(entry)).map((entry) => entry.id);
-  check(!historia.length && ['furry-dw9','cpd-850'].every((id) => byId.get(id).body.includes('Se puede perder')),
-    `gemini: solo las fichas ocultas con «Sin spoilers» nombran misiones de la historia, y las que se pueden perder lo dicen${historia.length ? ' → ' + historia.join(', ') : ''}`);
-
-  const conCapitulo = fichas.filter((entry) => entry.chapter !== undefined).map((entry) => entry.id + ' ' + entry.chapter);
-  check(JSON.stringify(conCapitulo) === '["raul-1922 5"]','gemini: solo Raul’s 1922 lleva capítulo (5); en las demás no consta y no se muestra');
-  const adultas = fichas.filter((entry) => entry.adulto).map((entry) => entry.id);
-  const spoilers = fichas.filter(ocultaSpoiler).map((entry) => entry.id);
   const context = await browser.newContext({viewport:{width:1440,height:900}});
   const page = await context.newPage();
   const done = watch(page,'gemini');
-  const lista = () => page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id));
+  const peticiones = [];
+  page.on('request',(request) => { if (request.url().includes('/atlas-gemini.js')) peticiones.push(request.url()); });
   await page.goto(base + '/#explorar');
-  await page.waitForSelector('.map-point');
-  const porDefecto = new Set(await lista());
-  check(adultas.length === 17 && !adultas.some((id) => porDefecto.has(id)),`gemini: las ${adultas.length} fichas +18 quedan ocultas sin «+18»`);
-  check(spoilers.length === 4 && !spoilers.some((id) => porDefecto.has(id))
-    && fichas.filter((entry) => !entry.adulto && !ocultaSpoiler(entry)).every((entry) => porDefecto.has(entry.id)),
-    `gemini: las ${spoilers.length} de capítulo > 1 o con spoiler quedan ocultas con «Sin spoilers» y las demás se ven`);
-
-  await page.locator('#hide-all').click();
-  await page.locator('#categories input[data-type="weapon"]').check();
-  const armas = await lista();
-  const visiblesArmas = entries.filter((entry) => entry.type === 'weapon' && !entry.adulto && !ocultaSpoiler(entry)).length;
-  check(armas.length === visiblesArmas && fichas.filter((entry) => entry.type === 'weapon' && porDefecto.has(entry.id)).every((entry) => armas.includes(entry.id)),
-    `gemini: el filtro de armas deja las ${armas.length} visibles, con las nuevas de Gemini`);
-  await page.waitForTimeout(600);
-  await page.screenshot({path:shot('gemini-armas.png')});
-
-  await page.locator('#show-all').click();
-  await page.locator('#search').fill('Mahi Nipper');
-  await page.locator('#results [data-id="mahi-nipper"]').click();
+  await page.waitForSelector('html[data-catalogo="listo"] .map-point');
+  const buscar = async (texto) => {
+    await page.locator('#search').fill(texto);
+    await page.waitForTimeout(150);
+    return page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id));
+  };
+  const infernus = await buscar('Infernus');
+  await page.locator('#results [data-id="infernus-96"]').click();
   await page.waitForSelector('#detail:not([hidden])');
   const ficha = page.locator('#detail');
-  const texto = await ficha.textContent();
-  check((await ficha.locator('.trust-badge').textContent()) === 'Pendiente de verificación · 1 fuente' && await ficha.locator('.entry-sources a.source').count() === 0
-    && (await ficha.locator('.entry-sources span.source').textContent()).startsWith('Informe de Gemini (21/12/2026)')
-    && texto.includes('Arma única · Armas cortas') && !texto.includes('Capítulo') && (await ficha.locator('.related-entries').textContent()).includes('Chuck’s Tackle & Shot'),
-    'gemini: la Mahi Nipper .38 sale «Pendiente de verificación · 1 fuente», sin capítulo porque no consta, nombra el informe sin enlace y enlaza su armería');
-  await page.waitForTimeout(1200);
+  check(peticiones.length > 0 && infernus.includes('infernus-96') && (await ficha.locator('.trust-badge').textContent()) === 'Pendiente de verificación · 1 fuente'
+    && await ficha.locator('.entry-sources a.source').count() === 0 && (await ficha.locator('.entry-sources span.source').textContent()).startsWith('Informe de Gemini (21/12/2026)')
+    && !(await ficha.textContent()).includes('Capítulo'),'gemini: con el catálogo llega el ’96 Infernus, «Pendiente de verificación · 1 fuente», que nombra el informe sin enlace y no lleva capítulo');
+  await page.waitForTimeout(800);
   await page.screenshot({path:shot('gemini-ficha.png')});
-  await page.locator('#search').fill('Soldier');
-  await page.locator('#results [data-id="soldiers-knife"]').click();
-  const cuchilloLinks = await ficha.locator('.entry-sources a.source').evaluateAll((nodes) => nodes.map((node) => node.href));
-  check((await ficha.locator('.trust-badge').textContent()) === 'Contrastado' && cuchilloLinks.length === 2,'gemini: la ficha del Soldier’s Combat Knife enlaza sus 2 fuentes');
-
-  await page.locator('#search').fill('');
+  await buscar('Hauners');
+  await page.locator('#results [data-id="hauners-hat66"]').click();
+  check((await ficha.locator('.related-entries').textContent()).includes('Conspiracist Type 9'),'gemini: el Hauners H-AT 66mm enlaza la Conspiracist Type 9 del catálogo, en el mismo búnker');
+  const mahi = await buscar('Mahi Nipper');
+  const lacewing = await buscar('Lacewing Maverick');
+  check(JSON.stringify(mahi) === '["arma-mahi-nipper-38"]' && !lacewing.includes('lacewing-maverick'),
+    `gemini: la Mahi Nipper .38 sale una sola vez en el mapa, la del catálogo, y el Lacewing Maverick (1 fuente en el catálogo) no tiene punto (${mahi.join(', ')})`);
+  const donnie = await buscar("Donnie's Knife");
   await page.locator('#spoiler').click();
-  const conSpoilers = new Set(await lista());
-  await page.locator('#search').fill('EJ’s K17');
-  const area = await page.locator('#results [data-id="ejs-k17"] .result-area').textContent();
-  await page.locator('#results [data-id="ejs-k17"]').click();
+  const donnieSpoilers = await buscar("Donnie's Knife");
+  const area = await page.locator('#results [data-id="arma-donnies-knife"] .result-area').textContent();
+  await page.locator('#results [data-id="arma-donnies-knife"]').click();
   const badge = await ficha.locator('.content-badge').allTextContents();
-  await page.locator('#search').fill('Raul’s 1922');
-  const raul = await page.locator('#results [data-id="raul-1922"] .result-area').textContent();
-  check(spoilers.every((id) => conSpoilers.has(id)) && area.includes('Contiene spoilers') && JSON.stringify(badge) === '["Contiene spoilers"]'
-    && raul.includes('Capítulo 5 · contiene spoilers'),`gemini: sin «Sin spoilers» salen las ${spoilers.length}, y las de capítulo 1 con spoiler llevan «Contiene spoilers»`);
-  await page.locator('#search').fill('');
-  await page.locator('#adult').click();
-  await page.locator('#adult-dialog #adult-confirm').click();
-  const todas = new Set(await lista());
-  await page.locator('#search').fill('Zodiac Nipper');
-  await page.locator('#results [data-id="zodiac-nipper"]').click();
-  const adultBadge = await ficha.locator('.content-badge').allTextContents();
-  check(fichas.every((entry) => todas.has(entry.id)) && JSON.stringify(adultBadge) === '["+18"]','gemini: con «+18» y sin «Sin spoilers» se ven todas, y las +18 llevan su etiqueta');
+  check(!donnie.length && donnieSpoilers.includes('arma-donnies-knife') && area.includes('Contiene spoilers') && JSON.stringify(badge) === '["Contiene spoilers"]',
+    'gemini: Donnie’s Knife (capítulo 1, tras una misión de la historia) se oculta con «Sin spoilers» y, sin ese modo, lleva «Contiene spoilers»');
+  await page.goto(base + '/#armas');
+  await page.waitForSelector('#armas .item-card');
+  await page.locator('#armas [data-cat-buscar]').fill("Donnie's Knife");
+  await page.waitForTimeout(300);
+  const tarjeta = await page.locator('#armas .item-card').filter({hasText:"Donnie's Knife"}).locator('.content-badge').allTextContents();
+  check(JSON.stringify(tarjeta) === '["Contiene spoilers"]',`gemini: en el catálogo de armas, Donnie’s Knife lleva «Contiene spoilers» (${tarjeta.join(', ')})`);
+  await page.evaluate(() => localStorage.setItem('gta6espa-atlas:hideSpoilers','true'));
   done();
   await context.close();
+
+  // Un enlace compartido a una ficha de Gemini que ya está en el catálogo abre la del catálogo.
+  const shared = await browser.newContext({viewport:{width:1440,height:900}});
+  const sharedPage = await shared.newPage();
+  const sharedDone = watch(sharedPage,'gemini enlace antiguo');
+  await sharedPage.goto(base + '/?p=mahi-nipper#explorar');
+  const abierta = await sharedPage.waitForFunction(() => document.querySelector('#detail:not([hidden])')?.textContent.includes('Mahi Nipper'),null,{timeout:8000}).then(() => true,() => false);
+  check(abierta,'gemini: un enlace antiguo a la ficha «mahi-nipper» abre la Mahi Nipper .38 del catálogo');
+  sharedDone();
+  await shared.close();
+}
+
+// Ronda 3 (14 dic): 362 fichas nuevas, ninguna «Confirmado», todas con fuentes
+// y capítulo; y el catálogo de armas, vehículos y aeronaves que se suma al mapa.
+async function ronda3() {
+  const {sources} = await import('../src/data.js');
+  const entries = await fichasFijas();
+  const {entries: primeraCarga} = await import('../src/data.js');
+  check(!primeraCarga.some((entry) => entry.source?.startsWith('r3')) && primeraCarga.length < entries.length,`ronda 3: sus fichas no entran en la primera carga (${primeraCarga.length} de ${entries.length}); llegan con el catálogo`);
+  const {ronda3: filas,retiradas,correccionesRonda3} = await import('../src/atlas-ronda3.js');
+  const {fichasCatalogo,catalogoSources,armas,vehiculos} = await import('../src/catalogo.js');
+  const byId = new Map(entries.map((entry) => [entry.id,entry]));
+  const fichas = filas.map(([id]) => byId.get(id));
+  check(filas.length === 362 && fichas.every(Boolean) && retiradas.every((id) => !byId.has(id)) && Object.keys(correccionesRonda3).every((id) => byId.has(id)),
+    `ronda 3: 362 fichas nuevas, ${retiradas.length} retirada y ${Object.keys(correccionesRonda3).length} correcciones aplicadas`);
+  check(fichas.every((entry) => ['reported','single'].includes(entry.trust) && entry.approx),'ronda 3: ninguna ficha nueva sale como «Confirmado»; son «Probable» o «una fuente» y zona aproximada');
+  const sinFuente = fichas.filter((entry) => [entry.source,...(entry.evidence ?? [])].some((key) => !sources[key]) || (entry.trust === 'reported' && 1 + (entry.evidence?.length ?? 0) < 2)).map((entry) => entry.id);
+  check(!sinFuente.length,`ronda 3: cada ficha nombra fuentes que existen (2 si es «Probable»)${sinFuente.length ? ' → ' + sinFuente.slice(0,5).join(', ') : ''}`);
+  const todas = {...sources,...catalogoSources};
+  const ids = new Set(entries.map((entry) => entry.id));
+  const nuevas = fichasCatalogo.filter(([id]) => !ids.has(id));
+  const rotas = nuevas.filter(([,,,,,,,source,options = {}]) => [source,...(options.fuentes ?? [])].filter(Boolean).some((key) => !todas[key])).map(([id]) => id);
+  check(nuevas.length > 200 && !rotas.length,`catálogo: ${nuevas.length} fichas de armas, vehículos y aeronaves se suman al mapa con fuentes válidas${rotas.length ? ' → ' + rotas.slice(0,5).join(', ') : ''}`);
+  const enlazadas = [...armas,...vehiculos].filter((item) => item.ficha && !ids.has(item.ficha) && !fichasCatalogo.some(([id]) => id === item.ficha)).map((item) => item.id);
+  check(!enlazadas.length,`catálogo: todo «Ver en el mapa» apunta a una ficha que existe${enlazadas.length ? ' → ' + enlazadas.slice(0,5).join(', ') : ''}`);
+  check([...armas,...vehiculos].every((item) => item.fuentes?.length && Number.isFinite(item.capitulo ?? 1)),`catálogo: ${armas.length} armas y ${vehiculos.length} vehículos, todos con fuentes y capítulo`);
+  // Vehículos: en el mapa solo los destacados con 2 fuentes; los de 1 fuente
+  // quedan en el catálogo sin ubicación, y cada uno con un detalle propio.
+  const destacadas = fichasCatalogo.filter(([,type,,,,,,,options = {}]) => type === 'vehicle' && options.subtype?.startsWith('Destacado'));
+  const flojas = destacadas.filter(([,,,,,,,,options]) => options.trust === 'single' || (options.fuentes?.length ?? 1) < 2).map(([id]) => id);
+  const destacados = vehiculos.filter((item) => item.tipo === 'destacado');
+  const sinMapa = destacados.filter((item) => item.unaFuente && item.ficha).map((item) => item.id);
+  check(!flojas.length && !sinMapa.length,`vehículos: en el mapa solo los ${destacadas.length} destacados con 2 fuentes; los ${destacados.filter((item) => item.unaFuente).length} de 1 fuente quedan sin ubicación${[...flojas,...sinMapa].length ? ' → ' + [...flojas,...sinMapa].slice(0,5).join(', ') : ''}`);
+  const veces = new Map();
+  for (const item of destacados) veces.set(item.detalle,(veces.get(item.detalle) ?? 0) + 1);
+  const repetido = Math.max(...veces.values());
+  const plantilla = destacados.filter((item) => /^(Aparcado en la zona|Sin ubicación en la fuente)/.test(item.detalle)).map((item) => item.id);
+  check(repetido <= 3 && !plantilla.length,`vehículos: los ${destacados.length} destacados tienen detalle propio (${veces.size} textos distintos; ninguno se repite más de ${repetido} veces)`);
+  // Capítulo, spoiler y +18 coherentes: el elemento del catálogo, su ficha del
+  // mapa y, si es botín de una operación ilegal, la operación (capítulo 2 y +18).
+  const {ficha} = await import('../src/data.js');
+  const {emisoras} = await import('../src/radio.js');
+  const mapa = new Map([...fichasCatalogo.map((fila) => [fila[0],ficha(fila)]),...entries.map((entry) => [entry.id,entry])]);
+  const igual = (item,entry) => (item.capitulo ?? 1) === entry.capitulo && Boolean(item.adulto) === entry.adulto && Boolean(item.spoiler) === Boolean(entry.spoiler);
+  const distintos = [...armas,...vehiculos,...emisoras].filter((item) => {
+    const entry = mapa.get(item.ficha ?? item.id);
+    return entry && (item.ficha || emisoras.includes(item)) && !igual(item,entry);
+  }).map((item) => item.id);
+  check(!distintos.length,`catálogo: cada arma, vehículo o emisora con ficha lleva su mismo capítulo, spoiler y +18${distintos.length ? ' → ' + distintos.slice(0,5).join(', ') : ''}`);
+  const ilegal = /operaci[oó]n ilegal/i;
+  const operaciones = entries.filter((entry) => entry.id.startsWith('op-'));
+  const capOp = Math.min(...operaciones.map((entry) => entry.capitulo));
+  const botin = [...armas.filter((item) => ilegal.test(item.detalle)),...vehiculos.filter((item) => ilegal.test(item.detalle)),
+    ...[...mapa.values()].filter((entry) => !entry.id.startsWith('op-') && ilegal.test(entry.body))];
+  const sueltos = botin.filter((item) => (item.capitulo ?? 1) < capOp || !item.adulto).map((item) => item.id);
+  check(operaciones.length && operaciones.every((entry) => entry.adulto) && botin.length >= 52 && !sueltos.length,
+    `catálogo: el botín de las operaciones ilegales (${botin.length}) hereda su capítulo ${capOp} y +18${sueltos.length ? ' → ' + sueltos.slice(0,5).join(', ') : ''}`);
 }
 
 // Filtros de contenido con tres fichas ficticias inyectadas solo en la prueba
@@ -1139,7 +1541,6 @@ entries.push(
 
 async function contenido(browser, {storageRoto = false} = {}) {
   const label = storageRoto ? 'contenido sin localStorage' : 'contenido';
-  const {entries} = await import('../src/data.js');
   const context = await browser.newContext({viewport:{width:1440,height:900}});
   if (storageRoto) await context.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('Almacenamiento lleno'); }; });
   await context.route('**/data.js',async (route) => {
@@ -1153,24 +1554,29 @@ async function contenido(browser, {storageRoto = false} = {}) {
     await page.waitForTimeout(150);
     return page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id).sort());
   };
-  const portada = async () => {
+  // Lo que debería verse, contado en la propia página (datos + catálogo + fichas de prueba).
+  const contar = (safe,adult,type) => page.evaluate(async ([safe,adult,type]) => {
+    const {entries: todas} = await import('/data.js');
+    return todas.filter((entry) => entry.type !== 'community' && (!type || entry.type === type) && (!safe || (!entry.spoiler && (entry.capitulo ?? 1) <= 1)) && (adult || !entry.adulto)).length;
+  },[safe,adult,type]);
+  const inicio = async () => {
     await page.goto(base + '/');
-    await page.waitForSelector('#portada-categories li');
-    const total = Number(await page.locator('#portada-total').textContent());
-    const secret = Number(await page.locator('#portada-categories [data-portada-type="secret"] strong').textContent());
+    await inicioListo(page);
+    await page.waitForFunction(() => !document.querySelector('#inicio-cifras').textContent.includes('—'),null,{timeout:8000}).catch(() => {});
+    const cifras = (await page.locator('#inicio-cifras strong').allTextContents()).map(numero);
     await page.goto(base + '/#explorar');
-    await page.waitForSelector('.map-point');
-    return [total,secret];
+    await page.waitForSelector('html[data-catalogo="listo"] .map-point');
+    return cifras;
   };
-  const secretos = entries.filter((entry) => entry.type === 'secret').length;
-  // Fichas reales visibles con cada combinación de «Spoilers visibles» y «+18».
-  const visibles = (spoilers, adultos) => entries.filter((entry) =>
-    (spoilers || (!entry.spoiler && entry.capitulo <= 1)) && (adultos || !entry.adulto)).length;
-  const [total0,secret0] = await portada();
+  const {armas} = await import('../src/catalogo.js');
+  const armasVisibles = (safe,adult) => armas.filter((item) => (!safe || (!item.spoiler && (item.capitulo ?? 1) <= 1)) && (adult || !item.adulto)).length;
+  const [total0,armas0] = await inicio();
+  const secretos = await contar(true,false,'secret');
   const panel0 = Number(await page.locator('#categories label:has(input[data-type="secret"]) .category-number').textContent());
-  check(JSON.stringify(await ids()) === '["prueba-una-fuente"]' && total0 === visibles(false,false) + 1 && secret0 === secretos && panel0 === secretos
+  const esperado0 = await contar(true,false);
+  check(JSON.stringify(await ids()) === '["prueba-una-fuente"]' && total0 === esperado0 && panel0 === secretos && armas0 === armasVisibles(true,false)
     && await page.locator('#spoiler').getAttribute('aria-pressed') === 'true' && await page.locator('#adult').getAttribute('aria-pressed') === 'false',
-    `${label}: por defecto no se ven las fichas de capítulo 3 ni las +18, ni cuentan en portada y panel (${total0} fichas)`);
+    `${label}: por defecto no se ven las fichas de capítulo 3 ni las +18, ni cuentan en el inicio y el panel (${total0} fichas, ${armas0} armas)`);
   if (!storageRoto) {
     await page.locator('#results [data-id="prueba-una-fuente"]').click();
     check((await page.locator('#detail .trust-badge').textContent()) === 'Pendiente de verificación · 1 fuente','contenido: una ficha con una sola fuente sale «Pendiente de verificación · 1 fuente»');
@@ -1185,7 +1591,7 @@ async function contenido(browser, {storageRoto = false} = {}) {
   await page.locator('#results [data-id="prueba-capitulo-3"]').click();
   const badge = await page.locator('#detail .content-badge').allTextContents();
   check(spoilers.includes('prueba-capitulo-3') && !spoilers.includes('prueba-adulto') && area.includes('Capítulo 3 · contiene spoilers')
-    && JSON.stringify(badge) === '["Capítulo 3 · contiene spoilers"]' && panel1 === secretos + 1 && global1.includes(`de ${visibles(true,false) + 2}`),
+    && JSON.stringify(badge) === '["Capítulo 3 · contiene spoilers"]' && panel1 === await contar(false,false,'secret') && global1.includes(`de ${await contar(false,false)}`),
     `${label}: al desactivar «Sin spoilers» sale la ficha de capítulo 3 con «Capítulo 3 · contiene spoilers» y entra en los recuentos (panel ${panel1}, ${global1.trim().replace(/\s+/g,' ')})`);
   await page.locator('#detail [data-action="visit"]').click();
 
@@ -1203,14 +1609,14 @@ async function contenido(browser, {storageRoto = false} = {}) {
   await page.locator('#results [data-id="prueba-adulto"]').click();
   const adultBadge = await page.locator('#detail .content-badge').allTextContents();
   check(adultos.length === 3 && await page.locator('#adult').getAttribute('aria-pressed') === 'true' && await page.locator('#adult-toggle').isChecked()
-    && JSON.stringify(adultBadge) === '["+18"]' && (await page.locator('#progress-global').textContent()).includes(`1 de ${visibles(true,true) + 3}`),
+    && JSON.stringify(adultBadge) === '["+18"]' && (await page.locator('#progress-global').textContent()).includes(`1 de ${await contar(false,true)}`),
     `${label}: tras confirmar, «+18» muestra la ficha para adultos con su etiqueta y la suma al progreso`);
 
   if (storageRoto) {
     check(true,`${label}: los interruptores funcionan aunque el navegador no deje guardar`);
   } else {
     await page.reload();
-    await page.waitForSelector('.map-point');
+    await page.waitForSelector('.map-point:not([hidden])');
     const stored = await page.evaluate(() => [localStorage.getItem('gta6espa-atlas:adult'),localStorage.getItem('gta6espa-atlas:hideSpoilers')]);
     check(JSON.stringify(stored) === '["true","false"]' && (await ids()).length === 3 && !(await dialog.isVisible())
       && await page.locator('#adult').getAttribute('aria-pressed') === 'true' && await page.locator('#spoiler').getAttribute('aria-pressed') === 'false',
@@ -1225,17 +1631,39 @@ async function contenido(browser, {storageRoto = false} = {}) {
     const global2 = await page.locator('#progress-global').textContent();
     const progreso = await page.locator('#progress-groups .progress-item').filter({hasText:'Secretos y encargos'}).textContent();
     check(!sinAdultos.includes('prueba-adulto') && otraVez && JSON.stringify(conSpoilers) === '["prueba-adulto","prueba-una-fuente"]'
-      && global2.includes(`0 de ${visibles(false,true) + 2}`) && progreso.includes(`0 / ${secretos}`),
-      `contenido: «Más filtros» repite los dos interruptores y «X de Y encontrados» solo cuenta lo visible (${global2.trim().replace(/\s+/g,' ')})`);
+      && global2.includes(`0 de ${await contar(true,true)}`) && progreso.includes(`0 / ${await contar(true,true,'secret')}`),
+      `contenido: «Más filtros» repite los dos interruptores y «X de Y encontrados» solo cuenta lo visible (${global2.trim().replace(/\s+/g,' ')}; esperado ${await contar(true,true)})`);
     await page.screenshot({path:shot('filtros-contenido.png')});
+    // Los mismos interruptores filtran los catálogos y el buscador global.
+    const buscarArma = async () => {
+      await page.goto(base + '/');
+      await page.waitForSelector('#inicio-cifras li');
+      await page.locator('#buscar-todo').fill('cold war 556');
+      await page.waitForFunction(() => !document.querySelector('#buscar-resultados').textContent.includes('Buscando'),null,{timeout:8000}).catch(() => {});
+      await page.waitForTimeout(300);
+      return /Cold War 556/i.test((await page.locator('#buscar-resultados [role="option"]').allTextContents()).join(' '));
+    };
+    const conAdultos = await buscarArma();
+    await page.goto(base + '/#armas');
+    await page.waitForSelector('#armas .item-card');
+    const armas1 = numero(await page.locator('#armas [data-cat-recuento]').textContent());
+    check(!conAdultos && armas1 === armasVisibles(true,true),`contenido: con «Sin spoilers», el buscador global no enseña un arma del capítulo 3 y el catálogo cuenta ${armas1} armas`);
+    await page.evaluate(() => localStorage.setItem('gta6espa-atlas:hideSpoilers','false'));
+    const sinFiltro = await buscarArma();
+    await page.goto(base + '/#armas');
+    await page.reload();
+    await page.waitForSelector('#armas .item-card');
+    const armas2 = numero(await page.locator('#armas [data-cat-recuento]').textContent());
+    check(sinFiltro && armas2 === armasVisibles(false,true),`contenido: sin «Sin spoilers» aparecen en el buscador y en el catálogo (${armas2} armas)`);
   }
   done();
   await context.close();
 }
 
 // Compilación de Cloudflare sin comunidad: rutas que no son archivos,
-// cabeceras, assetlinks y el recorrido sin «Comunidad», «Hallazgos» ni
-// «Iniciar sesión» a 1280, 768 y 360 px.
+// cabeceras, assetlinks y el recorrido de la v4 (inicio, mapa desde el acceso
+// «Mapa», catálogos y «Mi partida») sin «Comunidad», «Hallazgos» ni «Iniciar
+// sesión» a 1280, 768 y 360 px.
 async function cloudflare(browser) {
   const get = (path,method = 'GET') => fetch(cloudflareBase + path,{method,redirect:'manual'});
   const links = await get('/.well-known/assetlinks.json');
@@ -1255,7 +1683,7 @@ async function cloudflare(browser) {
   const header = (name) => home.headers.get(name) ?? '';
   check(home.status === 200 && header('x-content-type-options') === 'nosniff' && header('referrer-policy') === 'strict-origin-when-cross-origin'
     && header('x-robots-tag').includes('noindex') && (await home.text()).includes('<meta name="robots" content="noindex'),
-    'cloudflare: la portada lleva nosniff, Referrer-Policy y noindex (meta y cabecera)');
+    'cloudflare: la página de inicio lleva nosniff, Referrer-Policy y noindex (meta y cabecera)');
   const font = await get('/assets/inter.woff2','HEAD');
   const sw = await get('/sw.js','HEAD');
   check(font.headers.get('cache-control') === 'public, max-age=2592000' && sw.status === 200 && sw.headers.get('content-type')?.includes('javascript'),
@@ -1294,10 +1722,15 @@ async function cloudflare(browser) {
     const seen = [];
     const overflowing = [];
     let dead = 0;
-    for (const path of ['/','/#explorar','/#guias','/#fuentes','/#mi-partida','/#ayuda','/#comunidad']) {
+    let armasListas = false;
+    let hallazgos = '';
+    for (const path of ['/','/#explorar','/#guias','/#armas','/#vehiculos','/#personajes','/#emisoras','/#regiones','/#rutas','/#mi-partida','/#hallazgos']) {
       await page.goto(cloudflareBase + path);
       await page.reload();
       await page.waitForTimeout(400);
+      // Los catálogos llegan bajo demanda con import() también en el Worker.
+      if (path === '/#armas') armasListas = await page.waitForSelector('#armas .item-card',{timeout:8000}).then(() => true,() => false);
+      if (path === '/#hallazgos') hallazgos = await page.evaluate(() => location.hash);
       await page.evaluate(() => document.querySelectorAll('details').forEach((node) => { node.open = true; }));
       const match = (await page.evaluate(() => document.body.innerText)).match(banned);
       if (match) seen.push(`${path}: «${match[0]}»`);
@@ -1305,22 +1738,29 @@ async function cloudflare(browser) {
       const [scroll,inner] = await page.evaluate(() => [document.documentElement.scrollWidth,innerWidth]);
       if (scroll > inner) overflowing.push(`${path} (${scroll} > ${inner})`);
     }
-    if (width === 1280) {
-      await page.goto(cloudflareBase + '/');
-      await page.waitForSelector('#portada-categories li');
-      const types = await page.locator('#portada-categories [data-portada-type]').evaluateAll((nodes) => nodes.map((node) => node.dataset.portadaType));
-      check(types.length === 6 && !types.includes('community'),`${label}: «Lo que encontrarás» muestra 6 categorías, sin «Hallazgos de la comunidad»`);
-    }
+    check(armasListas && hallazgos === '#inicio',`${label}: el catálogo de armas carga bajo demanda y #hallazgos, que no existe, lleva al inicio (${hallazgos})`);
+    await page.goto(cloudflareBase + '/');
+    await page.waitForSelector('#inicio-cifras li');
+    const accesos = await page.locator('#accesos [data-acceso]').count();
+    const cifras = await page.locator('#inicio-cifras').textContent();
+    check(accesos === 6 && !banned.test(cifras),`${label}: el inicio enseña los 6 accesos y sus cifras, sin «Hallazgos de la comunidad»`);
     const trigger = page.locator('[data-app-menu]:visible');
     if (await trigger.count()) await trigger.first().click();
     else await page.evaluate(() => document.querySelector('#app-menu').showModal());
     const menu = (await page.locator('#app-menu .app-menu-links a').allTextContents()).map((text) => text.trim());
-    check(menu.includes('Redes sociales') && !menu.some((text) => banned.test(text)),`${label}: el menú «Más» enlaza «Redes sociales» y no «Hallazgos» ni «Comunidad» (${menu.join(', ')})`);
+    check(['Armas','Vehículos','Personajes','Emisoras','Regiones','Rutas','Privacidad'].every((text) => menu.includes(text)) && !menu.some((text) => banned.test(text)),
+      `${label}: el menú «Más» enlaza las secciones y la privacidad, sin «Hallazgos» ni «Normas de la comunidad» (${menu.join(', ')})`);
     await page.keyboard.press('Escape');
 
-    await page.goto(cloudflareBase + '/#explorar');
-    await page.reload();
+    // En la v4 se llega al mapa desde el acceso «Mapa» del inicio.
+    await page.locator('#accesos [data-acceso="mapa"]').click();
     await page.waitForSelector('.map-point');
+    check(await page.evaluate(() => document.documentElement.dataset.view) === 'map',`${label}: el acceso «Mapa» del inicio abre el mapa`);
+    if (withMap) {
+      const oficial = await page.waitForSelector('#viewport.official-map',{timeout:10000}).then(() => true,() => false);
+      check(oficial && await page.locator('#map-credit').isVisible() && (await page.locator('#map-credit').textContent()).trim() === 'Mapa: Rockstar Games',
+        `${label}: el mapa usa el póster oficial con «Mapa: Rockstar Games»`);
+    }
     if (mobile) {
       await page.locator('#mobile-filters').click();
       await page.waitForTimeout(400);
@@ -1351,12 +1791,29 @@ async function cloudflare(browser) {
   }
 }
 
+// Movimiento reducido: sin animaciones de vista ni vuelos de cámara.
 async function reducedMotion(browser) {
   const context = await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
   const page = await context.newPage();
+  const done = watch(page,'movimiento reducido');
   await page.goto(base + '/');
-  await page.waitForSelector('.story-stop',{state:'attached'});
-  check(await page.locator('#story.is-static').count() === 1 && await page.locator('.story-stop').first().isVisible(),'portada: con movimiento reducido las secciones son estáticas');
+  await page.waitForSelector('#inicio-cifras li');
+  await page.locator('#accesos [data-acceso="armas"]').click();
+  await page.waitForSelector('#armas .item-card');
+  const animaciones = await page.evaluate(() => document.getAnimations().filter((animation) => animation.playState === 'running').length);
+  check(animaciones === 0,`movimiento reducido: cambiar de vista no anima nada (${animaciones} animaciones)`);
+  await page.goto(base + '/#explorar');
+  await page.waitForSelector('.map-point:not([hidden])');
+  const box = await page.locator('#viewport').boundingBox();
+  const z0 = await page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#world')).transform).a);
+  await page.mouse.move(box.x + box.width / 2,box.y + box.height / 2);
+  await page.mouse.wheel(0,-240);
+  await page.waitForTimeout(40);
+  const z1 = await page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#world')).transform).a);
+  await page.waitForTimeout(400);
+  const z2 = await page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('#world')).transform).a);
+  check(z1 > z0 && Math.abs(z2 - z1) < 1e-6,'movimiento reducido: el zoom salta al destino sin animación');
+  done();
   await context.close();
 }
 
@@ -1379,16 +1836,25 @@ try {
     const context = await browser.newContext({viewport,...(mobile ? {isMobile:true,hasTouch:true,deviceScaleFactor:2} : {})});
     const page = await context.newPage();
     const done = watch(page,mobile ? 'móvil' : 'escritorio');
-    await story(page,mobile);
-    if (!mobile) await keyboard(page);
+    await inicio(page,mobile);
+    if (!mobile) {
+      await keyboard(page);
+      await buscador(page);
+      await motor(page);
+    }
+    await catalogos(page,mobile);
+    await emisoras(page,mobile);
+    await personajes(page,mobile);
     await mapFlow(page,mobile);
     done();
     await context.close();
   }
-  for (const [viewport,label] of [[{width:1440,height:900},'1440×900'],[{width:390,height:844},'390×844'],[{width:360,height:800},'360×800']]) {
+  for (const [viewport,label] of [[{width:1440,height:900},'1440×900'],[{width:768,height:1024},'768×1024'],[{width:390,height:844},'390×844'],[{width:360,height:800},'360×800']]) {
     await overflow(browser,viewport,label);
   }
+  await mapaDesdeInicio(browser);
   await reducedMotion(browser);
+  await ronda3();
   await ampliacion(browser);
   await gemini(browser);
   await contenido(browser);

@@ -24,9 +24,11 @@ Proponer un plan de piezas (tema, formato, fecha y hora, objetivo, datos en los 
 - Solo temas sostenidos por «Datos verificados». Si un tema necesita un dato nuevo, márcalo como «pendiente de investigador» en `notas`.
 - Después del estreno (19/11/2026) nada de historia del juego: ni misiones, ni giros, ni finales. Humor, datos, guías sin spoilers y preguntas a la comunidad.
 - **Máximo en Instagram: 1 publicación de feed y 1 historia al día** (decisión de Pablo del 18/11, tras una restricción de Instagram por exceso de publicaciones). TikTok admite hasta 3 al día. `huecos` y `revisar-calendario` ya lo aplican.
-- Horas estándar: 10:00 para feed, 13:00 historias; 18:00 solo en TikTok. Compruébalo con getBestTimeToPostByNetwork si planificas más de 3 días. Reels y Shorts a las 11:30 y 20:30.
+- Horas estándar: 10:00 para feed, 13:00 historias; 18:00 solo en TikTok. Compruébalo con getBestTimeToPostByNetwork si planificas más de 3 días. Reels y Shorts a las 14:30 y 19:30, y la guía a las 18:00 (ver `config/reglas.yaml`).
 - YouTube también es nuestro: cada Reel de gameplay sale como Short a la misma hora.
-- Cada día lleva 2 Reels de gameplay (11:30 y 20:30). Alterna formatos: recopilatorio de choques y caídas, «POV», reto, ranking, paseo bonito.
+- Cada día lleva 2 Reels de gameplay (14:30 y 19:30). Prioriza los formatos que más retienen (estrategia 13/12): «Puntúo mis maniobras», récords con cronómetro, «Expectativa vs realidad» y top 3. Nada de paseos o paisajes sin golpe.
+- Feed de las 10:00 (estrategia 13/12): carruseles útiles que se guardan (diccionarios, listas, «dónde encontrar», personajes tal como los presentó Rockstar). Las preguntas y encuestas sueltas van a la historia de las 13:00, no al feed de Instagram.
+- **Una línea por plataforma (Pablo, 13/12): planifica con `docs/lineas-plataformas.md`.** Resumen: Instagram = carrusel útil 10:00, historia-encuesta 13:00, Reels 14:30/19:30 y guía en Reel 18:00. TikTok = carrusel en modo foto 10:00, guía en modo foto 18:00 (ficha aparte con fotogramas de la grabación de Pablo, `redes: [tiktok]`), como mucho 2 vídeos al día y títulos de búsqueda. YouTube = Shorts de gameplay y guía con título buscable, y de prueba un vídeo largo «Lo mejor de la semana» el domingo a las 12:00.
 
 # Formato de salida
 Crea cada pieza con:

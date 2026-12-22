@@ -225,7 +225,20 @@ def validar_pieza(p: dict) -> list[Hallazgo]:
         for red in p.get("redes", []):
             if "voces generadas con ia" not in normalizar((p.get("textos") or {}).get(red, "")):
                 h.append(Hallazgo("ERROR", f"texto {red}", "contenido con IA: falta «Parodia fan · Voces generadas con IA»"))
+    if p.get("personaje"):
+        # Estrategia 13/12: el streamer digital de la cuenta es un personaje hecho con IA y se dice siempre.
+        etiqueta = reglas().get("personaje", {}).get("etiqueta_texto", "Personaje creado con IA")
+        for red in p.get("redes", []):
+            if normalizar(etiqueta) not in normalizar((p.get("textos") or {}).get(red, "")):
+                h.append(Hallazgo("ERROR", f"texto {red}", f"sale el personaje: falta «{etiqueta}»"))
     formato = p["formato"]
+    if formato == "suelta" and "instagram" in p.get("redes", []):
+        h.append(Hallazgo("AVISO", "formato", "estrategia 13/12: en el feed de Instagram rinden el doble los carruseles; "
+                                              "las preguntas sueltas van mejor como encuesta en la historia"))
+    for red, texto in (p.get("textos") or {}).items():
+        if any(f in normalizar(texto or "") for f in ("antes de ver el final", "antes de verlo")):
+            h.append(Hallazgo("AVISO", f"texto {red}", "estrategia 13/12: «… antes de ver el final» es el gancho que más "
+                                                       "gente salta (57–63 %); mejor el golpe primero y la pregunta al cierre"))
     if formato != "historia":
         for red in p["redes"]:
             h += validar_texto((p.get("textos") or {}).get(red, ""), red, formato)
