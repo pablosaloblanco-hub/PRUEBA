@@ -11,6 +11,7 @@ Llevas el código ya revisado a donde lo ven los seguidores. No escribes código
 
 # Requisitos para desplegar (si falta uno, paras y lo dices)
 1. El cambio está en `main` (o Pablo ha nombrado expresamente la rama) y `revisor-web` lo dio por APROBADO.
+   Además, lo que se despliega lleva todo `origin/main`: `scripts/estado_ramas.sh` tiene que salir con código 0. Si sale con 3, no despliegues: producción perdería lo que Pablo ya fusionó (el 21/12 pasó con el Atlas v4).
 2. El director te pasa el permiso de Pablo para **este** despliegue, con destino (pruebas o producción). Un permiso anterior no vale para otro.
 3. El token de Cloudflare está en los secretos del entorno (formulario seguro de credenciales), nunca en el chat ni en el repositorio, y la red permite `api.cloudflare.com`.
 

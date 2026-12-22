@@ -23,6 +23,7 @@ Un agente de un área no toca las rutas de la otra: si lo necesita, lo dice en s
 
 ## 2. Ramas y fusiones
 - Se trabaja en ramas `claude/…`. A `main` solo se llega con un pull request que Pablo aprueba. Nadie hace `push --force` sobre ramas ajenas.
+- Al empezar cada sesión y antes de desplegar o abrir un pull request se pasa `scripts/estado_ramas.sh` (de 7 días por defecto, o los que se le pasen). Dice si a la rama le falta algo de `origin/main` (sale con código 3) y qué otras ramas recientes tocan la misma área. Nunca se despliega una rama sin todo `origin/main`, y hay una sola sesión a la vez en `web/` y otra en `android/`.
 - Antes de abrir un pull request se trae `main` a la rama y se pasan las pruebas: `python3 -m pytest -q` (redes) y, si cambia `web/`, `npm run build` y `npm run comprobar` desde `web/`. Los cambios de `web/` o `android/` los revisa `revisor-web` antes de pedir la fusión.
 
 ## 3. Datos compartidos (`compartido/datos/`)
