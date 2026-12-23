@@ -1,9 +1,23 @@
 // Ajustes de la ronda 3 que tocan fichas antiguas. Van aparte de las 362 fichas
 // nuevas (atlas-ronda3.js) para que entren en la primera carga sin ellas: las
 // fichas nuevas llegan bajo demanda con el catálogo (app.js, mergeCatalog).
+// Fichas de la ronda 3 que repetían un arma o un vehículo del catálogo
+// (revisión del 22/12): se retiran y queda la del catálogo, con la marca +18 y
+// el capítulo más alto de las dos. Un enlace o «Mi partida» con el id retirado
+// pasan a la que queda (app.js).
+export const sustituidas = {
+  'scarface-sunlite':'arma-little-friend-w-10',
+  'w-hellspawn-comshot':'arma-hellspawn-comshot-12',
+  'w-brian-1922':'arma-brians-1922',
+  'pixel-elegy':'veh-pixel-elegy',
+  'vanessa-growler':'veh-vanessas-growler',
+  'christine-devanity':'veh-driveshaft-devanity'
+};
+
 // Fichas antiguas que se retiran (lista de la investigación E): el Growler de
-// Peacock Bay no es un punto fijo; el que se consigue es el de Vanessa.
-export const retiradas = ['growler-peacock-bay'];
+// Peacock Bay no es un punto fijo; el que se consigue es el de Vanessa. Y las
+// repetidas de la ronda 3.
+export const retiradas = ['growler-peacock-bay',...Object.keys(sustituidas)];
 
 // Fichas antiguas que se mueven o se separan porque estaban apiladas.
 export const correccionesRonda3 = {

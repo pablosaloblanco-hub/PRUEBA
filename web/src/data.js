@@ -28,7 +28,8 @@ export const sources = {
   ...newSources,
   ...researchSources,
   ...ampliacionSources
-  // Las fuentes de la ronda 3 se suman con sus fichas (sumarRonda3).
+  // Las fuentes de la ronda 3 y del informe de Gemini se suman con sus fichas
+  // (sumarRonda3 y sumarGemini).
 };
 
 export const regions = ['Vice City', 'Leonida Keys', 'Grassrivers', 'Port Gellhorn', 'Ambrosia', 'Mount Kalaga', 'Leonida Norte', 'Costa Este'];
@@ -102,6 +103,8 @@ export const trustLabels = {
 // Opciones de contenido de cada ficha (Pablo, 09/12):
 // - `capitulo`: número de capítulo; sin el campo cuenta como 1. Con «Sin spoilers»
 //   se ocultan las de capítulo 2 en adelante.
+// - `spoiler`: tras la historia o tras una misión de capítulo desconocido. Se
+//   ocultan con «Sin spoilers» aunque sean del capítulo 1.
 // - `adulto`: drogas, contenido sexual o violencia. Ocultas salvo con «+18».
 // - `fuentes`: claves de `sources`; con una sola, la ficha queda «Pendiente de
 //   verificación · 1 fuente». Sustituye a `source` y `evidence`.
@@ -140,6 +143,14 @@ export const entries = [...points, ...expansion, ...researchedEntries, ...amplia
 export function sumarRonda3({ronda3, ronda3Sources}) {
   Object.assign(sources, ronda3Sources);
   return ronda3.filter(([id]) => !retirada.has(id)).map(ficha);
+}
+
+// Las fichas del informe de Gemini (21/12, atlas-gemini.js) llegan con el
+// catálogo: solo las que el catálogo no tiene ya, cada una junto a su ancla.
+// `atlas` son las fichas ya normalizadas, con las de la ronda 3 y el catálogo.
+export function sumarGemini({fichasGemini, geminiSources}, atlas) {
+  Object.assign(sources, geminiSources);
+  return fichasGemini(atlas).map(ficha);
 }
 
 export const featuredGuides = [

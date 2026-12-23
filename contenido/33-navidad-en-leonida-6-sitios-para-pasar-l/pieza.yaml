@@ -1,0 +1,109 @@
+id: 33-navidad-en-leonida-6-sitios-para-pasar-l
+titulo: 'Navidad en Leonida: 6 sitios para pasar las fiestas'
+formato: carrusel
+redes:
+- instagram
+- tiktok
+estado: programada
+fecha: 2026-12-23 10:00
+tema_hashtag: '#NavidadEnLeonida'
+objetivo: comentar el número del plan y guardar (último feed antes de Navidad); bandeja de Notion CAR-20261222
+datos_usados:
+- 'Zonas de Leonida (presentadas por Rockstar): Vice City, Leonida Keys, Mount Kalaga National Park, Port Gellhorn'
+- 'Lo que se ve en cada captura oficial de Rockstar (Places): skyline de noche, discoteca, piscina de hotel, buceo
+  con tortuga en los cayos, puerto deportivo, kayak hacia un puente de hierro'
+capturas:
+- Places/Vice City/Vice_City_08.jpg
+- Places/Vice City/Vice_City_27.jpg
+- Places/Vice City/Vice_City_13.jpg
+- Places/Vice City/Vice_City_26.jpg
+- Places/Leonida Keys/Leonida_Keys_04.jpg
+- Places/Vice City/Vice_City_15.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg
+- Places/Port Gellhorn/Port_Gellhorn_06.jpg
+textos:
+  instagram: |-
+    ¿Nochebuena en bañador o Nochevieja en la pista? 🎄🌴
+
+    Te dejamos 6 sitios de Leonida para pasar las fiestas en GTA 6: cena con vistas al skyline de Vice City, Nochevieja en una discoteca, piscina de hotel, buceo entre tortugas en los cayos, paseo en barco desde el puerto deportivo y kayak en Mount Kalaga 🛶
+
+    Comenta el número de tu plan 👇 y guárdalo 📌 para cuando juegues.
+
+    Imágenes: Rockstar Games · Cuenta fan · No oficial.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #NavidadEnLeonida
+  tiktok: '6 sitios de Leonida para pasar las fiestas en GTA 6 🎄🌴 ¿Cuál eliges? Comenta el número 👇 Imágenes: Rockstar
+    Games · Cuenta fan · No oficial. #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #NavidadEnLeonida #parati'
+titulo_tiktok: Dónde pasar la Navidad en GTA 6 🎄
+medios:
+- 33-1.jpg
+- 33-2.jpg
+- 33-3.jpg
+- 33-4.jpg
+- 33-5.jpg
+- 33-6.jpg
+- 33-7.jpg
+- 33-8.jpg
+drive: {}
+metricool: {}
+enlaces: {}
+notas: |-
+  Pieza hecha en el repositorio con la plantilla porque Pablo lo pidió para esta pieza (22/12, 14:25): la sesión no tiene Chrome para encargarla a ChatGPT. Excepción al reparto de Notion solo para CAR-20261222.
+  Carrusel de 8 diapositivas, archivos 33-1.jpg … 33-8.jpg. Feed único de Instagram del 23/12 (10:00) y TikTok en modo foto a la misma hora.
+  Ángulo: Navidad al sol de Leonida. Cada plan sale SOLO de lo que se ve en su captura oficial; el rótulo grande es la ZONA de la carpeta de la captura, nunca un barrio ni un local con nombre. Nada de la historia; nada de alcohol en primer plano (en la discoteca no se nombra bebida: «las uvas» es la tradición española).
+  VC_26 y MK_06 ya salieron en el carrusel 31 del 9/12: más de 10 días, se permiten.
+
+  GUION DISEÑO:
+  (8 diapositivas, TOTAL = 8, 1080×1350.)
+  1/8 · cover(Places/Vice City/Vice_City_08.jpg, noria y luces de noche)
+  - kicker: ESPECIAL NAVIDAD
+  - título: NAVIDAD EN <span class="ye">LEONIDA</span>
+  - subtítulo: 6 sitios para pasar <span class="mag">las fiestas</span> en GTA 6
+  - chips: ("star", "6 PLANES") · ("map", "4 ZONAS") · ("save", "GUÁRDALO")
+  2/8 · info(Places/Vice City/Vice_City_27.jpg, "VICE CITY", "PLAN 1 DE 6")
+  - ("star", "01 · NOCHEBUENA", "CON VISTAS", "Cena con el skyline de Vice City encendido", "ye")
+  3/8 · info(Places/Vice City/Vice_City_13.jpg, "VICE CITY", "PLAN 2 DE 6")
+  - ("bolt", "02 · NOCHEVIEJA", "EN LA PISTA", "Las uvas, en una discoteca de Vice City", "mag")
+  4/8 · info(Places/Vice City/Vice_City_26.jpg, "VICE CITY", "PLAN 3 DE 6")
+  - ("palm", "03 · NAVIDAD", "EN BAÑADOR", "Una piscina de hotel en Vice City: aquí no hace frío", "cy")
+  5/8 · info(Places/Leonida Keys/Leonida_Keys_04.jpg, "LEONIDA KEYS", "PLAN 4 DE 6")
+  - ("eye", "04 · BUCEA", "EN NAVIDAD", "Arrecifes y tortugas en los cayos de Leonida", "ye")
+  6/8 · info(Places/Vice City/Vice_City_15.jpg, "VICE CITY", "PLAN 5 DE 6")
+  - ("send", "05 · SAL", "EN BARCO", "Un paseo desde el puerto deportivo de Vice City", "mag")
+  7/8 · info(Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_06.jpg, "MOUNT KALAGA", "PLAN 6 DE 6")
+  - ("globe", "06 · BAJA EL TURRÓN", "EN KAYAK", "Remando hacia el puente de hierro de Mount Kalaga", "cy")
+  8/8 · close(Places/Port Gellhorn/Port_Gellhorn_06.jpg, "¿Dónde pasarías tú las fiestas?", "Comenta el número de tu plan y guárdalo 👇", [("chat", "COMENTA"), ("save", "GUARDA"), ("send", "COMPARTE")])
+  Si una sola tarjeta deja la diapositiva vacía, el diseñador puede añadir debajo una segunda tarjeta corta con el mismo dato dicho de otra forma (nada nuevo que no se vea en la foto).
+  DISEÑO FINAL (diseñador, 22/12): textos del guion sin tocar salvo el chip de portada «4 ZONAS» → «3 ZONAS» (los 6 planes están en Vice City, Leonida Keys y Mount Kalaga; Port Gellhorn solo es la foto del cierre, sin rótulo). Una sola tarjeta por plan con la foto más alta (photo_h=940) en vez de una segunda tarjeta. Encuadres con pos (portada 38 %, skyline 60 % sin el helicóptero cortado, tortuga 45 %, barcos 62 %, kayak 55 %; discoteca centrada, sin la botella del borde izquierdo y con los tops de la pista bajo el rótulo). Cierre con size=115: la pregunta en 2 líneas y a 82 px o más de los bordes.
+historial:
+- fecha: 2026-12-22 13:18
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-22 13:19
+  estado: aprobada
+  quien: Claude
+  nota: Pablo pide hacerla aquí con la plantilla (22/12); encaja con el plan de Navidad y no repite la semana
+- fecha: 2026-12-22 13:19
+  estado: redactada
+  quien: Claude
+  nota: textos del encargo CAR-20261222 v1 (Claude, 22/12)
+- fecha: 2026-12-22 13:24
+  estado: disenada
+  quien: Claude
+  nota: 'diseñador: 8 JPG 33-1…33-8 con la plantilla oficial (excepción de Pablo, 22/12); chip «3 ZONAS» (no 4);
+    1 tarjeta por plan con photo_h=940; encuadres con pos; cierre size=115; hoja de contacto y las 8 a tamaño real
+    revisadas'
+- fecha: 2026-12-22 13:28
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok. Vice_City_13 vale en la 3/8 (tarima pequeña y vestida, espalda con top tapada por el rótulo,
+    botella de fondo sin etiqueta, fuera de primer plano). Márgenes de 54-62 px de la plantilla sin problema en
+    IG ni en TikTok foto. Falta confirmar en Metricool que el 23/12 no hay otro feed de IG (sin programado.json)'
+- fecha: 2026-12-22 14:26
+  estado: subida
+  quien: Claude
+  nota: '8 JPG en Drive (Publicaciones). Autorizada por Pablo el 22/12: CAR-20261222 v1, IG + TikTok, 23/12 10:00'
+- fecha: 2026-12-22 14:26
+  estado: programada
+  quien: Claude
+  nota: 'Metricool: carrusel de IG y modo foto de TikTok, 23/12 10:00, ambos PENDING'

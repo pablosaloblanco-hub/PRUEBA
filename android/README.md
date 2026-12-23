@@ -2,27 +2,51 @@
 
 Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive.
 
-La app usa Trusted Web Activity (TWA) para abrir el Atlas privado en
-`https://gta6-espanol-atlas-leonida.whitebeak17.chatgpt.site/#explorar`.
-El proyecto Android aporta el lanzador y la asociación de enlaces. La web
-gestiona la sesión, el mapa, el progreso y las aportaciones. El acceso a las
-páginas privadas requiere conexión y una sesión válida en el alojamiento.
-El service worker limpia cachés de versiones anteriores. El Atlas privado
-requiere conexión para abrir o recargar sus páginas.
+La app usa Trusted Web Activity (TWA) para abrir el Atlas en
+`https://atlas.gta6espa.workers.dev/`, la dirección gratuita de
+Cloudflare para la prueba cerrada de Google Play. El proyecto Android aporta el
+lanzador y la asociación de enlaces. La web gestiona el mapa, el progreso (en esta fase,
+sin aportaciones de la comunidad) y el service worker, que limpia cachés de versiones anteriores.
 
 | Configuración | Valor |
 | --- | --- |
 | Identificador | `es.gta6espa.atlasleonida` |
-| Versión | `2.0.0` (`versionCode` 2) |
+| Versión | `2.1.0` (`versionCode` 3) |
+| Origen de la TWA | `https://atlas.gta6espa.workers.dev` (pruebas; dominio propio pendiente) |
 | Android | SDK objetivo 36. Android 7.0 (API 24) o posterior |
 | Herramientas | Gradle 8.13 con wrapper y Android Gradle Plugin 8.11.1 |
 
-## Versión 2.0.0 y origen de la TWA
+## Versiones y origen de la TWA
 
-La versión 2.0.0 acompaña el rediseño de la web (fondo oscuro con acentos rosa
-y turquesa). Conserva el paquete `es.gta6espa.atlasleonida` para actualizar la
-ficha existente de Google Play; crear una app independiente con otro paquete
-es una decisión de Pablo. Cambios respecto a la 1.0.0:
+Todas las versiones conservan el paquete `es.gta6espa.atlasleonida` para
+actualizar la ficha existente de Google Play; crear una app independiente con
+otro paquete es una decisión de Pablo.
+
+### Versión 2.1.0 (`versionCode` 3, aprobada por Pablo el 14/12)
+
+Cambia el origen de la TWA del host privado de ChatGPT a la dirección pública
+de Cloudflare `atlas.gta6espa.workers.dev`, para la prueba cerrada de Google
+Play (ver «Cuenta de Play personal» más abajo). Cambios respecto a la 2.0.0:
+
+- `versionCode` 3 y `versionName` `2.1.0`.
+- `launch_url`: `https://atlas.gta6espa.workers.dev/` (misma ruta de
+  arranque, igual que `start_url` de `web/src/app.webmanifest`).
+- `asset_statements`: el sitio asociado pasa a
+  `https://atlas.gta6espa.workers.dev`.
+- `android:host` del filtro `autoVerify`: `atlas.gta6espa.workers.dev`.
+- Sin cambios de iconos, splash, colores ni dependencias.
+
+Compilada el 14/12 con Android SDK Platform 36, Build Tools 36.0.0 y JDK 21:
+`./gradlew :app:assembleDebug :app:bundleRelease :app:lintDebug` termina sin
+errores (lint: 0 errores y 3 avisos, `DataExtractionRules`,
+`IconLauncherShape` y `MonochromeLauncherIcon`, que ya venían de la 2.0.0).
+`aapt2` confirma el host nuevo, `versionCode` 3 y `versionName` 2.1.0 en el
+manifiesto compilado del APK y del AAB.
+
+### Versión 2.0.0 (`versionCode` 2)
+
+Acompaña el rediseño de la web (fondo oscuro con acentos rosa y turquesa).
+Cambios respecto a la 1.0.0:
 
 - `versionCode` 2 y `versionName` `2.0.0`.
 - Color de fondo, barra de estado y barra de navegación `#10121C`, el mismo
@@ -31,21 +55,24 @@ es una decisión de Pablo. Cambios respecto a la 1.0.0:
   fondo y fundido de 300 ms. Usa un `FileProvider` propio
   (`es.gta6espa.atlasleonida.fileprovider`) y `res/xml/filepaths.xml`.
 
-**Origen de pruebas actual:** la TWA abre la vista publicada por el proyecto de
-ChatGPT, `https://gta6-espanol-atlas-leonida.whitebeak17.chatgpt.site`
-(ver «Alojamiento y despliegue» en [web/README.md](../web/README.md)). Ese host
-es privado y depende de la sesión de ChatGPT, así que no sirve como dominio de
-una versión pública.
+**Origen de pruebas actual (desde la 2.1.0):**
+`https://atlas.gta6espa.workers.dev`, un Worker de Cloudflare que publica el
+agente `web` (ver «Alojamiento y despliegue» en
+[web/README.md](../web/README.md)). Para la prueba cerrada tiene que abrirse sin
+inicio de sesión y servir `/.well-known/assetlinks.json` (punto 2 de la lista
+siguiente). Hasta la 2.0.0 la TWA abría el host privado del proyecto de
+ChatGPT, que dependía de su sesión y no servía para una versión pública.
 
-**Dominio definitivo: pendiente.** Hasta que Pablo lo elija no se cambia el
-host. Cuando lo haya, la TWA necesita:
+**Dominio propio: pendiente.** Cuando Pablo lo tenga, se repite el mismo
+cambio que en la 2.1.0 con una versión nueva (`versionCode` siguiente). La TWA
+necesita:
 
 1. **Host.** Sustituir el host en tres sitios y en el mismo cambio:
    `launch_url` y `asset_statements` en `app/src/main/res/values/strings.xml`,
    y `android:host` del filtro `autoVerify` en
    `app/src/main/AndroidManifest.xml`. Si se prefiere tenerlo en un solo
    lugar, se puede pasar a `build.gradle` con `manifestPlaceholders` y
-   `resValue`. Si la ruta de arranque cambia (hoy `/#explorar`), coordinarla
+   `resValue`. Si la ruta de arranque cambia (hoy `/`, el inicio del Atlas v4), coordinarla
    con `start_url` del manifiesto de la PWA.
 2. **`assetlinks.json` en el nuevo dominio.** Lo mantiene el agente `web` en
    `web/src/.well-known/assetlinks.json` y debe servirse en
@@ -90,11 +117,15 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Usa un dispositivo de prueba o emulador con Chrome compatible. Comprueba el
-arranque en `/#explorar` con una sesión autorizada, los enlaces HTTPS al Atlas,
-la apertura de los enlaces sociales externos y el regreso al Atlas con Atrás.
-Verifica el progreso y su exportación e importación con datos de prueba. Al
-recargar sin conexión, comprueba que las páginas privadas requieren red. El
-proyecto no incluye una suite de pruebas automatizadas para el dispositivo.
+arranque en `https://atlas.gta6espa.workers.dev/` sin iniciar sesión,
+los enlaces HTTPS al Atlas, la apertura de los enlaces sociales externos y el
+regreso al Atlas con Atrás. Verifica el progreso y su exportación e importación
+con datos de prueba, y qué muestra la app al recargar sin conexión. El APK de
+depuración se firma con la clave de depuración del equipo que compila: si su
+huella no está en `assetlinks.json`, la TWA se abre como pestaña de Chrome con
+barra de URL, y eso no es un fallo de la app. El proyecto no incluye una suite
+de pruebas automatizadas para el dispositivo; `./gradlew :app:lintDebug` pasa
+el análisis estático.
 
 ## Alojamiento y vínculo con Android
 
@@ -135,23 +166,44 @@ entrega, carga estas variables en el equipo de Pablo o en un entorno seguro de C
 | `ATLAS_UPLOAD_KEY_ALIAS` | Alias de la clave de subida |
 | `ATLAS_UPLOAD_KEY_PASSWORD` | Contraseña de esa clave |
 
+**Cuenta de Play personal (Pablo, 14/12).** Las cuentas personales creadas
+después del 13/11/2023 no pueden pedir producción sin una **prueba cerrada con
+al menos 12 testers apuntados sin interrupción durante 14 días**
+([ayuda de Play](https://support.google.com/googleplay/android-developer/answer/14151465)).
+Las pruebas internas y las abiertas no cuentan. Plan:
+
+1. La TWA debe abrir una web pública: el host de ChatGPT es privado y no sirve.
+   Primero se usa una dirección gratuita `*.workers.dev` de Cloudflare y después
+   el dominio propio, con una versión nueva (`versionCode` siguiente).
+2. Los testers se apuntan solos en un Grupo de Google enlazado a la pista
+   cerrada, así Pablo no recoge correos. Conviene pedir 15 o más por si alguno
+   se da de baja: tiene que haber 12 apuntados durante los 14 días seguidos.
+3. A los 14 días, Pablo pide el acceso a producción desde Play Console.
+
 Pablo conserva el almacén, las credenciales y los paquetes de entrega fuera del
 repositorio. El directorio `ficha/` contiene el borrador en español y las
 imágenes propias del Atlas para la ficha. Con aprobación expresa de Pablo,
-sube el AAB firmado a la pista de **Pruebas internas** de la app en Play
-Console. Comprueba esa versión en un dispositivo antes de solicitar el paso a
-producción.
+sube el AAB firmado a la pista de **prueba cerrada** de la app en Play
+Console (la de pruebas internas no cuenta para los 14 días). Comprueba esa
+versión en un dispositivo antes de solicitar el paso a producción.
 
 ## Pendiente antes de una entrega
 
-- Verificar en un dispositivo la TWA con la firma de distribución, la sesión
-  privada, los enlaces externos y el regreso a la app. La huella del APK de
-  depuración puede diferir de las huellas asociadas al sitio.
-- Compilar la 2.0.0 con el SDK (este proyecto aún no se ha compilado con el
-  splash y el `FileProvider` nuevos) y comprobar en el dispositivo que el
-  splash sale con fondo `#10121C` y la brújula centrada.
-- Confirmar la huella de Play y el `assetlinks.json` del alojamiento. Revisar
-  la ficha, la política de privacidad, la declaración de datos y la
+- Publicar la web en `https://atlas.gta6espa.workers.dev` (agente `web`, con
+  permiso de Pablo) y comprobar que `/.well-known/assetlinks.json` responde con
+  estado 200, tipo JSON, sin redirecciones ni inicio de sesión, y que lleva la
+  huella de la clave de firma de aplicaciones de Play.
+- Verificar en un dispositivo la 2.1.0 con la firma de distribución:
+  `adb shell pm get-app-links es.gta6espa.atlasleonida` debe dar `verified`
+  para `atlas.gta6espa.workers.dev`, la app no debe enseñar barra de URL, y
+  hay que probar los enlaces externos y el regreso a la app. La huella del APK
+  de depuración puede diferir de las huellas asociadas al sitio.
+- Comprobar en el dispositivo que el splash sale con fondo `#10121C` y la
+  brújula centrada (la 2.0.0 y la 2.1.0 ya compilan con el SDK, pero no se han
+  probado en un dispositivo).
+- Revisar la ficha, la política de privacidad, la declaración de datos y la
   clasificación antes de subir una versión.
+- Cuando haya dominio propio: nueva versión con el host cambiado en los tres
+  sitios y `assetlinks.json` servido en ese dominio.
 
 [Guía oficial de Trusted Web Activity](https://developer.android.com/develop/ui/views/layout/webapps/guide-trusted-web-activities-version2) · [Firma de aplicaciones de Play](https://support.google.com/googleplay/android-developer/answer/9842756?hl=es)

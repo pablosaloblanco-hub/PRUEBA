@@ -448,4 +448,4 @@ export const ronda3 = [
 ];
 
 // Retiradas y correcciones de fichas antiguas: en atlas-ronda3-ajustes.js.
-export { retiradas, correccionesRonda3 } from './atlas-ronda3-ajustes.js';
+export { retiradas, sustituidas, correccionesRonda3 } from './atlas-ronda3-ajustes.js';

@@ -508,7 +508,9 @@ body.map-expanded{overflow:hidden}
   .detail{touch-action:pan-y}
   .detail-head{position:sticky;top:-15px;z-index:1;margin:-15px -15px 7px;padding:12px 15px 5px;background:#151b2b}
   .detail-head .icon-button{min-height:40px;width:40px;flex:none}
-  .detail-actions .minor,.code-wrap .quiet{min-height:36px}
+  .code-wrap .quiet{min-height:36px}
+  /* Botones de la ficha y fichas relacionadas: 44 px para el dedo. */
+  .detail-actions .minor,.related-entries .minor{min-height:44px}
 }
 
 /* ===== Versión 2: vistas, mapa a pantalla completa, panel y ficha emergente ===== */
@@ -862,3 +864,28 @@ html[data-view="map"] .atlas{position:fixed;top:var(--top-h);left:0;right:0;bott
   .district-card:hover,.guide-card:hover,.progress-region:hover{transform:none}
 }
 html{scroll-padding-top:calc(var(--top-h) + 14px)}
+
+/* Mapa oficial de Rockstar en teselas (mapa-oficial.js, web/medios/mapa-*).
+   Sustituye al SVG propio, al relieve y a los rótulos de región. Fuera del
+   worldBox se ve el mar del borde del póster (--mar-oficial: la media del
+   borde de las teselas de z = 2, rgb 2 166 195). En la vista nocturna, un filtro
+   suave para que no deslumbre y los marcadores se lean bien. */
+.viewport{--mar-oficial:#02a6c3;--filtro-noche:brightness(.66) saturate(.78) contrast(1.06)}
+.viewport.map-pending .world>svg,.viewport.map-pending .map-labels,.viewport.official-map .world>svg,.viewport.official-map .world>.map-terrain,.viewport.official-map .map-labels{display:none}
+.viewport.official-map{background:var(--mar-oficial)}
+.viewport.official-map:not(.map-contrast)::before{content:'';position:absolute;inset:0;background:var(--mar-oficial);filter:var(--filtro-noche);pointer-events:none}
+.map-tiles,.map-tiles-z{position:absolute;inset:0}
+.map-tiles{--pad:1px;background:var(--mar-oficial)}
+/* Borde del mundo suavizado: el mar del póster no es uniforme y las columnas
+   de los lados traen un resto oscuro del marco. Una sombra interior del color
+   del mar (en unidades del mundo, la cámara la escala) lo funde con el de fuera. */
+.map-tiles::after{content:'';position:absolute;inset:0 calc(var(--pad) * -1) calc(var(--pad) * -1) 0;box-shadow:inset 0 0 1.5px 1px var(--mar-oficial);pointer-events:none}
+.viewport.official-map:not(.map-contrast) .map-tiles{filter:var(--filtro-noche)}
+.map-tiles img{position:absolute;max-width:none;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.viewport.official-map .compass{color:#e8fbff;filter:drop-shadow(0 1px 2px #031c26)}
+.map-credit{position:absolute;right:0;bottom:0;z-index:5;margin:0;padding:1px 7px 2px;border-radius:6px 0 0 0;background:#0a1523d9;color:#e3ecf3;font-size:.75rem;font-weight:600;line-height:1.2;pointer-events:none}
+@media(max-width:760px){
+  .map-credit{right:auto;left:0;bottom:var(--sheet-visible,166px);border-radius:0 6px 0 0}
+  /* La ficha deja libre la franja del crédito (unos 18 px) con un margen. */
+  .viewport.official-map .detail{bottom:calc(var(--sheet-visible,166px) + 24px);max-height:calc(100% - var(--sheet-visible,166px) - 82px)}
+}

@@ -2,12 +2,20 @@
   "name": "atlas-leonida",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:cloudflare": "node scripts/build.mjs --sin-comunidad",
+    "publicar:cloudflare": "npm run build:cloudflare && wrangler deploy",
     "dev": "node scripts/preview.mjs",
     "comprobar": "node scripts/comprobar.mjs",
     "imagenes": "node scripts/imagenes.mjs",
+    "mapa": "python3 -I scripts/mapa.py",
     "publicaciones:importar": "node scripts/importar-publicaciones.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
   }
 }

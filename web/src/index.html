@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d1020">
   <meta name="description" content="Guía fan de GTA VI en español: mapa interactivo, buscador de sitios, armas, vehículos, emisoras con sus canciones y personajes. Encuentra lo que buscas en segundos.">
-  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="robots" content="noindex, nofollow, noarchive"><!-- sin-comunidad <meta name="atlas-comunidad" content="no"> -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atlas de Leonida · GTA 6 Español">
   <meta property="og:description" content="Mapa interactivo, ubicaciones, vehículos y guías de exploración en español.">
@@ -81,7 +81,7 @@
     </section>
 
     <section class="atlas" id="explorar" aria-label="Mapa interactivo de Leonida">
-      <div id="offline-notice" class="offline-notice" role="status" hidden>Estás sin conexión. Vuelve a conectarte para abrir el atlas privado.</div>
+      <div id="offline-notice" class="offline-notice" role="status" hidden><!-- comunidad -->Estás sin conexión. Vuelve a conectarte para abrir el atlas privado.<!-- /comunidad --><!-- sin-comunidad Estás sin conexión. Vuelve a conectarte para abrir el atlas. --></div>
       <div class="atlas-grid">
         <aside class="sidebar" id="map-panel" aria-label="Panel del mapa" data-sheet="peek">
           <div class="sheet-handle"><button class="sheet-toggle" id="mobile-filters" type="button" aria-expanded="false" aria-controls="panel-body"><span class="grip" aria-hidden="true"></span><span id="sheet-label">Abrir filtros y progreso</span></button></div>
@@ -109,12 +109,12 @@
               <div class="results-head"><h3><span id="result-title">En el mapa</span> <span id="result-total" aria-live="polite"></span></h3><button type="button" class="quiet" id="reset-filters" hidden>Limpiar filtros</button></div>
               <div id="results" class="results"></div>
             </div>
-            <p class="panel-notice">Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive. Mapa esquemático de diseño propio.</p>
+            <p class="panel-notice">Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive. <span data-map-source="credito" data-propio="Mapa esquemático de diseño propio."></span></p>
           </div>
         </aside>
 
         <div class="map-column">
-          <div id="viewport" class="viewport" tabindex="0" aria-label="Mapa de Leonida. Arrastra para desplazarte, usa la rueda, los controles de zoom o las flechas del teclado.">
+          <div id="viewport" class="viewport map-pending" tabindex="0" aria-label="Mapa de Leonida. Arrastra para desplazarte, usa la rueda, los controles de zoom o las flechas del teclado.">
             <div id="world" class="world" aria-hidden="true"></div>
             <div id="map-labels" class="map-labels" aria-hidden="true"></div>
             <svg id="route-overlay" class="route-overlay" aria-hidden="true"><polyline></polyline></svg>
@@ -136,9 +136,10 @@
             <div id="preview" role="tooltip" class="map-preview" hidden></div>
             <section id="detail" class="detail map-ui" aria-label="Ficha de la ubicación" tabindex="-1" hidden></section>
             <div id="scale" class="scale" aria-hidden="true"></div>
+            <p id="map-credit" class="map-credit" hidden>Mapa: Rockstar Games</p>
           </div>
           <div id="route-dock" class="route-dock" hidden></div>
-          <div class="map-meta"><span id="map-count"></span><span>Mapa esquemático de diseño propio · Cuenta fan · No oficial</span><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
+          <div class="map-meta"><span id="map-count"></span><span data-map-source="aviso" data-propio="Mapa esquemático de diseño propio · Cuenta fan · No oficial">Cuenta fan · No oficial</span><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
         </div>
       </div>
     </section>
@@ -228,7 +229,7 @@
       <div id="emisoras-cuerpo"><p class="catalogo-cargando" role="status">Cargando emisoras…</p></div>
     </section>
 
-    <section class="section frame" id="hallazgos" aria-labelledby="finds-title">
+    <!-- comunidad --><section class="section frame" id="hallazgos" aria-labelledby="finds-title">
       <div class="section-head">
         <div><h2 id="finds-title">Hallazgos de la comunidad</h2><p>Envía una ubicación o una corrección. La moderación la revisa antes de mostrarla aquí, y nada de lo que envías se publica en redes sociales sin la revisión editorial y la aprobación del equipo de GTA 6 Español.</p></div>
         <button class="primary" id="new-find" type="button" data-icon="plus">Enviar hallazgo</button>
@@ -247,13 +248,13 @@
         <div class="find-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-image"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
         <div class="find-card skeleton-card" aria-hidden="true"><span class="skeleton skeleton-image"></span><span class="skeleton skeleton-line"></span><span class="skeleton skeleton-line short"></span></div>
       </div>
-    </section>
+    </section><!-- /comunidad -->
 
   </main>
   <footer class="footer frame">
     <div class="footer-brand"><img src="assets/brand.svg" width="32" height="32" alt=""><span>Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive<span class="footer-credit" id="footer-credit" hidden><br>Imágenes: Rockstar Games · Cuenta fan · No oficial</span></span></div>
     <div id="socials" class="socials" role="group" aria-label="GTA 6 Español en redes"></div>
-    <nav aria-label="Enlaces del pie de página"><a href="#hallazgos">Hallazgos</a><a href="/normas-comunidad.html">Normas</a><a href="/privacidad.html">Privacidad</a><a href="#inicio">Inicio</a></nav>
+    <nav aria-label="Enlaces del pie de página"><!-- comunidad --><a href="#hallazgos">Hallazgos</a><a href="/normas-comunidad.html">Normas</a><!-- /comunidad --><a href="/privacidad.html">Privacidad</a><a href="#inicio">Inicio</a></nav>
   </footer>
   <nav class="mobile-dock" aria-label="Navegación móvil">
     <a href="#inicio" data-icon="home">Inicio</a>
@@ -275,8 +276,8 @@
       <a href="#emisoras" data-icon="music">Emisoras</a>
       <a href="#regiones" data-icon="compass">Regiones</a>
       <a href="#rutas" data-icon="route">Rutas</a>
-      <a href="#hallazgos" data-icon="flag">Hallazgos de la comunidad</a>
-      <a href="/normas-comunidad.html" data-icon="book">Normas de la comunidad</a>
+      <!-- comunidad --><a href="#hallazgos" data-icon="flag">Hallazgos de la comunidad</a>
+      <a href="/normas-comunidad.html" data-icon="book">Normas de la comunidad</a><!-- /comunidad -->
       <a href="/privacidad.html" data-icon="link">Privacidad</a>
     </nav>
     <div class="app-install" id="app-install">
@@ -292,7 +293,7 @@
       </details>
     </div>
     <p id="app-install-status" role="status" hidden></p>
-    <p id="app-offline-status" class="app-offline-status" role="status">Para abrir el atlas privado necesitas conexión y acceso con tu cuenta.</p>
+    <p id="app-offline-status" class="app-offline-status" role="status"><!-- comunidad -->Para abrir el atlas privado necesitas conexión y acceso con tu cuenta.<!-- /comunidad --><!-- sin-comunidad Para abrir el atlas necesitas conexión. --></p>
   </dialog>
   <dialog id="emisora-dialog" class="atlas-dialog emisora-dialog" aria-labelledby="emisora-title"></dialog>
   <dialog id="route-editor" class="atlas-dialog" aria-labelledby="route-editor-title">
@@ -311,7 +312,7 @@
       </div>
     </form>
   </dialog>
-  <dialog id="find-dialog" class="atlas-dialog" aria-labelledby="find-dialog-title">
+  <!-- comunidad --><dialog id="find-dialog" class="atlas-dialog" aria-labelledby="find-dialog-title">
     <header class="dialog-heading"><h2 id="find-dialog-title">Enviar hallazgo</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>
     <div id="find-signin" hidden><p>Inicia sesión con ChatGPT para enviar un hallazgo y seguir su estado.</p><a href="/signin-with-chatgpt?return_to=%2F%3Faportar%3D1%23hallazgos" class="primary" target="_top">Iniciar sesión</a></div>
     <form id="find-form" hidden>
@@ -342,7 +343,7 @@
       <div class="dialog-actions"><button class="primary" type="submit">Enviar aviso</button></div>
     </form>
     <p class="dialog-status" id="report-status" role="status"></p>
-  </dialog>
+  </dialog><!-- /comunidad -->
   <dialog id="adult-dialog" class="atlas-dialog adult-dialog" aria-labelledby="adult-title" aria-describedby="adult-copy">
     <header class="dialog-heading"><h2 id="adult-title">Contenido +18</h2><button type="button" class="icon-button" data-close-dialog aria-label="Cerrar" data-icon="x"></button></header>
     <p id="adult-copy">Contenido para mayores de 18: lugares con drogas, contenido sexual o violencia del juego.</p>

@@ -57,3 +57,14 @@ Petición n.º 6 en `compartido/PETICIONES.md`. Codex abre un pull request desde
 
 ### Mensaje para Codex (Fase 1)
 > Vamos a migrar la web y la app a Claude Code. Lee `docs/migracion-web-app.md` y la petición 6 de `compartido/PETICIONES.md` en `main`. En una rama `codex/traspaso`, copia el código de la web a `web/` y el de la app a `android/` (sin `node_modules`, builds, `.env`, keystore ni secretos). Añade `web/README.md` y `android/README.md` con instalación, desarrollo, pruebas, build, alojamiento, despliegue y los nombres (no los valores) de cada secreto. Explica también cómo funciona el formulario de aportaciones y qué datos guarda, y lista lo que esté pendiente. Abre un pull request a `main` y responde en la petición 6.
+
+## Registro de despliegues (Worker `atlas`, https://atlas.gta6espa.workers.dev)
+Para volver atrás: `npx wrangler rollback <versión>` desde `web/`, con permiso de Pablo.
+
+| Fecha (UTC) | Versión | Desde | Qué cambia |
+|---|---|---|---|
+| 14/12 12:27 | `f60edc63` | esta rama | primera publicación del Atlas (v3 sin comunidad) |
+| 14/12 17:46 | `0fc433e6` | esta rama | póster oficial de Leonida como mapa |
+| 21/12 14:03 | `1b29c34e` | `69ff49c` | zoom ampliado y fichas de Gemini; sin el Atlas v4 de `main` |
+| 22/12 13:03 | `2a83db69` | `69ff49c` + 1 línea | arreglo urgente aprobado por Pablo y por `revisor-web`: quita la foto bloqueada `Cal_Hampton_01`, posible Lucia al fondo; Cal Hampton sale con iniciales. Excepción a «nunca sin todo `main`», porque no retira nada de lo publicado |
+| 22/12 14:33 | `908be429` | `91a605a` (lleva todo `main`) | Atlas v4 con el mapa oficial, el informe de Gemini y las correcciones del 22/12 (duplicados, +18 y enlaces antiguos); aprobado por `revisor-web` y por Pablo («Publica y abre PR») |

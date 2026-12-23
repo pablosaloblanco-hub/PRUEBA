@@ -1,4 +1,4 @@
-import { groups, regions, entries as catalog, sources, featuredGuides, socials, directories, trustLabels, ficha, sumarRonda3 } from './data.js';
+import { groups, regions, entries as catalog, sources, featuredGuides, socials, directories, trustLabels, ficha, sumarRonda3, sumarGemini } from './data.js';
 import { districts, itineraries } from './editorial.js';
 import { backupLimit, createBackup, mergeBackup, readBackup } from './progress.js';
 import {cleanRoutes, cleanSavedRoutes, escapeText, routeLimit, stopLimit} from './routes.js';
@@ -8,7 +8,9 @@ import { iniciarCatalogos } from './catalogos.js';
 import { glyph, glyphs } from './iconos.js';
 import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
 import { avisoImagenes, cargarMedios, destacadas, foto, marcarCargadas } from './medios.js';
+import { avisoMapa, capaMapa, cargarMapa, creditoMapa } from './mapa-oficial.js';
 import { escenaRegion, scene } from './postales.js';
+import { sustituidas } from './atlas-ronda3-ajustes.js';
 
 const icons = {
   phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -81,7 +83,7 @@ const routeDock = el('#route-dock');
 const mobileLayout = matchMedia('(max-width: 760px)');
 const camera = {x:0,y:0,z:1,width:0,height:0,base:1};
 const minZoom = .76;
-const maxZoom = 6;
+const maxZoom = 20;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const active = new Set(Object.keys(groups));
 const pointers = new Map();
@@ -103,6 +105,8 @@ let ready = false;
 let cameraFrame;
 let showCode = false;
 let pendingSharedId;
+// Armas y vehículos del catálogo por id ([vista, elemento]): llegan con catalogo.js.
+let elementos = new Map();
 let activeRoute;
 let sheetState = 'peek';
 let panelOpen = true;
@@ -118,6 +122,9 @@ let pickStart;
 let communityApp;
 let catalogos;
 const routeEditor = el('#route-editor');
+// Compilación sin comunidad (ATLAS_SIN_COMUNIDAD=1, la de Cloudflare): sin
+// aportaciones, avisos ni inicio de sesión. La marca la pone scripts/build.mjs.
+const comunidad = !document.querySelector('meta[name="atlas-comunidad"][content="no"]');
 
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(`gta6espa-atlas:${key}`)) ?? fallback; }
@@ -145,7 +152,18 @@ function readProgress() {
   };
 }
 
-const initialProgress = readProgress();
+// Ids que ya no existen → el que los sustituye: las fichas de la ronda 3
+// retiradas por repetidas y, cuando llega el catálogo, las del informe de Gemini
+// publicadas el 21/12 que ya están en él (enCatalogo). Así «Mi partida» no pierde
+// lo guardado, lo encontrado ni las paradas de las rutas.
+let idsAntiguos = new Map(Object.entries(sustituidas));
+function traducirProgreso(progress) {
+  const nuevos = (ids) => [...new Set(ids.map((id) => idsAntiguos.get(id) ?? id))];
+  return {...progress,saved:nuevos(progress.saved),visited:nuevos(progress.visited),
+    routes:progress.routes.map((route) => ({...route,stops:nuevos(route.stops)}))};
+}
+
+const initialProgress = traducirProgreso(readProgress());
 const opened = new Set(initialProgress.visited);
 const bookmarked = new Set(initialProgress.saved);
 let personalRoutes = initialProgress.routes;
@@ -155,13 +173,17 @@ function currentProgress() {
   return {saved:[...bookmarked],visited:[...opened],routes:personalRoutes,savedRoutes:[...savedRoutes]};
 }
 
-function applyProgress(progress) {
+function ponerProgreso(progress) {
   bookmarked.clear();
   opened.clear();
   for (const id of progress.saved) bookmarked.add(id);
   for (const id of progress.visited) opened.add(id);
   personalRoutes = progress.routes;
   savedRoutes = new Set(progress.savedRoutes);
+}
+
+function applyProgress(progress) {
+  ponerProgreso(traducirProgreso(progress));
   buildRouteIndex();
   refresh();
   renderDetail();
@@ -261,22 +283,38 @@ function contentVisible(entry) {
 
 // Lo mismo para armas, vehículos, emisoras y personajes de los catálogos.
 function itemVisible(item) {
-  return (!safeMode || (item.capitulo ?? 1) <= 1) && (adultMode || !item.adulto);
+  return (!safeMode || (!item.spoiler && (item.capitulo ?? 1) <= 1)) && (adultMode || !item.adulto);
 }
 
 const chapterLabel = (entry) => `${entry.capitulo >= 9 ? 'Tras la historia' : `Capítulo ${entry.capitulo}`}${entry.capituloNota ? ` (${entry.capituloNota})` : ''}`;
 
+// «Capítulo N · contiene spoilers» con capítulo 2 en adelante y «Contiene
+// spoilers» en las de capítulo 1 marcadas con `spoiler` (aportaciones con
+// spoilers o fichas tras una misión de capítulo desconocido).
+function spoilerText(entry) {
+  if ((entry.capitulo ?? 1) > 1) return `${chapterLabel(entry)} · contiene spoilers`;
+  return entry.spoiler ? 'Contiene spoilers' : '';
+}
+
 function contentNote(entry) {
-  return `${(entry.capitulo ?? 1) > 1 ? ` · ${chapterLabel(entry)} · contiene spoilers` : ''}${entry.adulto ? ' · +18' : ''}`;
+  const spoiler = spoilerText(entry);
+  return `${spoiler ? ' · ' + spoiler : ''}${entry.adulto ? ' · +18' : ''}`;
 }
 
 function contentBadges(entry) {
-  return `${(entry.capitulo ?? 1) > 1 ? `<span class="content-badge" data-content="spoiler">${chapterLabel(entry)} · contiene spoilers</span>` : ''}${
+  const spoiler = spoilerText(entry);
+  return `${spoiler ? `<span class="content-badge" data-content="spoiler">${spoiler}</span>` : ''}${
     entry.adulto ? '<span class="content-badge" data-content="adult">+18</span>' : ''}`;
 }
 
 function chapterText(entry) {
-  return entry.chapter && (entry.capitulo ?? 1) <= 1 ? ' · Capítulo ' + entry.chapter : '';
+  return entry.chapter && (entry.capitulo ?? 1) <= 1 ? ` · Capítulo ${entry.chapter}${entry.capituloNota ? ` (${entry.capituloNota})` : ''}` : '';
+}
+
+// Tipo en singular («Arma única»…). `etiqueta` lo cambia en una ficha que no es
+// lo que dice su grupo: el Hauners H-AT es un arma de tienda.
+function unidad(entry) {
+  return entry.etiqueta ?? groups[entry.type].one;
 }
 
 function evidenceMatches(entry, value) {
@@ -569,7 +607,7 @@ function renderMarkers() {
     button.type = 'button';
     button.className = `map-point${isCluster ? ' cluster' : ' pin'}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}${reused || reduceMotion.matches ? '' : ' is-new'}`;
     const step = activeRoute && !isCluster ? activeRoute.points.indexOf(entry) + 1 : 0;
-    button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.title}` : `${entry.title} · ${group.one}`);
+    button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.title}` : `${entry.title} · ${unidad(entry)}`);
     if (isCluster) {
       button.removeAttribute('aria-current');
       const {ring,main} = clusterRing(point);
@@ -613,15 +651,20 @@ const labelPoints = regionLabels;
 const pinShape = '<svg class="pin-shape" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 36.5S2.5 23.2 2.5 14a12.5 12.5 0 0 1 25 0c0 9.2-12.5 22.5-12.5 22.5Z"/></svg>';
 world.innerHTML = leonidaSvg({id:'atlas-base',layers:'base'}) + leonidaSvg({id:'atlas-mapa',layers:'top'});
 let medios = null;
+// Mapa oficial de Rockstar en teselas (mapa-oficial.js): undefined mientras se
+// lee medios/mapa.json y null si no existe o no es válido (cartografía propia).
+let mapaOficial;
+let teselas;
 
 // Relieve rasterizado una vez por paleta: el zoom solo escala un mapa de bits.
+// Con el mapa oficial no hace falta.
 const terrains = new Map();
 async function ensureTerrain() {
-  if (!ready) return;
+  if (!ready || mapaOficial !== null) return;
   const palette = night ? 'noche' : 'clara';
   if (!terrains.has(palette)) terrains.set(palette,rasterTerrain(palette,matchMedia('(pointer: coarse)').matches ? 1.75 : 2.5));
   const canvas = await terrains.get(palette);
-  if (!canvas || (night ? 'noche' : 'clara') !== palette) return;
+  if (!canvas || (night ? 'noche' : 'clara') !== palette || mapaOficial) return;
   world.querySelector('.map-terrain')?.remove();
   world.querySelector('.layers-base').after(canvas);
   world.classList.add('terrain-ready');
@@ -646,6 +689,7 @@ const clusterLevel = () => Math.round(Math.log2(camera.z / camera.base) * 3);
 function draw() {
   if (!ready) return;
   world.style.transform = `translate3d(${camera.x}px,${camera.y}px,0) scale(${camera.z})`;
+  teselas?.actualizar(camera);
   if (activeRoute) {
     routeLine.setAttribute('points',activeRoute.points.filter(contentVisible).map((point) => fromWorld(point.x,point.y).join(',')).join(' '));
   }
@@ -665,7 +709,7 @@ function draw() {
     if (button.hidden !== outside) button.hidden = outside;
     if (!outside) button.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
   }
-  labelPoints.forEach(([,x,y],i) => {
+  if (!teselas) labelPoints.forEach(([,x,y],i) => {
     const [px,py] = fromWorld(x,y);
     labels[i].style.translate = `${px.toFixed(1)}px ${py.toFixed(1)}px`;
     labels[i].classList.toggle('is-faded',ratio > 2.2 || px < 50 || py < 57 || px > camera.width - 50 || py > camera.height - 26);
@@ -698,7 +742,7 @@ function showPreview(point) {
   const [entry] = point.entries;
   previewAt = point;
   preview.innerHTML = point.entries.length === 1 ?
-    `<strong>${entry.title}</strong><small>${groups[entry.type].one} · ${entry.region}<br>${trustLabels[entry.trust][0]} · ${referenceText(entry)}${contentNote(entry)}</small>` :
+    `<strong>${entry.title}</strong><small>${unidad(entry)} · ${entry.region}<br>${trustLabels[entry.trust][0]} · ${referenceText(entry)}${contentNote(entry)}</small>` :
     `<strong>${point.entries.length} ubicaciones</strong><small>${point.entries.slice(0,3).map((item) => item.title).join(' · ')}${point.entries.length > 3 ? '…' : ''}</small>`;
   preview.hidden = false;
   positionPreview();
@@ -776,7 +820,7 @@ function renderDetail() {
   const group = groups[selected.type];
   const saved = bookmarked.has(selected.id);
   const visited = opened.has(selected.id);
-  const kind = `${group.one}${selected.subtype && selected.subtype !== group.one ? ' · ' + selected.subtype : ''}${chapterText(selected)}`;
+  const kind = `${unidad(selected)}${selected.subtype && selected.subtype !== unidad(selected) ? ' · ' + selected.subtype : ''}${chapterText(selected)}`;
   detail.style.setProperty('--accent',group.color);
   const cover = selected.type === 'place' ? medios?.fondo(selected.region) : null;
   // La foto de cabecera se conserva al rehacer la ficha (guardar, encontrado…)
@@ -794,7 +838,7 @@ function renderDetail() {
       <button type="button" class="minor" data-action="save" aria-pressed="${saved}">${icon('bookmark')} ${saved ? 'Guardado' : 'Guardar'}</button>
       <button type="button" class="minor" data-action="route">${icon('route')} Añadir a ruta</button>
       <button type="button" class="minor" data-action="share">${icon('link')} Enlace</button>
-      <button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>
+      ${comunidad ? `<button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>` : ''}
     </div>${relatedMarkup(selected)}<div class="detail-sources"><span>Fuente</span>${sourcesMarkup(selected)}</div>
     ${selected.reviewedAt ? `<p class="source-date">Revisión editorial · ${selected.reviewedAt}</p>` : ''}`;
   if (kept) detail.prepend(kept);
@@ -815,16 +859,18 @@ function positionDetail() {
   const lift = detailAt.cluster ? 22 : 44;
   const width = detail.offsetWidth;
   const height = detail.offsetHeight;
+  // Con el mapa oficial, abajo queda libre el crédito «Mapa: Rockstar Games».
+  const bottom = camera.height - (mapaOficial ? 26 : 10);
   let left = Math.max(10,Math.min(camera.width - width - 10,x - width / 2));
   let top;
   let placement = 'top';
   if (y - lift - height >= 10) top = y - lift - height;
-  else if (y + 14 + height <= camera.height - 10) {
+  else if (y + 14 + height <= bottom) {
     top = y + 14;
     placement = 'bottom';
   } else {
     placement = 'side';
-    top = Math.max(10,Math.min(camera.height - height - 10,y - height / 2 - 18));
+    top = Math.max(10,Math.min(bottom - height,y - height / 2 - 18));
     left = x + 26 + width <= camera.width - 10 ? x + 26 : Math.max(10,x - width - 26);
   }
   detail.style.left = `${left}px`;
@@ -949,7 +995,7 @@ async function shareEntry(entry) {
   }
   try {
     await navigator.clipboard.writeText(link.href);
-    toast('Enlace copiado. Requiere acceso al atlas privado.');
+    toast(comunidad ? 'Enlace copiado. Requiere acceso al atlas privado.' : 'Enlace copiado.');
   } catch {
     if (selected !== entry) return;
     const share = document.createElement('input');
@@ -1024,11 +1070,27 @@ function contentChanged(trigger) {
   updateContentCounts();
   catalogos?.contenidoCambiado();
   communityApp?.render();
+  // Lo que abría un enlace compartido y estaba oculto se abre en cuanto se
+  // puede ver; si aún falta un interruptor, se dice cuál.
   const pending = pendingSharedId && index.get(pendingSharedId);
+  const [vista,item] = (!pending && pendingSharedId && elementos.get(pendingSharedId)) || [];
   if (pending && contentVisible(pending)) {
     pendingSharedId = undefined;
     openOnMap(pending.id,trigger);
-  }
+  } else if (item && itemVisible(item)) {
+    pendingSharedId = undefined;
+    catalogos.abrir(vista,item.id,item.nombre);
+  } else if (pending) toast(avisoOculto(pending));
+  else if (item) toast(avisoOculto(item,vista));
+}
+
+// Por qué no se ve lo que abre un enlace compartido: «+18», spoilers o las dos.
+function avisoOculto(cosa, vista) {
+  const [quien,la,donde] = vista === 'armas' ? ['Esta arma','la',''] : vista === 'vehiculos' ? ['Este vehículo','lo',''] : ['La ubicación','la',' en el mapa'];
+  const adulto = cosa.adulto && !adultMode;
+  const spoilers = safeMode && (cosa.spoiler || (cosa.capitulo ?? 1) > 1);
+  if (adulto && spoilers) return `${quien} es +18 y tiene spoilers. Activa «+18» y los spoilers${donde} para ver${la}.`;
+  return adulto ? `${quien} es +18. Activa «+18»${donde} para ver${la}.` : `${quien} incluye spoilers. Actívalos${donde} para ver${la}.`;
 }
 
 function toggleExpand() {
@@ -2205,14 +2267,35 @@ function showSharedPoint(id) {
   if (!index.has(id)) {
     // Puede ser un arma o un vehículo del catálogo, que llega bajo demanda.
     if (document.documentElement.dataset.catalogo !== 'listo') pendingCatalogId = id;
+    // Los hallazgos de la comunidad llegan aparte (hydrateFinds).
+    else if (!(comunidad && id.startsWith('community-'))) showSharedItem(id);
     return;
   }
   const entry = index.get(id);
   if (!contentVisible(entry)) {
     pendingSharedId = id;
     scrollToMap();
-    toast(entry.adulto && !adultMode ? 'La ubicación es +18. Activa «+18» en el mapa para verla.' : 'La ubicación incluye spoilers. Actívalos en el mapa para verla.');
+    toast(avisoOculto(entry));
   } else openOnMap(id,undefined);
+}
+
+// Un enlace a un arma o un vehículo sin punto en el mapa (como los de las fichas
+// de Gemini que el catálogo tiene sin ubicación) abre su tarjeta del catálogo.
+// Si está oculta, se abre su vista y se dice qué interruptor falta; si ya no
+// existe, un aviso breve.
+function showSharedItem(id) {
+  const [vista,item] = elementos.get(id) ?? [];
+  if (!item) {
+    toast('Ese enlace es de una ficha que ya no está en el atlas.');
+    return;
+  }
+  if (itemVisible(item)) {
+    catalogos.abrir(vista,id,item.nombre);
+    return;
+  }
+  pendingSharedId = id;
+  if (location.hash !== '#' + vista) location.hash = '#' + vista;
+  toast(avisoOculto(item,vista));
 }
 showSharedPoint(sharedId);
 regionFromHash();
@@ -2222,7 +2305,7 @@ cargarMedios().then((loaded) => {
   medios = loaded;
   document.documentElement.classList.add('has-photos');
   el('#footer-credit').hidden = false;
-  el('.panel-notice').textContent += ` ${avisoImagenes.split(' · ')[0]}.`;
+  el('.panel-notice').append(` ${avisoImagenes.split(' · ')[0]}.`);
   renderDistricts();
   renderFeatured();
   progressState = undefined;
@@ -2231,22 +2314,68 @@ cargarMedios().then((loaded) => {
   if (regionPageId) renderRegionPage();
   catalogos.fotos(loaded);
 });
+// Mapa oficial (póster de Rockstar en teselas): solo si esta copia tiene
+// medios/mapa.json. Mientras se lee, el SVG propio y sus rótulos esperan
+// ocultos y el pie solo dice «Cuenta fan · No oficial» (index.html), para que
+// no se vea un cambio de mapa; sin él, todo sigue con la cartografía propia.
+function mapSource(oficial) {
+  map.classList.toggle('official-map',oficial);
+  el('#map-credit').hidden = !oficial;
+  el('#map-credit').textContent = creditoMapa;
+  for (const node of document.querySelectorAll('[data-map-source]')) {
+    node.textContent = !oficial ? node.dataset.propio : node.dataset.mapSource === 'aviso' ? avisoMapa : creditoMapa + '.';
+  }
+}
+function dropOfficialMap() {
+  teselas?.destruir();
+  teselas = undefined;
+  mapaOficial = null;
+  mapSource(false);
+  draw();
+  ensureTerrain();
+}
+cargarMapa().then((loaded) => {
+  map.classList.remove('map-pending');
+  if (!loaded) {
+    mapaOficial = null;
+    mapSource(false);
+    ensureTerrain();
+    return;
+  }
+  mapaOficial = loaded;
+  world.querySelector('.map-terrain')?.remove();
+  world.classList.remove('terrain-ready');
+  teselas = capaMapa(world,loaded,{fallo:dropOfficialMap});
+  mapSource(true);
+  draw();
+});
 // Armas únicas, vehículos destacados y aeronaves con posición: llegan con
 // catalogo.js (bajo demanda) y se suman al mapa sin bloquear la primera carga.
 // Devuelve siempre la misma promesa: quien la espera ya tiene las fichas sumadas.
 let catalogMerge;
 // Con él llegan también las 362 fichas de la ronda 3 (atlas-ronda3.js), que
-// van antes: si comparten id con una del catálogo, manda la de la ronda 3.
-const mergeCatalog = () => (catalogMerge ??= Promise.all([import('./catalogo.js'),import('./atlas-ronda3.js')]).then(sumarCatalogo));
-function sumarCatalogo([{fichasCatalogo,catalogoSources},ronda]) {
+// van antes: si comparten id con una del catálogo, manda la de la ronda 3. Al
+// final, las del informe de Gemini (atlas-gemini.js) que el catálogo no tiene,
+// situadas junto a su ancla entre todas las anteriores.
+const mergeCatalog = () => (catalogMerge ??= Promise.all([import('./catalogo.js'),import('./atlas-ronda3.js'),import('./atlas-gemini.js')]).then(sumarCatalogo));
+function sumarCatalogo([{fichasCatalogo,catalogoSources,armas,vehiculos},ronda,gemini]) {
   Object.assign(sources,catalogoSources);
+  elementos = new Map([...armas.map((item) => [item.id,['armas',item]]),...vehiculos.map((item) => [item.id,['vehiculos',item]])]);
   const firstCommunity = entries.findIndex((entry) => entry.type === 'community');
   const seen = new Set(index.keys());
-  const added = [...sumarRonda3(ronda),...fichasCatalogo.map(ficha)].filter((entry) => !seen.has(entry.id) && seen.add(entry.id));
+  const nuevas = [...sumarRonda3(ronda),...fichasCatalogo.map(ficha)];
+  const added = [...nuevas,...sumarGemini(gemini,[...catalog,...nuevas])].filter((entry) => !seen.has(entry.id) && seen.add(entry.id));
   entries.splice(firstCommunity < 0 ? entries.length : firstCommunity,0,...added);
   for (const entry of added) index.set(entry.id,entry);
   // También en la lista de datos: el progreso de «Mi partida» las cuenta.
   catalog.push(...added);
+  // «Mi partida»: los ids de las fichas de Gemini que ya están en el catálogo
+  // (guardados o encontrados desde el 21/12) pasan a la ficha o al elemento que
+  // las sustituye, y se guarda si había alguno.
+  idsAntiguos = new Map([...Object.entries(gemini.enCatalogo),...Object.entries(sustituidas)]);
+  ponerProgreso(traducirProgreso(currentProgress()));
+  const guardado = readProgress();
+  if (JSON.stringify(traducirProgreso(guardado)) !== JSON.stringify(guardado)) write('progress',currentProgress());
   buildRouteIndex();
   progressState = undefined;
   refresh(true);
@@ -2257,7 +2386,10 @@ function sumarCatalogo([{fichasCatalogo,catalogoSources},ronda]) {
   catalogos.cifras();
   document.documentElement.dataset.catalogo = 'listo';
   if (pendingCatalogId) {
-    const id = pendingCatalogId;
+    // Un enlace a una ficha de Gemini que ya está en el catálogo (o a una retirada
+    // por repetida) abre la que la sustituye: su ficha del mapa o, si no tiene
+    // punto, la tarjeta de su arma o vehículo.
+    const id = idsAntiguos.get(pendingCatalogId) ?? pendingCatalogId;
     pendingCatalogId = undefined;
     showSharedPoint(id);
   }
@@ -2289,8 +2421,12 @@ else {
     vigia.observe(cifrasInicio);
   }
 }
+// «Mi partida», las rutas, las guías y las regiones cuentan todas las fichas (y
+// «Mi partida» traduce los ids antiguos al llegar el catálogo): si se abren
+// directamente, vista.js ya ha puesto la vista y setView no lo pide.
+if (document.documentElement.dataset.view === 'page' && pagesWithAllEntries.has(document.documentElement.dataset.page)) mergeCatalog();
 
-communityApp = setupCommunity({
+if (comunidad) communityApp = setupCommunity({
   regions,isSpoilerFree:() => safeMode,pickPoint:startCommunityPick,
   hydrate:hydrateFinds,canOpen:(id) => index.has(id) && contentVisible(index.get(id))
 });

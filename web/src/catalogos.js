@@ -1,7 +1,8 @@
 // Inicio de acceso rápido, buscador global y vistas de catálogo (armas,
 // vehículos, emisoras y personajes). Los datos grandes se cargan bajo demanda
 // con import(): catalogo.js, radio.js y personajes.js no entran en la primera
-// carga. Todo respeta «Sin spoilers» (capítulo 2 en adelante) y «+18».
+// carga. Todo respeta «Sin spoilers» (capítulo 2 en adelante y lo marcado
+// `spoiler`) y «+18».
 import { destacadas, foto } from './medios.js';
 import { escapeText } from './routes.js';
 
@@ -31,7 +32,8 @@ export function iniciarCatalogos(ctx) {
     emisoras:{abierta:null,q:''}
   };
   const visible = (item) => ctx.visibleItem(item);
-  const badges = (item) => `${item.capitulo > 1 ? `<span class="content-badge" data-content="spoiler">${item.capitulo >= 9 ? 'Tras la historia' : `Capítulo ${item.capitulo}`}${item.nota ? ' · ' + escapeText(item.nota) : ''} · spoiler</span>` : ''}${item.adulto ? '<span class="content-badge" data-content="adult">+18</span>' : ''}`;
+  // Con `spoiler` y capítulo 1 (tras una misión de capítulo desconocido): «Contiene spoilers».
+  const badges = (item) => `${item.capitulo > 1 ? `<span class="content-badge" data-content="spoiler">${item.capitulo >= 9 ? 'Tras la historia' : `Capítulo ${item.capitulo}`}${item.nota ? ' · ' + escapeText(item.nota) : ''} · spoiler</span>` : item.spoiler ? '<span class="content-badge" data-content="spoiler">Contiene spoilers</span>' : ''}${item.adulto ? '<span class="content-badge" data-content="adult">+18</span>' : ''}`;
   const confianza = (item) => item.unaFuente
     ? '<span class="trust-badge" data-trust="single" title="Solo una fuente seria recoge este dato.">Pendiente de verificación · 1 fuente</span>'
     : '<span class="trust-badge" data-trust="reported" title="Dos o más guías coinciden. No es un dato oficial.">Probable · 2 fuentes</span>';
@@ -106,7 +108,7 @@ export function iniciarCatalogos(ctx) {
     for (const entry of ctx.entries) {
       fichas.set(entry.id,entry);
       if (!ctx.visible(entry) || enCatalogo.has(entry.id)) continue;
-      out.push({tipo:'ficha',titulo:entry.rawTitle ?? entry.title,sub:`${ctx.groups[entry.type].one} · ${entry.region}`,icono:ctx.glyph(entry),color:ctx.groups[entry.type].color,
+      out.push({tipo:'ficha',titulo:entry.rawTitle ?? entry.title,sub:`${entry.etiqueta ?? ctx.groups[entry.type].one} · ${entry.region}`,icono:ctx.glyph(entry),color:ctx.groups[entry.type].color,
         clave:normal(`${entry.rawTitle ?? entry.title} ${entry.subtype ?? ''} ${entry.region} ${ctx.groups[entry.type].label}`),ref:entry.id});
     }
     if (datos.catalogo) {
@@ -293,18 +295,25 @@ export function iniciarCatalogos(ctx) {
     st.clase = '';
     st.tipo = '';
     st.mapa = false;
-    st.foco = id ?? null;
-    if (location.hash !== '#' + nombre) location.hash = '#' + nombre;
-    cargar('catalogo').then(() => {
-      renderCatalogo(nombre,true);
-      requestAnimationFrame(() => {
-        const card = id && document.getElementById('item-' + id);
-        if (card) {
-          card.scrollIntoView({block:'center',behavior:ctx.reduceMotion.matches ? 'instant' : 'smooth'});
-          card.focus({preventScroll:true});
-        }
+    const mostrar = () => {
+      st.foco = id ?? null;
+      cargar('catalogo').then(() => {
+        renderCatalogo(nombre,true);
+        requestAnimationFrame(() => {
+          const card = id && document.getElementById('item-' + id);
+          if (card) {
+            card.scrollIntoView({block:'center',behavior:ctx.reduceMotion.matches ? 'instant' : 'smooth'});
+            card.focus({preventScroll:true});
+          }
+        });
       });
-    });
+    };
+    // Desde otra vista, la tarjeta se marca y se enfoca cuando la vista ya está
+    // puesta (atlas:view): al ponerla se repinta la lista y se perdería el foco.
+    if (document.documentElement.dataset.page !== nombre) {
+      addEventListener('atlas:view',mostrar,{once:true});
+      if (location.hash !== '#' + nombre) location.hash = '#' + nombre;
+    } else mostrar();
   }
 
   const config = {
@@ -653,6 +662,8 @@ export function iniciarCatalogos(ctx) {
     enfocarBuscador,
     cargarMapa:() => cargar('catalogo'),
     cargarTodo,
+    // Abre la tarjeta de un arma o un vehículo (enlaces antiguos sin punto en el mapa).
+    abrir:abrirCatalogo,
     // Tras cambiar «Sin spoilers» o «+18»: rehace lo que esté a la vista.
     contenidoCambiado() {
       cifras();
