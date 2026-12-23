@@ -93,6 +93,12 @@
               <div id="filter-options">
                 <div class="category-heading"><h3>Categorías</h3><div class="category-bulk"><button class="quiet" type="button" id="show-all">Mostrar todo</button><button class="quiet" type="button" id="hide-all">Ocultar todo</button></div></div>
                 <div id="categories" class="categories"></div>
+                <details class="capas-panel" id="capas-panel">
+                  <summary>Coleccionables y secretos <span class="panel-count" id="capas-total" title="Puntos de las capas en el mapa"></span></summary>
+                  <p class="capas-nota">Capas con las posiciones de <a href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener">GTAVIMap</a> (Datos: GTAVIMap) y textos propios. Marca cada punto como hecho desde su ficha: el progreso se guarda en este dispositivo.</p>
+                  <label class="panel-check"><input id="capas-ocultos" type="checkbox"> Incluir los puntos que GTAVIMap oculta</label>
+                  <div id="capas" class="capas"></div>
+                </details>
                 <label class="region"><span data-icon="compass"></span><select id="region" aria-label="Filtrar por región"><option value="">Todas las regiones</option></select><span data-icon="chevron"></span></label>
                 <label class="panel-check"><input id="visited-toggle" type="checkbox"> Ocultar encontrados</label>
                 <label class="panel-check"><input id="saved-toggle" type="checkbox"> Solo guardados <span class="panel-count" id="saved-count">0</span></label>
@@ -127,6 +133,7 @@
             </div>
             <div class="compass" aria-hidden="true"><b>N</b><svg viewBox="0 0 34 34"><path d="M17 2 22 15l10 2-10 3-5 12-4-12-11-3 11-2Z" fill="none" stroke="currentColor"/><path d="M17 3v14h-4zM17 17h5l-5 14z" fill="currentColor"/><circle cx="17" cy="17" r="12" fill="none" opacity=".42" stroke="currentColor"/></svg></div>
             <div class="control-stack map-ui" role="group" aria-label="Controles de mapa">
+              <button type="button" id="labels-toggle" class="labels-toggle" title="Ocultar los rótulos del mapa" aria-label="Rótulos" aria-pressed="true"></button>
               <button type="button" id="zoom-in" title="Acercar" aria-label="Acercar" data-icon="plus"></button>
               <button type="button" id="zoom-out" title="Alejar" aria-label="Alejar" data-icon="minus"></button>
               <button type="button" id="reset-map" title="Centrar mapa" aria-label="Centrar mapa" data-icon="locate"></button>
@@ -136,10 +143,10 @@
             <div id="preview" role="tooltip" class="map-preview" hidden></div>
             <section id="detail" class="detail map-ui" aria-label="Ficha de la ubicación" tabindex="-1" hidden></section>
             <div id="scale" class="scale" aria-hidden="true"></div>
-            <p id="map-credit" class="map-credit" hidden>Mapa: Rockstar Games</p>
+            <div class="map-credits"><p id="map-credit" class="map-credit" hidden>Mapa: Rockstar Games</p><a id="data-credit" class="data-credit" href="https://jeanropke.github.io/GTAVIMap/" target="_blank" rel="noopener" title="Posiciones de los coleccionables y secretos: GTAVIMap (se abre en otra pestaña)">Datos: GTAVIMap</a></div>
           </div>
           <div id="route-dock" class="route-dock" hidden></div>
-          <div class="map-meta"><span id="map-count"></span><span data-map-source="aviso" data-propio="Mapa esquemático de diseño propio · Cuenta fan · No oficial">Cuenta fan · No oficial</span><a href="https://www.rockstargames.com/VI/media/artwork-wallpapers" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
+          <div class="map-meta"><span id="map-count"></span><span data-map-source="aviso" data-propio="Mapa esquemático de diseño propio · Cuenta fan · No oficial">Cuenta fan · No oficial</span><a id="map-source-link" href="https://www.rockstargames.com/VI/media/artwork-wallpapers" data-propio="https://www.rockstargames.com/VI/media/artwork-wallpapers" data-propio-texto="Mapa oficial en Rockstar Games" target="_blank" rel="noopener noreferrer" data-icon="external">Mapa oficial en Rockstar Games</a></div>
         </div>
       </div>
     </section>

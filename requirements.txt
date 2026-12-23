@@ -1,4 +1,5 @@
 pyyaml>=6
 pillow>=10
+pmtiles>=3.4,<4  # mapa del juego para el Atlas (web/scripts/mapa-juego.py)
 playwright>=1.40
 pytest>=8

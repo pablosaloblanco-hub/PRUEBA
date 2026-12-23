@@ -113,6 +113,24 @@ export const regionLabels = [
   ['GRASSRIVERS',293,777],['LEONIDA KEYS',364,1096],['LEONIDA NORTE',470,118],['COSTA ESTE',628,350]
 ];
 
+// Rótulos propios sobre el mapa en teselas: el del juego no trae nombres
+// (regionLabels sigue para la cartografía SVG propia). En unidades del mundo,
+// colocados sobre el mapa del juego (23/12), por niveles: condados al zoom
+// inicial, ciudades al acercar, lugares solo de cerca y el agua, más tenue.
+export const rotulosMapa = {
+  condado:[['LUMMOX COUNTY',445,241],['KELLY COUNTY',372,475],['LEONARD COUNTY',613,431],['VICE-DALE COUNTY',632,688],['MARIANA COUNTY',361,875]],
+  ciudad:[
+    ['VICE CITY',585,623],['VICE BEACH',746,586],['PORT GELLHORN',265,428],['AMBROSIA',487,429],['HAMLET',491,821],['GRASSRIVERS',395,795],
+    ['BELVILLE',577,475],['CAPRI',254,633],['GRAYSON',334,262],['BONANZA',422,171],['MILLPORT',578,276],['WANING SANDS',648,388],
+    ['KEY LENTO',496,998],['WATSON BAY',378,844],['SOUTHWIND',286,1024],['DRAPER ISLAND',215,360]
+  ],
+  lugar:[
+    ['MOUNT KALAGA',436,272],['LAKE LEONIDA',530,376],['VCIA',491,682],['DOWNTOWN',615,641],['OCEAN BEACH',755,626],
+    ['WASHINGTON BEACH',759,533],['VINEWOOD BEACH',692,402],['PORT VICE CITY',706,667],['BAYSIDE',630,566],['MILE ZERO AIR STATION',242,1043]
+  ],
+  agua:[['Atlantic Ocean',767,382],['Gulf of Leonida',114,766]]
+};
+
 const path = (cls,d) => `<path class="${cls}" d="${d}"/>`;
 const landPath = () => [smooth(mainland),...islands.map((points) => smooth(points))].join('');
 const islandsPath = () => islands.map((points) => smooth(points)).join('');
