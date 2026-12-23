@@ -1,32 +1,34 @@
 id: S16a-reel-de-gameplay-s16a
-titulo: Puntúo mis maniobras con el buggy en GTA 6
+titulo: Nico puntúa mis maniobras con el buggy en GTA 6
 formato: reel
 redes:
 - instagram
 - youtube
 estado: programada
-fecha: 2026-12-16 20:30
+fecha: 2026-12-17 20:30
 tema_hashtag: '#GTA6Gameplay'
+personaje: true
 objetivo: comentar qué nota le dan a cada maniobra
 datos_usados: []
 capturas: []
 textos:
   instagram: |-
-    Puntúo mis maniobras con el buggy en GTA 6 📝
+    Nico puntúa mis maniobras con el buggy en GTA 6 📝
 
     Me llevo por delante el semáforo de la esquina (0/10), golpeo a un coche blanco al cambiar de carril (2/10), atajo por una valla metálica (1/10), adelanto con contacto (3/10) y aparco en los arbustos (0/10).
 
     ¿Qué nota le das tú? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
 
-    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa. Nico: Personaje creado con IA.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
   tiktok: 'Puntúo mis maniobras con el buggy en GTA 6 📝 Semáforo al suelo, una valla metálica fuera y aparcamiento
     en los arbustos (solo en el juego, eh). ¿Qué nota le das tú? Comenta 👇 #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida
-    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+    #GTA6Gameplay #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    Nico: Personaje creado con IA.'
   youtube: |-
-    Puntúo mis maniobras con el buggy en GTA 6 📝 Me llevo un semáforo, golpeo a un coche al cambiar de carril, atajo por una valla y aparco en los arbustos. ¿Qué nota le das tú? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
+    Nico, el streamer virtual de @gta6espa, puntúa mis maniobras con el buggy en GTA 6 📝 Me llevo un semáforo, golpeo a un coche al cambiar de carril, atajo por una valla y aparco en los arbustos. ¿Qué nota le das tú? Comenta 👇 Solo en el juego: en la vida real, despacio y con cabeza.
 
-    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa. Nico: Personaje creado con IA.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
 titulo_tiktok: 'Puntúo mis maniobras en GTA 6: choques con el buggy 📝'
 medios:
@@ -80,5 +82,79 @@ historial:
   estado: programada
   quien: Claude
   nota: 'Programada en Metricool (GTA6ESPA): instagram, youtube'
-titulo_youtube: 'Puntúo mis maniobras con el buggy en GTA 6 📝 #Shorts'
+- fecha: 2026-12-14 17:39
+  estado: disenada
+  quien: Claude
+  nota: v2 con Nico (cámara de streamer, gancho «Nico puntúa»)
+- fecha: 2026-12-14 17:44
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: devuelta v2 con Nico. 1) Quitar la ventana del gancho [0.3,1.5,12.75]: cascotes del semáforo por
+    el recuadro en 0,6-0,8 s y base del poste golpeado debajo en 1,0-1,4 s. 2) CARRIL: empezar en 3,62 ([3.62,4.37,19.1]);
+    en 3,52-3,57 el sedán golpeado sale por el recuadro. 3) Quitar la ventana APARCAR [9.6,10.45,7.65]: el poste
+    y la señal que tumba caen por el borde del recuadro en 9,6-10,0 s y, recortada desde 10,1, quedaría en 0,35
+    s. Ventanas 2,05-2,9 y cierre 12,77-15,17 ok. Gestos, pegatinas, logos, etiqueta y textos ok'
+- fecha: 2026-12-14 17:51
+  estado: disenada
+  quien: Claude
+  nota: 'v3: ventanas de Nico según el revisor'
+- fecha: 2026-12-14 17:53
+  estado: redactada
+  quien: Claude
+  nota: 'revisor v3: CARRIL [3.62,4.37] -> [3.72,4.35]: en 3,633 s aún sale el sedán golpeado por el recuadro y
+    en 3,667-3,70 s el humo del golpe; en 4,367 s ya ha cortado al plano siguiente y Nico tapa la rueda del buggy'
+- fecha: 2026-12-14 17:54
+  estado: disenada
+  quien: Claude
+  nota: 'v4: quitada la ventana CARRIL (con el margen del revisor quedaban 0,6 s)'
+- fecha: 2026-12-14 17:54
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: las 2 ventanas que quedan ya estaban aprobadas; se quita la única devuelta'
+- fecha: 2026-12-14 17:54
+  estado: subida
+  quien: Claude
+  nota: v con Nico
+- fecha: 2026-12-14 17:55
+  estado: programada
+  quien: Claude
+  nota: versión con Nico cambiada en Metricool, marcada IA
+- fecha: 2026-12-15 23:05
+  estado: disenada
+  quien: Claude
+  nota: música nueva de Pablo (Vice City Drift, desde el s 25)
+- fecha: 2026-12-15 23:09
+  estado: redactada
+  quien: Claude
+  nota: 'revisor (audio): pico true peak por encima de -1 dBTP (alimiter con level=true en efectos.py). Volver a
+    renderizar con alimiter=limit=0.8:level=disabled y comprobar <= -1 dBTP; LUFS, fundido, imagen y ausencia de
+    audio original OK'
+- fecha: 2026-12-15 23:18
+  estado: disenada
+  quien: Claude
+  nota: Música de Pablo «Vice City Drift» desde 25 s; audio normalizado a -14 LUFS, pico ≤ -1 dBTP
+- fecha: 2026-12-15 23:20
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: devuelta por audio. Pico real -0,98 dBTP (máx. -1) en el golpe de 9,1 s (canal derecho); loudnorm
+    de una pasada no garantiza TP tras el AAC. Rehacer la pasada desde la mezcla sin comprimir con loudnorm de dos
+    pasadas (linear) o alimiter level=disabled limit=0.8 tras loudnorm, objetivo <= -1,5 dBTP, y recortar el audio
+    a 15,167 s (ahora 15,233). Imagen ok'
+- fecha: 2026-12-15 23:21
+  estado: disenada
+  quien: Claude
+  nota: 'Audio rehecho: loudnorm TP -3, recortado a la duración del vídeo; -15,4 LUFS, pico -2,53 dBTP'
+- fecha: 2026-12-15 23:22
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok tras corregir audio (TP -2,53 dBTP, -15,36 LUFS, 15,17 s, 4,23 MB)'
+- fecha: 2026-12-15 23:23
+  estado: subida
+  quien: Claude
+  nota: Vídeo con «Vice City Drift» subido a Drive
+- fecha: 2026-12-15 23:23
+  estado: programada
+  quien: Claude
+  nota: Metricool actualizado con el vídeo nuevo (música de Pablo)
+titulo_youtube: 'Nico puntúa mis maniobras con el buggy en GTA 6 📝 #Shorts'
 portada: portada.jpg

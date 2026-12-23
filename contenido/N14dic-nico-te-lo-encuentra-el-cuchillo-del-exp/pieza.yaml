@@ -1,0 +1,97 @@
+id: N14dic-nico-te-lo-encuentra-el-cuchillo-del-exp
+titulo: 'Nico te lo encuentra: el cuchillo del explorador'
+formato: reel
+redes:
+- instagram
+- youtube
+estado: programada
+fecha: 2026-12-14 20:30
+tema_hashtag: '#GTA6Guia'
+objetivo: 'estreno de Nico (Pablo, 14/12): Nico presenta guías de ubicación de armas y coches; guardar (📌) y comentar'
+datos_usados:
+- 'Guía G15dic, solo pasos V (investigador, 12/12; Dexerto, GTABase y GameSpot): ve a Selkie Hole, una caseta con
+  cartel en Emerald Springs; coge el equipo de buceo y la linterna que hay junto a las escaleras; sumérgete y sigue
+  la cuerda guía amarilla por la cueva; el cuchillo del explorador está en la parte profunda de la cueva sumergida;
+  recompensa: el cuchillo del explorador'
+- 'LÉEME, Datos verificados 09/12: Cuchillo del explorador (Explorer''s Knife) · Dexerto + GTABase (la zona del
+  LÉEME no se usa: nada de «Ambrosia»)'
+capturas:
+- Places/Leonida Keys/Leonida_Keys_07.jpg
+- Places/Mount Kalaga National Park/Mount_Kalaga_National_Park_05.jpg
+- Places/Leonida Keys/Leonida_Keys_04.jpg
+textos:
+  instagram: |-
+    Os presento a Nico 👋 el streamer virtual de @gta6espa. Desde hoy te enseña dónde están las armas, los coches y los secretos de Leonida.
+
+    Empezamos con el cuchillo del explorador, escondido al fondo de una cueva bajo el agua 🤿 Ve a Selkie Hole, una caseta con cartel en Emerald Springs, y coge el equipo de buceo y la linterna que hay junto a las escaleras. Sumérgete y sigue la cuerda guía amarilla por la cueva: el cuchillo está en la parte profunda de la cueva sumergida 🔦
+
+    Guárdalo 📌 y comenta qué arma o coche quieres que Nico te encuentre ahora 👇
+
+    Fuentes: Dexerto, GTABase y GameSpot.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Nico: Personaje creado con IA.
+    #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+  youtube: |-
+    Nico, el streamer virtual de @gta6espa, te enseña dónde está el cuchillo del explorador de GTA 6: al fondo de una cueva sumergida 🤿 Cómo llegar, paso a paso. Guárdalo y comenta qué arma o coche quieres que busque ahora 👇
+
+    Fuentes: Dexerto, GTABase y GameSpot.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Nico: Personaje creado con IA.
+
+    #Shorts #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Guia
+  tiktok: 'Nico te enseña dónde está el cuchillo del explorador de GTA 6: al fondo de una cueva sumergida 🤿 Paso
+    a paso. GUÁRDALO 📌 y comenta qué arma o coche quieres ahora 👇 Fuentes: Dexerto, GTABase y GameSpot. Imágenes:
+    Rockstar Games · Cuenta fan · No oficial. Nico: Personaje creado con IA. #GTA6 #GTAVI #GTA6Español #ViceCity
+    #Leonida #GTA6Guia #parati'
+titulo_tiktok: Dónde está el cuchillo escondido bajo el agua de GTA 6 🤿
+medios:
+- N14dic-nico-te-lo-encuentra-el-cuchillo-del-exp.mp4
+drive: {}
+metricool: {}
+enlaces: {}
+notas: 'Estreno de Nico (Pablo, 14/12: Nico sobre todo en guías de ubicación de armas y coches). Vídeo = Reel-guía
+  G15dic (rama 603xil, revisado el 12/12) con la cámara de Nico arriba a la izquierda (trabajo/personaje/overlay.py,
+  ventanas vg15.json, y 130). Mismos datos V y capturas que G15dic. Sin voz de Nico.'
+historial:
+- fecha: 2026-12-14 17:46
+  estado: idea
+  quien: Claude
+  nota: creada
+- fecha: 2026-12-14 17:46
+  estado: aprobada
+  quien: Claude
+  nota: estreno de Nico pedido por Pablo hoy; guía G15dic ya verificada y revisada + cámara de Nico
+- fecha: 2026-12-14 17:46
+  estado: redactada
+  quien: Claude
+  nota: estreno de Nico pedido por Pablo hoy; guía G15dic ya verificada y revisada + cámara de Nico
+- fecha: 2026-12-14 17:46
+  estado: disenada
+  quien: Claude
+  nota: estreno de Nico pedido por Pablo hoy; guía G15dic ya verificada y revisada + cámara de Nico
+- fecha: 2026-12-14 17:48
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: DEVUELTA. 1) trabajo/personaje/vg15.json: la ventana del PASO 4 [13.3, 14.9, 16.95] arranca en
+    plena transición; en 13,33-13,47 s la cámara de Nico tapa la tarjeta SIGUIENTE de la diapositiva del PASO 3
+    que sale. Cambiar a [13.55, 14.9, 17.2] (origen +0,25 para mantener el gesto) y volver a pasar overlay.py. El
+    resto está bien: cámara sin tapar títulos, pasos ni cabecera; gestos sin números; sin logos; etiqueta en todos
+    los fotogramas; textos con datos V, crédito y Personaje creado con IA. Aviso: G15dic (el mismo vídeo sin Nico)
+    está programada el 15/12 18:00 en IG+TT+YT'
+- fecha: 2026-12-14 17:49
+  estado: disenada
+  quien: Claude
+  nota: 'v2: ventana del PASO 4 desde 13,55 s (pedido del revisor)'
+- fecha: 2026-12-14 17:49
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: único fallo (ventana PASO 4 sobre la tarjeta SIGUIENTE) corregido como indicó; comprobado 13,37-13,6
+    s a 30 fps'
+- fecha: 2026-12-14 17:50
+  estado: subida
+  quien: Claude
+  nota: subida a Drive
+- fecha: 2026-12-14 17:50
+  estado: programada
+  quien: Claude
+  nota: estreno de Nico, 14/12 20:30 IG+Short, marcado IA
+personaje: true
+titulo_youtube: 'Nico te lo encuentra: el cuchillo escondido bajo el agua de GTA 6 🤿 #Shorts'
