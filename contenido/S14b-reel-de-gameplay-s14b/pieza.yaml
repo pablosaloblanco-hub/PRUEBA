@@ -1,32 +1,34 @@
 id: S14b-reel-de-gameplay-s14b
-titulo: 'Puntúo mis maniobras en GTA 6: césped, trompo y adelantamiento'
+titulo: 'Nico puntúa mis maniobras en GTA 6: césped, trompo y adelantamiento'
 formato: reel
 redes:
 - instagram
 - youtube
 estado: programada
-fecha: 2026-12-14 20:30
+fecha: 2026-12-15 20:30
 tema_hashtag: '#GTA6Gameplay'
+personaje: true
 objetivo: comentar qué nota le dan (formato «Puntúo mis maniobras»)
 datos_usados: []
 capturas: []
 textos:
   instagram: |-
-    Puntúo mis maniobras en GTA 6 🏎️
+    Nico puntúa mis maniobras en GTA 6 🏎️
 
-    Atajo por el césped: 7/10. Trompo junto a la salida: 5/10. Adelantar entre dos coches en la autopista: 0/10, me llevo los dos por delante y se abre la tapa del motor 💀
+    Nico, el streamer virtual de la cuenta, reacciona y pone nota a lo que pasa en mis partidas. Atajo por el césped: 7/10. Trompo junto a la salida: 5/10. Adelantar entre dos coches en la autopista: 0/10, me llevo los dos por delante y se abre la tapa del motor 💀
 
     ¿Qué nota le das tú? Comenta 👇 Solo en el juego.
 
-    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa. Nico: Personaje creado con IA.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
   tiktok: 'Puntúo mis maniobras en GTA 6 🏎️ Atajo por el césped 7/10, trompo 5/10 y adelantar entre dos coches 0/10
     💀 ¿Qué nota le das tú? Comenta 👇 (solo en el juego) #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay
-    #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.'
+    #parati · Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa. Nico: Personaje
+    creado con IA.'
   youtube: |-
-    Puntúo mis maniobras en GTA 6 🏎️ Atajo por el césped 7/10, trompo junto a la salida 5/10 y adelantar entre dos coches en la autopista 0/10: me llevo los dos por delante y se abre la tapa del motor 💀 ¿Qué nota le das tú? Comenta 👇 Solo en el juego.
+    Nico, el streamer virtual de @gta6espa, puntúa mis maniobras en GTA 6 🏎️ Atajo por el césped 7/10, trompo junto a la salida 5/10 y adelantar entre dos coches en la autopista 0/10: me llevo los dos por delante y se abre la tapa del motor 💀 ¿Qué nota le das tú? Comenta 👇 Solo en el juego.
 
-    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa.
+    Imágenes: Rockstar Games · Cuenta fan · No oficial. Gameplay grabado en PS5 por @gta6espa. Nico: Personaje creado con IA.
     #GTA6 #GTAVI #GTA6Español #ViceCity #Leonida #GTA6Gameplay #Shorts
 titulo_tiktok: Puntúo mis maniobras en GTA 6 con un superdeportivo 🏎️
 medios:
@@ -76,5 +78,34 @@ historial:
   estado: programada
   quien: Claude
   nota: 'Programada en Metricool (GTA6ESPA): instagram, youtube'
-titulo_youtube: 'Puntúo mis maniobras en GTA 6: ¿cuál es peor? 💀 #Shorts'
+- fecha: 2026-12-14 17:27
+  estado: revisada
+  quien: Claude
+  nota: x
+- fecha: 2026-12-14 17:29
+  estado: redactada
+  quien: Claude
+  nota: 'revisor: devuelta. Nico tapa el roce del gancho (0,4-1,0 s); cierre con REPETICIÓN + pregunta + cámara
+    (16,6-18,77 s); gestos con dedos que contradicen 7/10 y 0/10'
+- fecha: 2026-12-14 17:31
+  estado: disenada
+  quien: Claude
+  nota: 'v3 con Nico: cámara fuera del roce (1,1 s), gestos sin números en 7/10 y 0/10, REPETICIÓN acaba antes del
+    cierre'
+- fecha: 2026-12-14 17:33
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok v3. Nico entra en 1,1 s, tras el roce (comparado a 10 fps con sin_nico_v1); golpe al sedán
+    blanco y chispas visibles. Gestos sin números (puños en 7/10, señala abajo en 0/10). REPETICIÓN acaba en 16,45
+    s, antes del cierre: como mucho 1 pegatina + cámara. Sin logos en la cámara. Menor: 1 fotograma de marco sin
+    Nico o Nico sin marco al entrar/salir de cada ventana (overlay.py), imperceptible.'
+- fecha: 2026-12-14 17:35
+  estado: subida
+  quien: Claude
+  nota: v3 con Nico subida a Drive
+- fecha: 2026-12-14 17:35
+  estado: programada
+  quien: Claude
+  nota: 'v3 con Nico: vídeo y textos cambiados en Metricool (IG y Short 20:30), marcado como IA'
+titulo_youtube: 'Nico puntúa mis maniobras en GTA 6: ¿cuál es peor? 💀 #Shorts'
 portada: portada.jpg

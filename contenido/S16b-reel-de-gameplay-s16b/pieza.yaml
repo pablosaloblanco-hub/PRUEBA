@@ -80,5 +80,32 @@ historial:
   estado: programada
   quien: Claude
   nota: 'Programada en Metricool (GTA6ESPA): instagram, tiktok, youtube'
+- fecha: 2026-12-15 23:05
+  estado: disenada
+  quien: Claude
+  nota: música nueva de Pablo (Vice City Drift, desde el s 25)
+- fecha: 2026-12-15 23:09
+  estado: redactada
+  quien: Claude
+  nota: 'revisor (audio): pico true peak por encima de -1 dBTP (alimiter con level=true en efectos.py). Volver a
+    renderizar con alimiter=limit=0.8:level=disabled y comprobar <= -1 dBTP; LUFS, fundido, imagen y ausencia de
+    audio original OK'
+- fecha: 2026-12-15 23:18
+  estado: disenada
+  quien: Claude
+  nota: Música de Pablo «Vice City Drift» desde 25 s; audio normalizado a -14 LUFS, pico ≤ -1 dBTP
+- fecha: 2026-12-15 23:20
+  estado: revisada
+  quien: Claude
+  nota: 'revisor: ok tras loudnorm. -14,7 LUFS / pico real -1,51 dBTP, 6,71 MB, vídeo 15,43 s / audio 15,40 s, sin
+    cortes ni silencios; imagen sin cambios'
+- fecha: 2026-12-15 23:23
+  estado: subida
+  quien: Claude
+  nota: Vídeo con «Vice City Drift» subido a Drive
+- fecha: 2026-12-15 23:23
+  estado: programada
+  quien: Claude
+  nota: Metricool actualizado con el vídeo nuevo (música de Pablo)
 titulo_youtube: 'Expectativa vs realidad llevando un paquete en GTA 6 📦 #Shorts'
 portada: portada.jpg

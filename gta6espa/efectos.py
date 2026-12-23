@@ -10,7 +10,7 @@ Se describe con un guion JSON (ver `docs/guion-efectos.md`):
   "titulo": "LOS CHOQUES MÁS TONTOS 💀",  # cuadrado: arriba todo el vídeo; limpio: solo como gancho inicial
   "gancho": {"texto": "¿SE PUEDE SALTAR ESTO? 🤯", "dur": 2.0},   # texto grande de los primeros segundos
   "credito_video": "",                    # pie de crédito dentro del vídeo: vacío con gameplay propio de Pablo
-  "musica": "trabajo/<id>/musica.m4a", "volumen_musica": 0.45,
+  "musica": "trabajo/<id>/musica.m4a", "volumen_musica": 0.45, "musica_inicio": 0,
   "tramos": [
     {"inicio": 1712.4, "fin": 1716.0, "velocidad": 1.0, "recorte": [0.22, 0, 0.78, 1],
      "zoom": [[1.6, 0.5, 1.35]], "temblor": [[1.6, 0.5, 14]], "destello": [1.6],
@@ -586,7 +586,8 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
             entradas += ["-i", str(ruta(guion["musica"]))]
             vol = guion.get("volumen_musica", 0.45)
             fundido = max(total - 1.2, 0)
-            filtros.append(f"[{n_in}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume={vol},"
+            ini = float(guion.get("musica_inicio", 0))  # segundo de la canción donde empieza
+            filtros.append(f"[{n_in}:a]atrim={ini:.3f}:{ini + total:.3f},asetpts=PTS-STARTPTS,volume={vol},"
                            f"afade=t=out:st={fundido:.3f}:d=1.2[mus]")
             pistas.append("[mus]")
             n_in += 1
@@ -618,9 +619,9 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
         audio_kbps = 0
         if pistas:
             filtros.append("".join(pistas) + f"amix=inputs={len(pistas)}:normalize=0:duration=longest,"
-                           f"atrim=0:{total:.3f},alimiter=limit=0.9[a]")
-            mapas += ["-map", "[a]", "-c:a", "aac", "-b:a", "160k"]
-            audio_kbps = 160
+                           f"atrim=0:{total:.3f},alimiter=limit=0.8:level=disabled[a]")
+            mapas += ["-map", "[a]", "-c:a", "aac", "-b:a", "192k"]
+            audio_kbps = 192
         f = reglas()["formatos"]
         limite_bits = f["tamano_max_mb"] * 8_000_000 * 0.93
         salida = Path(salida)
@@ -639,11 +640,28 @@ def montar(ruta_guion: Path, salida: Path) -> Path:
             subprocess.run(cmd, check=True)
             if salida.stat().st_size <= f["tamano_max_mb"] * 1_000_000:
                 break
+        if pistas:
+            normalizar_audio(salida)
         (salida.with_suffix(".tramos.json")).write_text(
             json.dumps({"total_s": round(total, 2), "inicios": [round(x, 2) for x in inicios]}, indent=1))
         return salida
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def normalizar_audio(video: Path) -> Path:
+    """Deja el audio del vídeo terminado en unos -14 LUFS y con picos reales por debajo de -1 dBTP.
+
+    Se hace en una pasada aparte sobre el archivo final (el vídeo se copia tal cual): dentro de la cadena de `montar`
+    el limitador no basta, porque los picos reales vuelven a pasar de 0 dBTP al codificar en AAC (lección del 15/12).
+    """
+    video = Path(video)
+    tmp = video.with_name(video.stem + ".norm" + video.suffix)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-map", "0:v", "-map", "0:a", "-c:v", "copy",
+                    "-af", "loudnorm=I=-14.5:TP=-3:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+                    "-shortest", "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(video)
+    return video
 
 
 def portada(video: Path, texto: str, salida: Path, t: float = 1.0, color: str = "#ffd400", zona_juego: bool = True) -> Path:
