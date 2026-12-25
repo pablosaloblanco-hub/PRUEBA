@@ -12,6 +12,7 @@ import { avisoDe, capaMapa, cargarMapa } from './mapa-oficial.js';
 import { escenaRegion, scene } from './postales.js';
 import { sustituidas } from './atlas-ronda3-ajustes.js';
 import { creditoDatos, enlaceDatos } from './capas.js';
+import { coincide, variantes } from './nombres.js';
 
 const icons = {
   phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -239,10 +240,11 @@ function normalize(text) {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
 }
 
+// Con los alias de nombres.js: «Cayo Lento» encuentra también lo que dice «Key Lento».
 function matching(entry, query) {
   const code = safeMode ? '' : entry.code ?? '';
   const haystack = normalize(`${entry.rawTitle ?? entry.title} ${entry.region} ${groups[entry.type].label} ${entry.subtype ?? ''} ${entry.rawBody ?? entry.body} ${code}`);
-  return normalize(query).split(/\s+/).every((token) => haystack.includes(token));
+  return coincide(haystack,variantes(normalize(query)));
 }
 
 function byGroup(arr) {
@@ -333,9 +335,9 @@ const buscarPunto = (id) => index.get(id) ?? puntosCapas.get(id);
 const estilo = (entry) => entry.gv ? entry.capa.grupo : groups[entry.type];
 const iconoDe = (entry) => entry.gv ? entry.capa.icono : glyph(entry,groups[entry.type].icon);
 
-function coincideCapa(punto, tokens) {
+function coincideCapa(punto, lista) {
   const texto = punto.buscar ??= normalize(`${punto.rawTitle} ${punto.capa.rawNombre} ${punto.capa.grupo.nombre} ${punto.rawBody}`);
-  return tokens.every((token) => texto.includes(token));
+  return coincide(texto,lista);
 }
 
 // Lo que se pinta de las capas con los filtros del panel. Las capas no tienen
@@ -345,12 +347,12 @@ function filtrarCapas() {
   capasVisibles = [];
   if (capasDatos && !activeRoute && !region.value && !onlySaved && !officialOnly.checked && mapEvidence.value !== 'confirmed') {
     const query = normalize(input.value);
-    const tokens = query ? query.split(/\s+/) : [];
+    const lista = query ? variantes(query) : null;
     for (const capa of capasDatos.capas) {
       if (!capaActiva(capa)) continue;
       for (const punto of capa.puntos) {
         if ((punto.ficha && index.has(punto.ficha)) || !puntoDisponible(punto) || (onlyUnvisited && opened.has(punto.id))) continue;
-        if (tokens.length && !coincideCapa(punto,tokens)) continue;
+        if (lista && !coincideCapa(punto,lista)) continue;
         capasVisibles.push(punto);
       }
     }
@@ -411,10 +413,10 @@ function refresh(keepList = false) {
     (!officialOnly.checked || entry.mapped) && evidenceMatches(entry,mapEvidence.value) && matching(entry,input.value));
   filtered = facets.filter((entry) => active.has(entry.type));
   if (input.value.trim() && !activeRoute) {
-    const query = normalize(input.value);
+    const frases = variantes(normalize(input.value)).map((variante) => variante.texto);
     const rank = (entry) => {
       const title = normalize(entry.rawTitle ?? entry.title);
-      return title === query ? 0 : title.startsWith(query) ? 1 : title.includes(query) ? 2 : 3;
+      return Math.min(...frases.map((query) => title === query ? 0 : title.startsWith(query) ? 1 : title.includes(query) ? 2 : 3));
     };
     filtered.sort((a,b) => rank(a) - rank(b));
   }
@@ -828,7 +830,7 @@ let labelMode;
 function renderLabels(modo) {
   labelMode = modo;
   labelsTiles = modo === 'juego';
-  labelPoints = modo === 'juego' ? Object.entries(rotulosMapa).flatMap(([nivel,lista]) => lista.map(([texto,x,y]) => [texto,x,y,nivel])) : modo === 'propio' ? regionLabels : [];
+  labelPoints = modo === 'juego' ? Object.entries(rotulosMapa).flatMap(([nivel,lista]) => lista.map(([texto,x,y,principal]) => [texto,x,y,nivel,principal])) : modo === 'propio' ? regionLabels : [];
   el('#labels-toggle').hidden = modo === 'poster';
   // «Condado de …» (condados y subregiones) se parte en dos líneas en pantallas
   // estrechas (style.css, .corte).
@@ -846,10 +848,13 @@ function measureLabels() {
   const frame = map.getBoundingClientRect();
   const toolbar = el('.map-toolbar')?.getBoundingClientRect();
   const credits = el('.map-credits')?.getBoundingClientRect();
+  // La brújula de la esquina: ningún rótulo se pinta debajo.
+  const compass = el('.compass')?.getBoundingClientRect();
   return labelSizes = {
     sizes,
     top:Math.max(8,toolbar?.height ? toolbar.bottom - frame.top + 4 : 57),
-    bottom:Math.min(camera.height - 4,credits?.height ? credits.top - frame.top - 2 : camera.height - 26)
+    bottom:Math.min(camera.height - 4,credits?.height ? credits.top - frame.top - 2 : camera.height - 26),
+    brujula:compass?.width ? {left:compass.left - frame.left,right:compass.right - frame.left,top:compass.top - frame.top,bottom:compass.bottom - frame.top} : null
   };
 }
 // Tramos de zoom de cada nivel (zoom relativo al inicial, 1 = 100 %), como en
@@ -859,15 +864,20 @@ function measureLabels() {
 // y las bahías, lagos y ríos («aguas»), solo de cerca, y el océano y el golfo
 // («agua») se quedan hasta que se acerca mucho. Si dos rótulos se tocan, se
 // oculta el de nivel más bajo (orden: condado, ciudad, zona, agua, lugar,
-// aguas), y ninguno se pinta bajo los botones de zoom ni fuera de la franja
-// libre. Los condados son zonas: se desplazan un poco para caber en pantalla o
-// no quedar bajo los botones.
+// aguas), y ninguno se pinta bajo los botones de zoom o la brújula ni fuera de
+// la franja libre. Dentro de cada nivel manda el orden de mapa.js (los lugares van por
+// importancia: primero los grandes sitios y al final las islas y los cayos), y
+// los lugares marcados «principal» (el aeropuerto, la base aérea y el centro)
+// van por delante de las ciudades. Los condados son zonas: se desplazan un
+// poco para caber en pantalla o no quedar bajo los botones.
 const tramosRotulo = {condado:[0,1.5],zona:[1.5,3.2],ciudad:[1.3,Infinity],agua:[0,2.6],lugar:[2.3,Infinity],aguas:[2.3,Infinity]};
-const prioridadRotulo = {condado:0,ciudad:1,zona:2,agua:3,lugar:4,aguas:5};
+const prioridadRotulo = {condado:0,principal:.5,ciudad:1,zona:2,agua:3,lugar:4,aguas:5};
+const prioridadDe = ([,,,nivel,principal]) => prioridadRotulo[principal ?? nivel];
 function placeLabels(medidas, controls) {
-  labelOrder ??= labels.map((label,i) => i).sort((a,b) => prioridadRotulo[labelPoints[a][3]] - prioridadRotulo[labelPoints[b][3]] || a - b);
+  labelOrder ??= labels.map((label,i) => i).sort((a,b) => prioridadDe(labelPoints[a]) - prioridadDe(labelPoints[b]) || a - b);
   const ratio = camera.z / camera.base;
-  const placed = controls ? [controls] : [];
+  // Cajas reservadas: los botones de zoom y la brújula.
+  const placed = [controls,medidas?.brujula].filter(Boolean);
   const pad = 3;
   for (const i of labelOrder) {
     const [,x,y,nivel] = labelPoints[i];

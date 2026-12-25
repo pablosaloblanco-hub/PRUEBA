@@ -5,6 +5,7 @@
 // `spoiler`) y «+18».
 import { destacadas, foto } from './medios.js';
 import { escapeText } from './routes.js';
+import { coincide, variantes } from './nombres.js';
 
 const el = (selector, root = document) => root.querySelector(selector);
 const normal = (text) => String(text ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[’']/g,"'").trim();
@@ -150,14 +151,16 @@ export function iniciarCatalogos(ctx) {
       cerrar();
       return;
     }
-    const tokens = query.split(/\s+/);
+    // Con los alias de nombres.js («Cayo Lento» encuentra «Key Lento»).
+    const consultas = variantes(query);
+    const frases = consultas.map((variante) => variante.texto);
     const rank = (item) => {
       const title = normal(item.titulo);
-      return title.startsWith(query) ? 0 : title.includes(query) ? 1 : 2;
+      return Math.min(...frases.map((frase) => title.startsWith(frase) ? 0 : title.includes(frase) ? 1 : 2));
     };
     // Al rehacer la lista (por ejemplo, cuando llega el catálogo) se conserva la opción marcada.
     const previa = activa >= 0 ? opciones[activa] : null;
-    const encontrados = indice().filter((item) => tokens.every((token) => item.clave.includes(token)));
+    const encontrados = indice().filter((item) => coincide(item.clave,consultas));
     const grupos = Object.keys(limites).map((tipo) => {
       const lista = encontrados.filter((item) => item.tipo === tipo).sort((a,b) => rank(a) - rank(b) || Boolean(b.mapa) - Boolean(a.mapa) || a.titulo.localeCompare(b.titulo,'es'));
       return [tipo,lista.slice(0,limites[tipo]),lista.length];
@@ -170,7 +173,7 @@ export function iniciarCatalogos(ctx) {
       ${lista.map((item) => {
         const i = opciones.indexOf(item);
         return `<div role="option" id="opcion-${i}" class="resultado" data-opcion="${i}" aria-selected="false" style="--accent:${item.color}">
-          <span class="resultado-icono">${icon(item.icono)}</span><span class="resultado-texto"><strong>${resaltar(item.titulo,tokens)}</strong><small>${escapeText(item.sub)}</small></span>${icon('chevron-right')}</div>`;
+          <span class="resultado-icono">${icon(item.icono)}</span><span class="resultado-texto"><strong>${resaltar(item.titulo,consultas)}</strong><small>${escapeText(item.sub)}</small></span>${icon('chevron-right')}</div>`;
       }).join('')}</div>`).join('') + (cargando ? '<p class="resultado-nota">Cargando armas, vehículos, canciones y personajes…</p>' : '')
       : `<p class="resultado-vacio">${cargando ? 'Buscando en todos los catálogos…' : `No hay resultados para «${escapeText(campo.value.trim())}» con los filtros actuales.`}</p>`;
     caja.hidden = false;
@@ -181,14 +184,27 @@ export function iniciarCatalogos(ctx) {
     if (misma >= 0) marcar(misma);
   }
 
-  function resaltar(texto,tokens) {
-    let html = escapeText(texto);
-    const plano = normal(texto);
-    // Resalta el primer token si coincide tal cual (sin tildes no se resalta).
-    const token = tokens[0];
-    const at = plano.indexOf(token);
-    if (at >= 0 && plano.length === texto.length) html = `${escapeText(texto.slice(0,at))}<mark>${escapeText(texto.slice(at,at + token.length))}</mark>${escapeText(texto.slice(at + token.length))}`;
-    return html;
+  // Resalta lo primero que coincide: el nombre del sitio en la forma que trae
+  // el título («Key Lento» al buscar «Cayo Lento») o, si no, la primera
+  // palabra buscada. Cada letra se normaliza por separado para volver a su
+  // sitio del título (las tildes y el «·» no descuadran el resaltado).
+  function resaltar(texto,consultas) {
+    let plano = '';
+    const sitio = [];
+    let desde = 0;
+    for (const letra of texto) {
+      const parte = letra.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[’']/g,"'");
+      for (let i = 0; i < parte.length; i++) sitio.push([desde,desde + letra.length]);
+      desde += letra.length;
+      plano += parte;
+    }
+    for (const trozo of [...consultas.flatMap((variante) => variante.formas),consultas[0].palabras[0]].filter(Boolean)) {
+      const at = plano.indexOf(trozo);
+      if (at < 0) continue;
+      const [inicio,fin] = [sitio[at][0],sitio[at + trozo.length - 1][1]];
+      return `${escapeText(texto.slice(0,inicio))}<mark>${escapeText(texto.slice(inicio,fin))}</mark>${escapeText(texto.slice(fin))}`;
+    }
+    return escapeText(texto);
   }
 
   function cerrar() {
@@ -364,9 +380,9 @@ export function iniciarCatalogos(ctx) {
   function filtrar(nombre) {
     const cfg = config[nombre];
     const st = estado[nombre];
-    const tokens = normal(st.q).split(/\s+/).filter(Boolean);
+    const consultas = variantes(normal(st.q));
     const base = cfg.lista().filter((item) => (!st.tipo || item.tipo === st.tipo) && (!st.mapa || (item.ficha && ctx.fichaVisible(item.ficha))) &&
-      tokens.every((token) => normal(`${item.nombre} ${item.clase} ${item.detalle}`).includes(token)));
+      coincide(normal(`${item.nombre} ${item.clase} ${item.detalle}`),consultas));
     // Primero lo que tiene ubicación (destacados y variantes únicas), luego el resto.
     const peso = (item) => item.ficha ? 0 : 1;
     return {base,lista:base.filter((item) => (!st.clase || item.clase === st.clase) && visible(item)).sort((a,b) => peso(a) - peso(b))};

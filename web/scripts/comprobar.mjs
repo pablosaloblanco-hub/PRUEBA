@@ -1438,6 +1438,105 @@ async function ampliacion(browser) {
   await context.close();
 }
 
+// Búsqueda con los nombres del mapa del juego (alias de src/nombres.js): los
+// rótulos dicen «CAYO LENTO», «AIVC» o «BASE AÉREA MILE ZERO» y las fichas, como
+// sus fuentes, «Key Lento» o «Mile Zero Air Station». Las dos formas dan lo
+// mismo en el buscador del mapa y en el del inicio. El aeropuerto ya se llama
+// AIVC en los textos, salvo «VCIA Takedown», que es el nombre de una misión.
+// También, la pistola 1922 de Martha y la cabaña de Moreau (petición 10, 25/12).
+async function nombresDelMapa(browser) {
+  const {armas,vehiculos,fichasCatalogo} = await import('../src/catalogo.js');
+  const ronda = await import('../src/atlas-ronda3.js');
+  const {ronda3} = ronda;
+  const gtavimap = JSON.parse(readFileSync(new URL('../src/datos/gtavimap-fase1.json',import.meta.url),'utf8'));
+  const puntos = gtavimap.capas.flatMap((capa) => capa.puntos);
+  // En los textos en español del catálogo el aeropuerto es «(AIVC)»; los
+  // nombres propios en inglés del juego («VCIA Takedown» y los saltos «VCIA
+  // Concourse»… de GTAVIMap) se quedan como están.
+  const textos = [...armas,...vehiculos].map((item) => item.detalle).concat(fichasCatalogo.map((fila) => fila[6]));
+  const aeropuerto = textos.map((texto) => /aeropuerto \((AIVC|VCIA)\)/.exec(texto)?.[1]).filter(Boolean);
+  const vcia = textos.filter((texto) => /\bVCIA\b/.test(texto));
+  const puntosVcia = puntos.filter((punto) => /\bVCIA\b/.test(punto[3])).length;
+  check(aeropuerto.length > 0 && aeropuerto.every((forma) => forma === 'AIVC') && vcia.length === 1 && vcia[0].includes('«VCIA Takedown»')
+    && puntosVcia > 0 && !puntos.some((punto) => /\bAIVC\b/.test(punto[3])),
+    `nombres del mapa: el catálogo dice «aeropuerto (AIVC)» en ${aeropuerto.length} textos y ninguno «(VCIA)»; «VCIA Takedown» y los ${puntosVcia} puntos «VCIA …» de GTAVIMap siguen con su nombre del juego`);
+  const fichaMartha = fichasCatalogo.find(([id]) => id === 'arma-marthas-1922');
+  const tarjetaMartha = armas.find((arma) => arma.ficha === 'arma-marthas-1922');
+  const cabana = ronda3.find(([id]) => id === 'scan-outlaws-cabin');
+  const enlazados = puntos.filter((punto) => ['arma-marthas-1922','scan-outlaws-cabin'].includes(punto[7]));
+  check(fichaMartha[8].capitulo === 3 && tarjetaMartha?.capitulo === 3 && cabana[8].capitulo === 3
+    && enlazados.length === 2 && enlazados.every((punto) => punto[4] === 3),
+    `nombres del mapa: la Martha’s 1922 y el escaneo de Outlaw’s Cabin van en el capítulo 3, también sus ${enlazados.length} puntos de GTAVIMap`);
+  // El mismo texto verificado (25/12) en la ficha y la tarjeta del catálogo y en
+  // la fila de Gemini, y el mismo nombre en español de la cabaña en el escaneo.
+  const filaGemini = /\['martha-1922', '[^']*', '[^']*', \w+, '([^']*)'/.exec(readFileSync(new URL('../src/atlas-gemini.js',import.meta.url),'utf8'))?.[1];
+  check(Boolean(filaGemini) && filaGemini === fichaMartha[6] && fichaMartha[6] === tarjetaMartha.detalle
+    && fichaMartha[6].includes('Cabaña de los forajidos (Outlaw’s Cabin)') && cabana[6].startsWith('Cabaña de los forajidos'),
+    'nombres del mapa: la Martha’s 1922 dice lo mismo en catalogo.js (ficha y tarjeta) y en atlas-gemini.js, y la cabaña se llama «Cabaña de los forajidos» también en su escaneo');
+
+  // Para comprobar los resultados sin repetir la lógica del buscador: el texto
+  // de cada ficha y de cada punto de GTAVIMap, como lo busca app.js.
+  const datos = await import('../src/data.js');
+  const fijas = [...datos.entries,...datos.sumarRonda3(ronda)];
+  const vistas = new Set(fijas.map((entry) => entry.id));
+  const conCatalogo = [...fijas,...fichasCatalogo.filter(([id]) => !vistas.has(id)).map(datos.ficha)];
+  const porId = new Map([...conCatalogo,...datos.sumarGemini(await import('../src/atlas-gemini.js'),conCatalogo)].map((entry) => [entry.id,entry]));
+  const plano = (texto) => String(texto ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  const textoFicha = (entry) => plano(`${entry.title} ${entry.region} ${datos.groups[entry.type].label} ${entry.subtype ?? ''} ${entry.body} ${entry.code ?? ''}`);
+  const nombreGrupo = new Map(gtavimap.grupos.map(([id,nombre]) => [id,nombre]));
+  const textosPuntos = gtavimap.capas.flatMap((capa) => capa.puntos.map((punto) => plano(`${punto[3]} ${capa.nombre} ${nombreGrupo.get(capa.grupo)} ${punto[6] ?? ''}`)));
+
+  const context = await browser.newContext({viewport:{width:1280,height:800}});
+  const page = await context.newPage();
+  const done = watch(page,'nombres del mapa');
+  await page.goto(base + '/#explorar');
+  await page.waitForSelector('html[data-catalogo="listo"] .map-point');
+  await page.waitForSelector('html[data-capas="listo"]');
+  const buscar = async (texto) => {
+    await buscarEn(page,texto);
+    await page.waitForTimeout(150);
+    return [Number(await page.locator('#result-total').textContent()),await page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id)),
+      numero(await page.locator('#capas-total').textContent())];
+  };
+  for (const [delMapa,deFichas,id] of [['Cayo Lento','Key Lento','key-lento'],['AIVC','VCIA','vcia'],['Base aérea Mile Zero','Mile Zero Air Station','mile-zero']]) {
+    const [total,ids,puntosMapa] = await buscar(delMapa);
+    const [totalFichas,,puntosFichas] = await buscar(deFichas);
+    check(total > 0 && total === totalFichas && ids[0] === id && puntosMapa === puntosFichas,
+      `nombres del mapa: en el mapa, «${delMapa}» da ${total} fichas y ${puntosMapa} puntos, lo mismo que «${deFichas}» (${totalFichas} y ${puntosFichas}), con «${id}» la primera`);
+  }
+  // Fichas que nombran el sitio con otras palabras («Gellhorn International
+  // Raceway», «del sur del condado de Vice-Dale», «hangar del aeropuerto
+  // (AIVC)»): la frase seguida no las pierde, si se ven con los filtros de inicio.
+  for (const [consulta,ids] of [['Gellhorn Raceway',['raceway-jump']],['Condado de Vice-Dale Sur',['antenna-nest']],['AIVC',['love-fist-shamal','love-fist-youga']]]) {
+    const visibles = ids.filter((id) => porId.get(id)?.capitulo === 1 && !porId.get(id).adulto);
+    const [total,encontradas] = await buscar(consulta);
+    check(visibles.every((id) => encontradas.includes(id)),
+      `nombres del mapa: «${consulta}» (${total} fichas) encuentra ${ids.join(' y ')} (${visibles.length} de ${ids.length} visibles con «Sin spoilers»)`);
+  }
+  // Sin falsos positivos (revisor-web, 25/12): un nombre de la lista se busca
+  // como frase seguida, no como palabras sueltas en cualquier parte («river»
+  // dentro de Grassrivers, «puerto» dentro de «aeropuerto» o «portátil»).
+  for (const [consulta,formas] of [['Bahía de Leónida',['bahia de leonida','leonida bay']],['Río Pelican',['rio pelican','pelican river']],['Puerto de Vice City',['puerto de vice city','port vice city']]]) {
+    const [total,ids,puntosVistos] = await buscar(consulta);
+    const ajenas = ids.filter((id) => !porId.has(id) || !formas.some((forma) => textoFicha(porId.get(id)).includes(forma)));
+    const posibles = textosPuntos.filter((texto) => formas.some((forma) => texto.includes(forma))).length;
+    check(ids.length === total && !ajenas.length && puntosVistos <= posibles,
+      `nombres del mapa: «${consulta}» solo trae lo que nombra ese sitio (${total} fichas y ${puntosVistos} puntos, de ${posibles} posibles)${ajenas.length ? ' → otros sitios: ' + ajenas.join(', ') : ''}`);
+  }
+  await buscarEn(page,'');
+  await page.goto(base + '/');
+  await page.reload();
+  await inicioListo(page);
+  await page.locator('#buscar-todo').fill('Cayo Lento');
+  await page.waitForSelector('#buscar-resultados [role="option"]');
+  const sitios = await page.locator('#buscar-resultados [role="group"][aria-label="Sitios del mapa"] [role="option"] strong').allTextContents();
+  const resaltados = await page.locator('#buscar-resultados [role="group"][aria-label="Sitios del mapa"] [role="option"] strong mark').allTextContents();
+  check(sitios.includes('Key Lento') && resaltados.length > 0 && resaltados.every((texto) => texto === 'Key Lento'),
+    `nombres del mapa: en el buscador del inicio, «Cayo Lento» encuentra Key Lento (${sitios.slice(0,3).join(', ')}…) y resalta «${resaltados[0]}»`);
+  done();
+  await context.close();
+}
+
 // Informe de Gemini (21/12) en el Atlas v4: 105 de sus 107 filas ya están en el
 // catálogo (catalogo.js y atlas-ronda3.js) y no se repiten; las 2 que faltaban
 // llegan con él como «Pendiente de verificación · 1 fuente», junto a su ancla.
@@ -2506,6 +2605,7 @@ const rotulosVisibles = (page) => page.evaluate(() => {
   return {
     textos:shown.map((rotulo) => rotulo.texto),niveles:[...new Set(shown.map((rotulo) => rotulo.nivel))],pisados,
     bajoBotones:shown.filter((rotulo) => overlap(rotulo,controls)).map((rotulo) => rotulo.texto),
+    bajoBrujula:shown.filter((rotulo) => overlap(rotulo,caja(document.querySelector('.compass')))).map((rotulo) => rotulo.texto),
     fuera:shown.filter((rotulo) => rotulo.left < view.left || rotulo.right > view.right).map((rotulo) => rotulo.texto),
     visibilidad:getComputedStyle(document.querySelector('#map-labels')).visibility
   };
@@ -2526,6 +2626,37 @@ const ruedaSobre = async (page, texto, veces) => {
   await page.waitForTimeout(500);
   return rotulosVisibles(page);
 };
+// Arrastra el mapa (en pasos que empiezan dentro de la franja libre, para no
+// tocar la hoja del panel en el móvil) hasta dejar un rótulo en medio de ella.
+async function centrarRotulo(page, texto) {
+  const franja = await page.evaluate(() => {
+    const mapa = document.querySelector('#viewport').getBoundingClientRect();
+    const controles = document.querySelector('.control-stack').getBoundingClientRect();
+    return {left:mapa.left,right:Math.min(mapa.right,controles.left),top:document.querySelector('.map-toolbar').getBoundingClientRect().bottom,bottom:document.querySelector('.map-credits').getBoundingClientRect().top};
+  });
+  const [cx,cy] = [(franja.left + franja.right) / 2,(franja.top + franja.bottom) / 2];
+  const limite = (valor, maximo) => Math.max(-maximo,Math.min(maximo,valor));
+  for (let vuelta = 0; vuelta < 6; vuelta++) {
+    const [x,y] = await page.evaluate((texto) => {
+      const box = document.querySelector('#viewport').getBoundingClientRect();
+      const [x,y] = [...document.querySelectorAll('#map-labels .map-label')].find((node) => node.textContent === texto).style.translate.split(' ').map(parseFloat);
+      return [box.left + x,box.top + y];
+    },texto);
+    if (Math.abs(cx - x) < 8 && Math.abs(cy - y) < 8) break;
+    const dx = limite(cx - x,(franja.right - franja.left) / 2 - 20);
+    const dy = limite(cy - y,(franja.bottom - franja.top) / 2 - 20);
+    await page.mouse.move(cx - dx / 2,cy - dy / 2);
+    await page.mouse.down();
+    for (let i = 1; i <= 15; i++) {
+      await page.mouse.move(cx - dx / 2 + dx * i / 15,cy - dy / 2 + dy * i / 15);
+      await page.waitForTimeout(25);
+    }
+    // Quieto antes de soltar, para que no haya inercia.
+    await page.waitForTimeout(250);
+    await page.mouse.up();
+    await page.waitForTimeout(600);
+  }
+}
 async function rotulosTeselas(browser) {
   for (const [ancho,alto,movil] of [[360,800,true],[1280,800,false]]) {
     const context = await browser.newContext({viewport:{width:ancho,height:alto},...(movil ? {isMobile:true,hasTouch:true,deviceScaleFactor:2} : {})});
@@ -2538,21 +2669,46 @@ async function rotulosTeselas(browser) {
     await page.waitForTimeout(800);
     const inicio = await rotulosVisibles(page);
     // Con los nombres del mapa del juego en español (grabación de Pablo, 19/12).
-    check(inicio.textos.length >= (movil ? 3 : 5) && inicio.niveles.every((nivel) => nivel === 'condado' || nivel === 'agua') && inicio.textos.includes('CONDADO DE LEONARD') && !inicio.textos.some((texto) => /COUNTY|Ocean|Gulf/.test(texto)) && !inicio.pisados.length && !inicio.bajoBotones.length && !inicio.fuera.length,
+    check(inicio.textos.length >= (movil ? 3 : 5) && inicio.niveles.every((nivel) => nivel === 'condado' || nivel === 'agua') && inicio.textos.includes('CONDADO DE LEONARD') && !inicio.textos.some((texto) => /COUNTY|Ocean|Gulf/.test(texto)) && !inicio.pisados.length && !inicio.bajoBotones.length && !inicio.bajoBrujula.length && !inicio.fuera.length,
       `${label}: al zoom inicial se ven los condados con su nombre del juego en español (${inicio.textos.join(', ')}), sin pisarse ni quedar bajo los botones${inicio.pisados.length ? ' → ' + inicio.pisados.join('; ') : ''}${inicio.bajoBotones.length ? ' → bajo los botones: ' + inicio.bajoBotones.join(', ') : ''}`);
     await page.locator('#zoom-in').evaluate((button) => button.click());
     await page.waitForTimeout(900);
     const cerca = await rotulosVisibles(page);
-    check(cerca.niveles.includes('ciudad') && cerca.niveles.includes('zona') && !cerca.niveles.includes('condado') && !cerca.pisados.length && !cerca.bajoBotones.length,
+    check(cerca.niveles.includes('ciudad') && cerca.niveles.includes('zona') && !cerca.niveles.includes('condado') && !cerca.pisados.length && !cerca.bajoBotones.length && !cerca.bajoBrujula.length,
       `${label}: al acercar (160 %) los condados dejan paso a las ciudades y las subregiones (${cerca.textos.join(', ')}), sin pisarse${cerca.pisados.length ? ' → ' + cerca.pisados.join('; ') : ''}`);
     await page.locator('#reset-map').click();
     await page.waitForTimeout(900);
     const muyCerca = await ruedaSobre(page,'CENTRO',2);
     const escala = await page.locator('#scale').textContent();
-    check(muyCerca.niveles.includes('lugar') && muyCerca.textos.includes('LITTLE CUBA') && !muyCerca.niveles.includes('zona') && !muyCerca.pisados.length && !muyCerca.bajoBotones.length,
+    check(muyCerca.niveles.includes('lugar') && muyCerca.textos.includes('LITTLE CUBA') && !muyCerca.niveles.includes('zona') && !muyCerca.pisados.length && !muyCerca.bajoBotones.length && !muyCerca.bajoBrujula.length,
       `${label}: de cerca sobre Vice City (${escala.split(' ·')[0]}) aparecen los barrios y lugares y se van las subregiones (${muyCerca.textos.join(', ')}), sin pisarse${muyCerca.pisados.length ? ' → ' + muyCerca.pisados.join('; ') : ''}`);
     await page.locator('#reset-map').click();
     await page.waitForTimeout(900);
+    // Prioridad de los lugares (del 250 al 320 %), también en el móvil: los
+    // importantes van antes que los cayos y las islas pequeñas; la base aérea,
+    // también antes que Southwind. Se arrastra el mapa hasta dejar el rótulo en
+    // medio de la franja libre y se acerca con pasos cortos de rueda sobre él.
+    for (const [sitio,tapa] of [['BASE AÉREA MILE ZERO','SOUTHWIND'],['MOREAU','MINA DE ORO MACALISTER']]) {
+      await centrarRotulo(page,sitio);
+      let escala = 0;
+      for (let paso = 0; paso < 20 && escala < 250; paso++) {
+        await page.evaluate((texto) => {
+          const map = document.querySelector('#viewport');
+          const [x,y] = [...document.querySelectorAll('#map-labels .map-label')].find((node) => node.textContent === texto).style.translate.split(' ').map(parseFloat);
+          const box = map.getBoundingClientRect();
+          map.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:box.left + x,clientY:box.top + y,bubbles:true,cancelable:true}));
+        },sitio);
+        await page.waitForTimeout(450);
+        escala = parseInt(await page.locator('#scale').textContent());
+      }
+      await page.waitForTimeout(500);
+      const vistos = await rotulosVisibles(page);
+      check(escala >= 250 && escala <= 320 && vistos.textos.includes(sitio) && !vistos.pisados.length && !vistos.bajoBrujula.length,
+        `${label}: al ${escala} % se ve «${sitio}» (${vistos.textos.includes(tapa) ? `también «${tapa}»` : `antes que «${tapa}»`}), sin pisarse ni quedar bajo la brújula`);
+      if (sitio === 'BASE AÉREA MILE ZERO') await page.screenshot({path:shot(`rotulos-sur-${ancho}.png`)});
+      await page.locator('#reset-map').click();
+      await page.waitForTimeout(900);
+    }
 
     // Botón «Rótulos»: 44 px, aria-pressed, oculta y se recuerda al recargar.
     const boton = page.locator('#labels-toggle');
@@ -2621,6 +2777,25 @@ async function pantallasPequenas(browser) {
     check(!pisa(botones,creditos) && !pisa(botones,brujula) && !pisa(botones,barra) && creditos.right <= mapa.right + .5 && creditos.bottom <= mapa.bottom + .5
       && datos.height >= 24 && datos.width >= 24,
       `${label}: los botones del mapa no tapan los créditos, la brújula ni la barra, y «Datos: GTAVIMap» mide ${Math.round(datos.width)}×${Math.round(datos.height)} px`);
+    // Condados al zoom inicial con el mapa del juego: salen todos los que caben
+    // en la franja libre (entre la barra y los créditos), sin tocarse. A 360 × 640
+    // son 4: «CONDADO DE MARIANA» cae bajo la hoja del panel, como antes del 25/12.
+    if (ancho === 360 && mapaJuego) {
+      const condados = await page.evaluate(() => {
+        const mapa = document.querySelector('#viewport').getBoundingClientRect();
+        const arriba = document.querySelector('.map-toolbar').getBoundingClientRect().bottom + 4;
+        const abajo = document.querySelector('.map-credits').getBoundingClientRect().top - 2;
+        return [...document.querySelectorAll('#map-labels .map-label.condado')].map((node) => {
+          const y = mapa.top + parseFloat(node.style.translate.split(' ')[1]);
+          return {texto:node.textContent,visible:!node.classList.contains('is-faded'),cabe:y - node.offsetHeight / 2 >= arriba && y + node.offsetHeight / 2 <= abajo};
+        });
+      });
+      const caben = condados.filter((condado) => condado.cabe);
+      const vistos = condados.filter((condado) => condado.visible).map((condado) => condado.texto);
+      check(caben.length >= 4 && caben.every((condado) => condado.visible) && vistos.includes('CONDADO DE LEONARD') && vistos.includes('CONDADO DE KELLY'),
+        `${label}: al zoom inicial salen los ${caben.length} condados que caben en la franja libre del mapa (${vistos.join(', ')})${caben.length < condados.length ? `; ${condados.filter((condado) => !condado.cabe).map((condado) => condado.texto).join(', ')} queda bajo la hoja` : ''}`);
+      await page.screenshot({path:shot('condados-360x640.png')});
+    }
     if (ancho === 320) await page.screenshot({path:shot('mapa-320.png')});
     done();
     await context.close();
@@ -2667,6 +2842,7 @@ try {
   await ronda3();
   await ampliacion(browser);
   await gemini(browser);
+  await nombresDelMapa(browser);
   await duplicados();
   await enlacesAntiguos(browser);
   await contenido(browser);

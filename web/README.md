@@ -28,7 +28,12 @@ fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
 390×844, y sin desbordamiento en 1440, 768, 390 y 360 px de ancho. También
 prueba «Sin spoilers» (capítulo 2 en adelante y lo marcado `spoiler`) y «+18»
 en el mapa, el inicio, los catálogos y el buscador, el movimiento reducido y
-las fichas del informe de Gemini (que no repitan nada del catálogo). Vigila
+las fichas del informe de Gemini (que no repitan nada del catálogo). Busca
+los nombres del mapa del juego («Cayo Lento», «AIVC», «Base aérea Mile Zero»)
+en el mapa y en el inicio, que tienen que dar lo mismo que los de las fichas
+(ver «Búsqueda con los nombres del mapa»), sin traer otros sitios («Bahía de
+Leónida», «Río Pelican», «Puerto de Vice City»), y que el aeropuerto se llame
+AIVC en los textos en español del catálogo. Vigila
 que ningún arma ni vehículo salga en dos fichas del mapa (mismo nombre sin
 marca, calibre, año, «GTA 6» ni lo que va entre paréntesis, o fichas a menos
 de 20 unidades cuyo nombre contiene el de la otra) y que la que queda conserve
@@ -49,10 +54,15 @@ City, la vuelta al SVG sin `mapa.json`, con uno no válido o sin teselas, la
 variante nocturna (la real o, sin ella, simulada) con la vista clara, y los
 rótulos a 360 y 1280 px (los nombres del juego en español: condados al
 inicio, ciudades y subregiones al acercar, barrios y lugares sobre Vice City,
-sin pisarse ni quedar bajo los botones, legibles de día y de noche) con el botón «Rótulos» (44 px, oculta y se recuerda al recargar), y
-que con el póster de reserva no haya rótulos propios. A 360 × 640 y 320 × 568
-comprueba que los botones del mapa no tapan los créditos ni la brújula y que
-«Datos: GTAVIMap» mide al menos 24 px de alto. Con o
+sin pisarse ni quedar bajo los botones o la brújula, legibles de día y de
+noche; al 250 %, también en el móvil, la base aérea y Moreau por delante de
+Southwind y de la mina) con el botón
+«Rótulos» (44 px, oculta y se recuerda al recargar), y que con el póster de
+reserva no haya rótulos propios. A 360 × 640 y 320 × 568 comprueba que los
+botones del mapa no tapan los créditos ni la brújula y que «Datos: GTAVIMap»
+mide al menos 24 px de alto, y a 360 × 640, que al zoom inicial salgan todos
+los condados que caben en la franja libre del mapa (4: el de Mariana queda
+bajo la hoja del panel). Con o
 sin `medios/`, simula la lectura de `mapa.json` (sin rótulos propios ni pie
 «esquemático» mientras carga), valida índices de prueba (también los
 créditos) y comprueba que uno enorme vuelve al SVG. De las capas de GTAVIMap comprueba el archivo (totales,
@@ -230,38 +240,62 @@ lee `mapa.json` no se ven el SVG ni los rótulos y el pie dice solo «Cuenta fan
 
 **Rótulos propios.** El mapa del juego no trae nombres, así que sobre las
 teselas van los de `rotulosMapa` (`src/mapa.js`, en unidades del mundo, por
-niveles: 5 condados, 8 subregiones, 16 ciudades, 61 barrios, islas y lugares,
-2 de agua abierta y 25 bahías, lagos y ríos); `regionLabels` sigue para la
+niveles: 5 condados, 8 subregiones, 16 ciudades, 61 barrios, islas y lugares, 2
+de agua abierta y 25 bahías, lagos y ríos); `regionLabels` sigue para la
 cartografía SVG propia. Son los nombres del mapa del menú del juego en español
-(«CONDADO DE LEONARD», «Condado de Kelly Sur», «AIVC», «Base aérea Mile
-Zero», «Océano Atlántico», «Golfo de Leónida»…), leídos con OCR y a ojo en la
+(«CONDADO DE LEONARD», «Condado de Kelly Sur», «AIVC», «Base aérea Mile Zero»,
+«Océano Atlántico», «Golfo de Leónida»…), leídos con OCR y a ojo en la
 grabación del mapa que hizo Pablo en su PS5 el 19/12, y cada uno va donde lo
 pone el juego, situado sobre nuestras teselas al casar los fotogramas con
 ellas. Es texto propio escrito a mano: los vídeos, los fotogramas y los
 recortes se quedan en `trabajo/` (fuera de git) y no entra ninguno en el
 repositorio. Lo que no se leía entero o no se podía situar se ha dejado fuera
-(ver `trabajo/mapa-juego/video-mapa-19dic.md`). `app.js` decide en cada
-fotograma cuáles caben, con tramos como los del juego: los condados al zoom
-inicial (en pantallas estrechas, en dos líneas, igual que las subregiones) y
-hasta el 150 %, las subregiones del 150 al 320 % (en minúsculas, como en el
-juego), las ciudades desde el 130 %, los barrios, islas y lugares y las bahías,
-lagos y ríos desde el 230 % y el océano y el golfo (en cursiva y más tenues)
-hasta el 260 %; si dos rótulos se tocan se oculta el de nivel más bajo (orden:
-condado, ciudad, subregión, agua, lugar, bahías y lagos), ninguno queda bajo los botones de zoom ni fuera de la
-franja libre del mapa (entre la barra de arriba y los créditos) y los condados
-se desplazan un poco para caber. Van bajo los marcadores, con la misma sombra
-de los de la cartografía propia (en la vista clara, texto oscuro con halo
-blanco). El botón «Rótulos» de los controles del mapa (44 px, `aria-pressed`)
-los oculta para ver el mapa limpio y se recuerda en el dispositivo
+(ver las notas privadas, fuera de git). `app.js` decide en cada fotograma
+cuáles caben, con tramos como los del juego: los condados al zoom inicial (en
+pantallas estrechas, en dos líneas y algo más juntos, igual que las
+subregiones) y hasta el 150 %, las subregiones del 150 al 320 % (en minúsculas,
+como en el juego), las ciudades desde el 130 %, los barrios, islas y lugares y
+las bahías, lagos y ríos desde el 230 % y el océano y el golfo (en cursiva y
+más tenues) hasta el 260 %; si dos rótulos se tocan se oculta el de nivel más
+bajo (orden: condado, ciudad, subregión, agua, lugar, bahías y lagos). Los
+lugares van por importancia (el orden de `mapa.js`): primero el aeropuerto
+(AIVC), la base aérea y el centro, marcados `principal`, que pasan también por
+delante de las ciudades (la base aérea no se pierde bajo Southwind); luego
+Moreau, los parques, los barrios y los demás lugares con nombre, y al final las
+islas y los cayos. Ninguno queda bajo los botones de zoom o la brújula ni
+fuera de la franja libre del mapa (entre la barra de arriba y los créditos) y
+los condados se desplazan un poco para caber. Van bajo los marcadores, con la misma sombra de
+los de la cartografía propia (en la vista clara, texto oscuro con halo blanco).
+El botón «Rótulos» de los controles del mapa (44 px, `aria-pressed`) los oculta
+para ver el mapa limpio y se recuerda en el dispositivo
 (`gta6espa-atlas:rotulos`; por defecto, visibles). Los botones de zoom miden
 también 44 px. Con el póster de reserva no hay rótulos propios ni botón: el
 póster ya trae sus nombres. En el móvil, los créditos pasan a dos líneas si no
-caben (cada una de 24 px, para poder tocar «Datos: GTAVIMap») y los botones
-del mapa se colocan encima; en pantallas bajas (hasta 600 px) van en dos
-columnas, para no tapar la brújula. Sin `mapa.json` (un clon del
-repositorio), con uno no válido o si no cargan las teselas del fondo, vuelven
-la cartografía propia y el pie «Mapa esquemático de diseño propio». Las
-páginas de región siguen con sus escenas SVG propias.
+caben (cada una de 24 px, para poder tocar «Datos: GTAVIMap») y los botones del
+mapa se colocan encima; en pantallas bajas (hasta 600 px) van en dos columnas,
+para no tapar la brújula. Sin `mapa.json` (un clon del repositorio), con uno no
+válido o si no cargan las teselas del fondo, vuelven la cartografía propia y el
+pie «Mapa esquemático de diseño propio». Las páginas de región siguen con sus
+escenas SVG propias.
+
+**Búsqueda con los nombres del mapa.** Las fichas, como sus fuentes, suelen
+nombrar los sitios en inglés («Key Lento», «Mile Zero Air Station», «Mount
+Kalaga National Park», «Downtown»…), y el mapa, en español («CAYO LENTO»,
+«BASE AÉREA MILE ZERO», «PARQUE NACIONAL DEL MONTE KALAGA», «CENTRO»…).
+`src/nombres.js` es la única lista de alias: los buscadores del mapa (fichas
+y capas), del inicio, de la guía, de las paradas de una ruta y de armas y
+vehículos encuentran las dos formas sin reescribir los textos de las fichas.
+Si la consulta nombra un sitio de la lista, ese nombre se busca como frase
+seguida (sin tildes ni mayúsculas y sin letras pegadas delante ni detrás) en
+cualquiera de sus formas, también la escrita, y el resto de palabras siguen
+sueltas: «garaje cayo lento» busca «garaje» y la frase «cayo lento» o «key
+lento», y «Puerto de Vice City» ya no trae lo que dice «aeropuerto» o
+«portátil». Funciona en los dos sentidos, salvo las palabras corrientes
+(«centro» busca también «Downtown», pero «Downtown» no da todo lo que dice
+«centro»), y el buscador del inicio resalta la forma que coincide. En los
+textos en español del catálogo el aeropuerto ya es «(AIVC)»; los nombres
+propios en inglés del juego («VCIA Takedown», los saltos «VCIA Concourse»…
+de GTAVIMap) se quedan como están.
 
 ### Capas de GTAVIMap, fase 1 (Pablo, 23/12)
 
