@@ -3,6 +3,7 @@ import { expansion, newSources, officialReferences } from './atlas-update.js';
 import { ampliacion, ampliacionSources, correcciones } from './atlas-ampliacion.js';
 import { retiradas, correccionesRonda3 } from './atlas-ronda3-ajustes.js';
 import { correccionesGtavimap } from './atlas-gtavimap-ajustes.js';
+import { regionesCorregidas } from './atlas-regiones.js';
 
 export const groups = {
   place: { label: 'Lugares', one: 'Lugar', color: '#65efda', icon: 'pin', description: 'Ciudades, barrios y paisajes de Leonida.' },
@@ -127,6 +128,8 @@ export function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   // la ficha muestra el crédito «Datos: GTAVIMap». `posicionPrevia` guarda la
   // anterior: el importador (importar-gtavimap.mjs) mide desde ella.
   if (correccionesGtavimap[id] && !reference) Object.assign(entry, {posicionPrevia:{x:entry.x,y:entry.y}}, correccionesGtavimap[id], {posicionGtavimap:true});
+  // Región corregida con las reglas de frontera (atlas-regiones.js, Pablo, 25/12).
+  if (regionesCorregidas[id]) entry.region = regionesCorregidas[id];
   entry.capitulo = Math.max(1, Number(entry.capitulo ?? entry.chapter ?? 1) || 1);
   if (options.capitulo) entry.chapter = entry.capitulo;
   entry.adulto = entry.adulto === true;
