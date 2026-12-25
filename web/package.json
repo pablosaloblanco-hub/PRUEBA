@@ -13,7 +13,9 @@
     "comprobar": "node scripts/comprobar.mjs",
     "imagenes": "node scripts/imagenes.mjs",
     "mapa": "python3 -I scripts/mapa.py",
-    "publicaciones:importar": "node scripts/importar-publicaciones.mjs"
+    "mapa:juego": "python3 -I scripts/mapa-juego.py",
+    "publicaciones:importar": "node scripts/importar-publicaciones.mjs",
+    "gtavimap:importar": "node scripts/importar-gtavimap.mjs"
   },
   "devDependencies": {
     "wrangler": "4.173.1"

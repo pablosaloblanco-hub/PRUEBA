@@ -95,7 +95,7 @@ const armas = [
   ['raul-1922', 'Raul’s 1922', 'stockyard', cortas, 'En la sala de planificación de Raul, en Stockyard. Está disponible al final del capítulo 4 o en el capítulo 5.', {capitulo:5}],
   ['deadringer-1922', 'Deadringer 1922', 'bonanza', cortas, 'Dentro de una caravana del condado de Lummox.'],
   ['money-bag-1922', 'Money Bag 1922', 'bonanza', cortas, 'Dentro de una caravana del condado de Lummox.'],
-  ['martha-1922', 'Martha’s 1922', 'moreau', cortas, 'En la chimenea de Outlaw’s Cabin, en Moreau, al norte del condado de Lummox.'],
+  ['martha-1922', 'Martha’s 1922', 'moreau', cortas, 'En la chimenea de la Cabaña de los forajidos (Outlaw’s Cabin), en Moreau (condado de Lummox), cerca de la mina MacAlister: se entra por el sótano desde fuera y se sube por la trampilla.'],
   ['brian-1922', 'Brian’s 1922', 'hamlet', cortas, 'En el garaje de Brian, en Hamlet, cuando ya has terminado la historia.', {spoiler:true}],
   ['rogue-alpha-drx', 'Rogue Alpha DRX', 'quickscope', cortas, 'Pistola que se compra en Quickscope, en la Kensinger Tower de Downtown, por 4.410 $.'],
   ['jack-sheepe-38', 'Jack Sheepe H&L .38', 'biffs-gun-supply', cortas, 'Revólver que se compra en Biff’s Gun Supply, en Ambrosia.'],

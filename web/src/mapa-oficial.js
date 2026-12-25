@@ -1,17 +1,26 @@
-// Mapa oficial de Leonida: el póster imprimible que Rockstar Games publicó el
-// 19/11/2026 (https://www.rockstargames.com/VI/media/artwork-wallpapers),
-// cortado en teselas WebP. Las prepara `npm run mapa` en web/medios/, que no
-// está en git: el repositorio es público y el mapa es de Rockstar. Sin
-// medios/mapa.json (un clon del repositorio) cargarMapa() devuelve null y el
-// atlas usa la cartografía SVG propia de mapa.js.
+// Mapa de Leonida en teselas WebP, en web/medios/ (fuera de git: el
+// repositorio es público y el mapa es de Rockstar). Dos orígenes posibles:
+// - el mapa del juego (`npm run mapa:juego`, Pablo 23/12), con variante
+//   nocturna y el crédito «Mapa: Rockstar Games · vía GTAVIMap»;
+// - el póster imprimible que Rockstar Games publicó el 19/11/2026
+//   (`npm run mapa`, https://www.rockstargames.com/VI/media/artwork-wallpapers),
+//   que se queda de reserva, con «Mapa: Rockstar Games».
+// Sin medios/mapa.json (un clon del repositorio) cargarMapa() devuelve null y
+// el atlas usa la cartografía SVG propia de mapa.js.
 //
-// El interior del marco del póster ocupa exactamente el worldBox de las fichas,
-// así que cada nivel z cubre el rectángulo {left:29, top:30, width:818,
-// height:1139} y los marcadores caen en su sitio sin más transformaciones.
+// Los dos ocupan exactamente el worldBox de las fichas, así que cada nivel z
+// cubre el rectángulo {left:29, top:30, width:818, height:1139} y los
+// marcadores caen en su sitio sin más transformaciones.
 import { worldBox } from './mapa.js';
 
-export const creditoMapa = 'Mapa: Rockstar Games';
-export const avisoMapa = 'Mapa: Rockstar Games · Cuenta fan · No oficial';
+// Créditos admitidos en mapa.json, cada uno con su `fuente` y el texto del
+// enlace del pie del mapa. Cualquier otro crédito o fuente deja el SVG propio.
+const origenes = {
+  'Mapa: Rockstar Games':{tipo:'poster',fuente:'https://www.rockstargames.com/VI/media/artwork-wallpapers',enlace:'Mapa oficial en Rockstar Games'},
+  'Mapa: Rockstar Games · vía GTAVIMap':{tipo:'juego',fuente:'https://jeanropke.github.io/GTAVIMap/',enlace:'Mapa del juego en GTAVIMap'}
+};
+// Aviso del pie: «<crédito> · Cuenta fan · No oficial».
+export const avisoDe = (mapa) => `${mapa.credito} · Cuenta fan · No oficial`;
 
 let promise;
 
@@ -27,21 +36,20 @@ const entero = (value, min, max) => Number.isInteger(value) && value >= min && v
 
 // Topes de teselas: el fondo se pinta entero y cada nivel de detalle se recorre
 // al hacer zoom, así que un mapa.json enorme no puede llenar el DOM de <img>.
+// 700 por nivel: el mapa del juego llega a unos 9.500 × 13.300 px (≈ 494
+// teselas de 512) en su nivel más detallado.
 const maxFondo = 16;
-const maxNivel = 400;
+const maxNivel = 700;
 
-// Solo se acepta la carpeta versionada propia, WebP, teselas de 256 a 1024 px,
-// niveles coherentes (columnas = ⌈ancho / tesela⌉, filas = ⌈alto / tesela⌉ y
-// como mucho 400 teselas cada uno), un nivel de fondo de 16 teselas o menos y
-// el mismo worldBox del atlas. Cualquier otra cosa deja la cartografía propia.
-export function validarMapa(data) {
-  if (!data || data.version !== 1 || data.formato !== 'webp') return null;
-  if (typeof data.base !== 'string' || !/^\/medios\/mapa-[0-9a-f]{8}\/$/.test(data.base)) return null;
-  const {tesela,mundo} = data;
-  if (!entero(tesela,256,1024) || !mundo || Object.keys(worldBox).some((key) => mundo[key] !== worldBox[key])) return null;
-  if (!Array.isArray(data.niveles) || !data.niveles.length || data.niveles.length > 8) return null;
+const carpeta = (base) => typeof base === 'string' && /^\/medios\/mapa-[0-9a-f]{8}\/$/.test(base);
+
+// Niveles coherentes (z = 0, 1, 2…; columnas = ⌈ancho / tesela⌉, filas =
+// ⌈alto / tesela⌉, como mucho 700 teselas cada uno, cada vez más grandes y con
+// la proporción del worldBox) y alguno de 16 teselas o menos para el fondo.
+function validarNiveles(lista, tesela) {
+  if (!Array.isArray(lista) || !lista.length || lista.length > 8) return null;
   const niveles = [];
-  for (const [i,nivel] of data.niveles.entries()) {
+  for (const [i,nivel] of lista.entries()) {
     if (!nivel || nivel.z !== i || !entero(nivel.ancho,64,32768) || !entero(nivel.alto,64,32768)) return null;
     if (nivel.columnas !== Math.ceil(nivel.ancho / tesela) || nivel.filas !== Math.ceil(nivel.alto / tesela)) return null;
     if (nivel.columnas * nivel.filas > maxNivel) return null;
@@ -49,8 +57,26 @@ export function validarMapa(data) {
     if (Math.abs(nivel.ancho / nivel.alto - worldBox.width / worldBox.height) > .01) return null;
     niveles.push({z:i,ancho:nivel.ancho,alto:nivel.alto,columnas:nivel.columnas,filas:nivel.filas});
   }
-  if (!niveles.some((nivel) => nivel.columnas * nivel.filas <= maxFondo)) return null;
-  return {base:data.base,tesela,niveles};
+  return niveles.some((nivel) => nivel.columnas * nivel.filas <= maxFondo) ? niveles : null;
+}
+
+// Solo se acepta la carpeta versionada propia, WebP, teselas de 256 a 1024 px,
+// niveles coherentes, el mismo worldBox del atlas y uno de los dos créditos de
+// `origenes` con su fuente. Cualquier otra cosa deja la cartografía propia. `noche` (opcional) es una variante para la vista nocturna
+// con la misma forma ({base, niveles}, mismas teselas y formato): si no es
+// válida se ignora y la vista nocturna atenúa la de día, como hasta ahora.
+export function validarMapa(data) {
+  if (!data || data.version !== 1 || data.formato !== 'webp' || !carpeta(data.base)) return null;
+  const origen = typeof data.credito === 'string' && Object.hasOwn(origenes,data.credito) ? origenes[data.credito] : null;
+  if (!origen || data.fuente !== origen.fuente) return null;
+  const {tesela,mundo} = data;
+  if (!entero(tesela,256,1024) || !mundo || Object.keys(worldBox).some((key) => mundo[key] !== worldBox[key])) return null;
+  const niveles = validarNiveles(data.niveles,tesela);
+  if (!niveles) return null;
+  const mapa = {base:data.base,tesela,niveles,credito:data.credito,...origen};
+  const noche = data.noche && carpeta(data.noche.base) && data.noche.base !== data.base && validarNiveles(data.noche.niveles,tesela);
+  if (noche) mapa.noche = {base:data.noche.base,tesela,niveles:noche};
+  return mapa;
 }
 
 // Rectángulo de una tesela en unidades del mundo, relativo a la esquina del worldBox.
@@ -82,10 +108,15 @@ const limiteNivel = 36;
 // margen y quita las que ya no se ven. Al cambiar de nivel, las del anterior se
 // quedan hasta que las nuevas están decodificadas, para que no haya parpadeos.
 // fallo() se llama si no carga el fondo: el atlas vuelve al SVG propio.
-export function capaMapa(world, mapa, {fallo = () => {}} = {}) {
-  const fondo = nivelFondo(mapa);
+// noche(true) pasa a la variante nocturna si mapa.json la trae (la capa lleva
+// la clase «noche» y el CSS no la atenúa); si su fondo no carga, vuelve a la
+// de día. Sin variante, no cambia nada.
+export function capaMapa(world, todo, {fallo = () => {},noche: deNoche = false} = {}) {
+  let mapa = deNoche && todo.noche ? todo.noche : todo;
+  let fondo = nivelFondo(mapa);
   const raiz = document.createElement('div');
   raiz.className = 'map-tiles';
+  raiz.classList.toggle('noche',mapa !== todo);
   raiz.setAttribute('aria-hidden','true');
   world.prepend(raiz);
   const capas = new Map();
@@ -93,6 +124,7 @@ export function capaMapa(world, mapa, {fallo = () => {}} = {}) {
   let zoom;
   let estado;
   let roto = false;
+  let camara;
 
   function capa(nivel) {
     if (!capas.has(nivel.z)) {
@@ -128,10 +160,16 @@ export function capaMapa(world, mapa, {fallo = () => {}} = {}) {
       if (img.isConnected) limpiar();
     },() => {
       box.listo = true;
-      // Solo una tesela del fondo que no se ha podido descargar devuelve el SVG.
+      // Solo una tesela del fondo que no se ha podido descargar devuelve el SVG
+      // (o, con la variante nocturna, la de día).
       if (nivel === fondo && !roto && img.complete && !img.naturalWidth) {
-        roto = true;
-        fallo();
+        if (mapa !== todo) {
+          todo = {...todo,noche:undefined};
+          cambiar(todo);
+        } else {
+          roto = true;
+          fallo();
+        }
       } else if (img.isConnected) limpiar();
     });
     grupo.tiles.set(img.dataset.tile,box);
@@ -202,6 +240,7 @@ export function capaMapa(world, mapa, {fallo = () => {}} = {}) {
   }
 
   function actualizar(camera) {
+    camara = camera;
     if (roto || !camera.z || !camera.width) return;
     const dpr = devicePixelRatio || 1;
     const next = [camera.x,camera.y,camera.z,camera.width,camera.height,dpr].join();
@@ -260,5 +299,22 @@ export function capaMapa(world, mapa, {fallo = () => {}} = {}) {
     capas.clear();
   }
 
-  return {actualizar,destruir,fondo,get nivel() { return estado?.nivel.z; }};
+  // Cambia de juego de teselas (día o noche): se vacía todo y se vuelve a pedir.
+  function cambiar(siguiente) {
+    if (siguiente === mapa || roto) return;
+    for (const grupo of [...capas.values()]) vaciar(grupo);
+    mapa = siguiente;
+    fondo = nivelFondo(mapa);
+    raiz.classList.toggle('noche',mapa !== todo);
+    clave = estado = undefined;
+    if (camara) actualizar(camara);
+  }
+
+  return {
+    actualizar,destruir,
+    noche(valor) { cambiar(valor && todo.noche ? todo.noche : todo); },
+    get fondo() { return fondo; },
+    get nivel() { return estado?.nivel.z; },
+    get variante() { return mapa === todo ? 'dia' : 'noche'; }
+  };
 }

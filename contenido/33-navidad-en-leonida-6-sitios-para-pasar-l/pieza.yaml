@@ -4,7 +4,7 @@ formato: carrusel
 redes:
 - instagram
 - tiktok
-estado: programada
+estado: publicada
 fecha: 2026-12-23 10:00
 tema_hashtag: '#NavidadEnLeonida'
 objetivo: comentar el número del plan y guardar (último feed antes de Navidad); bandeja de Notion CAR-20261222
@@ -107,3 +107,7 @@ historial:
   estado: programada
   quien: Claude
   nota: 'Metricool: carrusel de IG y modo foto de TikTok, 23/12 10:00, ambos PENDING'
+- fecha: 2026-12-23 09:15
+  estado: publicada
+  quien: Claude
+  nota: '23/12 10:00: Instagram y TikTok PUBLISHED en Metricool (comprobado 10:15)'

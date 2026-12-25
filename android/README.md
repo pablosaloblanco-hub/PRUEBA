@@ -189,6 +189,8 @@ versión en un dispositivo antes de solicitar el paso a producción.
 
 ## Pendiente antes de una entrega
 
+El plan completo de lanzamiento (fases, prueba cerrada, ficha, cuestionarios y riesgos) está en [docs/lanzamiento-play-store.md](../docs/lanzamiento-play-store.md).
+
 - Publicar la web en `https://atlas.gta6espa.workers.dev` (agente `web`, con
   permiso de Pablo) y comprobar que `/.well-known/assetlinks.json` responde con
   estado 200, tipo JSON, sin redirecciones ni inicio de sesión, y que lleva la

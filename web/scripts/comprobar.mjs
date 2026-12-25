@@ -21,6 +21,13 @@ const shot = (name) => join(out,name);
 const failures = [];
 const passed = [];
 
+// El buscador filtra 150 ms después de la última tecla, con aria-busy en la
+// lista mientras espera: las pruebas esperan a que acabe.
+async function buscarEn(page, texto) {
+  await page.locator('#search').fill(texto);
+  await page.waitForSelector('#results:not([aria-busy])',{state:'attached'});
+}
+
 function check(condition, message) {
   (condition ? passed : failures).push(message);
   console.log(`${condition ? 'OK ' : 'ERR'} ${message}`);
@@ -28,9 +35,28 @@ function check(condition, message) {
 
 // Las capturas oficiales solo existen si se ha ejecutado `npm run imagenes`.
 const withMedia = existsSync(new URL('../dist/medios/medios.json',import.meta.url));
-// El mapa oficial en teselas, si se ha ejecutado `npm run mapa` (web/medios, fuera de git).
+// El mapa en teselas, si se ha ejecutado `npm run mapa:juego` (el del juego) o
+// `npm run mapa` (el póster, de reserva): web/medios, fuera de git. El crédito,
+// el aviso, el enlace del pie, el nivel de fondo y el color del mar dependen de
+// cuál de los dos haya.
 const withMap = existsSync(new URL('../medios/mapa.json',import.meta.url));
-const mapNotice = 'Mapa: Rockstar Games · Cuenta fan · No oficial';
+const mapaIndice = withMap ? JSON.parse(readFileSync(new URL('../medios/mapa.json',import.meta.url),'utf8')) : null;
+const creditoJuego = 'Mapa: Rockstar Games · vía GTAVIMap';
+const mapaJuego = mapaIndice?.credito === creditoJuego;
+const mapCredit = mapaJuego ? creditoJuego : 'Mapa: Rockstar Games';
+const mapNotice = `${mapCredit} · Cuenta fan · No oficial`;
+const mapLink = mapaJuego ? ['https://jeanropke.github.io/GTAVIMap/','Mapa del juego en GTAVIMap'] : ['https://www.rockstargames.com/VI/media/artwork-wallpapers','Mapa oficial en Rockstar Games'];
+// Fondo: el nivel más detallado de 16 teselas o menos (z = 2, 12 teselas, en los dos).
+const fondoMapa = mapaIndice?.niveles.filter((nivel) => nivel.columnas * nivel.filas <= 16).at(-1);
+const fondoZ = fondoMapa?.z ?? 2;
+const fondoTeselas = fondoMapa ? fondoMapa.columnas * fondoMapa.filas : 12;
+// Nivel más detallado (el que se pide al 2000 %) y total de teselas de día.
+const nivelMax = mapaIndice?.niveles.at(-1).z ?? 4;
+const totalTeselas = mapaIndice?.niveles.reduce((suma,nivel) => suma + nivel.columnas * nivel.filas,0) ?? 0;
+// Mar fuera del mapa (--mar-oficial): el del póster o el del mapa del juego, de
+// día y de noche (relleno de mapa-juego.py).
+const marDia = mapaJuego ? 'rgb(84, 156, 180)' : 'rgb(2, 166, 195)';
+const marNoche = mapaJuego && mapaIndice?.noche ? 'rgb(39, 41, 98)' : marDia;
 const ownMapNotice = 'Mapa esquemático de diseño propio · Cuenta fan · No oficial';
 const credit = 'Imagen: Rockstar Games';
 const notice = 'Imágenes: Rockstar Games · Cuenta fan · No oficial';
@@ -346,7 +372,8 @@ async function motor(page) {
   const puntos = await page.locator('#markers .map-point').count();
   const grupos = await page.locator('#markers .map-point.cluster').count();
   check(visibles > 400 && grupos > 0 && puntos < visibles / 2,`mapa: ${visibles} fichas se agrupan en ${puntos} marcadores (${grupos} grupos)`);
-  const icono = await page.locator('#markers .map-point.pin svg').count();
+  // Sueltos son los pines de las fichas y los círculos de las capas de GTAVIMap.
+  const icono = await page.locator('#markers .map-point:is(.pin,.dato) svg').count();
   check(icono > 0,'mapa: los marcadores sueltos llevan icono propio de categoría');
   const box = await page.locator('#viewport').boundingBox();
   const sx = box.x + box.width * .62;
@@ -372,7 +399,8 @@ async function motor(page) {
   check(deriva < 3,`mapa: el zoom se centra en el cursor (el punto bajo el ratón se mueve ${deriva.toFixed(1)} px)`);
   const marcadores = await page.locator('#markers .map-point').count();
   check(marcadores > puntos,`mapa: al acercar se separan los grupos (${puntos} → ${marcadores} marcadores)`);
-  await page.locator('#markers .map-point.cluster').first().click();
+  // Un grupo que se vea: los que caen bajo los botones de zoom están ocultos.
+  await page.locator('#markers .map-point.cluster:not([hidden])').first().click();
   await page.waitForTimeout(1200);
   check((await leer()).z > despues.z,'mapa: pulsar un grupo vuela hacia él y lo abre');
   await page.keyboard.press('Escape');
@@ -476,9 +504,9 @@ async function mapFlow(page, mobile) {
   check(await page.evaluate(() => document.documentElement.dataset.view) === 'map' && await page.locator('#viewport').isVisible(),`${label}: /#explorar arranca en el mapa a pantalla completa`);
   if (withMap) {
     // Con el mapa oficial, el póster en teselas sustituye al SVG y al relieve.
-    const official = await page.waitForFunction(() => [...document.querySelectorAll('.map-tiles img[data-z="2"]')].filter((img) => img.complete && img.naturalWidth > 0).length === 12,
-      null,{timeout:10000}).then(() => true,() => false);
-    check(official && await page.locator('#viewport.official-map').count() === 1,`${label}: el mapa dibuja el mapa oficial de Leonida en teselas (fondo z = 2 cargado)`);
+    const official = await page.waitForFunction(([z,n]) => [...document.querySelectorAll(`.map-tiles img[data-z="${z}"]`)].filter((img) => img.complete && img.naturalWidth > 0).length === n,
+      [fondoZ,fondoTeselas],{timeout:10000}).then(() => true,() => false);
+    check(official && await page.locator('#viewport.official-map').count() === 1,`${label}: el mapa dibuja el mapa de Leonida en teselas (fondo z = ${fondoZ} cargado)`);
     await page.waitForTimeout(600);
     check(await page.locator('#world canvas.map-terrain').count() === 0 && !(await page.locator('#world > svg').first().isVisible()),`${label}: con el mapa oficial no se pinta el relieve ni el SVG propio`);
   } else {
@@ -514,7 +542,7 @@ async function mapFlow(page, mobile) {
   await page.locator('#show-all').click();
   check(Number(await page.locator('#result-total').textContent()) === before,`${label}: «Mostrar todo» recupera todas las categorías`);
 
-  await page.locator('#search').fill('Vice Beach');
+  await buscarEn(page,'Vice Beach');
   await page.locator('#results [data-id="vice-beach"]').click();
   await page.waitForSelector('#detail:not([hidden])');
   await page.waitForTimeout(400);
@@ -533,7 +561,7 @@ async function mapFlow(page, mobile) {
   check(stored.visited.includes('vice-beach'),`${label}: «Marcar como encontrado» se guarda con la clave antigua de localStorage`);
   check((await page.locator('#progress-global').textContent()).includes('1 de'),`${label}: el progreso global cuenta el hallazgo tras recargar`);
   if (mobile) await page.locator('#mobile-filters').click();
-  await page.locator('#search').fill('Vice Beach');
+  await buscarEn(page,'Vice Beach');
   await page.locator('#results [data-id="vice-beach"]').click();
   check(await page.locator('#detail [data-action="visit"]').getAttribute('aria-pressed') === 'true',`${label}: la ficha recuerda que está encontrada`);
 
@@ -718,7 +746,7 @@ async function photos(browser, mobile) {
   await page.waitForTimeout(600);
   check(await page.evaluate(() => location.hash === '#explorar' && document.querySelector('#region').value === 'Vice City'),`${label}: «Ver en el mapa» centra el mapa en la región`);
   if (!mobile) {
-    await page.locator('#search').fill('Vice City');
+    await buscarEn(page,'Vice City');
     await page.locator('#results [data-id="vice-city"]').click();
     await page.waitForSelector('#detail:not([hidden])');
     check(await loaded('#detail .detail-cover img'),`${label}: la ficha de un lugar lleva la foto de su región`);
@@ -729,7 +757,7 @@ async function photos(browser, mobile) {
       return {same:img === window.comprobarPortada,opacity:getComputedStyle(img).opacity};
     });
     check(saved.same && saved.opacity === '1',`${label}: al guardar, la foto de la ficha no vuelve a negro ni repite el fundido (opacidad ${saved.opacity})`);
-    await page.locator('#search').fill('Vice Beach');
+    await buscarEn(page,'Vice Beach');
     await page.locator('#results [data-id="vice-beach"]').click();
     await page.waitForSelector('#detail:not([hidden])');
     const other = await page.evaluate(() => getComputedStyle(document.querySelector('#detail .detail-cover img')).opacity);
@@ -834,7 +862,7 @@ async function fallback(browser) {
 // se lee no se ven los rótulos propios sobre el mar vacío ni el pie «Mapa
 // esquemático…», y la validación rechaza índices con demasiadas teselas.
 const mapIndex = (tesela, medidas) => ({version:1,base:'/medios/mapa-63e1ce59/',tesela,formato:'webp',mundo:{left:29,top:30,width:818,height:1139},
-  niveles:medidas.map(([ancho,alto],z) => ({z,ancho,alto,columnas:Math.ceil(ancho / tesela),filas:Math.ceil(alto / tesela)}))});
+  credito:creditoJuego,fuente:'https://jeanropke.github.io/GTAVIMap/',niveles:medidas.map(([ancho,alto],z) => ({z,ancho,alto,columnas:Math.ceil(ancho / tesela),filas:Math.ceil(alto / tesela)}))});
 const ownMapState = (page) => page.evaluate(() => ({
   pending:document.querySelector('#viewport').classList.contains('map-pending'),
   official:document.querySelector('#viewport').classList.contains('official-map'),tiles:document.querySelectorAll('.map-tiles').length,
@@ -878,22 +906,54 @@ async function mapLoading(browser) {
   const real = [[337,469],[673,938],[1345,1876],[2690,3752],[5379,7503]];
   const incoherent = mapIndex(512,real);
   incoherent.niveles[4].columnas = 12;
+  // Mapa del juego (23/12): un nivel más, de unos 9.500 × 13.300 px (494 teselas de 512).
+  const juego = [...real,[9500,13228]];
+  // Variante nocturna opcional: misma forma que base y niveles, en otra carpeta.
+  const conNoche = (noche) => ({...mapIndex(512,real),noche});
+  const nocheBuena = {base:'/medios/mapa-0a1b2c3d/',niveles:mapIndex(512,real).niveles};
   const cases = {
     'índice real':[mapIndex(512,real),true],
     'teselas de 1024 y un nivel de 368':[mapIndex(1024,[[1345,1876],[16384,22814]]),true],
+    'mapa del juego con un nivel de 494':[mapIndex(512,juego),true],
+    'teselas de 256 y un nivel de 660':[mapIndex(256,real),true],
+    'teselas de 256 y un nivel de 1976':[mapIndex(256,juego),false],
     'nivel de 16384 px con teselas de 128 (22.912)':[mapIndex(128,[[16384,22814]]),false],
     'teselas de 2048':[mapIndex(2048,real),false],
-    'teselas de 256 y un nivel de 660':[mapIndex(256,real),false],
     'nivel de 16384 px con teselas de 512 (1440)':[mapIndex(512,[[337,469],[16384,22814]]),false],
     'sin nivel de fondo de ≤ 16 teselas':[mapIndex(512,[[2690,3752],[5379,7503]]),false],
-    'columnas que no cuadran con el ancho':[incoherent,false]
+    'columnas que no cuadran con el ancho':[incoherent,false],
+    // Créditos: solo los dos orígenes conocidos, cada uno con su fuente.
+    'póster con «Mapa: Rockstar Games»':[{...mapIndex(512,real),credito:'Mapa: Rockstar Games',fuente:'https://www.rockstargames.com/VI/media/artwork-wallpapers'},true],
+    'sin crédito':[{...mapIndex(512,real),credito:undefined},false],
+    'crédito distinto':[{...mapIndex(512,real),credito:'Mapa: GTAVIMap'},false],
+    'crédito del juego con la fuente del póster':[{...mapIndex(512,real),fuente:'https://www.rockstargames.com/VI/media/artwork-wallpapers'},false],
+    'póster con otra fuente':[{...mapIndex(512,real),credito:'Mapa: Rockstar Games',fuente:'https://example.com/'},false]
   };
-  const results = await page.evaluate(async (list) => {
+  const nocheCases = {
+    'con variante nocturna':[conNoche(nocheBuena),'noche'],
+    'variante nocturna en otra ruta':[conNoche({...nocheBuena,base:'/fotos/noche/'}),'sin noche'],
+    'variante nocturna sin fondo de ≤ 16':[conNoche({...nocheBuena,niveles:mapIndex(512,[[2690,3752]]).niveles}),'sin noche'],
+    'sin variante nocturna':[mapIndex(512,real),'sin noche']
+  };
+  const results = await page.evaluate(async ([list,noches]) => {
     const {validarMapa} = await import('/mapa-oficial.js');
-    return Object.fromEntries(Object.entries(list).map(([name,[data]]) => [name,Boolean(validarMapa(data))]));
-  },cases);
-  const wrong = Object.entries(cases).filter(([name,[,expected]]) => results[name] !== expected).map(([name]) => name);
-  check(!wrong.length,`mapa en carga: mapa.json se valida con teselas de 256 a 1024, ≤ 400 por nivel, un fondo de ≤ 16 y columnas y filas coherentes${wrong.length ? ' → falla: ' + wrong.join(', ') : ''}`);
+    return [Object.fromEntries(Object.entries(list).map(([name,[data]]) => [name,Boolean(validarMapa(data))])),
+      Object.fromEntries(Object.entries(noches).map(([name,[data]]) => {
+        const mapa = validarMapa(data);
+        return [name,!mapa ? 'rechazado' : mapa.noche?.base === '/medios/mapa-0a1b2c3d/' && mapa.noche.niveles.length === 5 ? 'noche' : 'sin noche'];
+      }))];
+  },[cases,nocheCases]);
+  const wrong = Object.entries(cases).filter(([name,[,expected]]) => results[0][name] !== expected).map(([name]) => name);
+  check(!wrong.length,`mapa en carga: mapa.json se valida con teselas de 256 a 1024, ≤ 700 por nivel, un fondo de ≤ 16, columnas y filas coherentes y uno de los dos créditos con su fuente${wrong.length ? ' → falla: ' + wrong.join(', ') : ''}`);
+  const origenes = await page.evaluate(async ([juego,poster]) => {
+    const {validarMapa,avisoDe} = await import('/mapa-oficial.js');
+    return [validarMapa(juego),validarMapa(poster)].map((mapa) => [mapa.credito,avisoDe(mapa),mapa.fuente,mapa.enlace,mapa.tipo].join(' | '));
+  },[cases['índice real'][0],cases['póster con «Mapa: Rockstar Games»'][0]]);
+  check(origenes[0] === 'Mapa: Rockstar Games · vía GTAVIMap | Mapa: Rockstar Games · vía GTAVIMap · Cuenta fan · No oficial | https://jeanropke.github.io/GTAVIMap/ | Mapa del juego en GTAVIMap | juego'
+    && origenes[1] === 'Mapa: Rockstar Games | Mapa: Rockstar Games · Cuenta fan · No oficial | https://www.rockstargames.com/VI/media/artwork-wallpapers | Mapa oficial en Rockstar Games | poster',
+    `mapa en carga: el crédito, el aviso y el enlace del pie salen de mapa.json (${origenes.join(' / ')})`);
+  const wrongNight = Object.entries(nocheCases).filter(([name,[,expected]]) => results[1][name] !== expected).map(([name]) => `${name} (${results[1][name]})`);
+  check(!wrongNight.length,`mapa en carga: la variante nocturna de mapa.json es opcional y, si no es válida, se ignora sin rechazar el mapa${wrongNight.length ? ' → falla: ' + wrongNight.join(', ') : ''}`);
   done();
   await context.close();
 
@@ -920,7 +980,7 @@ async function mapLoading(browser) {
 // según el zoom, marcadores en su sitio y vuelta al SVG si falta mapa.json, si
 // no es válido o si no cargan las teselas del fondo.
 const viceCity = async (page) => {
-  await page.locator('#search').fill('Vice City');
+  await buscarEn(page,'Vice City');
   await page.locator('#results [data-id="vice-city"]').click();
   await page.waitForSelector('#detail:not([hidden])');
   await page.waitForTimeout(700);
@@ -946,16 +1006,18 @@ const alMaximo = async (page, pausa) => {
     await page.waitForTimeout(pausa);
   }
 };
-const tileState = (page) => page.evaluate(() => {
+// Teselas en el DOM: las del fondo (z = fondoZ), las de detalle y, de ellas, las
+// del nivel más detallado (z4: el z = 4 del póster o el z = 5 del mapa del juego).
+const tileState = (page) => page.evaluate(([fondo,max]) => {
   const view = document.querySelector('#viewport').getBoundingClientRect();
   const tiles = [...document.querySelectorAll('.map-tiles img')].map((img) => ({z:Number(img.dataset.z),box:img.getBoundingClientRect(),loaded:img.complete && img.naturalWidth > 0}));
-  const detail = tiles.filter((tile) => tile.z !== 2);
-  const z4 = tiles.filter((tile) => tile.z === 4);
-  // Cada tesela de z = 4 toca la vista ampliada en una tesela por cada lado.
+  const detail = tiles.filter((tile) => tile.z !== fondo);
+  const z4 = tiles.filter((tile) => tile.z === max);
+  // Cada tesela del nivel más detallado toca la vista ampliada en una tesela por cada lado.
   const near = z4.every(({box}) => box.right > view.left - box.width && box.left < view.right + box.width && box.bottom > view.top - box.height && box.top < view.bottom + box.height);
   const visible = z4.filter(({box}) => box.right > view.left && box.left < view.right && box.bottom > view.top && box.top < view.bottom);
-  return {fondo:tiles.filter((tile) => tile.z === 2).length,detail:detail.length,z4:z4.length,near,visible:visible.length,visibleLoaded:visible.every((tile) => tile.loaded)};
-});
+  return {fondo:tiles.filter((tile) => tile.z === fondo).length,detail:detail.length,z4:z4.length,near,visible:visible.length,visibleLoaded:visible.every((tile) => tile.loaded)};
+},[fondoZ,nivelMax]);
 
 async function officialMap(browser) {
   const context = await browser.newContext({viewport:{width:1440,height:900}});
@@ -969,7 +1031,8 @@ async function officialMap(browser) {
   await page.goto(base + '/#explorar');
   await page.reload();
   await page.waitForSelector('#viewport.official-map');
-  await page.waitForFunction(() => [...document.querySelectorAll('.map-tiles img[data-z="2"]')].every((img) => img.complete && img.naturalWidth > 0));
+  await page.waitForFunction((z) => [...document.querySelectorAll(`.map-tiles img[data-z="${z}"]`)].every((img) => img.complete && img.naturalWidth > 0),fondoZ);
+  await page.waitForTimeout(400);
   const layer = await page.evaluate(() => {
     const tiles = document.querySelector('.map-tiles');
     const first = tiles.firstElementChild;
@@ -980,55 +1043,72 @@ async function officialMap(browser) {
       svg:[...document.querySelectorAll('#world > svg')].every((node) => getComputedStyle(node).display === 'none'),
       terrain:document.querySelectorAll('#world canvas.map-terrain').length,
       labels:getComputedStyle(document.querySelector('#map-labels')).display,
+      shown:[...document.querySelectorAll('#map-labels .map-label:not(.is-faded)')].map((node) => node.classList[1]),
       sea:getComputedStyle(document.querySelector('#viewport')).backgroundColor
     };
   });
-  check(layer.parent === 'world' && layer.first && layer.fondo === '2' && layer.count === 12 && layer.attrs,
-    `mapa oficial: la capa de teselas va dentro de #world, bajo marcadores y rutas, con el fondo z = 2 (${layer.count} teselas, alt vacío, sin arrastre)`);
-  check(layer.svg && !layer.terrain && layer.labels === 'none','mapa oficial: no se ven el SVG propio, el relieve ni los rótulos de región');
-  check(layer.sea === 'rgb(2, 166, 195)',`mapa oficial: fuera del mapa se ve el mar del borde del póster (${layer.sea})`);
+  check(layer.parent === 'world' && layer.first && layer.fondo === String(fondoZ) && layer.count === fondoTeselas && layer.attrs,
+    `mapa oficial: la capa de teselas va dentro de #world, bajo marcadores y rutas, con el fondo z = ${fondoZ} (${layer.count} teselas, alt vacío, sin arrastre)`);
+  check(layer.svg && !layer.terrain,'mapa oficial: no se ven el SVG propio ni el relieve');
+  check(layer.labels !== 'none' && layer.shown.length >= 3 && layer.shown.every((nivel) => nivel === 'condado' || nivel === 'agua'),
+    `mapa oficial: sobre las teselas se ven los rótulos propios, al zoom inicial solo condados y agua (${layer.shown.join(', ')})`);
+  check(layer.sea === marNoche,`mapa oficial: fuera del mapa, en la vista nocturna, se ve el mar ${mapaJuego ? 'nocturno del mapa del juego' : 'del borde del póster'} (${layer.sea})`);
   const credit = page.locator('#map-credit');
   const creditBox = await credit.boundingBox();
   const viewBox = await page.locator('#viewport').boundingBox();
-  check(await credit.isVisible() && (await credit.textContent()).trim() === 'Mapa: Rockstar Games'
+  check(await credit.isVisible() && (await credit.textContent()).trim() === mapCredit
     && Math.abs(creditBox.x + creditBox.width - (viewBox.x + viewBox.width)) < 1 && Math.abs(creditBox.y + creditBox.height - (viewBox.y + viewBox.height)) < 1,
-    'mapa oficial: «Mapa: Rockstar Games» se ve en la esquina inferior derecha del mapa');
+    `mapa oficial: «${mapCredit}» se ve en la esquina inferior derecha del mapa`);
   check(await contrast(credit) >= 4.5,'mapa oficial: el crédito del mapa tiene contraste suficiente');
   check((await page.locator('.map-meta').textContent()).includes(mapNotice) && !(await page.locator('.map-meta').textContent()).includes('esquemático')
-    && (await page.locator('.panel-notice').textContent()).includes('Mapa: Rockstar Games.'),`mapa oficial: el pie del mapa dice «${mapNotice}»`);
-  const night = await page.evaluate(() => getComputedStyle(document.querySelector('.map-tiles')).filter);
+    && (await page.locator('.panel-notice').textContent()).includes(mapCredit + '.'),`mapa oficial: el pie del mapa dice «${mapNotice}»`);
+  const link = await page.locator('#map-source-link').evaluate((node) => [node.href,node.textContent.trim(),node.target,node.rel]);
+  check(link[0] === mapLink[0] && link[1] === mapLink[1] && link[2] === '_blank' && link[3].includes('noopener'),`mapa oficial: el enlace del pie lleva a «${link[1]}» (${link[0]})`);
+  const filtros = () => page.evaluate(() => {
+    const tiles = document.querySelector('.map-tiles');
+    return {noche:tiles.classList.contains('noche'),filtro:getComputedStyle(tiles).filter,mar:getComputedStyle(document.querySelector('#viewport')).backgroundColor};
+  });
+  const night = await filtros();
   await page.locator('#layer').click();
-  const day = await page.evaluate(() => getComputedStyle(document.querySelector('.map-tiles')).filter);
+  await page.waitForTimeout(300);
+  const day = await filtros();
   await page.locator('#layer').click();
-  check(night.includes('brightness') && day === 'none',`mapa oficial: la vista nocturna atenúa el póster (${night}) y la clara lo deja tal cual`);
+  await page.waitForTimeout(300);
+  if (mapaIndice.noche) {
+    check(night.noche && night.filtro === 'none' && !day.noche && day.filtro === 'none' && day.mar === marDia,
+      `mapa oficial: la vista nocturna usa la variante «noche» de mapa.json sin atenuar y la clara las teselas de día (${night.filtro} / ${day.filtro}, mar ${day.mar})`);
+  } else check(night.filtro.includes('brightness') && day.filtro === 'none',`mapa oficial: la vista nocturna atenúa el mapa (${night.filtro}) y la clara lo deja tal cual`);
   const start = await tileState(page);
-  check(start.fondo === 12 && start.detail === 0,`mapa oficial: al 100 % solo está el fondo (${start.fondo} + ${start.detail} de detalle)`);
+  check(start.fondo === fondoTeselas && start.detail === 0,`mapa oficial: al 100 % solo está el fondo (${start.fondo} + ${start.detail} de detalle)`);
 
   const vice = await viceCity(page);
   check(Math.abs(vice.x - vice.expectedX) < 1 && Math.abs(vice.y - vice.expectedY) < 1,
-    `mapa oficial: el marcador de Vice City cae en su sitio del póster (${vice.x.toFixed(1)}, ${vice.y.toFixed(1)} frente a ${vice.expectedX.toFixed(1)}, ${vice.expectedY.toFixed(1)})`);
+    `mapa oficial: el marcador de Vice City cae en su sitio del mapa (${vice.x.toFixed(1)}, ${vice.y.toFixed(1)} frente a ${vice.expectedX.toFixed(1)}, ${vice.expectedY.toFixed(1)})`);
   await page.keyboard.press('Escape');
   await alMaximo(page,120);
-  const loaded = await page.waitForFunction(() => {
+  const loaded = await page.waitForFunction((z) => {
     const view = document.querySelector('#viewport').getBoundingClientRect();
-    const tiles = [...document.querySelectorAll('.map-tiles img[data-z="4"]')];
+    const tiles = [...document.querySelectorAll(`.map-tiles img[data-z="${z}"]`)];
     return tiles.length && tiles.filter((img) => { const box = img.getBoundingClientRect(); return box.right > view.left && box.left < view.right && box.bottom > view.top && box.top < view.bottom; })
       .every((img) => img.complete && img.naturalWidth > 0);
-  },null,{timeout:10000}).then(() => true,() => false);
+  },nivelMax,{timeout:10000}).then(() => true,() => false);
   await page.waitForTimeout(500);
   const deep = await tileState(page);
   check((await page.locator('#scale').textContent()).startsWith('2000 %') && loaded && deep.visible > 0 && deep.visibleLoaded,
-    `mapa oficial: al 2000 % carga las teselas de z = 4 de la zona visible (${deep.visible} visibles)`);
-  check(deep.z4 <= 40 && deep.detail <= 40 && deep.near && deep.fondo === 12,
-    `mapa oficial: en el DOM solo hay teselas de detalle de la vista y su margen (${deep.detail} de 165; máximo 40)`);
+    `mapa oficial: al 2000 % carga las teselas de z = ${nivelMax} de la zona visible (${deep.visible} visibles)`);
+  check(deep.z4 <= 40 && deep.detail <= 40 && deep.near && deep.fondo === fondoTeselas,
+    `mapa oficial: en el DOM solo hay teselas de detalle de la vista y su margen (${deep.detail} de ${totalTeselas - fondoTeselas}; máximo 40)`);
   await page.screenshot({path:shot('mapa-oficial-2000.png')});
   await page.locator('#reset-map').click();
   await page.waitForTimeout(800);
   const back = await tileState(page);
-  check(back.detail === 0 && back.fondo === 12,`mapa oficial: al volver al 100 % se quitan las teselas de detalle (${back.detail})`);
+  check(back.detail === 0 && back.fondo === fondoTeselas,`mapa oficial: al volver al 100 % se quitan las teselas de detalle (${back.detail})`);
   const total = new Set(tileRequests).size;
   // v4: el zoom animado (pasos de ×1,6) pasa por z = 3 al acercar y al volver al 100 %.
-  check(total < 100,`mapa oficial: el recorrido descarga ${total} teselas de 230`);
+  // El mapa del juego tiene un nivel más (z = 5, 494 teselas) y, al probar la
+  // vista clara, se piden también las 12 del fondo de día: hasta 160 de 676.
+  const tope = nivelMax > 4 ? 160 : 100;
+  check(total < tope,`mapa oficial: el recorrido descarga ${total} teselas de ${totalTeselas} (menos de ${tope})`);
   await page.screenshot({path:shot('mapa-oficial.png')});
   done();
   await context.close();
@@ -1037,7 +1117,7 @@ async function officialMap(browser) {
   // navegador corta la descarga). Las de detalle se retrasan para que el zoom
   // de ida y vuelta las quite a medias.
   const slow = await browser.newContext({viewport:{width:1440,height:900}});
-  await slow.route(/\/medios\/mapa-[0-9a-f]{8}\/[34]\//,async (route) => {
+  await slow.route(new RegExp(`/medios/mapa-[0-9a-f]{8}/(?!${fondoZ}/)\\d/`),async (route) => {
     await new Promise((resolve) => setTimeout(resolve,2500));
     await route.continue().catch(() => {});
   });
@@ -1064,7 +1144,7 @@ async function officialMap(browser) {
   const removed = await slowPage.evaluate(() => window.__teselasQuitadas);
   const cut = removed.filter((tile) => !tile.src).length;
   const halfway = removed.filter((tile) => tile.src && !tile.complete).length;
-  check(cut > 0 && !halfway && removed.every((tile) => tile.z !== '2'),
+  check(cut > 0 && !halfway && removed.every((tile) => tile.z !== String(fondoZ)),
     `mapa oficial: al quitar teselas que aún cargan se les quita el src para cortar la descarga (${cut} cortadas, ${halfway} a medias con src)`);
   slowDone();
   await slow.close();
@@ -1082,7 +1162,7 @@ async function officialMap(browser) {
   await phonePage.waitForTimeout(500);
   await phonePage.locator('#mobile-filters').click();
   await phonePage.waitForTimeout(400);
-  await phonePage.locator('#search').fill('Vice City');
+  await buscarEn(phonePage,'Vice City');
   await phonePage.locator('#results [data-id="vice-city"]').click();
   await phonePage.waitForSelector('#detail:not([hidden])');
   await phonePage.waitForTimeout(700);
@@ -1110,7 +1190,7 @@ async function officialMap(browser) {
     };
   });
   check(mobileCredit.visible && mobileCredit.onTop && !mobileCredit.detail && !mobileCredit.buttons.length,
-    `mapa oficial 360 px: con una ficha abierta, «Mapa: Rockstar Games» se ve entero y no pisa botones${mobileCredit.detail || !mobileCredit.onTop ? ' → tapado' : ''}${mobileCredit.buttons.length ? ' → ' + mobileCredit.buttons.join(', ') : ''}`);
+    `mapa oficial 360 px: con una ficha abierta, «${mapCredit}» se ve entero y no pisa botones${mobileCredit.detail || !mobileCredit.onTop ? ' → tapado' : ''}${mobileCredit.buttons.length ? ' → ' + mobileCredit.buttons.join(', ') : ''}`);
   await phonePage.screenshot({path:shot('movil-360-ficha-mapa-oficial.png')});
   phoneDone();
   await phone.close();
@@ -1211,7 +1291,7 @@ async function community(browser) {
   await page.reload();
   await page.waitForSelector('.map-point');
   const buscar = async () => {
-    await page.locator('#search').fill('Hallazgo ficticio con spoilers');
+    await buscarEn(page,'Hallazgo ficticio con spoilers');
     await page.waitForTimeout(300);
     return page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id));
   };
@@ -1258,8 +1338,11 @@ async function ampliacion(browser) {
   // «St. Lucia» es el faro de Little Hardin Island, no la protagonista.
   check(!/(?<!St\. )lucia|jason|marihuana|droga|metanfetamina|dispar/i.test(texto),'ampliación: los textos nuevos no nombran a Lucia ni a Jason, ni drogas ni disparos');
   check(fichas.filter((entry) => entry.title.startsWith('Top Fun Drones')).every((entry) => entry.body.includes('Pendiente de confirmar en partida')),'ampliación: las furgonetas de Top Fun Drones avisan de que están pendientes de confirmar');
-  const juntas = fichas.filter((entry) => entries.some((other) => other !== entry && Math.hypot(other.x - entry.x,other.y - entry.y) < 2)).map((entry) => entry.id);
-  check(!juntas.length,`ampliación: ninguna ficha nueva cae encima de otra (≥ 2 unidades)${juntas.length ? ' → ' + juntas.join(', ') : ''}`);
+  // Dos fichas con la posición de GTAVIMap pueden caer juntas si GTAVIMap las
+  // pone juntas (la Shamal y la Youga de Love Fist, en el mismo hangar): el
+  // mapa las agrupa y su grupo abre la lista. Lo puesto a mano, no.
+  const juntas = fichas.filter((entry) => entries.some((other) => other !== entry && Math.hypot(other.x - entry.x,other.y - entry.y) < 2 && !(entry.posicionGtavimap && other.posicionGtavimap))).map((entry) => entry.id);
+  check(!juntas.length,`ampliación: ninguna ficha nueva cae encima de otra (≥ 2 unidades), salvo las que GTAVIMap pone juntas${juntas.length ? ' → ' + juntas.join(', ') : ''}`);
   const fix = (id) => byId.get(id);
   check(fix('thirsty-wolf-safe').code === '1982' && fix('thirsty-wolf-safe').trust !== 'disputed' && fix('applesauce-bobcat').code === '360782','correcciones: Thirsty Wolf lleva 1982 y el Applesauce Bobcat, 360782');
   check(fix('key-phoenix').x === 680 && fix('key-phoenix').y === 584 && fix('key-phoenix').body.includes('más adelante en la historia')
@@ -1274,7 +1357,9 @@ async function ampliacion(browser) {
   await page.reload();
   await page.waitForSelector('.map-point:not([hidden])');
   // Sobre la silueta de mapa.js: en tierra o junto a la costa (≤ 4 unidades).
-  // El perro de la moto de agua está mar adentro a propósito.
+  // El perro de la moto de agua está mar adentro a propósito. Las que llevan la
+  // posición de GTAVIMap no se miden con la silueta propia, que es aproximada:
+  // su posición es la del punto de GTAVIMap (capasGtavimap lo comprueba).
   const agua = await page.evaluate(async (points) => {
     const {leonidaSvg} = await import('/mapa.js');
     const holder = document.createElement('div');
@@ -1294,8 +1379,8 @@ async function ampliacion(browser) {
     const far = points.map(coast).filter(([id,r]) => r > (id === 'cool-dog' ? 15 : 4));
     holder.remove();
     return far;
-  },fichas.map((entry) => [entry.id,entry.x,entry.y]));
-  check(!agua.length,`ampliación: las fichas nuevas caen en tierra o junto a la costa de la silueta${agua.length ? ' → ' + agua.map(([id,r]) => id + ' a ' + r).join(', ') : ''}`);
+  },fichas.filter((entry) => !entry.posicionGtavimap).map((entry) => [entry.id,entry.x,entry.y]));
+  check(!agua.length,`ampliación: las fichas nuevas puestas a mano caen en tierra o junto a la costa de la silueta${agua.length ? ' → ' + agua.map(([id,r]) => id + ' a ' + r).join(', ') : ''}`);
 
   const panel = await page.locator('#categories fieldset').filter({hasText:'Botín y secretos'}).locator('input[data-type="secret"]').count();
   await page.locator('#hide-all').click();
@@ -1306,12 +1391,12 @@ async function ampliacion(browser) {
   check(panel === 1 && secretos === total('secret') && secretos > 0 && !ajenas && Number(numero) === secretos,`ampliación: el filtro «Secretos y encargos» del grupo «Botín y secretos» deja solo sus ${secretos} fichas`);
   await page.locator('#show-all').click();
   for (const [query,id,count] of [['Shirley','shirley-errands',2],['Love Fist','love-fist-shamal',2],['Top Fun','drones-tisha-wocka',11]]) {
-    await page.locator('#search').fill(query);
+    await buscarEn(page,query);
     await page.waitForTimeout(150);
     const ids = await page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id));
     check(ids.includes(id) && ids.length === count,`ampliación: buscar «${query}» encuentra ${ids.length} fichas (${ids.slice(0,3).join(', ')}…)`);
   }
-  await page.locator('#search').fill('Shirley');
+  await buscarEn(page,'Shirley');
   await page.locator('#results [data-id="shirley-errands"]').click();
   await page.waitForSelector('#detail:not([hidden])');
   const ficha = page.locator('#detail');
@@ -1323,20 +1408,20 @@ async function ampliacion(browser) {
   await page.waitForTimeout(200);
   const progreso = await page.locator('#progress-groups .progress-item').filter({hasText:'Secretos y encargos'}).textContent();
   check(progreso.includes(`1 / ${total('secret')}`),`ampliación: «Mi partida» cuenta los secretos encontrados (${progreso.trim().replace(/\s+/g,' ')})`);
-  await page.locator('#search').fill('Top Fun Drones Tisha');
+  await buscarEn(page,'Top Fun Drones Tisha');
   await page.locator('#results [data-id="drones-tisha-wocka"]').click();
   const drones = await ficha.locator('.entry-sources a.source').evaluateAll((nodes) => nodes.map((node) => node.href));
   check(drones.length === 2 && drones.every((href) => href.startsWith('https://')) && (await ficha.textContent()).includes('Pendiente de confirmar en partida'),'ampliación: una furgoneta de drones enlaza sus 2 fuentes https y avisa de que falta confirmarla');
-  await page.locator('#search').fill('Thirsty Wolf caja');
+  await buscarEn(page,'Thirsty Wolf caja');
   await page.locator('#results [data-id="thirsty-wolf-safe"]').click();
   const reveal = ficha.locator('[data-action="code"]',{hasText:'Mostrar código'});
   if (await reveal.count()) await reveal.click();
   check((await ficha.locator('.code').textContent()) === '1982','correcciones: la ficha de Thirsty Wolf ya enseña la combinación 1982');
-  await page.locator('#search').fill('Final Flush');
+  await buscarEn(page,'Final Flush');
   await page.locator('#results [data-id="final-flush"]').click();
   if (await reveal.count()) await reveal.click();
   check((await ficha.locator('.code-wrap').textContent()).includes('Respuesta') && (await ficha.locator('.code').textContent()) === '00-00-02','ampliación: The Final Flush muestra «Respuesta 00-00-02» en lugar de «Combinación»');
-  await page.locator('#search').fill('');
+  await buscarEn(page,'');
   await page.locator('[data-action="close"]').first().click();
   await page.locator('#reset-map').click();
   await page.waitForTimeout(2800);
@@ -1349,6 +1434,105 @@ async function ampliacion(browser) {
   const region = await page.locator('#region-page .region-stat').filter({hasText:'Secretos y encargos'}).textContent();
   const enCayos = entries.filter((entry) => entry.region === 'Leonida Keys' && entry.type === 'secret' && (entry.capitulo ?? 1) <= 1 && !entry.adulto).length;
   check(region.includes(String(enCayos)),`ampliación: la página de Leonida Keys cuenta sus ${enCayos} secretos`);
+  done();
+  await context.close();
+}
+
+// Búsqueda con los nombres del mapa del juego (alias de src/nombres.js): los
+// rótulos dicen «CAYO LENTO», «AIVC» o «BASE AÉREA MILE ZERO» y las fichas, como
+// sus fuentes, «Key Lento» o «Mile Zero Air Station». Las dos formas dan lo
+// mismo en el buscador del mapa y en el del inicio. El aeropuerto ya se llama
+// AIVC en los textos, salvo «VCIA Takedown», que es el nombre de una misión.
+// También, la pistola 1922 de Martha y la cabaña de Moreau (petición 10, 25/12).
+async function nombresDelMapa(browser) {
+  const {armas,vehiculos,fichasCatalogo} = await import('../src/catalogo.js');
+  const ronda = await import('../src/atlas-ronda3.js');
+  const {ronda3} = ronda;
+  const gtavimap = JSON.parse(readFileSync(new URL('../src/datos/gtavimap-fase1.json',import.meta.url),'utf8'));
+  const puntos = gtavimap.capas.flatMap((capa) => capa.puntos);
+  // En los textos en español del catálogo el aeropuerto es «(AIVC)»; los
+  // nombres propios en inglés del juego («VCIA Takedown» y los saltos «VCIA
+  // Concourse»… de GTAVIMap) se quedan como están.
+  const textos = [...armas,...vehiculos].map((item) => item.detalle).concat(fichasCatalogo.map((fila) => fila[6]));
+  const aeropuerto = textos.map((texto) => /aeropuerto \((AIVC|VCIA)\)/.exec(texto)?.[1]).filter(Boolean);
+  const vcia = textos.filter((texto) => /\bVCIA\b/.test(texto));
+  const puntosVcia = puntos.filter((punto) => /\bVCIA\b/.test(punto[3])).length;
+  check(aeropuerto.length > 0 && aeropuerto.every((forma) => forma === 'AIVC') && vcia.length === 1 && vcia[0].includes('«VCIA Takedown»')
+    && puntosVcia > 0 && !puntos.some((punto) => /\bAIVC\b/.test(punto[3])),
+    `nombres del mapa: el catálogo dice «aeropuerto (AIVC)» en ${aeropuerto.length} textos y ninguno «(VCIA)»; «VCIA Takedown» y los ${puntosVcia} puntos «VCIA …» de GTAVIMap siguen con su nombre del juego`);
+  const fichaMartha = fichasCatalogo.find(([id]) => id === 'arma-marthas-1922');
+  const tarjetaMartha = armas.find((arma) => arma.ficha === 'arma-marthas-1922');
+  const cabana = ronda3.find(([id]) => id === 'scan-outlaws-cabin');
+  const enlazados = puntos.filter((punto) => ['arma-marthas-1922','scan-outlaws-cabin'].includes(punto[7]));
+  check(fichaMartha[8].capitulo === 3 && tarjetaMartha?.capitulo === 3 && cabana[8].capitulo === 3
+    && enlazados.length === 2 && enlazados.every((punto) => punto[4] === 3),
+    `nombres del mapa: la Martha’s 1922 y el escaneo de Outlaw’s Cabin van en el capítulo 3, también sus ${enlazados.length} puntos de GTAVIMap`);
+  // El mismo texto verificado (25/12) en la ficha y la tarjeta del catálogo y en
+  // la fila de Gemini, y el mismo nombre en español de la cabaña en el escaneo.
+  const filaGemini = /\['martha-1922', '[^']*', '[^']*', \w+, '([^']*)'/.exec(readFileSync(new URL('../src/atlas-gemini.js',import.meta.url),'utf8'))?.[1];
+  check(Boolean(filaGemini) && filaGemini === fichaMartha[6] && fichaMartha[6] === tarjetaMartha.detalle
+    && fichaMartha[6].includes('Cabaña de los forajidos (Outlaw’s Cabin)') && cabana[6].startsWith('Cabaña de los forajidos'),
+    'nombres del mapa: la Martha’s 1922 dice lo mismo en catalogo.js (ficha y tarjeta) y en atlas-gemini.js, y la cabaña se llama «Cabaña de los forajidos» también en su escaneo');
+
+  // Para comprobar los resultados sin repetir la lógica del buscador: el texto
+  // de cada ficha y de cada punto de GTAVIMap, como lo busca app.js.
+  const datos = await import('../src/data.js');
+  const fijas = [...datos.entries,...datos.sumarRonda3(ronda)];
+  const vistas = new Set(fijas.map((entry) => entry.id));
+  const conCatalogo = [...fijas,...fichasCatalogo.filter(([id]) => !vistas.has(id)).map(datos.ficha)];
+  const porId = new Map([...conCatalogo,...datos.sumarGemini(await import('../src/atlas-gemini.js'),conCatalogo)].map((entry) => [entry.id,entry]));
+  const plano = (texto) => String(texto ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  const textoFicha = (entry) => plano(`${entry.title} ${entry.region} ${datos.groups[entry.type].label} ${entry.subtype ?? ''} ${entry.body} ${entry.code ?? ''}`);
+  const nombreGrupo = new Map(gtavimap.grupos.map(([id,nombre]) => [id,nombre]));
+  const textosPuntos = gtavimap.capas.flatMap((capa) => capa.puntos.map((punto) => plano(`${punto[3]} ${capa.nombre} ${nombreGrupo.get(capa.grupo)} ${punto[6] ?? ''}`)));
+
+  const context = await browser.newContext({viewport:{width:1280,height:800}});
+  const page = await context.newPage();
+  const done = watch(page,'nombres del mapa');
+  await page.goto(base + '/#explorar');
+  await page.waitForSelector('html[data-catalogo="listo"] .map-point');
+  await page.waitForSelector('html[data-capas="listo"]');
+  const buscar = async (texto) => {
+    await buscarEn(page,texto);
+    await page.waitForTimeout(150);
+    return [Number(await page.locator('#result-total').textContent()),await page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id)),
+      numero(await page.locator('#capas-total').textContent())];
+  };
+  for (const [delMapa,deFichas,id] of [['Cayo Lento','Key Lento','key-lento'],['AIVC','VCIA','vcia'],['Base aérea Mile Zero','Mile Zero Air Station','mile-zero']]) {
+    const [total,ids,puntosMapa] = await buscar(delMapa);
+    const [totalFichas,,puntosFichas] = await buscar(deFichas);
+    check(total > 0 && total === totalFichas && ids[0] === id && puntosMapa === puntosFichas,
+      `nombres del mapa: en el mapa, «${delMapa}» da ${total} fichas y ${puntosMapa} puntos, lo mismo que «${deFichas}» (${totalFichas} y ${puntosFichas}), con «${id}» la primera`);
+  }
+  // Fichas que nombran el sitio con otras palabras («Gellhorn International
+  // Raceway», «del sur del condado de Vice-Dale», «hangar del aeropuerto
+  // (AIVC)»): la frase seguida no las pierde, si se ven con los filtros de inicio.
+  for (const [consulta,ids] of [['Gellhorn Raceway',['raceway-jump']],['Condado de Vice-Dale Sur',['antenna-nest']],['AIVC',['love-fist-shamal','love-fist-youga']]]) {
+    const visibles = ids.filter((id) => porId.get(id)?.capitulo === 1 && !porId.get(id).adulto);
+    const [total,encontradas] = await buscar(consulta);
+    check(visibles.every((id) => encontradas.includes(id)),
+      `nombres del mapa: «${consulta}» (${total} fichas) encuentra ${ids.join(' y ')} (${visibles.length} de ${ids.length} visibles con «Sin spoilers»)`);
+  }
+  // Sin falsos positivos (revisor-web, 25/12): un nombre de la lista se busca
+  // como frase seguida, no como palabras sueltas en cualquier parte («river»
+  // dentro de Grassrivers, «puerto» dentro de «aeropuerto» o «portátil»).
+  for (const [consulta,formas] of [['Bahía de Leónida',['bahia de leonida','leonida bay']],['Río Pelican',['rio pelican','pelican river']],['Puerto de Vice City',['puerto de vice city','port vice city']]]) {
+    const [total,ids,puntosVistos] = await buscar(consulta);
+    const ajenas = ids.filter((id) => !porId.has(id) || !formas.some((forma) => textoFicha(porId.get(id)).includes(forma)));
+    const posibles = textosPuntos.filter((texto) => formas.some((forma) => texto.includes(forma))).length;
+    check(ids.length === total && !ajenas.length && puntosVistos <= posibles,
+      `nombres del mapa: «${consulta}» solo trae lo que nombra ese sitio (${total} fichas y ${puntosVistos} puntos, de ${posibles} posibles)${ajenas.length ? ' → otros sitios: ' + ajenas.join(', ') : ''}`);
+  }
+  await buscarEn(page,'');
+  await page.goto(base + '/');
+  await page.reload();
+  await inicioListo(page);
+  await page.locator('#buscar-todo').fill('Cayo Lento');
+  await page.waitForSelector('#buscar-resultados [role="option"]');
+  const sitios = await page.locator('#buscar-resultados [role="group"][aria-label="Sitios del mapa"] [role="option"] strong').allTextContents();
+  const resaltados = await page.locator('#buscar-resultados [role="group"][aria-label="Sitios del mapa"] [role="option"] strong mark').allTextContents();
+  check(sitios.includes('Key Lento') && resaltados.length > 0 && resaltados.every((texto) => texto === 'Key Lento'),
+    `nombres del mapa: en el buscador del inicio, «Cayo Lento» encuentra Key Lento (${sitios.slice(0,3).join(', ')}…) y resalta «${resaltados[0]}»`);
   done();
   await context.close();
 }
@@ -1433,7 +1617,7 @@ async function gemini(browser) {
   await page.goto(base + '/#explorar');
   await page.waitForSelector('html[data-catalogo="listo"] .map-point');
   const buscar = async (texto) => {
-    await page.locator('#search').fill(texto);
+    await buscarEn(page,texto);
     await page.waitForTimeout(150);
     return page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id));
   };
@@ -1625,7 +1809,7 @@ async function enlacesAntiguos(browser) {
   }));
   check(medidas.acciones.length >= 3 && medidas.relacionadas.length >= 1 && [...medidas.acciones,...medidas.relacionadas].every((alto) => alto >= 44),
     `ficha a 360 px: «Guardar», «Añadir a ruta», «Enlace» y la ficha relacionada miden 44 px de alto o más (${medidas.acciones.join(', ')} · ${medidas.relacionadas.join(', ')})`);
-  check(medidas.credito >= 12,`mapa a 360 px: el crédito «Mapa: Rockstar Games» va a ${medidas.credito} px (12 o más)`);
+  check(medidas.credito >= 12,`mapa a 360 px: el crédito «${mapCredit}» va a ${medidas.credito} px (12 o más)`);
   check(medidas.texto.includes('Hauners H-AT (gratis en el búnker de Balsero)') && medidas.texto.includes('Arma de tienda · Armas pesadas · Capítulo 1 (estimado)')
     && !medidas.texto.includes('Arma única') && medidas.texto.includes('Pendiente de verificación · 1 fuente'),
     'gemini: el Hauners H-AT sale como «Arma de tienda» (no «Arma única»), con el capítulo 1 estimado y «Pendiente de verificación · 1 fuente»');
@@ -1715,7 +1899,7 @@ async function contenido(browser, {storageRoto = false} = {}) {
   const page = await context.newPage();
   const done = watch(page,label);
   const ids = async () => {
-    await page.locator('#search').fill('Ficha de prueba');
+    await buscarEn(page,'Ficha de prueba');
     await page.waitForTimeout(150);
     return page.locator('#results .result').evaluateAll((nodes) => nodes.map((node) => node.dataset.id).sort());
   };
@@ -1748,7 +1932,7 @@ async function contenido(browser, {storageRoto = false} = {}) {
   }
 
   await page.locator('#spoiler').click();
-  await page.locator('#search').fill('');
+  await buscarEn(page,'');
   const panel1 = Number(await page.locator('#categories label:has(input[data-type="secret"]) .category-number').textContent());
   const global1 = await page.locator('#progress-global').textContent();
   const spoilers = await ids();
@@ -1927,14 +2111,14 @@ async function cloudflare(browser) {
     check(await page.evaluate(() => document.documentElement.dataset.view) === 'map',`${label}: el acceso «Mapa» del inicio abre el mapa`);
     if (withMap) {
       const oficial = await page.waitForSelector('#viewport.official-map',{timeout:10000}).then(() => true,() => false);
-      check(oficial && await page.locator('#map-credit').isVisible() && (await page.locator('#map-credit').textContent()).trim() === 'Mapa: Rockstar Games',
-        `${label}: el mapa usa el póster oficial con «Mapa: Rockstar Games»`);
+      check(oficial && await page.locator('#map-credit').isVisible() && (await page.locator('#map-credit').textContent()).trim() === mapCredit,
+        `${label}: el mapa usa ${mapaJuego ? 'el mapa del juego' : 'el póster oficial'} con «${mapCredit}»`);
     }
     if (mobile) {
       await page.locator('#mobile-filters').click();
       await page.waitForTimeout(400);
     }
-    await page.locator('#search').fill('Vice Beach');
+    await buscarEn(page,'Vice Beach');
     await page.locator('#results [data-id="vice-beach"]').click();
     await page.waitForSelector('#detail:not([hidden])');
     check((await page.locator('#detail').textContent()).includes('Vice Beach') && await page.locator('#detail [data-action="save"]').count() === 1
@@ -1986,6 +2170,638 @@ async function reducedMotion(browser) {
   await context.close();
 }
 
+// Capas de GTAVIMap, fase 1 (Pablo, 23/12): el archivo generado, sus límites
+// (nada de `fuera`, nada con Lucia o Jason, crédito) y el mapa con las capas:
+// contadores por capa, +18 y «Sin spoilers» por defecto, puntos enlazados con
+// fichas que no se pintan dos veces, «hecho» guardado en el dispositivo y
+// fluidez con todas las capas encendidas.
+const capasArchivo = new URL('../src/datos/gtavimap-fase1.json',import.meta.url);
+const trabajoGtavimap = new URL('../../trabajo/gtavimap/',import.meta.url);
+// Las 20 claves que la clasificación del 23/12 deja fuera (por si no está trabajo/).
+const fueraConocidos = ['meditation_jasons_house','easter_egg_key_lento_los_santos_gps','watch_ark_royal_ashore_silver_beach','readable_ashes_of_glory_06',
+  'readable_lethal_by_design_05','readable_body_copy_01','weapon_low_point_nipper_38','weapon_gils_kalinga_50','weapon_dwnplys_k17','weapon_rauls_1922',
+  'weapon_brians_1922','weapon_montys_1922','weapon_donnies_h_l_38','weapon_roxys_w_10','weapon_bae_luxes_w_10','weapon_tyrones_w_10','weapon_rauls_cqb_556',
+  'weapon_rauls_heist_556','weapon_bae_luxes_bat','weapon_donnies_knife'];
+// Fuera por nombrar (o por el texto de su capa) a Lucia o Jason.
+// Fichas que GTAVIMap pondría lejos del sitio que nombra su texto (2 fuentes):
+// clasificacion.json → no_mover (23/12). Se usa si no hay trabajo/gtavimap.
+const noMoverConocidos = ['veh-diamond-jubilee','veh-cherry-popper-boxville','pns-salton','veh-bloodbath-phoenix','veh-revenant-gauntlet','veh-yesteryear-boomazoom',
+  'old-goliath-scan','thicc-herbie-scan','ride-free','hamlet-bmx'];
+const fueraProtagonistas = ['easter_egg_ghost_ship_lighthouse','easter_egg_ghost_ship_journal','easter_egg_ghost_ship_wreck','waink_st_lucia_lighthouse'];
+const idCapa = (clave) => 'gv-' + clave.replace(/^native_/,'').toLowerCase().replace(/_/g,'-');
+
+async function capasGtavimap(browser) {
+  const texto = readFileSync(capasArchivo,'utf8');
+  const datos = JSON.parse(texto);
+  const puntos = datos.capas.flatMap((capa) => capa.puntos.map((punto) => ({capa,id:punto[0],x:punto[1],y:punto[2],nombre:punto[3],capitulo:punto[4],marcas:punto[5],texto:punto[6],ficha:punto[7]})));
+  // Totales fijos de la importación revisada del 23/12: solo cambian con una
+  // importación nueva (npm run gtavimap:importar) que se haya revisado.
+  check(datos.capas.length === 186 && puntos.length === 4406,`gtavimap: el archivo trae 186 capas y 4406 puntos (${datos.capas.length} y ${puntos.length})`);
+  check(datos.capas.every((capa) => capa.total === capa.puntos.length && capa.total > 0),'gtavimap: el total de cada capa es el número de puntos que trae');
+  const ids = new Set(puntos.map((punto) => punto.id));
+  check(ids.size === puntos.length && puntos.every((punto) => /^gv-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(punto.id)),'gtavimap: los ids son únicos y válidos para «Mi partida» (gv-…)');
+  check(puntos.every((punto) => punto.x >= 29 && punto.x <= 847 && punto.y >= 30 && punto.y <= 1169 && Math.round(punto.x * 10) === punto.x * 10 && Math.round(punto.y * 10) === punto.y * 10),
+    'gtavimap: todos los puntos caen en el marco del mapa (29/30/818/1139), redondeados a 0,1');
+  check(!/"(z|screenshot|descriptionI18nKey|markers)"\s*:/.test(texto),'gtavimap: sin z, capturas ni descripciones de GTAVIMap en el archivo');
+  check(datos.credito === 'Datos: GTAVIMap' && datos.enlace === 'https://jeanropke.github.io/GTAVIMap/','gtavimap: el archivo lleva el crédito «Datos: GTAVIMap» con su enlace');
+  const ajustes = readFileSync(new URL('../src/atlas-gtavimap-ajustes.js',import.meta.url),'utf8');
+  const protagonistas = /luc[ií]a|jason/i;
+  check(!protagonistas.test(texto) && !protagonistas.test(ajustes),'gtavimap: ni Lucia ni Jason en ningún id, nombre o texto (ni en las correcciones)');
+  const trabajo = existsSync(new URL('clasificacion.json',trabajoGtavimap));
+  const clasificacion = trabajo ? JSON.parse(readFileSync(new URL('clasificacion.json',trabajoGtavimap),'utf8')) : null;
+  const fuera = clasificacion ? clasificacion.puntos.fuera : fueraConocidos;
+  const noMover = clasificacion ? clasificacion.no_mover.map(({id}) => id) : noMoverConocidos;
+  const dentro = [...fuera,...fueraProtagonistas].filter((clave) => ids.has(idCapa(clave)));
+  check(!dentro.length,`gtavimap: no entra ninguno de los ${fuera.length} puntos que la clasificación deja fuera ni los de Lucia o Jason${dentro.length ? ' → ' + dentro.join(', ') : ''}`);
+  const enlazados = puntos.filter((punto) => punto.ficha);
+  const datosAtlas = await import('../src/data.js');
+  const catalogo = await import('../src/catalogo.js');
+  const fijas = await fichasFijas();
+  const conocidas = new Set([...fijas.map((entry) => entry.id),...catalogo.fichasCatalogo.map(([id]) => id)]);
+  const gemini = datosAtlas.sumarGemini(await import('../src/atlas-gemini.js'),[...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha)]);
+  for (const entry of gemini) conocidas.add(entry.id);
+  check(enlazados.length === 300 && enlazados.every((punto) => conocidas.has(punto.ficha)),`gtavimap: los ${enlazados.length} puntos que son una ficha del Atlas apuntan a una ficha que existe`);
+  const {correccionesGtavimap,lejanasGtavimap,dudosasGtavimap} = await import('../src/atlas-gtavimap-ajustes.js');
+  const corregidas = Object.keys(correccionesGtavimap);
+  const movidas = [...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha)].filter((entry) => correccionesGtavimap[entry.id]);
+  check(corregidas.length === 309 && corregidas.every((id) => conocidas.has(id)) && movidas.every((entry) => entry.posicionGtavimap && entry.x === correccionesGtavimap[entry.id].x && entry.y === correccionesGtavimap[entry.id].y)
+    && lejanasGtavimap.length === 3 && lejanasGtavimap.every((id) => correccionesGtavimap[id]) && dudosasGtavimap.length === 14 && !dudosasGtavimap.some((id) => correccionesGtavimap[id]),
+    `gtavimap: ${corregidas.length} fichas pasan a la posición de GTAVIMap (${lejanasGtavimap.length} lejanas para revisar) y las ${dudosasGtavimap.length} dudosas no se tocan`);
+  const quietas = [...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha)].filter((entry) => noMover.includes(entry.id));
+  check(noMover.length === 10 && !noMover.some((id) => id in correccionesGtavimap) && noMover.every((id) => dudosasGtavimap.includes(id))
+    && quietas.length === noMover.length && quietas.every((entry) => !entry.posicionGtavimap),
+    `gtavimap: ninguna de las ${noMover.length} fichas de no_mover (su texto nombra otro sitio) está en las correcciones; van en las dudosas y conservan su posición`);
+  // Estado (revisión del 23/12): «Probable» pide 2 fuentes contando GTAVIMap.
+  // Una capa con menos queda «pendiente de verificación», con todos sus puntos.
+  const flojas = datos.capas.filter((capa) => capa.fuentes.length < 2 && (capa.estado !== 'pendiente' || !capa.pendiente || capa.puntos.some((punto) => !punto[5].includes('p'))));
+  check(!flojas.length && datos.capas.every((capa) => ['probable','pendiente'].includes(capa.estado)) && datos.capas.filter((capa) => capa.fuentes.length < 2).length === 26,
+    `gtavimap: ninguna capa ni punto con menos de 2 fuentes (contando GTAVIMap) sale como «Probable» u oficial; las 26 capas de 1 fuente (5 y los 21 vehículos de una_fuente) van pendientes${flojas.length ? ' → ' + flojas.map((capa) => capa.id).join(', ') : ''}`);
+  // Capítulos por punto: los retos del Thrillbilly Mud Club son del 2; Kenton,
+  // conjunto a conjunto (con «Sin spoilers» solo quedan los 15 del capítulo 1 y
+  // la pulsera suelta, sin capítulo).
+  const thrillbilly = puntos.filter((punto) => punto.capa.id === 'racing-challenges' && punto.nombre.startsWith('Thrillbilly Mud Club ·'));
+  check(thrillbilly.length === 6 && thrillbilly.every((punto) => punto.capitulo === 2),`gtavimap: los ${thrillbilly.length} retos del Thrillbilly Mud Club son del capítulo 2`);
+  const sinSpoilers = (punto) => (punto.capitulo ?? 1) <= 1 && !/[as]/.test(punto.marcas);
+  const kenton = puntos.filter((punto) => ['native-kentons-treasures','native-kenton-relics'].includes(punto.capa.id));
+  const kentonVisibles = kenton.filter(sinSpoilers);
+  const conjuntos67 = ['star-chart','belt-buckle','sundial','ceramic-character','whistle','egg-timer','gold-cup','gold-bar','gold-bracelet','gold-fish','gold-plate'].map((clave) => 'gv-kenton-relic-' + clave);
+  const kentonCapas = datos.capas.filter((capa) => capa.id.startsWith('native-kenton'));
+  check(kentonVisibles.length === 16 && kentonVisibles.filter((punto) => punto.capitulo == null).map((punto) => punto.id).join() === 'gv-kenton-relic-gold-bracelet-burg-facility-2'
+    && conjuntos67.every((id) => kenton.some((punto) => punto.id === id && punto.capitulo === 3))
+    && kentonCapas.length === 2 && kentonCapas.every((capa) => capa.capitulo == null && capa.fuentes.includes('GG-submarinos') && !/conjunto 6/i.test(capa.nota ?? ''))
+    && datos.fuentes['GG-submarinos']?.[1] === 'https://gta.guide/gta-6/guides/underwater-discoveries',
+    `gtavimap: Kenton va por puntos: con «Sin spoilers» quedan ${kentonVisibles.length} (15 del capítulo 1 y la pulsera suelta) y ninguna reliquia de los conjuntos 6 y 7; sus capas citan gta.guide`);
+  // Pecios de los conjuntos 3 a 5 (Cinco Torres, Lujuriosa y Santa Sierra): capítulo 2
+  // en las dos capas y en sus fichas; cada ficha wreck-* es el pecio de su nombre.
+  const pecios = puntos.filter((punto) => ['native-kentons-treasures','native-underwater-discoveries'].includes(punto.capa.id) && /^(Urca de (Cinco Torres|Santa Sierra)|Nuestra Señora Lujuriosa)$/.test(punto.nombre));
+  const porNombrePecio = {'wreck-etica':/Ética Laxa$/,'wreck-noche':/de la Noche$/,'wreck-lujuriosa':/Lujuriosa$/,'wreck-santa-sierra':/Santa Sierra$/,'wreck-ocio':/del Ocio$/};
+  const peciosEnlazados = Object.entries(porNombrePecio).every(([id,nombre]) => {
+    const suyos = puntos.filter((punto) => punto.ficha === id);
+    return suyos.length === 2 && suyos.every((punto) => nombre.test(punto.nombre)) && new Set(suyos.map((punto) => punto.capa.id)).size === 2;
+  });
+  check(pecios.length === 6 && pecios.every((punto) => punto.capitulo === 2) && peciosEnlazados,
+    'gtavimap: los pecios de los conjuntos 3 a 5 son del capítulo 2 en las dos capas, y cada ficha de pecio enlaza los dos puntos de su nombre (Kenton y submarinos)');
+  // Puntos enlazados: toman el capítulo y el +18 de su ficha (GRX 556 y Quarter Mile ES9).
+  const armas = ['gv-weapon-grx-556','gv-weapon-quarter-mile-es9'].map((id) => puntos.find((punto) => punto.id === id));
+  check(armas.every((punto) => punto && punto.ficha === punto.id.replace('gv-weapon-','') && punto.capitulo === 2 && punto.marcas.includes('a')),
+    'gtavimap: GRX 556 y Quarter Mile ES9 son sus fichas (capítulo 2, +18) y no se pintan dos veces');
+  check(!puntos.some((punto) => /(?:^|\s)[&·,;:]\s*$|^\s*[&·,;:]/.test(punto.nombre)),'gtavimap: ningún nombre de punto acaba o empieza con un signo suelto («Campo de tiro Rodgers Ranch &»)');
+  // Herencia (revisor-web, 23/12): un punto enlazado lleva escrito en el archivo
+  // el capítulo de su ficha (aunque el suyo fuera «por confirmar»), su +18 y su
+  // spoiler, para que se oculte igual aunque catalogo.js no llegue.
+  const todasFichasPorId = new Map([...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha),...gemini].map((entry) => [entry.id,entry]));
+  const sinHeredar = enlazados.filter((punto) => {
+    const entry = todasFichasPorId.get(punto.ficha);
+    return !entry || (entry.capitulo != null && !(punto.capitulo >= entry.capitulo)) || (entry.adulto && !punto.marcas.includes('a')) || (entry.spoiler && !punto.marcas.includes('s'));
+  }).map((punto) => punto.id);
+  check(!sinHeredar.length,`gtavimap: los ${enlazados.length} puntos enlazados heredan en el archivo el capítulo, el +18 y el spoiler de su ficha${sinHeredar.length ? ' → ' + sinHeredar.slice(0,8).join(', ') : ''}`);
+  // Capas pendientes: la lista de fuentes dice lo mismo que la etiqueta («1 fuente»).
+  // Los 21 vehículos de una_fuente: GTAVIMap cuenta; el catálogo, referencia general.
+  const pendientesDos = datos.capas.filter((capa) => capa.pendiente && capa.fuentes.length !== 1).map((capa) => capa.id);
+  const unaFuenteVehiculos = datos.capas.filter((capa) => capa.grupo === 'vehiculos' && capa.pendiente);
+  check(!pendientesDos.length && unaFuenteVehiculos.length === 21 && unaFuenteVehiculos.every((capa) => capa.fuentes.join() === 'G' && capa.referencias?.join() === 'C' && capa.estado === 'pendiente')
+    && datos.capas.filter((capa) => capa.referencias).every((capa) => capa.pendiente),
+    `gtavimap: las capas pendientes listan 1 fuente; los ${unaFuenteVehiculos.length} vehículos de una fuente citan GTAVIMap y el catálogo como «referencia general»${pendientesDos.length ? ' → ' + pendientesDos.join(', ') : ''}`);
+  // Fugas de spoilers (revisor-web, 23/12): con «Sin spoilers», ningún punto de
+  // capa visible a menos de 2 unidades de una ficha oculta que se llame igual
+  // (sin el prefijo «Salto BASE:», «Pecio:»…, lo de entre paréntesis ni el «· 2»).
+  // Excepción revisada: los retos de «Rascacielos» son otra actividad en el mismo
+  // edificio que los saltos BASE (capítulo 3 estimado, sin que la fuente lo ate al
+  // sitio ni al equipo: el paracaídas lo dan en la salida); su capítulo es el de su capa.
+  const comparable = (texto) => String(texto ?? '').replace(/<[^>]+>/g,'').replace(/\s*·\s*\d+$/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[’'`]/g,"'").toLowerCase().replace(/\(.*?\)/g,'').replace(/^[^:]{2,40}:\s*/,'').replace(/\s+/g,' ').trim();
+  const otraActividad = new Set(['gv-skyscraper-01','gv-skyscraper-04']);
+  const ocultas = [...todasFichasPorId.values()].filter((entry) => (entry.capitulo ?? 1) > 1 || entry.spoiler);
+  const fugas = puntos.filter((punto) => !punto.ficha && sinSpoilers(punto) && !otraActividad.has(punto.id)).flatMap((punto) =>
+    ocultas.filter((entry) => Math.hypot(entry.x - punto.x,entry.y - punto.y) < 2 && comparable(entry.title) === comparable(punto.nombre)).map((entry) => `${punto.id}~${entry.id}`));
+  const excepciones = [...otraActividad].map((id) => puntos.find((punto) => punto.id === id));
+  check(!fugas.length && excepciones.every((punto) => punto && punto.capa.id === 'challenge-skyscrapers'),
+    `gtavimap: con «Sin spoilers», ningún punto visible está encima (< 2 unidades) de una ficha oculta que se llame igual${fugas.length ? ' → ' + fugas.join(', ') : ''}`);
+  if (clasificacion) {
+    // Enlaces a mano (clasificacion.json → enlaces): el punto es esa ficha, no se
+    // pinta dos veces, y la ficha pasa a su posición salvo las de no_mover.
+    const {officialReferences} = await import('../src/atlas-update.js');
+    const finales = new Map([...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha),...gemini].map((entry) => [entry.id,entry]));
+    const malos = Object.entries(clasificacion.enlaces).filter(([clave,id]) => {
+      const punto = puntos.find((otro) => otro.id === idCapa(clave));
+      const entry = finales.get(id);
+      // Un mismo objeto en dos capas (los pecios) lleva dos claves a menos de 2 unidades.
+      return !punto || punto.ficha !== id || !entry || (!noMover.includes(id) && !officialReferences[id] && Math.hypot(entry.x - punto.x,entry.y - punto.y) > 10.5);
+    }).map(([clave,id]) => `${clave}→${id}`);
+    // Cada furgoneta de Top Fun Drones del Atlas es un punto de GTAVIMap (las
+    // que solo trae GTAVIMap se pintan como punto).
+    const drones = puntos.filter((punto) => punto.capa.id === 'top-fun-drones');
+    const furgonetas = [...finales.values()].filter((entry) => String(entry.title).startsWith('Top Fun Drones'));
+    check(!malos.length && furgonetas.length === 11 && furgonetas.every((entry) => drones.filter((punto) => punto.ficha === entry.id).length === 1),
+      `gtavimap: los ${Object.keys(clasificacion.enlaces).length} enlaces a mano (Top Fun Drones, circuitos, armas…) se pintan una vez, con la ficha en la posición de GTAVIMap${malos.length ? ' → ' + malos.join(', ') : ''}`);
+  }
+  if (trabajo) {
+    // Reproducible: lo que saldría ahora de trabajo/gtavimap es lo que hay en src/.
+    let igual = true;
+    try { execFileSync(process.execPath,['scripts/importar-gtavimap.mjs','--comprobar'],{cwd:fileURLToPath(new URL('..',import.meta.url)),stdio:'pipe'}); }
+    catch { igual = false; }
+    check(igual,'gtavimap: npm run gtavimap:importar con trabajo/gtavimap da exactamente los archivos del repositorio');
+    // Cada punto de la fase 1 de GTAVIMap está en el archivo o en una de las dos listas de fuera.
+    const fase1 = new Set(['exploration','waink_locations','collectible_cards','stunts','easter_eggs','native_vehicle_unique','challenges','racing','activities','sports']);
+    const claves = new Set();
+    for (const nombre of readdirSync(new URL('datos/',trabajoGtavimap)).filter((name) => /^native-.*\.json$/.test(name))) {
+      for (const capa of JSON.parse(readFileSync(new URL('datos/' + nombre,trabajoGtavimap),'utf8'))) if (fase1.has(capa.group)) capa.markers.forEach((marca) => claves.add(marca.key));
+    }
+    const sinCuenta = [...claves].filter((clave) => !fuera.includes(clave) && !fueraProtagonistas.includes(clave)).length;
+    check(claves.size === 4430 && sinCuenta === puntos.length,`gtavimap: de los ${claves.size} puntos de la fase 1 entran ${puntos.length}; el resto son los ${fuera.length} de fuera y los ${fueraProtagonistas.length} de Lucia o Jason`);
+  } else console.log('AVISO sin trabajo/gtavimap: se omite la comparación con los datos crudos de GTAVIMap');
+
+  // Mapa con las capas por defecto (+18 apagado, «Sin spoilers» activado).
+  const context = await browser.newContext({viewport:{width:1280,height:800}});
+  const page = await context.newPage();
+  const done = watch(page,'capas gtavimap');
+  await page.goto(base + '/#explorar');
+  await page.reload();
+  await page.waitForSelector('html[data-catalogo="listo"][data-capas="listo"]',{timeout:15000});
+  const credito = page.locator('#data-credit');
+  check(await credito.isVisible() && (await credito.textContent()).trim() === 'Datos: GTAVIMap' && await credito.getAttribute('href') === 'https://jeanropke.github.io/GTAVIMap/'
+    && await contrast(credito) >= 4.5,'capas gtavimap: «Datos: GTAVIMap» se ve sobre el mapa, enlaza a GTAVIMap y tiene contraste');
+  const contar = async (consulta) => {
+    await buscarEn(page,consulta);
+    return Number((await page.locator('#capas-total').textContent()).replace(/\D/g,''));
+  };
+  // Puntos que el buscador del mapa encuentra solos (mismo criterio que app.js:
+  // nombre, capa, grupo y texto, sin tildes) y que no coinciden con ninguna ficha.
+  const normal = (valor) => valor.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  const grupoNombre = Object.fromEntries(datos.grupos.map(([id,nombre]) => [id,nombre]));
+  const pajar = new Map(puntos.map((punto) => [punto,normal(`${punto.nombre} ${punto.capa.nombre} ${grupoNombre[punto.capa.grupo]} ${punto.texto ?? ''}`)]));
+  const todasFichas = fijas.concat(catalogo.fichasCatalogo.map(datosAtlas.ficha));
+  const fichasTexto = todasFichas.map((entry) => normal(`${entry.title} ${entry.region} ${entry.subtype ?? ''} ${entry.body}`));
+  const solo = (punto, conFichas = false) => {
+    const tokens = normal(punto.nombre).split(/\s+/);
+    const iguales = puntos.filter((otro) => tokens.every((token) => pajar.get(otro).includes(token)));
+    return iguales.length === 1 && iguales[0] === punto && (conFichas || !fichasTexto.some((ficha) => tokens.every((token) => ficha.includes(token))));
+  };
+  const adultoSolo = puntos.find((punto) => ['a','ap'].includes(punto.marcas) && (punto.capitulo ?? 1) <= 1 && !punto.ficha && solo(punto));
+  const capitulo2 = puntos.find((punto) => punto.capitulo > 1 && !punto.marcas && !punto.ficha && solo(punto));
+  const porConfirmar = puntos.find((punto) => punto.capitulo == null && !punto.marcas && !punto.ficha && !punto.capa.apagada && punto.capa.grupo !== 'vehiculos' && solo(punto));
+  const enlazado = enlazados.find((punto) => !punto.marcas && solo(punto,true) && todasFichas.some((entry) => entry.id === punto.ficha && entry.title === punto.nombre && !entry.adulto && !entry.spoiler && (entry.capitulo ?? 1) <= 1));
+  const porDefecto = {adulto:await contar(adultoSolo.nombre),capitulo:await contar(capitulo2.nombre),confirmar:await contar(porConfirmar.nombre),enlazado:await contar(enlazado.nombre)};
+  const fichaEnlazada = Number(await page.locator('#result-total').textContent());
+  check(porDefecto.adulto === 0,`capas gtavimap: un punto +18 («${adultoSolo.nombre}») no sale por defecto`);
+  check(porDefecto.capitulo === 0,`capas gtavimap: un punto de capítulo ${capitulo2.capitulo} («${capitulo2.nombre}») no sale con «Sin spoilers»`);
+  check(porDefecto.enlazado === 0 && fichaEnlazada >= 1,`capas gtavimap: un punto que ya es ficha («${enlazado.nombre}») se pinta una vez, con la ficha del Atlas`);
+  check(porDefecto.confirmar === 1,`capas gtavimap: un punto de capítulo por confirmar («${porConfirmar.nombre}») sí sale con «Sin spoilers»`);
+  // Un punto de una capa con una sola fuente dice «Pendiente de verificación · 1 fuente».
+  const unaFuente = puntos.find((punto) => punto.capa.fuentes.length < 2 && !punto.capa.apagada && sinSpoilers(punto) && !punto.marcas.includes('o') && !punto.ficha && solo(punto));
+  check(await contar(unaFuente.nombre) === 1,`capas gtavimap: el punto de 1 fuente «${unaFuente.nombre}» sale por defecto`);
+  await page.locator('#markers .map-point.dato:not([hidden])').first().click();
+  await page.waitForSelector('#detail:not([hidden])');
+  const sello = (await page.locator('#detail .trust-badge').textContent()).trim();
+  check(sello === 'Pendiente de verificación · 1 fuente',`capas gtavimap: un punto de una capa con 1 fuente («${unaFuente.nombre}») se ve «${sello}», nunca «Probable»`);
+  await page.keyboard.press('Escape');
+  // Un vehículo de una_fuente: «1 fuente» en la etiqueta y una sola en la lista
+  // (GTAVIMap); el catálogo del Atlas, aparte, como «Referencia general».
+  const vehiculo = puntos.find((punto) => punto.capa.referencias && !punto.capa.apagada && sinSpoilers(punto) && !punto.marcas.includes('o') && !punto.ficha && solo(punto));
+  check(await contar(vehiculo.nombre) === 1,`capas gtavimap: el vehículo de una fuente «${vehiculo.nombre}» sale por defecto`);
+  await page.locator('#markers .map-point.dato:not([hidden])').first().click();
+  await page.waitForSelector('#detail:not([hidden])');
+  const listas = await page.evaluate(() => ({
+    sello:document.querySelector('#detail .trust-badge').textContent.trim(),
+    fuentes:[...document.querySelectorAll('#detail .detail-sources:not(.referencias) .source')].map((node) => node.textContent.trim()),
+    referencias:[...document.querySelectorAll('#detail .detail-sources.referencias .source')].map((node) => node.textContent.trim()),
+    titulo:document.querySelector('#detail .detail-sources.referencias > span')?.textContent.trim()
+  }));
+  check(listas.sello === 'Pendiente de verificación · 1 fuente' && listas.fuentes.length === 1 && listas.fuentes[0].startsWith('GTAVIMap')
+    && listas.titulo === 'Referencia general' && listas.referencias.length === 1 && listas.referencias[0].includes('catálogo del Atlas'),
+    `capas gtavimap: un vehículo de una fuente («${vehiculo.nombre}») dice «1 fuente» y lista solo GTAVIMap; el catálogo va como «Referencia general»`);
+  await page.keyboard.press('Escape');
+  await contar(porConfirmar.nombre);
+  await page.locator('#markers .map-point.dato:not([hidden])').first().click();
+  await page.waitForSelector('#detail:not([hidden])');
+  const ficha = await page.locator('#detail').textContent();
+  check(ficha.includes(porConfirmar.nombre) && ficha.includes('Capítulo por confirmar') && ficha.includes('Datos: GTAVIMap') && (porConfirmar.capa.fuentes.length >= 2 ? /Probable · \d fuentes/ : /Pendiente de verificación · 1 fuente/).test(ficha),
+    'capas gtavimap: la ficha de un punto dice su capítulo por confirmar, su estado y «Datos: GTAVIMap»');
+  await page.locator('#detail [data-action="visit"]').click();
+  await page.waitForTimeout(200);
+  const guardado = await page.evaluate(() => JSON.parse(localStorage.getItem('gta6espa-atlas:progress')).visited);
+  check(guardado.includes(porConfirmar.id) && await page.locator('#detail [data-action="visit"]').getAttribute('aria-pressed') === 'true',
+    'capas gtavimap: «Marcar como hecho» guarda el punto en el progreso del dispositivo');
+  await page.keyboard.press('Escape');
+  await buscarEn(page,'');
+  await page.locator('#capas-panel > summary').click();
+  await page.locator('#capas details.capa-grupo:not([data-grupo="vehiculos"]) > summary').first().click();
+  const acciones = await page.locator('#capas details.capa-grupo[open] .capa-acciones .quiet').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().height));
+  check(acciones.length === 2 && acciones.every((alto) => alto >= 44),`capas gtavimap: «Mostrar todas» y «Ocultar todas» miden ${acciones.map((alto) => Math.round(alto)).join(' y ')} px de alto (≥ 44)`);
+  const apagada = datos.capas.find((capa) => capa.apagada);
+  check(!(await page.locator(`#capas [data-capa="${apagada.id}"]`).isChecked()) && await page.locator(`#capas [data-capa="${datos.capas.find((capa) => !capa.apagada && capa.grupo !== 'vehiculos').id}"]`).isChecked(),
+    'capas gtavimap: las capas que GTAVIMap trae apagadas empiezan apagadas y las demás encendidas');
+  await page.reload();
+  await page.waitForSelector('html[data-catalogo="listo"][data-capas="listo"]',{timeout:15000});
+  await page.locator('#capas-panel > summary').click();
+  const fila = await page.locator(`#capas [data-capa="${porConfirmar.capa.id}"]`).locator('xpath=..').locator('.capa-cuenta').textContent();
+  check(/^1 \/ \d+$/.test(fila.trim()),`capas gtavimap: tras recargar, su capa cuenta el punto hecho (${fila.trim()})`);
+  await page.screenshot({path:shot('capas-panel.png')});
+  done();
+  await context.close();
+
+  // Solo Kenton encendido, con «Sin spoilers» y sin +18 (lo de por defecto): se
+  // pintan sus 16 puntos visibles y ninguna reliquia de los conjuntos 6 y 7.
+  const soloKenton = await browser.newContext({viewport:{width:1280,height:800}});
+  await soloKenton.addInitScript(([apagadas,encendidas]) => {
+    if (sessionStorage.getItem('preparado')) return;
+    sessionStorage.setItem('preparado','1');
+    localStorage.setItem('gta6espa-atlas:capas',JSON.stringify({apagadas,encendidas}));
+  },[datos.capas.filter((capa) => !capa.apagada).map((capa) => capa.id),kentonCapas.map((capa) => capa.id)]);
+  const kentonPage = await soloKenton.newPage();
+  const kentonDone = watch(kentonPage,'capas gtavimap (Kenton)');
+  await kentonPage.goto(base + '/#explorar');
+  await kentonPage.waitForSelector('html[data-catalogo="listo"][data-capas="listo"]',{timeout:15000});
+  await kentonPage.waitForTimeout(400);
+  const kentonEnMapa = Number(await kentonPage.locator('#capas-total').textContent());
+  const kentonFilas = await kentonPage.evaluate((ids) => ids.map((id) => document.querySelector(`#capas [data-capa="${id}"]`).closest('.capa').querySelector('.capa-cuenta').textContent.trim()),kentonCapas.map((capa) => capa.id));
+  // Los 3 pecios del capítulo 1 están enlazados con sus fichas: se ven como ficha, no como punto.
+  const kentonPuntos = kentonVisibles.filter((punto) => !punto.ficha).length;
+  check(kentonPuntos === 13 && kentonEnMapa === kentonPuntos && kentonFilas.join() === '0 / 3,0 / 13',`capas gtavimap: con «Sin spoilers», de Kenton solo se ven los 16 del capítulo 1 y la pulsera (pecios ${kentonFilas[0]}, reliquias ${kentonFilas[1]}; ${kentonEnMapa} como punto y los 3 pecios con su ficha)`);
+  kentonDone();
+  await soloKenton.close();
+
+  // Sin catalogo.js (abortado): las fichas de la ronda 3 no llegan y sus puntos
+  // enlazados se pintan solos, con el capítulo heredado escrito en el archivo.
+  // Con «Sin spoilers» no salen; sin ese modo, sí.
+  const heredados = ['Downtown Periscope','Colossus','Neptune Rises'].map((nombre) => puntos.find((punto) => punto.nombre === nombre));
+  const otrosIguales = heredados.flatMap((punto) => puntos.filter((otro) => otro !== punto && normal(punto.nombre).split(/\s+/).every((token) => pajar.get(otro).includes(token))));
+  const sinCatalogo = await browser.newContext({viewport:{width:1280,height:800}});
+  await sinCatalogo.route(/\/(catalogo|atlas-ronda3)\.js(\?|$)/,(route) => route.abort());
+  const sinCatalogoPage = await sinCatalogo.newPage();
+  await sinCatalogoPage.goto(base + '/#explorar');
+  await sinCatalogoPage.waitForSelector('html[data-capas="listo"]',{timeout:15000});
+  await sinCatalogoPage.waitForTimeout(400);
+  const contarSin = async (consulta) => {
+    await buscarEn(sinCatalogoPage,consulta);
+    return Number((await sinCatalogoPage.locator('#capas-total').textContent()).replace(/\D/g,''));
+  };
+  const conSpoilersOcultos = [];
+  for (const punto of heredados) conSpoilersOcultos.push(await contarSin(punto.nombre));
+  await sinCatalogoPage.locator('#spoiler').click();
+  await sinCatalogoPage.waitForTimeout(300);
+  const sinModo = [];
+  for (const punto of heredados) sinModo.push(await contarSin(punto.nombre));
+  const catalogoAusente = await sinCatalogoPage.evaluate(() => document.documentElement.dataset.catalogo !== 'listo');
+  check(heredados.every((punto) => punto?.capitulo === 3 && punto.ficha?.startsWith('scan-')) && !otrosIguales.length && catalogoAusente
+    && conSpoilersOcultos.every((n) => n === 0) && sinModo.every((n) => n === 1),
+    `capas gtavimap: sin catalogo.js, «Downtown Periscope», «Colossus» y «Neptune Rises» (capítulo 3 heredado de su ficha) se ocultan con «Sin spoilers» (${conSpoilersOcultos.join('/')}) y salen sin él (${sinModo.join('/')})`);
+  await sinCatalogo.close();
+
+  // Todo a la vista: spoilers, +18, ocultos y todas las capas. Los contadores
+  // de cada capa son los del archivo, y el mapa sigue fluido.
+  const todo = await browser.newContext({viewport:{width:1280,height:800}});
+  await todo.addInitScript((apagadas) => {
+    if (sessionStorage.getItem('preparado')) return;
+    sessionStorage.setItem('preparado','1');
+    localStorage.setItem('gta6espa-atlas:hideSpoilers','false');
+    localStorage.setItem('gta6espa-atlas:adult','true');
+    localStorage.setItem('gta6espa-atlas:adultConfirmed','true');
+    localStorage.setItem('gta6espa-atlas:capasOcultos','true');
+    localStorage.setItem('gta6espa-atlas:capas',JSON.stringify({apagadas:[],encendidas:apagadas}));
+  },datos.capas.filter((capa) => capa.apagada).map((capa) => capa.id));
+  const todoPage = await todo.newPage();
+  const todoDone = watch(todoPage,'capas gtavimap (todo)');
+  await todoPage.goto(base + '/#explorar');
+  await todoPage.waitForSelector('html[data-catalogo="listo"][data-capas="listo"]',{timeout:15000});
+  await todoPage.waitForTimeout(600);
+  const cuentas = await todoPage.evaluate(() => Object.fromEntries([...document.querySelectorAll('#capas [data-capa],#capas [data-capas-grupo]')].map((input) =>
+    [input.dataset.capa ?? 'grupo:' + input.dataset.capasGrupo,Number(input.closest('.capa').querySelector('.capa-cuenta').textContent.split('/')[1])])));
+  const distintas = datos.capas.filter((capa) => capa.grupo !== 'vehiculos' && cuentas[capa.id] !== capa.total).map((capa) => `${capa.id} ${cuentas[capa.id]}≠${capa.total}`);
+  const vehiculos = datos.capas.filter((capa) => capa.grupo === 'vehiculos').reduce((suma,capa) => suma + capa.total,0);
+  if (cuentas['grupo:vehiculos'] !== vehiculos) distintas.push(`vehículos ${cuentas['grupo:vehiculos']}≠${vehiculos}`);
+  check(!distintas.length,`capas gtavimap: con todo visible, el «hechos / total» de cada capa da los puntos del archivo${distintas.length ? ' → ' + distintas.slice(0,5).join(', ') : ''}`);
+  const enMapa = Number(await todoPage.locator('#capas-total').textContent());
+  check(enMapa === puntos.length - enlazados.length,`capas gtavimap: con todo encendido se pintan ${enMapa} puntos de capa (todos menos los ${enlazados.length} que ya son fichas)`);
+  // Fluidez: zoom con la rueda, arrastre y vuelta, midiendo cada fotograma.
+  const caja = await todoPage.locator('#viewport').boundingBox();
+  const cx = caja.x + caja.width * .55;
+  const cy = caja.y + caja.height * .45;
+  await todoPage.evaluate(() => {
+    window.fotogramas = [];
+    window.marcadoresMax = 0;
+    let antes = performance.now();
+    const vuelta = (ahora) => {
+      window.fotogramas.push(ahora - antes);
+      window.marcadoresMax = Math.max(window.marcadoresMax,document.querySelectorAll('#markers .map-point').length);
+      antes = ahora;
+      if (!window.parar) requestAnimationFrame(vuelta);
+    };
+    requestAnimationFrame(vuelta);
+  });
+  await todoPage.mouse.move(cx,cy);
+  for (let i = 0; i < 8; i++) {
+    await todoPage.mouse.wheel(0,-200);
+    await todoPage.waitForTimeout(120);
+  }
+  await todoPage.waitForTimeout(400);
+  await todoPage.mouse.down();
+  for (let i = 1; i <= 30; i++) {
+    await todoPage.mouse.move(cx - i * 15,cy - i * 6);
+    await todoPage.waitForTimeout(16);
+  }
+  await todoPage.mouse.up();
+  await todoPage.waitForTimeout(500);
+  for (let i = 0; i < 8; i++) {
+    await todoPage.mouse.wheel(0,200);
+    await todoPage.waitForTimeout(120);
+  }
+  await todoPage.waitForTimeout(500);
+  const {fotogramas,marcadores} = await todoPage.evaluate(() => {
+    window.parar = true;
+    return {fotogramas:window.fotogramas.slice(1).sort((a,b) => a - b),marcadores:window.marcadoresMax};
+  });
+  const p = (q) => fotogramas[Math.min(fotogramas.length - 1,Math.floor(fotogramas.length * q))];
+  check(p(.5) <= 20 && p(.95) <= 120 && marcadores <= 400,
+    `capas gtavimap: con ${enMapa} puntos de capa y todo encendido el mapa sigue fluido (fotogramas: mediana ${p(.5).toFixed(1)} ms, p95 ${p(.95).toFixed(1)} ms, máx ${fotogramas.at(-1).toFixed(0)} ms; como mucho ${marcadores} marcadores en el DOM)`);
+  await todoPage.screenshot({path:shot('capas-todo.png')});
+  todoDone();
+  await todo.close();
+}
+
+// Variante nocturna de mapa.json (opcional): con ella, la vista nocturna usa sus
+// teselas sin atenuar; sin ella, se atenúan las de día. Se simula con las
+// teselas de día servidas desde otra carpeta.
+async function nocheMapa(browser) {
+  const indice = mapaIndice;
+  // Con la variante nocturna real (npm run mapa:juego) se prueba esa; sin ella
+  // (el póster), se simula con las teselas de día servidas desde otra carpeta.
+  const real = Boolean(indice.noche);
+  const noche = real ? indice.noche.base : '/medios/mapa-0a1b2c3d/';
+  const context = await browser.newContext({viewport:{width:1280,height:800}});
+  if (!real) {
+    await context.route('**/medios/mapa.json',(route) => route.fulfill({json:{...indice,noche:{base:noche,niveles:indice.niveles}}}));
+    await context.route('**/medios/mapa-0a1b2c3d/**',async (route) => {
+      // Al cerrar el contexto quedan peticiones a medias: se ignoran.
+      try { await route.fulfill({response:await route.fetch({url:route.request().url().replace(noche,indice.base)})}); } catch {}
+    });
+  }
+  const page = await context.newPage();
+  const done = watch(page,'mapa de noche');
+  await page.goto(base + '/#explorar');
+  await page.waitForSelector('#viewport.official-map');
+  const estado = () => page.evaluate(() => {
+    const tiles = document.querySelector('.map-tiles');
+    const rotulo = document.querySelector('#map-labels .map-label.condado');
+    return {noche:tiles.classList.contains('noche'),filtro:getComputedStyle(tiles).filter,src:tiles.querySelector('img').getAttribute('src'),
+      mar:getComputedStyle(document.querySelector('#viewport')).backgroundColor,color:getComputedStyle(rotulo).color,sombra:getComputedStyle(rotulo).textShadow};
+  });
+  await page.waitForFunction(() => document.querySelector('.map-tiles img')?.complete);
+  const deNoche = await estado();
+  await page.locator('#layer').click();
+  await page.waitForFunction(() => !document.querySelector('.map-tiles').classList.contains('noche'));
+  await page.waitForFunction(() => document.querySelector('.map-tiles img')?.complete);
+  const deDia = await estado();
+  if (real) await page.screenshot({path:shot('mapa-juego-clara.png')});
+  await page.locator('#layer').click();
+  check(deNoche.noche && deNoche.filtro === 'none' && deNoche.src.startsWith(noche) && !deDia.noche && deDia.filtro === 'none' && deDia.src.startsWith(indice.base),
+    `mapa de noche: con variante nocturna en mapa.json${real ? '' : ' (simulada)'}, la vista nocturna usa sus teselas sin atenuar (${deNoche.src}) y la clara las de día`);
+  if (real) check(deNoche.mar === marNoche && deDia.mar === marDia,`mapa de noche: el mar de fuera del mapa sigue a la variante (${deNoche.mar} de noche, ${deDia.mar} de día)`);
+  // Rótulos: claros con sombra oscura de noche y oscuros con halo blanco en la vista clara.
+  const luz = (color) => { const [r,g,b] = color.match(/\d+/g).map(Number); return (r * 299 + g * 587 + b * 114) / 255000; };
+  check(luz(deNoche.color) > .8 && /rgb\(6, 16, 23\)/.test(deNoche.sombra) && luz(deDia.color) < .25 && /rgb\(255, 255, 255\)/.test(deDia.sombra),
+    `mapa de noche: los rótulos se leen en las dos vistas (${deNoche.color} con sombra oscura; ${deDia.color} con halo blanco)`);
+  done();
+  await context.unrouteAll({behavior:'ignoreErrors'});
+  await context.close();
+}
+
+// Rótulos propios sobre las teselas (el mapa del juego no trae nombres): los
+// nombres del mapa del juego en español, por niveles según el zoom (condados al
+// inicio, ciudades y subregiones al acercar, barrios y lugares de cerca), sin
+// pisarse entre sí ni quedar bajo los botones, y el botón «Rótulos» los oculta
+// y lo recuerda en el dispositivo.
+const rotulosVisibles = (page) => page.evaluate(() => {
+  const caja = (node) => node.getBoundingClientRect();
+  const controls = caja(document.querySelector('.control-stack'));
+  const view = caja(document.querySelector('#viewport'));
+  const shown = [...document.querySelectorAll('#map-labels .map-label:not(.is-faded)')].map((node) => {
+    const {left,right,top,bottom} = caja(node);
+    return {texto:node.textContent,nivel:node.classList[1],left,right,top,bottom};
+  });
+  const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  const pisados = [];
+  for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) if (overlap(shown[i],shown[j])) pisados.push(`${shown[i].texto} / ${shown[j].texto}`);
+  return {
+    textos:shown.map((rotulo) => rotulo.texto),niveles:[...new Set(shown.map((rotulo) => rotulo.nivel))],pisados,
+    bajoBotones:shown.filter((rotulo) => overlap(rotulo,controls)).map((rotulo) => rotulo.texto),
+    bajoBrujula:shown.filter((rotulo) => overlap(rotulo,caja(document.querySelector('.compass')))).map((rotulo) => rotulo.texto),
+    fuera:shown.filter((rotulo) => rotulo.left < view.left || rotulo.right > view.right).map((rotulo) => rotulo.texto),
+    visibilidad:getComputedStyle(document.querySelector('#map-labels')).visibility
+  };
+});
+// Acerca con la rueda sobre el sitio de un rótulo (su posición está en
+// `translate` aunque esté oculto), como haría un usuario sobre Vice City.
+const ruedaSobre = async (page, texto, veces) => {
+  for (let i = 0; i < veces; i++) {
+    await page.evaluate((texto) => {
+      const map = document.querySelector('#viewport');
+      const rotulo = [...document.querySelectorAll('#map-labels .map-label')].find((node) => node.textContent === texto);
+      const [x,y] = rotulo.style.translate.split(' ').map(parseFloat);
+      const box = map.getBoundingClientRect();
+      map.dispatchEvent(new WheelEvent('wheel',{deltaY:-320,clientX:box.left + x,clientY:box.top + y,bubbles:true,cancelable:true}));
+    },texto);
+    await page.waitForTimeout(450);
+  }
+  await page.waitForTimeout(500);
+  return rotulosVisibles(page);
+};
+// Arrastra el mapa (en pasos que empiezan dentro de la franja libre, para no
+// tocar la hoja del panel en el móvil) hasta dejar un rótulo en medio de ella.
+async function centrarRotulo(page, texto) {
+  const franja = await page.evaluate(() => {
+    const mapa = document.querySelector('#viewport').getBoundingClientRect();
+    const controles = document.querySelector('.control-stack').getBoundingClientRect();
+    return {left:mapa.left,right:Math.min(mapa.right,controles.left),top:document.querySelector('.map-toolbar').getBoundingClientRect().bottom,bottom:document.querySelector('.map-credits').getBoundingClientRect().top};
+  });
+  const [cx,cy] = [(franja.left + franja.right) / 2,(franja.top + franja.bottom) / 2];
+  const limite = (valor, maximo) => Math.max(-maximo,Math.min(maximo,valor));
+  for (let vuelta = 0; vuelta < 6; vuelta++) {
+    const [x,y] = await page.evaluate((texto) => {
+      const box = document.querySelector('#viewport').getBoundingClientRect();
+      const [x,y] = [...document.querySelectorAll('#map-labels .map-label')].find((node) => node.textContent === texto).style.translate.split(' ').map(parseFloat);
+      return [box.left + x,box.top + y];
+    },texto);
+    if (Math.abs(cx - x) < 8 && Math.abs(cy - y) < 8) break;
+    const dx = limite(cx - x,(franja.right - franja.left) / 2 - 20);
+    const dy = limite(cy - y,(franja.bottom - franja.top) / 2 - 20);
+    await page.mouse.move(cx - dx / 2,cy - dy / 2);
+    await page.mouse.down();
+    for (let i = 1; i <= 15; i++) {
+      await page.mouse.move(cx - dx / 2 + dx * i / 15,cy - dy / 2 + dy * i / 15);
+      await page.waitForTimeout(25);
+    }
+    // Quieto antes de soltar, para que no haya inercia.
+    await page.waitForTimeout(250);
+    await page.mouse.up();
+    await page.waitForTimeout(600);
+  }
+}
+async function rotulosTeselas(browser) {
+  for (const [ancho,alto,movil] of [[360,800,true],[1280,800,false]]) {
+    const context = await browser.newContext({viewport:{width:ancho,height:alto},...(movil ? {isMobile:true,hasTouch:true,deviceScaleFactor:2} : {})});
+    const page = await context.newPage();
+    const label = `rótulos ${ancho} px`;
+    const done = watch(page,label);
+    await page.goto(base + '/#explorar');
+    await page.waitForSelector('#viewport.official-map');
+    await page.waitForSelector('.map-point:not([hidden])');
+    await page.waitForTimeout(800);
+    const inicio = await rotulosVisibles(page);
+    // Con los nombres del mapa del juego en español (grabación de Pablo, 19/12).
+    check(inicio.textos.length >= (movil ? 3 : 5) && inicio.niveles.every((nivel) => nivel === 'condado' || nivel === 'agua') && inicio.textos.includes('CONDADO DE LEONARD') && !inicio.textos.some((texto) => /COUNTY|Ocean|Gulf/.test(texto)) && !inicio.pisados.length && !inicio.bajoBotones.length && !inicio.bajoBrujula.length && !inicio.fuera.length,
+      `${label}: al zoom inicial se ven los condados con su nombre del juego en español (${inicio.textos.join(', ')}), sin pisarse ni quedar bajo los botones${inicio.pisados.length ? ' → ' + inicio.pisados.join('; ') : ''}${inicio.bajoBotones.length ? ' → bajo los botones: ' + inicio.bajoBotones.join(', ') : ''}`);
+    await page.locator('#zoom-in').evaluate((button) => button.click());
+    await page.waitForTimeout(900);
+    const cerca = await rotulosVisibles(page);
+    check(cerca.niveles.includes('ciudad') && cerca.niveles.includes('zona') && !cerca.niveles.includes('condado') && !cerca.pisados.length && !cerca.bajoBotones.length && !cerca.bajoBrujula.length,
+      `${label}: al acercar (160 %) los condados dejan paso a las ciudades y las subregiones (${cerca.textos.join(', ')}), sin pisarse${cerca.pisados.length ? ' → ' + cerca.pisados.join('; ') : ''}`);
+    await page.locator('#reset-map').click();
+    await page.waitForTimeout(900);
+    const muyCerca = await ruedaSobre(page,'CENTRO',2);
+    const escala = await page.locator('#scale').textContent();
+    check(muyCerca.niveles.includes('lugar') && muyCerca.textos.includes('LITTLE CUBA') && !muyCerca.niveles.includes('zona') && !muyCerca.pisados.length && !muyCerca.bajoBotones.length && !muyCerca.bajoBrujula.length,
+      `${label}: de cerca sobre Vice City (${escala.split(' ·')[0]}) aparecen los barrios y lugares y se van las subregiones (${muyCerca.textos.join(', ')}), sin pisarse${muyCerca.pisados.length ? ' → ' + muyCerca.pisados.join('; ') : ''}`);
+    await page.locator('#reset-map').click();
+    await page.waitForTimeout(900);
+    // Prioridad de los lugares (del 250 al 320 %), también en el móvil: los
+    // importantes van antes que los cayos y las islas pequeñas; la base aérea,
+    // también antes que Southwind. Se arrastra el mapa hasta dejar el rótulo en
+    // medio de la franja libre y se acerca con pasos cortos de rueda sobre él.
+    for (const [sitio,tapa] of [['BASE AÉREA MILE ZERO','SOUTHWIND'],['MOREAU','MINA DE ORO MACALISTER']]) {
+      await centrarRotulo(page,sitio);
+      let escala = 0;
+      for (let paso = 0; paso < 20 && escala < 250; paso++) {
+        await page.evaluate((texto) => {
+          const map = document.querySelector('#viewport');
+          const [x,y] = [...document.querySelectorAll('#map-labels .map-label')].find((node) => node.textContent === texto).style.translate.split(' ').map(parseFloat);
+          const box = map.getBoundingClientRect();
+          map.dispatchEvent(new WheelEvent('wheel',{deltaY:-120,clientX:box.left + x,clientY:box.top + y,bubbles:true,cancelable:true}));
+        },sitio);
+        await page.waitForTimeout(450);
+        escala = parseInt(await page.locator('#scale').textContent());
+      }
+      await page.waitForTimeout(500);
+      const vistos = await rotulosVisibles(page);
+      check(escala >= 250 && escala <= 320 && vistos.textos.includes(sitio) && !vistos.pisados.length && !vistos.bajoBrujula.length,
+        `${label}: al ${escala} % se ve «${sitio}» (${vistos.textos.includes(tapa) ? `también «${tapa}»` : `antes que «${tapa}»`}), sin pisarse ni quedar bajo la brújula`);
+      if (sitio === 'BASE AÉREA MILE ZERO') await page.screenshot({path:shot(`rotulos-sur-${ancho}.png`)});
+      await page.locator('#reset-map').click();
+      await page.waitForTimeout(900);
+    }
+
+    // Botón «Rótulos»: 44 px, aria-pressed, oculta y se recuerda al recargar.
+    const boton = page.locator('#labels-toggle');
+    const caja = await boton.boundingBox();
+    const antes = await boton.evaluate((node) => [node.getAttribute('aria-label'),node.getAttribute('aria-pressed'),node.closest('.control-stack') !== null]);
+    await boton.click();
+    await page.waitForTimeout(300);
+    const oculto = await rotulosVisibles(page);
+    const guardado = await page.evaluate(() => localStorage.getItem('gta6espa-atlas:rotulos'));
+    await page.reload();
+    await page.waitForSelector('#viewport.official-map');
+    await page.waitForTimeout(800);
+    const recargado = [await boton.getAttribute('aria-pressed'),(await rotulosVisibles(page)).visibilidad];
+    // Con el teclado (Mayús+Tab desde «Acercar») el foco se ve.
+    await page.locator('#zoom-in').focus();
+    await page.keyboard.press('Shift+Tab');
+    const foco = await boton.evaluate((node) => document.activeElement === node && node.matches(':focus-visible') && getComputedStyle(node).outlineStyle === 'solid');
+    await boton.click();
+    await page.waitForTimeout(500);
+    const vuelta = await rotulosVisibles(page);
+    check(antes[0] === 'Rótulos' && antes[1] === 'true' && antes[2] && caja.width >= 44 && caja.height >= 44
+      && oculto.visibilidad === 'hidden' && guardado === 'false' && recargado[0] === 'false' && recargado[1] === 'hidden'
+      && await boton.getAttribute('aria-pressed') === 'true' && vuelta.visibilidad === 'visible' && vuelta.textos.length > 0 && foco,
+      `${label}: el botón «Rótulos» (${Math.round(caja.width)}×${Math.round(caja.height)} px, junto a los controles, con foco visible) oculta los rótulos, lo recuerda al recargar y los vuelve a mostrar`);
+    if (movil) await page.screenshot({path:shot('rotulos-360.png')});
+    done();
+    await context.close();
+  }
+}
+
+// Póster de reserva (mapa.json con «Mapa: Rockstar Games»): ya trae sus
+// nombres, así que el Atlas no pone rótulos propios ni el botón «Rótulos».
+async function rotulosPoster(browser) {
+  const context = await browser.newContext({viewport:{width:1280,height:800}});
+  const {noche,...dia} = mapaIndice;
+  await context.route('**/medios/mapa.json',(route) => route.fulfill({json:{...dia,credito:'Mapa: Rockstar Games',fuente:'https://www.rockstargames.com/VI/media/artwork-wallpapers'}}));
+  const page = await context.newPage();
+  const done = watch(page,'rótulos con el póster');
+  await page.goto(base + '/#explorar');
+  await page.waitForSelector('#viewport.official-map');
+  await page.waitForTimeout(600);
+  const estado = await page.evaluate(() => [document.querySelector('#viewport').classList.contains('mapa-juego'),document.querySelector('#map-labels').childElementCount,
+    document.querySelector('#labels-toggle').hidden,document.querySelector('#map-credit').textContent.trim()]);
+  check(!estado[0] && estado[1] === 0 && estado[2] && estado[3] === 'Mapa: Rockstar Games',
+    `rótulos con el póster: sin rótulos propios encima de los del póster (${estado[1]}) ni botón «Rótulos», con «Mapa: Rockstar Games»`);
+  done();
+  await context.close();
+}
+
+// Móviles pequeños (revisión del 23/12): los botones del mapa no tapan los
+// créditos ni la brújula, y «Datos: GTAVIMap» se puede tocar (24 px de alto).
+async function pantallasPequenas(browser) {
+  for (const [ancho,alto] of [[360,640],[320,568]]) {
+    const context = await browser.newContext({viewport:{width:ancho,height:alto},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+    const page = await context.newPage();
+    const label = `${ancho}×${alto}`;
+    const done = watch(page,label);
+    await page.goto(base + '/#explorar');
+    await page.waitForSelector('html[data-capas="listo"]',{timeout:15000});
+    if (withMap) await page.waitForSelector('#viewport.official-map');
+    await page.waitForTimeout(800);
+    const cajas = await page.evaluate(() => Object.fromEntries(Object.entries({mapa:'#viewport',botones:'.control-stack',barra:'.map-toolbar',brujula:'.compass',creditos:'.map-credits',datos:'#data-credit'})
+      .map(([nombre,selector]) => { const caja = document.querySelector(selector).getBoundingClientRect(); return [nombre,{left:caja.left,top:caja.top,right:caja.right,bottom:caja.bottom,width:caja.width,height:caja.height}]; })));
+    const pisa = (a,b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    const {mapa,botones,barra,brujula,creditos,datos} = cajas;
+    check(!pisa(botones,creditos) && !pisa(botones,brujula) && !pisa(botones,barra) && creditos.right <= mapa.right + .5 && creditos.bottom <= mapa.bottom + .5
+      && datos.height >= 24 && datos.width >= 24,
+      `${label}: los botones del mapa no tapan los créditos, la brújula ni la barra, y «Datos: GTAVIMap» mide ${Math.round(datos.width)}×${Math.round(datos.height)} px`);
+    // Condados al zoom inicial con el mapa del juego: salen todos los que caben
+    // en la franja libre (entre la barra y los créditos), sin tocarse. A 360 × 640
+    // son 4: «CONDADO DE MARIANA» cae bajo la hoja del panel, como antes del 25/12.
+    if (ancho === 360 && mapaJuego) {
+      const condados = await page.evaluate(() => {
+        const mapa = document.querySelector('#viewport').getBoundingClientRect();
+        const arriba = document.querySelector('.map-toolbar').getBoundingClientRect().bottom + 4;
+        const abajo = document.querySelector('.map-credits').getBoundingClientRect().top - 2;
+        return [...document.querySelectorAll('#map-labels .map-label.condado')].map((node) => {
+          const y = mapa.top + parseFloat(node.style.translate.split(' ')[1]);
+          return {texto:node.textContent,visible:!node.classList.contains('is-faded'),cabe:y - node.offsetHeight / 2 >= arriba && y + node.offsetHeight / 2 <= abajo};
+        });
+      });
+      const caben = condados.filter((condado) => condado.cabe);
+      const vistos = condados.filter((condado) => condado.visible).map((condado) => condado.texto);
+      check(caben.length >= 4 && caben.every((condado) => condado.visible) && vistos.includes('CONDADO DE LEONARD') && vistos.includes('CONDADO DE KELLY'),
+        `${label}: al zoom inicial salen los ${caben.length} condados que caben en la franja libre del mapa (${vistos.join(', ')})${caben.length < condados.length ? `; ${condados.filter((condado) => !condado.cabe).map((condado) => condado.texto).join(', ')} queda bajo la hoja` : ''}`);
+      await page.screenshot({path:shot('condados-360x640.png')});
+    }
+    if (ancho === 320) await page.screenshot({path:shot('mapa-320.png')});
+    done();
+    await context.close();
+  }
+}
+
 // La compilación de Cloudflare va primero: las vistas locales dejan dist/ con comunidad.
 let cloudflareServer;
 if (existsSync(wrangler)) {
@@ -2026,18 +2842,26 @@ try {
   await ronda3();
   await ampliacion(browser);
   await gemini(browser);
+  await nombresDelMapa(browser);
   await duplicados();
   await enlacesAntiguos(browser);
   await contenido(browser);
   await contenido(browser,{storageRoto:true});
+  await capasGtavimap(browser);
   if (withMedia) {
     await photos(browser,false);
     await photos(browser,true);
   } else console.log('AVISO sin dist/medios: se omiten las pruebas de fotos reales (ejecuta `npm run imagenes` y `npm run build`)');
   if (withMedia) await alteredMedia(browser);
   await mapLoading(browser);
-  if (withMap) await officialMap(browser);
+  if (withMap) {
+    await officialMap(browser);
+    await nocheMapa(browser);
+    await rotulosTeselas(browser);
+    await rotulosPoster(browser);
+  }
   else console.log('AVISO sin medios/mapa.json: se omiten las pruebas del mapa oficial (descarga el póster y ejecuta `npm run mapa`)');
+  await pantallasPequenas(browser);
   await fallback(browser);
   await firstLoad(browser,'/');
   await firstLoad(browser,'/#explorar');

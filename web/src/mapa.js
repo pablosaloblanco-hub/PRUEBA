@@ -113,6 +113,56 @@ export const regionLabels = [
   ['GRASSRIVERS',293,777],['LEONIDA KEYS',364,1096],['LEONIDA NORTE',470,118],['COSTA ESTE',628,350]
 ];
 
+// Rótulos propios sobre el mapa en teselas: el del juego no trae nombres
+// (regionLabels sigue para la cartografía SVG propia). Son los nombres del mapa
+// del menú del juego en español, leídos en la grabación de Pablo del 19/12 (PS5)
+// y escritos aquí a mano: ningún fotograma entra en el repositorio. En unidades
+// del mundo, donde el juego pone cada nombre sobre las mismas teselas. Niveles
+// (tramos de zoom en app.js): condados al zoom inicial; subregiones y ciudades
+// al acercar; barrios, islas y lugares de cerca; el océano y el golfo, más
+// tenues, desde lejos, y las bahías, lagos y ríos, de cerca.
+export const rotulosMapa = {
+  condado:[['CONDADO DE LUMMOX',457,229],['CONDADO DE KELLY',347,436],['CONDADO DE LEONARD',584,396],['CONDADO DE VICE-DALE',641,645],['CONDADO DE MARIANA',357,854]],
+  zona:[
+    ['Condado de Lummox Este',557,206],['Condado de Lummox Suroeste',342,273],['Condado de Leonard Norte',522,321],['Condado de Leonard Sur',526,515],
+    ['Condado de Kelly Sur',322,596],['Condado de Vice-Dale Oeste',399,638],['Condado de Mariana Norte',375,686],['Condado de Vice-Dale Sur',520,796]
+  ],
+  ciudad:[
+    ['VICE CITY',587,610],['VICE BEACH',717,574],['PORT GELLHORN',267,417],['AMBROSÍA',481,418],['HAMLET',487,827],['GRASSRIVERS',386,785],
+    ['BELVILLE',573,469],['CAPRI',247,633],['GRAYSON',321,256],['BONANZA',416,163],['MILLPORT',569,274],['WANING SANDS',633,384],
+    ['CAYO LENTO',501,994],['WATSON BAY',373,832],['SOUTHWIND',279,1008],['ISLA DRAPER',213,362]
+  ],
+  // Barrios, islas y lugares, por importancia: si dos se tocan, se queda el que
+  // va antes (app.js). Primero los grandes sitios: el aeropuerto, la base aérea
+  // y el centro, con «principal», van también por delante de las ciudades (la
+  // base aérea no se pierde bajo Southwind). Después Moreau, los parques, los
+  // barrios y los demás lugares con nombre, y al final las islas y los cayos.
+  lugar:[
+    ['AIVC',493,681,'principal'],['BASE AÉREA MILE ZERO',242,1017,'principal'],['CENTRO',615,643,'principal'],
+    ['MOREAU',441,195],['PARQUE NACIONAL DEL MONTE KALAGA',425,276],['PARQUE ESTATAL RICHARD BAREBONE',632,321],
+    ['LITTLE CUBA',573,637],['SALTON',539,644],['ROCKRIDGE',570,595],['CROSSTOWN',603,592],['LA PERLE',591,557],['BAYSIDE',627,564],
+    ['STOCKYARD',624,537],['DECOR DISTRICT',634,519],['BALSERO',511,587],['TEQUESTA',591,707],['SOUTHSIDE',538,766],['PLAZA PANOS',627,605],
+    ['PUERTO DE VICE CITY',686,675],['WASHINGTON BEACH',744,530],['OCEAN BEACH',746,616],['VINEWOOD BEACH',679,392],['LEAF LINKS',680,502],
+    ['RETIRO DE TEQUESTA',634,705],['EMERALD SPRINGS',427,495],['FROGSWATER',384,404],['GELLHORN',305,520],['BELPOINT',154,650],
+    ['MINA DE ORO MACALISTER',407,198],['CAÑÓN DE MANIFEST',333,347],['PUNTA WILD HOG',211,458],['CLUB MOUNT HAILES',584,338],
+    ['PISTA DE CARRERAS DE GELLHORN',251,535],['PISTA RÁPIDA DE BOONE',467,840],['MONUMENTO DE LA ISLA SALTON',689,592],
+    ['ISLA ATLÁNTICA',693,476],['ISLA FLAMINGO',705,470],['ISLA WASHINGTON',726,520],['ISLA PENMARCH',704,530],['ISLA OLDBY',734,548],
+    ['ISLAS DE RIALTO',674,566],['ISLA VESPUCCI',674,574],['ISLA CASANOVA',693,569],['ISLA CATALANA',656,577],['ISLA STARFISH',688,617],
+    ['ISLA DALTON',748,719],['ISLA LITTLE HARDIN',671,308],['ISLAS FRAMPTON',548,173],['ISLAS SAINT ATTAWAY',459,152],
+    ['ISLAS FEATHERSTONE',326,180],['ISLAS ZEPHYR',229,311],['ISLAS CRUDE',160,512],
+    ['CAYO CATALÁN',634,760],['CAYO GLORIANA',692,733],['CAYO CORSARIO',590,874],['CAYOS DESCALZOS',512,919],['CAYOS PÁMPANO',311,999],
+    ['CAYO CIMARRÓN',391,1031],['CAYO ABISMO',386,1061],['CAYOS RIQUEZAS',185,981],['CAYO GANSO',242,1027]
+  ],
+  agua:[['Océano Atlántico',825,578],['Golfo de Leónida',81,576]],
+  aguas:[
+    ['Lago Leónida',534,366],['Lago Tallaloko',551,240],['Embalse de Kalaga',478,262],['Cuenca de Millport',637,269],['Río Moreau',491,175],['Río Leith',655,397],
+    ['Río Emerald',390,537],['Pantano de Buckskin',421,574],['Lago Three Toe',421,665],['Lago Tortoise',269,625],['Río Nehrling',313,667],
+    ['Bahía Catalana',693,699],['Bahía de Peacock',577,756],['Ciénaga Gullet',431,859],['Río Pelican',408,835],['Bahía de Wetman',400,905],
+    ['Lago Cottonmouth',444,918],['Bahía de Leónida',308,918],['Bahía de Gambit',493,944],['Bahía de Peregrine',562,882],
+    ['Estrecho de Capri',186,599],['Estrecho de Borrachero',182,490],['Bahía de Draper',221,400],['Bahía de San Malo',297,249],['Bahía de Okchiloha',390,149]
+  ]
+};
+
 const path = (cls,d) => `<path class="${cls}" d="${d}"/>`;
 const landPath = () => [smooth(mainland),...islands.map((points) => smooth(points))].join('');
 const islandsPath = () => islands.map((points) => smooth(points)).join('');

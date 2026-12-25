@@ -28,7 +28,12 @@ fichas, las rutas, `#guias` y la moderación de aportaciones en 1440×900 y
 390×844, y sin desbordamiento en 1440, 768, 390 y 360 px de ancho. También
 prueba «Sin spoilers» (capítulo 2 en adelante y lo marcado `spoiler`) y «+18»
 en el mapa, el inicio, los catálogos y el buscador, el movimiento reducido y
-las fichas del informe de Gemini (que no repitan nada del catálogo). Vigila
+las fichas del informe de Gemini (que no repitan nada del catálogo). Busca
+los nombres del mapa del juego («Cayo Lento», «AIVC», «Base aérea Mile Zero»)
+en el mapa y en el inicio, que tienen que dar lo mismo que los de las fichas
+(ver «Búsqueda con los nombres del mapa»), sin traer otros sitios («Bahía de
+Leónida», «Río Pelican», «Puerto de Vice City»), y que el aeropuerto se llame
+AIVC en los textos en español del catálogo. Vigila
 que ningún arma ni vehículo salga en dos fichas del mapa (mismo nombre sin
 marca, calibre, año, «GTA 6» ni lo que va entre paréntesis, o fichas a menos
 de 20 unidades cuyo nombre contiene el de la otra) y que la que queda conserve
@@ -40,14 +45,35 @@ capturas en `dist/medios` prueba las fotos reales de los accesos y de los
 personajes, el crédito (y su contraste), la galería de región, el visor y un
 `medios.json` con datos no válidos; con una vista sin capturas
 (`ATLAS_SIN_MEDIOS=1`) prueba los diseños propios, y mide el peso de la
-primera carga (≤ 2,5 MB). Con `medios/mapa.json` prueba el mapa oficial: la
-capa de teselas, el crédito (también a 360 px con una ficha abierta), el nivel
-de detalle al 2000 % (solo las teselas de la zona visible), que se corte la
-descarga de las teselas que se quitan a medias, el marcador de Vice City y la
-vuelta al SVG sin `mapa.json`, con uno no válido o sin teselas. Con o sin
-`medios/`, simula la lectura de `mapa.json` (sin rótulos propios ni pie
-«esquemático» mientras carga), valida índices de prueba y comprueba que uno
-enorme vuelve al SVG. Con wrangler instalado (`npm ci`) prueba también la
+primera carga (≤ 2,5 MB). Con `medios/mapa.json` prueba el mapa en teselas
+(el del juego o el póster, según su `credito`): la capa, el crédito, el aviso
+y el enlace del pie (también a 360 px con una ficha abierta), el mar de fuera,
+el nivel de detalle al 2000 % (solo las teselas de la zona visible), que se
+corte la descarga de las teselas que se quitan a medias, el marcador de Vice
+City, la vuelta al SVG sin `mapa.json`, con uno no válido o sin teselas, la
+variante nocturna (la real o, sin ella, simulada) con la vista clara, y los
+rótulos a 360 y 1280 px (los nombres del juego en español: condados al
+inicio, ciudades y subregiones al acercar, barrios y lugares sobre Vice City,
+sin pisarse ni quedar bajo los botones o la brújula, legibles de día y de
+noche; al 250 %, también en el móvil, la base aérea y Moreau por delante de
+Southwind y de la mina) con el botón
+«Rótulos» (44 px, oculta y se recuerda al recargar), y que con el póster de
+reserva no haya rótulos propios. A 360 × 640 y 320 × 568 comprueba que los
+botones del mapa no tapan los créditos ni la brújula y que «Datos: GTAVIMap»
+mide al menos 24 px de alto, y a 360 × 640, que al zoom inicial salgan todos
+los condados que caben en la franja libre del mapa (4: el de Mariana queda
+bajo la hoja del panel). Con o
+sin `medios/`, simula la lectura de `mapa.json` (sin rótulos propios ni pie
+«esquemático» mientras carga), valida índices de prueba (también los
+créditos) y comprueba que uno enorme vuelve al SVG. De las capas de GTAVIMap comprueba el archivo (totales,
+ids, marco, sin `fuera` ni Lucia o Jason, crédito, fichas enlazadas y
+corregidas; con `trabajo/gtavimap`, que el importador dé lo mismo), «Datos:
+GTAVIMap» sobre el mapa, que nada con menos de 2 fuentes salga «Probable»,
+los capítulos por punto (Thrillbilly, Kenton: con «Sin spoilers» solo sus 16
+puntos visibles), los enlaces a mano, +18 y «Sin spoilers» por defecto, el capítulo por
+confirmar, que un punto que ya es ficha no se pinte dos veces, «hechos /
+total» por capa, «Marcar como hecho» tras recargar y la fluidez con todas las
+capas encendidas (fotogramas y marcadores en el DOM). Con wrangler instalado (`npm ci`) prueba también la
 compilación de Cloudflare sin comunidad en `wrangler dev` (puerto 4179, sin
 red): rutas que no son archivos, cabeceras, `assetlinks.json`, que no se
 publiquen `server/` ni la revisión, la privacidad, la página 404 con el aviso
@@ -70,8 +96,8 @@ código 1 si falla alguna comprobación.
   el cursor o el centro del pellizco con suavizado, inercia al arrastrar,
   vuelos animados a cada ficha y agrupa los puntos cercanos para que más de
   900 fichas sigan fluidas. El zoom llega al 2000 % (pasos de ×1,6 con los
-  botones y el teclado) y, con `web/medios/`, el fondo es el póster oficial de
-  Leonida (ver «Mapa oficial de Leonida»). Los iconos de categoría son propios
+  botones y el teclado) y, con `web/medios/`, el fondo es el mapa del juego
+  (ver «Mapa de Leonida en teselas»). Los iconos de categoría son propios
   (`iconos.js`).
 - `#armas` y `#vehiculos`: catálogos con buscador, tipo, clases y «Ver en el
   mapa» cuando la ficha tiene ubicación. `#emisoras`: una tarjeta por emisora
@@ -116,8 +142,8 @@ completa. Las listas secretas y el álbum no tienen aún una segunda fuente
 con sus temas, así que solo enlazan la fuente.
 
 La cartografía propia de Leonida (`mapa.js`) es un SVG esquemático de diseño
-propio que usan las regiones y, si no hay mapa oficial (ver «Mapa oficial de
-Leonida»), el mapa. Sigue el espacio de coordenadas de las fichas y no
+propio que usan las regiones y, si no hay mapa en teselas (ver «Mapa de
+Leonida en teselas»), el mapa. Sigue el espacio de coordenadas de las fichas y no
 reproduce el mapa oficial. El relieve, las playas, los arrecifes y las
 marismas se dibujan una sola vez en un `canvas` (`rasterTerrain`) bajo las
 carreteras y las etiquetas, para que el zoom siga siendo rápido.
@@ -143,55 +169,215 @@ oficial». Sin `medios/` (un clon del repositorio) la web usa los accesos,
 iniciales y escenas SVG propias; `ATLAS_SIN_MEDIOS=1 npm run dev` simula ese caso.
 Las fotos elegidas para cada acceso del inicio, región, persona y guía están en `src/medios.js`.
 
-### Mapa oficial de Leonida (Pablo, 14/12)
+### Mapa de Leonida en teselas (Pablo, 14/12 y 23/12)
 
-El mapa de `#explorar` usa de fondo el póster imprimible de Leonida que
-Rockstar Games publicó el 19/11/2026 en
-<https://www.rockstargames.com/VI/media/artwork-wallpapers> (decisión de
-Pablo del 14/12: póster oficial en la web y la app, con el crédito «Mapa:
-Rockstar Games»; el permiso del 09/12 cubría solo las capturas de Places y
-People):
+El mapa de `#explorar` usa de fondo **el mapa del juego** que publica
+[GTAVIMap](https://jeanropke.github.io/GTAVIMap/), sin rótulos, de día y de
+noche (Pablo, 23/12: «Usar mapa del juego»; sustituye al póster del 14/12),
+con el crédito «Mapa: Rockstar Games · vía GTAVIMap»:
 
-1. Descarga `Leonida_Map_Poster_Printable.zip` de esa página y deja el JPG
-   (CMYK, 5775 × 7900 px) en `trabajo/mapa-oficial/Leonida_Map_Poster_Printable.jpg`.
-2. `npm run mapa` (Python 3 con Pillow) recorta el interior del marco, lo pasa
-   a sRGB y escribe una pirámide de teselas WebP de 512 px en
-   `web/medios/mapa-<versión>/{z}/{col}-{fila}.webp` (z = 0…4; 230 teselas,
-   unos 5 MiB) y el índice `web/medios/mapa.json`. Al cambiar el póster cambia
-   la carpeta y se borra la anterior. Cada archivo se escribe en un temporal
-   de la misma carpeta y se renombra al final (`os.replace`), así que nunca
-   queda una tesela a medias; si se corta, basta con volver a ejecutarlo.
-3. `npm run build` lo copia a `dist/medios/` con el resto de medios, también
+1. Descarga a mano `day_v4.pmtiles` y `night_v4.pmtiles` de
+   `https://map-tiles.b-cdn.net/assets/gtavi/` en `trabajo/mapa-juego/`.
+2. Instala las dependencias de Python del repositorio
+   (`pip install -r ../requirements.txt`: Pillow y `pmtiles`).
+3. `npm run mapa:juego` (`scripts/mapa-juego.py`) monta el zoom 14 de cada
+   archivo, lo encaja en el `worldBox` del atlas (ajuste de costas con el
+   póster, así que las fichas no se mueven) y escribe dos pirámides de
+   teselas WebP de 512 px en `web/medios/mapa-<versión>/{z}/{col}-{fila}.webp`
+   (z = 0…5; 676 teselas y unos 7 MiB cada una) y el índice
+   `web/medios/mapa.json`, con la variante `noche`, `credito` y `fuente`.
+   Sin `night_v4.pmtiles`, la vista nocturna atenúa el mapa de día.
+4. `npm run build` lo copia a `dist/medios/` con el resto de medios, también
    con `--sin-comunidad`.
+
+De reserva queda **el póster imprimible** de Leonida que Rockstar Games
+publicó el 19/11/2026 en
+<https://www.rockstargames.com/VI/media/artwork-wallpapers>, con el crédito
+«Mapa: Rockstar Games»: deja el JPG del zip
+`Leonida_Map_Poster_Printable.zip` (CMYK, 5775 × 7900 px) en
+`trabajo/mapa-oficial/Leonida_Map_Poster_Printable.jpg` y ejecuta `npm run mapa`
+(Pillow; z = 0…4, 230 teselas, unos 5 MiB). Los dos scripts borran la versión
+anterior al cambiar el mapa y escriben cada archivo en un temporal que se
+renombra al final (`os.replace`): nunca queda una tesela a medias y, si se
+corta, basta con volver a ejecutarlo.
 
 **Nada de eso entra en git**: `trabajo/` y `web/medios/` están en `.gitignore`
 porque el repositorio es público y el mapa es de Rockstar. Se suben solo al
 alojamiento.
 
 `src/mapa-oficial.js` lee `mapa.json` con validación estricta (carpeta
-`/medios/mapa-xxxxxxxx/`, WebP, teselas de 256 a 1024 px, en cada nivel
-`columnas = ⌈ancho / tesela⌉` y `filas = ⌈alto / tesela⌉` con 400 teselas como
-máximo, un nivel de fondo de 16 teselas o menos y el mismo `worldBox` del
-atlas). El interior del marco coincide con el `worldBox` de las fichas
-(x 29–847, y 30–1169), que se situaron con este mismo póster, así que los
-marcadores caen en su sitio sin transformaciones. Las teselas son `<img>`
+`/medios/mapa-xxxxxxxx/`, WebP, teselas de 256 a 1024 px, uno de los dos
+créditos con su `fuente` —«Mapa: Rockstar Games · vía GTAVIMap» con
+GTAVIMap o «Mapa: Rockstar Games» con la página del póster; cualquier otro
+deja el SVG propio—, en cada nivel
+`columnas = ⌈ancho / tesela⌉` y `filas = ⌈alto / tesela⌉` con 700 teselas como
+máximo —el mapa del juego llega a unas 494 de 512 px en su nivel más
+detallado—, un nivel de fondo de 16 teselas o menos y el mismo `worldBox` del
+atlas). Un campo opcional `noche` (`{base, niveles}`, con la misma forma, en
+otra carpeta `/medios/mapa-xxxxxxxx/`) es la variante de la vista nocturna:
+si existe y es válida, la vista nocturna usa sus teselas sin el filtro que
+atenúa las de día; si no, o si no carga su fondo, se usan las de día. Los
+dos mapas cubren exactamente el `worldBox` de las fichas (x 29–847,
+y 30–1169), que se situaron con el póster, así que los marcadores caen en su
+sitio sin transformaciones. Las teselas son `<img>`
 dentro de `#world`, bajo marcadores y rutas: el nivel z = 2 (12 teselas)
 queda siempre como fondo y, según el zoom y la densidad de píxeles, se añaden
 las del nivel con al menos un píxel de imagen por píxel de pantalla que tocan
 la vista, con una de margen y un máximo de 40 en el DOM. Al cambiar de nivel,
 las anteriores se quitan cuando las nuevas ya están decodificadas; una tesela
 que se quita sin haber terminado de cargar pierde antes el `src`, para que el
-navegador corte la descarga. Con el mapa oficial no se dibujan el SVG, el
-relieve ni los rótulos de región; fuera del mapa se ve el mar del póster
-(`--mar-oficial`, la media del borde de las teselas de z = 2), el borde del
-mundo se funde con él con una sombra interior y la vista nocturna lo atenúa
-con un filtro. El mapa muestra «Mapa: Rockstar Games» en una esquina (en el
-móvil, la ficha abierta le deja sitio) y el pie dice «Mapa: Rockstar Games ·
-Cuenta fan · No oficial». Mientras se lee `mapa.json` no se ven el SVG ni los
-rótulos de región y el pie dice solo «Cuenta fan · No oficial». Sin `mapa.json` (un clon del
-repositorio), con uno no válido o si no cargan las teselas del fondo, vuelven
-la cartografía propia y el pie «Mapa esquemático de diseño propio». Las
-páginas de región siguen con sus escenas SVG propias.
+navegador corte la descarga. Con teselas no se dibujan el SVG ni el relieve;
+fuera del mapa se ve su mar (`--mar-oficial`: el del póster o, con el mapa del
+juego, su relleno de día o de noche), el borde del mundo se funde con él con
+una sombra interior y, sin variante `noche`, la vista nocturna atenúa el mapa
+con un filtro. El crédito, el aviso y el enlace del pie salen de `mapa.json`:
+el mapa muestra «Mapa: Rockstar Games · vía GTAVIMap» (o «Mapa: Rockstar
+Games» con el póster) en una esquina (en el móvil, la ficha abierta le deja
+sitio), el pie dice «<crédito> · Cuenta fan · No oficial» y su enlace lleva a
+«Mapa del juego en GTAVIMap» (o «Mapa oficial en Rockstar Games»). Mientras se
+lee `mapa.json` no se ven el SVG ni los rótulos y el pie dice solo «Cuenta fan
+· No oficial».
+
+**Rótulos propios.** El mapa del juego no trae nombres, así que sobre las
+teselas van los de `rotulosMapa` (`src/mapa.js`, en unidades del mundo, por
+niveles: 5 condados, 8 subregiones, 16 ciudades, 61 barrios, islas y lugares, 2
+de agua abierta y 25 bahías, lagos y ríos); `regionLabels` sigue para la
+cartografía SVG propia. Son los nombres del mapa del menú del juego en español
+(«CONDADO DE LEONARD», «Condado de Kelly Sur», «AIVC», «Base aérea Mile Zero»,
+«Océano Atlántico», «Golfo de Leónida»…), leídos con OCR y a ojo en la
+grabación del mapa que hizo Pablo en su PS5 el 19/12, y cada uno va donde lo
+pone el juego, situado sobre nuestras teselas al casar los fotogramas con
+ellas. Es texto propio escrito a mano: los vídeos, los fotogramas y los
+recortes se quedan en `trabajo/` (fuera de git) y no entra ninguno en el
+repositorio. Lo que no se leía entero o no se podía situar se ha dejado fuera
+(ver las notas privadas, fuera de git). `app.js` decide en cada fotograma
+cuáles caben, con tramos como los del juego: los condados al zoom inicial (en
+pantallas estrechas, en dos líneas y algo más juntos, igual que las
+subregiones) y hasta el 150 %, las subregiones del 150 al 320 % (en minúsculas,
+como en el juego), las ciudades desde el 130 %, los barrios, islas y lugares y
+las bahías, lagos y ríos desde el 230 % y el océano y el golfo (en cursiva y
+más tenues) hasta el 260 %; si dos rótulos se tocan se oculta el de nivel más
+bajo (orden: condado, ciudad, subregión, agua, lugar, bahías y lagos). Los
+lugares van por importancia (el orden de `mapa.js`): primero el aeropuerto
+(AIVC), la base aérea y el centro, marcados `principal`, que pasan también por
+delante de las ciudades (la base aérea no se pierde bajo Southwind); luego
+Moreau, los parques, los barrios y los demás lugares con nombre, y al final las
+islas y los cayos. Ninguno queda bajo los botones de zoom o la brújula ni
+fuera de la franja libre del mapa (entre la barra de arriba y los créditos) y
+los condados se desplazan un poco para caber. Van bajo los marcadores, con la misma sombra de
+los de la cartografía propia (en la vista clara, texto oscuro con halo blanco).
+El botón «Rótulos» de los controles del mapa (44 px, `aria-pressed`) los oculta
+para ver el mapa limpio y se recuerda en el dispositivo
+(`gta6espa-atlas:rotulos`; por defecto, visibles). Los botones de zoom miden
+también 44 px. Con el póster de reserva no hay rótulos propios ni botón: el
+póster ya trae sus nombres. En el móvil, los créditos pasan a dos líneas si no
+caben (cada una de 24 px, para poder tocar «Datos: GTAVIMap») y los botones del
+mapa se colocan encima; en pantallas bajas (hasta 600 px) van en dos columnas,
+para no tapar la brújula. Sin `mapa.json` (un clon del repositorio), con uno no
+válido o si no cargan las teselas del fondo, vuelven la cartografía propia y el
+pie «Mapa esquemático de diseño propio». Las páginas de región siguen con sus
+escenas SVG propias.
+
+**Búsqueda con los nombres del mapa.** Las fichas, como sus fuentes, suelen
+nombrar los sitios en inglés («Key Lento», «Mile Zero Air Station», «Mount
+Kalaga National Park», «Downtown»…), y el mapa, en español («CAYO LENTO»,
+«BASE AÉREA MILE ZERO», «PARQUE NACIONAL DEL MONTE KALAGA», «CENTRO»…).
+`src/nombres.js` es la única lista de alias: los buscadores del mapa (fichas
+y capas), del inicio, de la guía, de las paradas de una ruta y de armas y
+vehículos encuentran las dos formas sin reescribir los textos de las fichas.
+Si la consulta nombra un sitio de la lista, ese nombre se busca como frase
+seguida (sin tildes ni mayúsculas y sin letras pegadas delante ni detrás) en
+cualquiera de sus formas, también la escrita, y el resto de palabras siguen
+sueltas: «garaje cayo lento» busca «garaje» y la frase «cayo lento» o «key
+lento», y «Puerto de Vice City» ya no trae lo que dice «aeropuerto» o
+«portátil». Funciona en los dos sentidos, salvo las palabras corrientes
+(«centro» busca también «Downtown», pero «Downtown» no da todo lo que dice
+«centro»), y el buscador del inicio resalta la forma que coincide. En los
+textos en español del catálogo el aeropuerto ya es «(AIVC)»; los nombres
+propios en inglés del juego («VCIA Takedown», los saltos «VCIA Concourse»…
+de GTAVIMap) se quedan como están.
+
+### Capas de GTAVIMap, fase 1 (Pablo, 23/12)
+
+[GTAVIMap](https://jeanropke.github.io/GTAVIMap/) permite reutilizar sus
+datos con crédito; su código, sus iconos y sus capturas no se usan, y su mapa
+del juego va aparte, como fondo (ver «Mapa de Leonida en teselas»). La fase 1
+son los coleccionables y secretos, por capas, en diez grupos (Coleccionables,
+Exploración, WAiNK, Cartas, Easter eggs, Vehículos únicos, Acrobacias,
+Carreras, Deportes y Actividades); los totales los da el importador al
+ejecutarse.
+
+```bash
+npm run gtavimap:importar                # lee ../trabajo/gtavimap/ (fuera de git)
+node scripts/importar-gtavimap.mjs --comprobar   # falla si src/ no está al día
+```
+
+El importador lee los datos crudos, `loc/en.json` (solo nombres propios del
+juego), `transformacion.json` (la M afín de coordenadas del juego a unidades
+del atlas, la del encaje con el fondo), `clasificacion.json` (textos propios,
+capítulo, +18, spoilers, fuentes y estado de cada capa y punto, aprobada por
+Pablo el 23/12) y `coincidencias.json`, y escribe dos archivos reproducibles:
+
+- `src/datos/gtavimap-fase1.json`: capas con su
+  qué, cómo, fuentes y estado, y puntos `[id, x, y, nombre, capítulo, marcas,
+  texto, ficha]` sin z, capturas ni descripciones de GTAVIMap. Las marcas son
+  `a` (+18), `s` (spoiler), `p` (pendiente de verificación) y `o` (oculto en
+  GTAVIMap). «Probable» pide dos fuentes contando GTAVIMap: una capa con una
+  sola queda «pendiente de verificación · 1 fuente», con todos sus puntos. Si
+  una capa pendiente cita dos (los 21 vehículos de `una_fuente`), su lista
+  muestra solo la que cuenta (GTAVIMap) y la otra va en `referencias`, que la
+  ficha del punto enseña como «Referencia general». El
+  capítulo de cada punto es el más alto entre su capa y `puntos.capitulo`
+  (sin ninguno de los dos, «capítulo por confirmar»). Fuera quedan los puntos
+  que la clasificación descarta y los
+  que nombran a Lucia o Jason en su nombre o en el texto de su capa (el faro
+  de St. Lucia del WAiNK y el barco fantasma); las revistas de estilo van
+  numeradas y sus ids no llevan el nombre del protagonista.
+- `src/atlas-gtavimap-ajustes.js`: la posición de GTAVIMap para las fichas
+  del atlas que coinciden por nombre con un solo candidato, o que
+  `clasificacion.json` → `enlaces` une a mano con un punto (`{clave de
+  GTAVIMap: id de ficha}`, solo lo que es claramente lo mismo), a más de 8
+  unidades (`correccionesGtavimap`, que `ficha()` aplica después de las demás
+  correcciones; la ficha enseña «Posición: Datos: GTAVIMap»). Las de más de
+  100 van también en `lejanasGtavimap` y las de varios candidatos, sin tocar,
+  en `dudosasGtavimap`. También van a las dudosas, con su motivo, las de
+  `no_mover` en `clasificacion.json`: GTAVIMap las pondría lejos del sitio que
+  nombra su propio texto (con 2 fuentes). `comprobar` falla si alguna de ellas
+  acaba en `correccionesGtavimap`.
+
+Al terminar, el importador lista los «posibles duplicados sin enlazar»: puntos
+que se llaman como una ficha que no es un lugar, a menos de 120 unidades,
+quitando antes el prefijo de la ficha («Salto BASE:», «Revista de tatuaje:»,
+«Pecio:»…), lo que va entre paréntesis y el «· 2» de los repetidos. No se
+enlazan solos: se revisan y van a `enlaces`, o se dejan si son otra actividad
+en el mismo sitio. `comprobar` falla si, con «Sin spoilers», un punto visible
+queda a menos de 2 unidades de una ficha oculta que se llame igual (salvo los
+retos de «Rascacielos», revisados como otra actividad).
+
+En la web (`src/capas.js` y `app.js`), el archivo se pide al abrir el mapa,
+cuando el navegador queda libre, y no pesa en el inicio. El panel tiene la
+sección «Coleccionables y secretos» con un interruptor y «hechos / total»
+por capa (los 107 vehículos únicos en una sola fila); las capas que GTAVIMap
+trae apagadas empiezan apagadas y lo que cambia el usuario se guarda en el
+dispositivo. Los puntos son círculos más pequeños que los pines de las
+fichas, se agrupan con ellas y siguen «Sin spoilers» y «+18» como las fichas
+(capítulo por confirmar: se ve, con esa etiqueta). Un punto que ya es una
+ficha del atlas (por `coincidencias.json` o por `enlaces`) no se pinta: manda
+la ficha, que cuenta en su capa. El punto hereda siempre de ella, y queda
+escrito en el archivo: el capítulo más alto de los dos (aunque el suyo sea
+«por confirmar»), el +18 y el spoiler; así, si `catalogo.js` no llega y el
+punto se pinta solo, «Sin spoilers» y «+18» lo ocultan igual. Un mismo objeto
+marcado en dos capas (los pecios, en «Tesoros de Kenton» y en
+«Descubrimientos submarinos») lleva dos claves en `enlaces` para la misma
+ficha, a menos de 2 unidades. Cada
+punto se marca como hecho desde su ficha y va al mismo progreso de «Mi
+partida» (`gta6espa-atlas:progress`, ids `gv-…`, compatibles con las copias
+de seguridad). Para que más de 5.000 puntos vayan fluidos, se agrupa solo lo
+que cae en pantalla y media pantalla alrededor, y solo tienen botón los
+marcadores visibles o a menos de 64 px. El buscador del mapa filtra cuando
+se deja de escribir 150 ms (Intro filtra ya; mientras espera, la lista lleva
+`aria-busy`), para no recalcular todo en cada tecla en móviles lentos. «Datos: GTAVIMap» se ve junto al
+crédito del mapa, en cada punto y en las fichas corregidas.
 
 Con la vista local en ejecución, estas peticiones comprueban las rutas de
 arranque y asociación. El fragmento `#explorar` se comprueba en el navegador.
@@ -329,8 +515,8 @@ y el «X de Y encontrados», cuentan solo lo visible con esos filtros.
 
 Sin `web/medios/`, los fondos del Atlas son diseños propios: el esquema
 interactivo conserva las posiciones aproximadas y ofrece un enlace al mapa
-oficial externo. Con `web/medios/`, el mapa usa el póster oficial (ver «Mapa
-oficial de Leonida»). El logotipo (`src/assets/brand.svg`: chincheta con un
+oficial externo. Con `web/medios/`, el mapa usa el mapa del juego (ver «Mapa de
+Leonida en teselas»). El logotipo (`src/assets/brand.svg`: chincheta con un
 atardecer sobre el mar) es propio y no usa letras ni marcas de Rockstar; los
 iconos PNG de la PWA salen de él. Inter y Space Grotesk se distribuyen con
 sus licencias SIL OFL 1.1 en `src/assets/`.
@@ -393,8 +579,9 @@ propios: no usa D1, R2 ni sesión.
 
 1. `npm ci`.
 2. Si se quieren las fotos, `npm run imagenes` en una máquina con
-   `trabajo/capturas/` (aplica `config/capturas_bloqueadas.txt`); para el mapa
-   oficial, `npm run mapa` con el póster en `trabajo/mapa-oficial/`. Sin
+   `trabajo/capturas/` (aplica `config/capturas_bloqueadas.txt`); para el mapa,
+   `npm run mapa:juego` con los `.pmtiles` en `trabajo/mapa-juego/` (o, de
+   reserva, `npm run mapa` con el póster en `trabajo/mapa-oficial/`). Sin
    `web/medios/` se publica con los diseños propios.
 3. `npm run comprobar`, que debe acabar sin fallos.
 4. Opcional, sin red ni claves:

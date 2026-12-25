@@ -6,11 +6,13 @@ import {setupCommunity} from './community.js';
 import { mapRaster } from './atlas-update.js';
 import { iniciarCatalogos } from './catalogos.js';
 import { glyph, glyphs } from './iconos.js';
-import { leonidaSvg, rasterTerrain, regionLabels } from './mapa.js';
+import { leonidaSvg, rasterTerrain, regionLabels, rotulosMapa } from './mapa.js';
 import { avisoImagenes, cargarMedios, destacadas, foto, marcarCargadas } from './medios.js';
-import { avisoMapa, capaMapa, cargarMapa, creditoMapa } from './mapa-oficial.js';
+import { avisoDe, capaMapa, cargarMapa } from './mapa-oficial.js';
 import { escenaRegion, scene } from './postales.js';
 import { sustituidas } from './atlas-ronda3-ajustes.js';
+import { creditoDatos, enlaceDatos } from './capas.js';
+import { coincide, variantes } from './nombres.js';
 
 const icons = {
   phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
@@ -43,6 +45,8 @@ const icons = {
   minus:'<path d="M5 12h14"/>',
   locate:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
   expand:'<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
+  rotulos:'<path d="M3.5 7.5V5h11v2.5M9 5v14m-2.2 0h4.4M14 12v-1.5h6.5V12m-3.2-1.5V19m-1.5 0h3"/>',
+  'rotulos-off':'<path d="M3.5 7.5V5h11v2.5M9 5v14m-2.2 0h4.4M14 12v-1.5h6.5V12m-3.2-1.5V19m-1.5 0h3M3 3l18 18"/>',
   shrink:'<path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/>',
   external:'<path d="M12 4h8v8m0-8L10 14m8 0v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   x:'<path d="m6 6 12 12M18 6 6 18"/>',
@@ -72,6 +76,8 @@ const preview = el('#preview');
 const detail = el('#detail');
 const results = el('#results');
 const input = el('#search');
+// Temporizador del buscador (input.oninput): filtra al dejar de escribir.
+let busqueda;
 const region = el('#region');
 const officialOnly = el('#official-only');
 const mapEvidence = el('#map-evidence');
@@ -121,6 +127,21 @@ let pickCommunityPoint;
 let pickStart;
 let communityApp;
 let catalogos;
+// Capas de GTAVIMap (capas.js, fase 1, Pablo 23/12): llegan al abrir el mapa.
+// `capasVisibles` son sus puntos que pasan los filtros; van al mapa junto a
+// `filtered` (las fichas), pero no a la lista del panel, que tiene su sección.
+let capasDatos;
+let capasCarga;
+let capasFallo = false;
+const puntosCapas = new Map();
+let capasVisibles = [];
+let capasEnMapa = new Set();
+let capasEstado;
+let marcasVersion = 0;
+let controlCache;
+// Medidas y orden de los rótulos del mapa (renderLabels, measureLabels).
+let labelSizes;
+let labelOrder;
 const routeEditor = el('#route-editor');
 // Compilación sin comunidad (ATLAS_SIN_COMUNIDAD=1, la de Cloudflare): sin
 // aportaciones, avisos ni inicio de sesión. La marca la pone scripts/build.mjs.
@@ -174,6 +195,7 @@ function currentProgress() {
 }
 
 function ponerProgreso(progress) {
+  marcasVersion++;
   bookmarked.clear();
   opened.clear();
   for (const id of progress.saved) bookmarked.add(id);
@@ -198,15 +220,31 @@ let adultMode = read('adult', false) === true;
 let adultConfirmed = read('adultConfirmed', false) === true;
 let adultTrigger;
 let night = read('night', true);
+let rotulos = read('rotulos', true) !== false;
+// Capas de GTAVIMap encendidas: cada una empieza como diga el archivo (las
+// marcadas `apagada`, como en GTAVIMap, empiezan ocultas) y en el dispositivo
+// solo se guarda lo que cambia el usuario. Los puntos que GTAVIMap oculta
+// (`oculto`) no salen salvo con «Incluir los puntos que GTAVIMap oculta».
+const capasGuardadas = read('capas', {});
+const capasApagadas = new Set(Array.isArray(capasGuardadas.apagadas) ? capasGuardadas.apagadas : []);
+const capasEncendidas = new Set(Array.isArray(capasGuardadas.encendidas) ? capasGuardadas.encendidas : []);
+let verOcultos = read('capasOcultos', false) === true;
+const capaActiva = (capa) => capa.apagada ? capasEncendidas.has(capa.id) : !capasApagadas.has(capa.id);
+function ponerCapa(capa, encendida) {
+  const cambios = capa.apagada ? capasEncendidas : capasApagadas;
+  if (encendida === Boolean(capa.apagada)) cambios.add(capa.id);
+  else cambios.delete(capa.id);
+}
 
 function normalize(text) {
   return text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
 }
 
+// Con los alias de nombres.js: «Cayo Lento» encuentra también lo que dice «Key Lento».
 function matching(entry, query) {
   const code = safeMode ? '' : entry.code ?? '';
   const haystack = normalize(`${entry.rawTitle ?? entry.title} ${entry.region} ${groups[entry.type].label} ${entry.subtype ?? ''} ${entry.rawBody ?? entry.body} ${code}`);
-  return normalize(query).split(/\s+/).every((token) => haystack.includes(token));
+  return coincide(haystack,variantes(normalize(query)));
 }
 
 function byGroup(arr) {
@@ -286,6 +324,42 @@ function itemVisible(item) {
   return (!safeMode || (!item.spoiler && (item.capitulo ?? 1) <= 1)) && (adultMode || !item.adulto);
 }
 
+// Puntos de las capas de GTAVIMap. Uno enlazado con una ficha del Atlas (lo
+// mismo en el mismo sitio) no se pinta: manda la ficha, que cuenta en el
+// progreso de su capa, y se filtra como ella.
+const fichaDePunto = (punto) => punto.ficha ? index.get(punto.ficha) : undefined;
+const idHecho = (punto) => fichaDePunto(punto)?.id ?? punto.id;
+const puntoDisponible = (punto) => (verOcultos || !punto.oculto) && contentVisible(fichaDePunto(punto) ?? punto);
+const buscarPunto = (id) => index.get(id) ?? puntosCapas.get(id);
+// Color e icono de un marcador: el de su categoría o el del grupo de su capa.
+const estilo = (entry) => entry.gv ? entry.capa.grupo : groups[entry.type];
+const iconoDe = (entry) => entry.gv ? entry.capa.icono : glyph(entry,groups[entry.type].icon);
+
+function coincideCapa(punto, lista) {
+  const texto = punto.buscar ??= normalize(`${punto.rawTitle} ${punto.capa.rawNombre} ${punto.capa.grupo.nombre} ${punto.rawBody}`);
+  return coincide(texto,lista);
+}
+
+// Lo que se pinta de las capas con los filtros del panel. Las capas no tienen
+// región, ni van a guardados, rutas ni al mapa oficial, y nada en ellas está
+// verificado: con esos filtros no salen.
+function filtrarCapas() {
+  capasVisibles = [];
+  if (capasDatos && !activeRoute && !region.value && !onlySaved && !officialOnly.checked && mapEvidence.value !== 'confirmed') {
+    const query = normalize(input.value);
+    const lista = query ? variantes(query) : null;
+    for (const capa of capasDatos.capas) {
+      if (!capaActiva(capa)) continue;
+      for (const punto of capa.puntos) {
+        if ((punto.ficha && index.has(punto.ficha)) || !puntoDisponible(punto) || (onlyUnvisited && opened.has(punto.id))) continue;
+        if (lista && !coincideCapa(punto,lista)) continue;
+        capasVisibles.push(punto);
+      }
+    }
+  }
+  capasEnMapa = new Set(capasVisibles);
+}
+
 const chapterLabel = (entry) => `${entry.capitulo >= 9 ? 'Tras la historia' : `Capítulo ${entry.capitulo}`}${entry.capituloNota ? ` (${entry.capituloNota})` : ''}`;
 
 // «Capítulo N · contiene spoilers» con capítulo 2 en adelante y «Contiene
@@ -328,6 +402,10 @@ function hasMapFilters() {
 }
 
 function refresh(keepList = false) {
+  // Cualquier filtrado lee ya el texto del buscador: la espera pendiente sobra.
+  clearTimeout(busqueda);
+  busqueda = undefined;
+  results.removeAttribute('aria-busy');
   if (!keepList) listLimit = Math.max(listStep,filtered.indexOf(selected) + 20);
   const scope = activeRoute?.points ?? entries;
   const facets = scope.filter((entry) => contentVisible(entry) && (!region.value || entry.region === region.value) &&
@@ -335,16 +413,19 @@ function refresh(keepList = false) {
     (!officialOnly.checked || entry.mapped) && evidenceMatches(entry,mapEvidence.value) && matching(entry,input.value));
   filtered = facets.filter((entry) => active.has(entry.type));
   if (input.value.trim() && !activeRoute) {
-    const query = normalize(input.value);
+    const frases = variantes(normalize(input.value)).map((variante) => variante.texto);
     const rank = (entry) => {
       const title = normalize(entry.rawTitle ?? entry.title);
-      return title === query ? 0 : title.startsWith(query) ? 1 : title.includes(query) ? 2 : 3;
+      return Math.min(...frases.map((query) => title === query ? 0 : title.startsWith(query) ? 1 : title.includes(query) ? 2 : 3));
     };
     filtered.sort((a,b) => rank(a) - rank(b));
   }
-  if ((selected && !filtered.includes(selected)) || selectedCluster?.some((entry) => !filtered.includes(entry))) closeDetail(false);
+  filtrarCapas();
+  const enMapa = (entry) => entry.gv ? capasEnMapa.has(entry) : filtered.includes(entry);
+  if ((selected && !enMapa(selected)) || selectedCluster?.some((entry) => !enMapa(entry))) closeDetail(false);
   renderFilters(facets);
   renderList();
+  renderCapas();
   renderProgress();
   renderRoutes();
   clusterZoom = undefined;
@@ -365,7 +446,9 @@ function renderList() {
       <span class="result-icon">${icon(glyph(entry,group.icon))}</span><span><span class="result-name">${entry.title}</span><span class="result-area">${entry.region} · ${trustLabels[entry.trust][0]}${contentNote(entry)}</span></span><span class="status-icon">${status}</span>
     </button>`;
   }).join('') + (filtered.length > shown.length ? `<button type="button" class="outline results-more" data-more-results>Mostrar ${Math.min(listStep,filtered.length - shown.length)} más (${filtered.length - shown.length} restantes)</button>` : '')
-    : `<div class="empty empty-state">${icon('search')}<p>No hay resultados con estos filtros.</p><p class="empty-hint">Prueba con otra palabra o pulsa «Mostrar todo» en las categorías.</p></div>`;
+    : `<div class="empty empty-state">${icon('search')}<p>No hay fichas con estos filtros.</p><p class="empty-hint">${capasVisibles.length
+      ? `En el mapa ${capasVisibles.length === 1 ? 'hay 1 punto' : `hay ${capasVisibles.length} puntos`} de «Coleccionables y secretos» que ${capasVisibles.length === 1 ? 'coincide' : 'coinciden'}.`
+      : 'Prueba con otra palabra o pulsa «Mostrar todo» en las categorías.'}</p></div>`;
   results.scrollTop = scrollTop;
 }
 
@@ -374,6 +457,8 @@ const listStep = 150;
 let listLimit = listStep;
 
 function displayCamera() {
+  controlCache = undefined;
+  labelSizes = undefined;
   const bounds = map.getBoundingClientRect();
   if (!bounds.width || !bounds.height) return;
   const oldX = (camera.width / 2 - camera.x) / camera.z;
@@ -544,18 +629,37 @@ function centerOn(x,y,nextZoom,panelSpace = 0,drop = 0) {
 // Radio ≥ diámetro del cluster más grande (34–54 px): dos clusters nunca se pisan.
 const clusterRadius = 56;
 const clusterSize = (count) => Math.round(34 + Math.min(20,Math.log2(count) * 4));
+// Con las capas de GTAVIMap hay más de 5.000 puntos y, de cerca, casi todos
+// irían sueltos: solo se agrupa lo que cae en la pantalla y media pantalla
+// más alrededor. `clusterArea` es esa zona, en
+// coordenadas del mapa; al salir de ella, draw() vuelve a agrupar.
+let clusterArea;
+// Zona visible en coordenadas del mapa, con `margin` pantallas y `pixels` píxeles más alrededor.
+function viewArea(margin = 0, pixels = 0) {
+  const left = -camera.x / camera.z + worldLeft;
+  const top = -camera.y / camera.z + worldTop;
+  const width = camera.width / camera.z;
+  const height = camera.height / camera.z;
+  const extra = pixels / camera.z;
+  return {left:left - width * margin - extra,top:top - height * margin - extra,right:left + width * (1 + margin) + extra,bottom:top + height * (1 + margin) + extra};
+}
 function clusterPoints() {
   const cell = clusterRadius / camera.z;
   const grid = new Map();
   const keyOf = (x,y) => `${Math.floor(x / cell)}:${Math.floor(y / cell)}`;
-  for (const entry of filtered) {
+  clusterArea = viewArea(.5);
+  const {left,top,right,bottom} = clusterArea;
+  const pool = [];
+  for (const list of [filtered,capasVisibles]) for (const entry of list) {
+    if (entry.x < left || entry.x > right || entry.y < top || entry.y > bottom) continue;
+    pool.push(entry);
     const key = keyOf(entry.x,entry.y);
     if (!grid.has(key)) grid.set(key,[]);
     grid.get(key).push(entry);
   }
   const taken = new Set();
   const next = [];
-  for (const entry of filtered) {
+  for (const entry of pool) {
     if (taken.has(entry)) continue;
     taken.add(entry);
     const nearby = [entry];
@@ -572,82 +676,128 @@ function clusterPoints() {
         }
       }
     }
-    next.push({
-      key:nearby.length === 1 ? entry.id : nearby.map((item) => item.id).sort().join('|'),
-      entries:nearby,
-      x:nearby.reduce((sum,item) => sum + item.x,0) / nearby.length,
-      y:nearby.reduce((sum,item) => sum + item.y,0) / nearby.length
-    });
+    next.push(clusterOf(nearby));
   }
-  clustered = next;
+  clustered = activeRoute ? next : mergeClusters(next);
+}
+
+function clusterOf(nearby) {
+  return {
+    key:nearby.length === 1 ? nearby[0].id : nearby.map((item) => item.id).sort().join('|'),
+    entries:nearby,
+    x:nearby.reduce((sum,item) => sum + item.x,0) / nearby.length,
+    y:nearby.reduce((sum,item) => sum + item.y,0) / nearby.length
+  };
+}
+
+// El centro de cada grupo es la media de sus puntos: con las capas, dos grupos
+// vecinos pueden acabar casi uno encima del otro. Los que se pisan se funden
+// (sin tocar los marcadores sueltos ni la ficha abierta).
+function mergeClusters(list) {
+  const groupsOnly = list.filter((point) => point.entries.length > 1);
+  const rest = list.filter((point) => point.entries.length === 1);
+  let merged = true;
+  while (merged) {
+    merged = false;
+    for (let i = 0; i < groupsOnly.length && !merged; i++) for (let j = i + 1; j < groupsOnly.length; j++) {
+      const [a,b] = [groupsOnly[i],groupsOnly[j]];
+      const limit = (clusterSize(a.entries.length) + clusterSize(b.entries.length)) / 2 * .9;
+      if (Math.hypot(a.x - b.x,a.y - b.y) * camera.z >= limit) continue;
+      groupsOnly[i] = clusterOf([...a.entries,...b.entries]);
+      groupsOnly.splice(j,1);
+      merged = true;
+      break;
+    }
+  }
+  return [...rest,...groupsOnly];
 }
 
 function clusterRing(point) {
   const counts = new Map();
-  for (const item of point.entries) counts.set(item.type,(counts.get(item.type) ?? 0) + 1);
+  for (const item of point.entries) {
+    const {color} = estilo(item);
+    counts.set(color,(counts.get(color) ?? 0) + 1);
+  }
   const total = point.entries.length;
   let at = 0;
-  const stops = [...counts].sort((a,b) => b[1] - a[1]).map(([type,count]) => {
+  const stops = [...counts].sort((a,b) => b[1] - a[1]).map(([color,count]) => {
     const start = at;
     at += count / total * 100;
-    return `${groups[type].color} ${start}% ${at}%`;
+    return `${color} ${start}% ${at}%`;
   });
   return {ring:`conic-gradient(${stops.join(',')})`,main:[...counts].sort((a,b) => b[1] - a[1])[0][0]};
 }
 
-function renderMarkers() {
-  const previous = new Map(markerNodes.map((node) => [node.point.key,node.button]));
-  markerNodes = clustered.map((point) => {
-    const reused = previous.get(point.key);
-    const button = reused ?? document.createElement('button');
+// Solo tienen botón los marcadores que caen en pantalla o a menos de 64 px
+// (`markerArea`). Al desplazar el mapa, draw() pide los que entran sin rehacer
+// los demás (`incremental`): con las capas de GTAVIMap, de cerca hay cientos de
+// grupos en la zona agrupada y crearlos todos se notaba.
+let markerArea;
+const inArea = (point,area) => point.x >= area.left && point.x <= area.right && point.y >= area.top && point.y <= area.bottom;
+function renderMarkers(incremental = false) {
+  markerArea = viewArea(0,64);
+  const previous = new Map(markerNodes.map((node) => [node.point.key,node]));
+  markerNodes = clustered.filter((point) => inArea(point,markerArea) || point.entries.includes(selected)).map((point) => {
+    const old = previous.get(point.key);
     previous.delete(point.key);
-    const [entry] = point.entries;
-    const group = groups[entry.type];
-    const isCluster = point.entries.length > 1;
-    button.type = 'button';
-    button.className = `map-point${isCluster ? ' cluster' : ' pin'}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}${reused || reduceMotion.matches ? '' : ' is-new'}`;
-    const step = activeRoute && !isCluster ? activeRoute.points.indexOf(entry) + 1 : 0;
-    button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.title}` : `${entry.title} · ${unidad(entry)}`);
-    if (isCluster) {
-      button.removeAttribute('aria-current');
-      const {ring,main} = clusterRing(point);
-      button.style.setProperty('--accent',groups[main].color);
-      button.style.setProperty('--ring',ring);
-      button.style.setProperty('--size',`${clusterSize(point.entries.length)}px`);
-    } else {
-      button.setAttribute('aria-current',String(entry === selected));
-      button.style.setProperty('--accent',group.color);
-    }
-    const markerContent = isCluster ? String(point.entries.length) : step ? String(step) : glyph(entry,group.icon);
-    if (button.dataset.content !== markerContent) {
-      button.innerHTML = isCluster ? `<span class="cluster-count">${markerContent}</span>` : pinShape + `<span class="pin-glyph">${step ? markerContent : icon(markerContent)}</span>`;
-      button.dataset.content = markerContent;
-    }
-    button.classList.toggle('route-stop-marker',Boolean(step));
-    button.classList.toggle('pending-marker',!isCluster && !evidenceMatches(entry,'confirmed'));
-    button.onpointerenter = (event) => { if (event.pointerType === 'mouse') showPreview(point); };
-    button.onpointerleave = hidePreview;
-    button.onfocus = () => showPreview(point);
-    button.onblur = hidePreview;
-    button.onclick = () => {
-      hidePreview();
-      if (!isCluster) {
-        selectEntry(entry,button,false);
-      } else {
-        const nextZoom = clampZoom(camera.z * 2.2);
-        const spread = Math.max(...point.entries.map((item) => Math.hypot(item.x - point.x,item.y - point.y)));
-        if (spread * camera.base * maxZoom < 14 || camera.z >= camera.base * maxZoom * .95) showCluster(point,button);
-        else flyTo({x:point.x,y:point.y,z:Math.max(nextZoom,Math.min(camera.base * maxZoom,clusterRadius / Math.max(spread,1) * 1.4))});
-      }
-    };
-    if (!button.parentNode) markers.append(button);
-    return {button,point};
+    if (incremental && old) return old;
+    return {button:paintMarker(point,old?.button,!incremental),point};
   });
-  previous.forEach((button) => button.remove());
+  previous.forEach(({button}) => button.remove());
   if (!reduceMotion.matches) requestAnimationFrame(() => markerNodes.forEach(({button}) => button.classList.remove('is-new')));
 }
 
-const labelPoints = regionLabels;
+function paintMarker(point, reused, animate) {
+  const button = reused ?? document.createElement('button');
+  const [entry] = point.entries;
+  const group = estilo(entry);
+  const isCluster = point.entries.length > 1;
+  button.type = 'button';
+  button.className = `map-point${isCluster ? ' cluster' : entry.gv ? ' dato' : ' pin'}${!isCluster && opened.has(entry.id) ? ' is-visited' : ''}${reused || !animate || reduceMotion.matches ? '' : ' is-new'}`;
+  const step = activeRoute && !isCluster ? activeRoute.points.indexOf(entry) + 1 : 0;
+  button.setAttribute('aria-label',step ? `Parada ${step}: ${entry.rawTitle ?? entry.title}` : isCluster ? `${point.entries.length} ubicaciones cerca de ${entry.rawTitle ?? entry.title}` :
+    entry.gv ? `${entry.rawTitle} · ${entry.capa.rawNombre}${opened.has(entry.id) ? ' · hecho' : ''}` : `${entry.title} · ${unidad(entry)}`);
+  if (isCluster) {
+    button.removeAttribute('aria-current');
+    const {ring,main} = clusterRing(point);
+    button.style.setProperty('--accent',main);
+    button.style.setProperty('--ring',ring);
+    button.style.setProperty('--size',`${clusterSize(point.entries.length)}px`);
+  } else {
+    button.setAttribute('aria-current',String(entry === selected));
+    button.style.setProperty('--accent',group.color);
+  }
+  const markerContent = isCluster ? String(point.entries.length) : step ? String(step) : `${entry.gv ? 'dato:' : ''}${iconoDe(entry)}`;
+  if (button.dataset.content !== markerContent) {
+    button.innerHTML = isCluster ? `<span class="cluster-count">${markerContent}</span>` : entry.gv ? icon(iconoDe(entry)) : pinShape + `<span class="pin-glyph">${step ? markerContent : icon(markerContent)}</span>`;
+    button.dataset.content = markerContent;
+  }
+  button.classList.toggle('route-stop-marker',Boolean(step));
+  button.classList.toggle('pending-marker',!isCluster && (entry.gv ? entry.pendiente : !evidenceMatches(entry,'confirmed')));
+  button.onpointerenter = (event) => { if (event.pointerType === 'mouse') showPreview(point); };
+  button.onpointerleave = hidePreview;
+  button.onfocus = () => showPreview(point);
+  button.onblur = hidePreview;
+  button.onclick = () => {
+    hidePreview();
+    if (!isCluster) {
+      selectEntry(entry,button,false);
+    } else {
+      const nextZoom = clampZoom(camera.z * 2.2);
+      const spread = Math.max(...point.entries.map((item) => Math.hypot(item.x - point.x,item.y - point.y)));
+      if (spread * camera.base * maxZoom < 14 || camera.z >= camera.base * maxZoom * .95) showCluster(point,button);
+      else flyTo({x:point.x,y:point.y,z:Math.max(nextZoom,Math.min(camera.base * maxZoom,clusterRadius / Math.max(spread,1) * 1.4))});
+    }
+  };
+  if (!button.parentNode) markers.append(button);
+  return button;
+}
+
+// Rótulos: regionLabels sobre la cartografía SVG propia; con el mapa del juego,
+// rotulosMapa por niveles (no trae nombres); con el póster de reserva, ninguno
+// (ya los trae). renderLabels() los cambia según el mapa que se ve.
+let labelPoints = regionLabels;
+let labelsTiles = false;
 const pinShape = '<svg class="pin-shape" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 36.5S2.5 23.2 2.5 14a12.5 12.5 0 0 1 25 0c0 9.2-12.5 22.5-12.5 22.5Z"/></svg>';
 world.innerHTML = leonidaSvg({id:'atlas-base',layers:'base'}) + leonidaSvg({id:'atlas-mapa',layers:'top'});
 let medios = null;
@@ -669,18 +819,110 @@ async function ensureTerrain() {
   world.querySelector('.layers-base').after(canvas);
   world.classList.add('terrain-ready');
 }
-el('#map-labels').innerHTML = labelPoints.map(([label]) => `<span class="map-label">${label}</span>`).join('');
-const labels = [...el('#map-labels').children];
+let labels = [];
+// Tamaño de cada rótulo en pantalla y franja libre del mapa (entre la barra de
+// botones de arriba y los créditos de abajo, que en el móvil van sobre la hoja
+// del panel): se mide una vez (no depende del zoom) y otra vez si cambia el
+// tamaño del mapa o la hoja (displayCamera, updateSheet).
+// modo: «propio» (SVG, regionLabels), «juego» (teselas del juego, rotulosMapa)
+// o «poster» (el póster de reserva ya trae sus nombres: sin rótulos ni botón).
+let labelMode;
+function renderLabels(modo) {
+  labelMode = modo;
+  labelsTiles = modo === 'juego';
+  labelPoints = modo === 'juego' ? Object.entries(rotulosMapa).flatMap(([nivel,lista]) => lista.map(([texto,x,y,principal]) => [texto,x,y,nivel,principal])) : modo === 'propio' ? regionLabels : [];
+  el('#labels-toggle').hidden = modo === 'poster';
+  // «Condado de …» (condados y subregiones) se parte en dos líneas en pantallas
+  // estrechas (style.css, .corte).
+  el('#map-labels').innerHTML = labelPoints.map(([label,,,nivel]) => `<span class="map-label${nivel ? ' ' + nivel : ''}">${nivel === 'condado' || nivel === 'zona' ? label.replace(/^(condado de) /i,'$1 <br class="corte">') : label}</span>`).join('');
+  labels = [...el('#map-labels').children];
+  labelSizes = undefined;
+  labelOrder = undefined;
+}
+renderLabels('propio');
+function measureLabels() {
+  if (labelSizes !== undefined || !labelsTiles) return labelSizes;
+  const sizes = labels.map((label) => [label.offsetWidth,label.offsetHeight]);
+  // Ocultos (mapa sin dibujar o fuentes sin cargar): se vuelve a intentar.
+  if (!sizes.every(([w]) => w > 0)) return null;
+  const frame = map.getBoundingClientRect();
+  const toolbar = el('.map-toolbar')?.getBoundingClientRect();
+  const credits = el('.map-credits')?.getBoundingClientRect();
+  // La brújula de la esquina: ningún rótulo se pinta debajo.
+  const compass = el('.compass')?.getBoundingClientRect();
+  return labelSizes = {
+    sizes,
+    top:Math.max(8,toolbar?.height ? toolbar.bottom - frame.top + 4 : 57),
+    bottom:Math.min(camera.height - 4,credits?.height ? credits.top - frame.top - 2 : camera.height - 26),
+    brujula:compass?.width ? {left:compass.left - frame.left,right:compass.right - frame.left,top:compass.top - frame.top,bottom:compass.bottom - frame.top} : null
+  };
+}
+// Tramos de zoom de cada nivel (zoom relativo al inicial, 1 = 100 %), como en
+// el mapa del juego: los condados se ven al zoom inicial y se van al acercar;
+// las ciudades y las subregiones («zona») llegan con el primer «Acercar»
+// (× 1,6) y las subregiones se van al acercar más; los barrios, islas y lugares
+// y las bahías, lagos y ríos («aguas»), solo de cerca, y el océano y el golfo
+// («agua») se quedan hasta que se acerca mucho. Si dos rótulos se tocan, se
+// oculta el de nivel más bajo (orden: condado, ciudad, zona, agua, lugar,
+// aguas), y ninguno se pinta bajo los botones de zoom o la brújula ni fuera de
+// la franja libre. Dentro de cada nivel manda el orden de mapa.js (los lugares van por
+// importancia: primero los grandes sitios y al final las islas y los cayos), y
+// los lugares marcados «principal» (el aeropuerto, la base aérea y el centro)
+// van por delante de las ciudades. Los condados son zonas: se desplazan un
+// poco para caber en pantalla o no quedar bajo los botones.
+const tramosRotulo = {condado:[0,1.5],zona:[1.5,3.2],ciudad:[1.3,Infinity],agua:[0,2.6],lugar:[2.3,Infinity],aguas:[2.3,Infinity]};
+const prioridadRotulo = {condado:0,principal:.5,ciudad:1,zona:2,agua:3,lugar:4,aguas:5};
+const prioridadDe = ([,,,nivel,principal]) => prioridadRotulo[principal ?? nivel];
+function placeLabels(medidas, controls) {
+  labelOrder ??= labels.map((label,i) => i).sort((a,b) => prioridadDe(labelPoints[a]) - prioridadDe(labelPoints[b]) || a - b);
+  const ratio = camera.z / camera.base;
+  // Cajas reservadas: los botones de zoom y la brújula.
+  const placed = [controls,medidas?.brujula].filter(Boolean);
+  const pad = 3;
+  for (const i of labelOrder) {
+    const [,x,y,nivel] = labelPoints[i];
+    let [px,py] = fromWorld(x,y);
+    const [w,h] = medidas ? medidas.sizes[i] : [0,0];
+    const [min,max] = tramosRotulo[nivel];
+    let visible = Boolean(medidas) && ratio >= min && ratio < max && py - h / 2 >= medidas.top && py + h / 2 <= medidas.bottom;
+    if (visible && nivel === 'condado') {
+      const half = w / 2 + pad;
+      const besideControls = controls && py + h / 2 + pad > controls.top && py - h / 2 - pad < controls.bottom && px + half > controls.left;
+      const right = besideControls ? Math.min(controls.left,camera.width - 6) : camera.width - 6;
+      const shifted = Math.max(6 + half,Math.min(right - half,px));
+      if (Math.abs(shifted - px) <= w * .6) px = shifted;
+    }
+    const box = {left:px - w / 2 - pad,right:px + w / 2 + pad,top:py - h / 2 - pad,bottom:py + h / 2 + pad};
+    visible &&= box.left >= 0 && box.right <= camera.width
+      && !placed.some((other) => box.left < other.right && box.right > other.left && box.top < other.bottom && box.bottom > other.top);
+    if (visible) placed.push(box);
+    labels[i].style.translate = `${px.toFixed(1)}px ${py.toFixed(1)}px`;
+    labels[i].classList.toggle('is-faded',!visible);
+  }
+}
+
+// Alto de los créditos del mapa (una o dos líneas según el ancho y el mapa):
+// en el móvil, los botones del mapa y la ficha abierta se colocan encima.
+const mapCredits = el('.map-credits');
+new ResizeObserver(() => {
+  map.style.setProperty('--creditos-alto',`${Math.ceil(mapCredits.offsetHeight)}px`);
+  controlCache = undefined;
+  labelSizes = undefined;
+}).observe(mapCredits);
 
 // Caja de .control-stack relativa al mapa, con margen de medio marcador.
 const controlStack = el('.control-stack');
+// Se guarda hasta que cambia el tamaño del mapa o la hoja del panel (displayCamera,
+// updateSheet): leerla en cada fotograma obligaba a recalcular los estilos de
+// todos los marcadores recién movidos.
 function controlBox() {
+  if (controlCache !== undefined) return controlCache;
   if (!controlStack || controlStack.offsetParent === null) return null;
   const box = controlStack.getBoundingClientRect();
   const frame = map.getBoundingClientRect();
   if (!box.width) return null;
   const pad = 16;
-  return {left:box.left - frame.left - pad,right:box.right - frame.left + pad,top:box.top - frame.top - pad,bottom:box.bottom - frame.top + pad};
+  return controlCache = {left:box.left - frame.left - pad,right:box.right - frame.left + pad,top:box.top - frame.top - pad,bottom:box.bottom - frame.top + pad};
 }
 
 // Nivel de agrupación: cambia cada ~26 % de zoom, no en cada fotograma.
@@ -688,6 +930,9 @@ const clusterLevel = () => Math.round(Math.log2(camera.z / camera.base) * 3);
 
 function draw() {
   if (!ready) return;
+  // Se lee antes de escribir nada: así no obliga a recalcular el diseño a mitad de fotograma.
+  const controls = controlBox();
+  const sizes = measureLabels();
   world.style.transform = `translate3d(${camera.x}px,${camera.y}px,0) scale(${camera.z})`;
   teselas?.actualizar(camera);
   if (activeRoute) {
@@ -695,13 +940,14 @@ function draw() {
   }
   const ratio = camera.z/camera.base;
   const level = clusterLevel();
-  if (level !== clusterZoom) {
+  const view = viewArea();
+  const inside = (area) => area && view.left >= area.left && view.top >= area.top && view.right <= area.right && view.bottom <= area.bottom;
+  if (level !== clusterZoom || !inside(clusterArea)) {
     clusterZoom = level;
     clusterPoints();
     renderMarkers();
-  }
+  } else if (!inside(markerArea)) renderMarkers(true);
   // Los marcadores que caerían bajo los botones de zoom no se dibujan.
-  const controls = controlBox();
   for (const {button,point} of markerNodes) {
     const [x,y] = fromWorld(point.x,point.y);
     const underControls = controls && !point.entries.includes(selected) && x > controls.left && x < controls.right && y > controls.top && y < controls.bottom;
@@ -709,7 +955,9 @@ function draw() {
     if (button.hidden !== outside) button.hidden = outside;
     if (!outside) button.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
   }
-  if (!teselas) labelPoints.forEach(([,x,y],i) => {
+  if (labelsTiles) {
+    if (rotulos) placeLabels(sizes,controls);
+  } else labelPoints.forEach(([,x,y],i) => {
     const [px,py] = fromWorld(x,y);
     labels[i].style.translate = `${px.toFixed(1)}px ${py.toFixed(1)}px`;
     labels[i].classList.toggle('is-faded',ratio > 2.2 || px < 50 || py < 57 || px > camera.width - 50 || py > camera.height - 26);
@@ -741,11 +989,54 @@ function showPreview(point) {
   if (map.classList.contains('dragging')) return;
   const [entry] = point.entries;
   previewAt = point;
-  preview.innerHTML = point.entries.length === 1 ?
+  preview.innerHTML = point.entries.length === 1 && entry.gv ?
+    `<strong>${entry.title}</strong><small>${entry.capa.nombre} · ${entry.capa.grupo.nombre}<br>${confianzaPunto(entry)[1]}${entry.porConfirmar ? ' · Capítulo por confirmar' : ''}${contentNote(entry)}${opened.has(entry.id) ? ' · Hecho' : ''}</small>` :
+    point.entries.length === 1 ?
     `<strong>${entry.title}</strong><small>${unidad(entry)} · ${entry.region}<br>${trustLabels[entry.trust][0]} · ${referenceText(entry)}${contentNote(entry)}</small>` :
     `<strong>${point.entries.length} ubicaciones</strong><small>${point.entries.slice(0,3).map((item) => item.title).join(' · ')}${point.entries.length > 3 ? '…' : ''}</small>`;
   preview.hidden = false;
   positionPreview();
+}
+
+// Confianza de un punto de capa: «Probable» (dos fuentes o más contando
+// GTAVIMap, como el catálogo) o «Pendiente de verificación · 1 fuente». Con una
+// sola fuente en su capa nunca sale como «Probable», diga lo que diga el archivo.
+function confianzaPunto(punto) {
+  return punto.pendiente || punto.capa.fuentes.length < 2
+    ? ['single','Pendiente de verificación · 1 fuente','Falta una segunda fuente seria que lo confirme o comprobarlo en el juego.']
+    : ['reported',`Probable · ${punto.capa.fuentes.length} fuentes`,'Dos o más fuentes coinciden. No es un dato oficial.'];
+}
+
+function fuenteCapa(clave) {
+  const [text,href] = capasDatos.fuentes[clave];
+  if (!href) return `<span class="source">${text}</span>`;
+  return `<a class="source" href="${href}" target="_blank" rel="noopener">${text} ${icon('external')}</a>`;
+}
+
+const creditoDatosMarkup = () => `<a class="data-source" href="${enlaceDatos}" target="_blank" rel="noopener">${creditoDatos} ${icon('external')}</a>`;
+
+// Ficha de un punto de capa: qué es, cómo se consigue, su estado y sus fuentes.
+// Una capa «pendiente · 1 fuente» lista solo la que cuenta; las demás que cita la
+// clasificación van aparte, como «Referencia general» (importar-gtavimap.mjs).
+// Se marca como hecho (el progreso es el de «Mi partida»); no se guarda ni va a rutas.
+function renderPunto(punto) {
+  const {capa} = punto;
+  const hecho = opened.has(punto.id);
+  const [trust,label,explanation] = confianzaPunto(punto);
+  detail.classList.remove('has-cover');
+  detail.style.setProperty('--accent',capa.grupo.color);
+  detail.innerHTML = `<div class="detail-head"><span class="detail-icon">${icon(capa.icono)}</span><div><div class="detail-type">${capa.grupo.nombre} · ${capa.nombre}</div><h3>${punto.title}</h3>
+    <div class="detail-area">Posición de GTAVIMap</div></div>
+    <button class="icon-button" type="button" data-action="close" aria-label="Cerrar punto">${icon('x')}</button></div>
+    <div class="evidence-line"><span class="trust-badge" data-trust="${trust}" title="${explanation}">${label}</span>${punto.porConfirmar ? '<span class="content-badge" data-content="chapter">Capítulo por confirmar</span>' : ''}${contentBadges(punto)}${punto.oculto ? '<span class="content-badge">Oculto en GTAVIMap</span>' : ''}</div>
+    <p class="detail-copy">${punto.texto ? punto.texto + ' ' : ''}${capa.que}</p>
+    <p class="detail-copy"><strong>Cómo:</strong> ${capa.como}</p>${capa.nota ? `<p class="detail-copy capa-nota">${capa.nota}</p>` : ''}
+    <button type="button" class="found-button" data-action="visit" aria-pressed="${hecho}">${icon('check')} ${hecho ? 'Hecho' : 'Marcar como hecho'}</button>
+    <div class="detail-sources"><span>Fuentes</span><div class="entry-sources">${capa.fuentes.map(fuenteCapa).join('')}</div></div>${capa.referencias?.length ? `
+    <div class="detail-sources referencias"><span>Referencia general</span><div class="entry-sources">${capa.referencias.map(fuenteCapa).join('')}</div></div>` : ''}
+    <p class="source-date">${creditoDatosMarkup()} · Textos propios del Atlas</p>`;
+  detail.hidden = false;
+  positionDetail();
 }
 
 function sourceLink(source) {
@@ -808,13 +1099,17 @@ function renderDetail() {
     detail.style.setProperty('--accent','#65efda');
     detail.innerHTML = `<div class="detail-head"><div><div class="detail-type">Marcadores próximos</div><h3>${selectedCluster.length} fichas en esta zona</h3></div>
       <button class="icon-button" type="button" data-action="close" aria-label="Cerrar marcadores próximos">${icon('x')}</button></div>
-      <div class="cluster-entries">${selectedCluster.map((entry) => `<button type="button" class="minor" data-action="cluster-entry" data-id="${entry.id}">${icon(groups[entry.type].icon)} ${entry.title}</button>`).join('')}</div>`;
+      <div class="cluster-entries">${selectedCluster.map((entry) => `<button type="button" class="minor" data-action="cluster-entry" data-id="${entry.id}">${icon(entry.gv ? entry.capa.icono : groups[entry.type].icon)} ${entry.title}</button>`).join('')}</div>`;
     detail.hidden = false;
     positionDetail();
     return;
   }
   if (!selected) {
     detail.hidden = true;
+    return;
+  }
+  if (selected.gv) {
+    renderPunto(selected);
     return;
   }
   const group = groups[selected.type];
@@ -840,7 +1135,7 @@ function renderDetail() {
       <button type="button" class="minor" data-action="share">${icon('link')} Enlace</button>
       ${comunidad ? `<button type="button" class="minor" data-action="correction">${icon('flag')} Sugerir corrección</button>` : ''}
     </div>${relatedMarkup(selected)}<div class="detail-sources"><span>Fuente</span>${sourcesMarkup(selected)}</div>
-    ${selected.reviewedAt ? `<p class="source-date">Revisión editorial · ${selected.reviewedAt}</p>` : ''}`;
+    ${selected.reviewedAt ? `<p class="source-date">Revisión editorial · ${selected.reviewedAt}</p>` : ''}${selected.posicionGtavimap ? `<p class="source-date">Posición: ${creditoDatosMarkup()}</p>` : ''}`;
   if (kept) detail.prepend(kept);
   else marcarCargadas(detail);
   detail.hidden = false;
@@ -859,8 +1154,8 @@ function positionDetail() {
   const lift = detailAt.cluster ? 22 : 44;
   const width = detail.offsetWidth;
   const height = detail.offsetHeight;
-  // Con el mapa oficial, abajo queda libre el crédito «Mapa: Rockstar Games».
-  const bottom = camera.height - (mapaOficial ? 26 : 10);
+  // Abajo quedan libres los créditos («Datos: GTAVIMap» y, con teselas, el del mapa).
+  const bottom = camera.height - 26;
   let left = Math.max(10,Math.min(camera.width - width - 10,x - width / 2));
   let top;
   let placement = 'top';
@@ -948,6 +1243,7 @@ function setView(view, animate = false) {
     // catálogo (bajo demanda). En una microtarea: setView corre también al
     // arrancar, antes de declarar mergeCatalog.
     if (view === 'map' || pagesWithAllEntries.has(page)) queueMicrotask(() => mergeCatalog());
+    if (view === 'map') queueMicrotask(() => cargarCapasMapa());
     dispatchEvent(new CustomEvent('atlas:view',{detail:view}));
   };
   if (animate && document.startViewTransition && !reduceMotion.matches && document.visibilityState === 'visible') {
@@ -1280,10 +1576,28 @@ el('#adult-confirm').onclick = () => {
   changeAdult(true,adultTrigger);
 };
 el('#adult-dialog').addEventListener('close',() => adultTrigger?.focus({preventScroll:true}));
+// Rótulos del mapa: se pueden ocultar para ver el mapa limpio (se recuerda en
+// este dispositivo; por defecto, visibles).
+function markRotulos() {
+  const button = el('#labels-toggle');
+  button.setAttribute('aria-pressed',String(rotulos));
+  button.title = rotulos ? 'Ocultar los rótulos del mapa' : 'Mostrar los rótulos del mapa';
+  button.innerHTML = icon(rotulos ? 'rotulos' : 'rotulos-off');
+  map.classList.toggle('sin-rotulos',!rotulos);
+}
+markRotulos();
+el('#labels-toggle').onclick = () => {
+  rotulos = !rotulos;
+  write('rotulos',rotulos);
+  markRotulos();
+  draw();
+};
 el('#layer').onclick = () => {
   night = !night;
   write('night',night);
   markControls();
+  // Con variante nocturna en mapa.json, la vista nocturna usa sus teselas.
+  teselas?.noche(night);
 };
 el('#categories').onchange = (event) => {
   const type = event.target.dataset.type;
@@ -1314,7 +1628,17 @@ el('#reset-filters').onclick = () => {
   else resetCamera();
   input.focus({preventScroll:true});
 };
-input.oninput = refresh;
+// Con más de 5.000 puntos, filtrar en cada tecla se nota en móviles lentos:
+// se filtra cuando se deja de escribir 150 ms (Intro filtra ya). Mientras,
+// la lista lleva aria-busy.
+input.oninput = () => {
+  clearTimeout(busqueda);
+  results.setAttribute('aria-busy','true');
+  busqueda = setTimeout(() => refresh(),150);
+};
+input.addEventListener('keydown',(event) => {
+  if (event.key === 'Enter' && busqueda !== undefined) refresh();
+});
 region.onchange = () => {
   refresh();
   if (!region.value) resetCamera();
@@ -1344,7 +1668,7 @@ detail.onclick = async (event) => {
     return;
   }
   if (action === 'cluster-entry') {
-    selectEntry(index.get(button.dataset.id),focusedFrom);
+    selectEntry(buscarPunto(button.dataset.id),focusedFrom);
     return;
   }
   if (!selected) return;
@@ -1378,20 +1702,22 @@ detail.onclick = async (event) => {
   }
   if (action === 'code') showCode = !showCode;
   if (action === 'save' || action === 'visit') {
-    toggleProgressMark(selected.id, action === 'save');
+    toggleProgressMark(selected.id, action === 'save', selected.gv);
   }
   renderDetail();
   detail.querySelector(`[data-action="${action}"]`)?.focus({preventScroll:true});
 };
 
-function toggleProgressMark(id, save = false) {
+function toggleProgressMark(id, save = false, punto = false) {
   const marks = save ? bookmarked : opened;
   const wasMarked = marks.has(id);
   if (wasMarked) marks.delete(id);
   else marks.add(id);
+  marcasVersion++;
   const persisted = write('progress',currentProgress());
   const message = save
     ? (wasMarked ? 'Ficha eliminada de guardados.' : 'Ficha guardada.')
+    : punto ? (wasMarked ? 'Punto marcado como pendiente.' : 'Punto marcado como hecho.')
     : (wasMarked ? 'Ficha marcada como pendiente.' : 'Ficha marcada como encontrada.');
   toast(persisted ? message : 'Cambio aplicado temporalmente. Exporta tu progreso para conservarlo.');
   refresh();
@@ -1679,6 +2005,91 @@ el('#route-delete').onclick = (event) => {
   toast('Ruta eliminada.');
 };
 
+// Panel «Coleccionables y secretos»: grupos de capas con su interruptor y
+// «hechos / total» (lo que dejan ver «Sin spoilers», «+18» y los ocultos).
+// Los 107 vehículos únicos van en una sola fila.
+function cuentaCapas(capas) {
+  let hechos = 0;
+  let total = 0;
+  for (const capa of capas) for (const punto of capa.puntos) {
+    if (!puntoDisponible(punto)) continue;
+    total++;
+    if (opened.has(idHecho(punto))) hechos++;
+  }
+  return [hechos,total];
+}
+
+// Por qué una capa no tiene nada que enseñar con los filtros de contenido.
+function capaOculta(capas) {
+  const puntos = capas.flatMap((capa) => capa.puntos).filter((punto) => verOcultos || !punto.oculto);
+  if (!puntos.length) return 'Solo puntos que GTAVIMap oculta';
+  const adulto = !adultMode && puntos.some((punto) => punto.adulto);
+  const spoiler = safeMode && puntos.some((punto) => punto.spoiler || (punto.capitulo ?? 1) > 1);
+  return adulto && spoiler ? 'Oculta por «+18» y «Sin spoilers»' : adulto ? 'Oculta por «+18»' : 'Oculta por «Sin spoilers»';
+}
+
+function filaCapa(capas, nombre, clave, pendiente) {
+  const [hechos,total] = cuentaCapas(capas);
+  const activas = capas.filter(capaActiva).length;
+  const marcada = activas === capas.length;
+  const nota = !total ? capaOculta(capas) : pendiente ? 'Pendiente de verificación' : '';
+  return `<label class="capa"><input type="checkbox" ${clave} ${marcada ? 'checked' : ''} ${activas && !marcada ? 'data-mixta' : ''}>
+    <span class="capa-nombre">${nombre}${nota ? `<small${total ? '' : ' class="capa-oculta"'}>${nota}</small>` : ''}</span>
+    <span class="capa-cuenta" title="${hechos} de ${total} hechos">${hechos} / ${total}</span></label>`;
+}
+
+function renderCapas() {
+  const box = el('#capas');
+  if (!capasDatos) {
+    box.innerHTML = `<p class="capas-nota">${capasFallo ? 'No se han podido cargar las capas. Vuelve a abrir el mapa más tarde.' : 'Cargando capas…'}</p>`;
+    return;
+  }
+  const state = JSON.stringify([safeMode,adultMode,verOcultos,marcasVersion,index.size,[...capasApagadas],[...capasEncendidas]]);
+  el('#capas-total').textContent = capasVisibles.length.toLocaleString('es-ES');
+  if (capasEstado === state) return;
+  capasEstado = state;
+  const abiertos = new Set([...box.querySelectorAll('details[open]')].map((node) => node.dataset.grupo));
+  el('#capas-ocultos').checked = verOcultos;
+  box.innerHTML = capasDatos.grupos.map((grupo) => {
+    const [hechos,total] = cuentaCapas(grupo.capas);
+    const activas = grupo.capas.filter(capaActiva).length;
+    const junto = grupo.id === 'vehiculos';
+    const filas = junto ? filaCapa(grupo.capas,`Todos los vehículos únicos (${grupo.capas.length} modelos)`,`data-capas-grupo="${grupo.id}"`,false)
+      : grupo.capas.map((capa) => filaCapa([capa],capa.nombre,`data-capa="${capa.id}"`,capa.pendiente)).join('');
+    return `<details class="capa-grupo" data-grupo="${grupo.id}" style="--accent:${grupo.color}" ${abiertos.has(grupo.id) ? 'open' : ''}>
+      <summary><span class="category-icon">${icon(grupo.icon)}</span><span class="capa-nombre">${grupo.nombre}</span><span class="capa-cuenta" title="${hechos} de ${total} hechos">${hechos} / ${total}</span>${icon('chevron')}</summary>
+      ${junto ? '' : `<div class="capa-acciones"><button type="button" class="quiet" data-grupo-todas="${grupo.id}" ${activas === grupo.capas.length ? 'disabled' : ''}>Mostrar todas</button><button type="button" class="quiet" data-grupo-ninguna="${grupo.id}" ${activas ? '' : 'disabled'}>Ocultar todas</button></div>`}
+      <div class="capa-lista">${filas}</div>
+    </details>`;
+  }).join('');
+  for (const mixta of box.querySelectorAll('[data-mixta]')) mixta.indeterminate = true;
+}
+
+function cambiarCapas(capas, encendida, foco) {
+  for (const capa of capas) ponerCapa(capa,encendida);
+  write('capas',{apagadas:[...capasApagadas],encendidas:[...capasEncendidas]});
+  refresh(true);
+  el(`#capas ${foco}`)?.focus({preventScroll:true});
+}
+
+el('#capas').onchange = (event) => {
+  const {capa,capasGrupo} = event.target.dataset;
+  if (capa) cambiarCapas(capasDatos.capas.filter((item) => item.id === capa),event.target.checked,`[data-capa="${capa}"]`);
+  else if (capasGrupo) cambiarCapas(capasDatos.grupos.find((grupo) => grupo.id === capasGrupo).capas,event.target.checked,`[data-capas-grupo="${capasGrupo}"]`);
+};
+el('#capas').onclick = (event) => {
+  const button = event.target.closest('[data-grupo-todas],[data-grupo-ninguna]');
+  if (!button) return;
+  const id = button.dataset.grupoTodas ?? button.dataset.grupoNinguna;
+  const encendida = Boolean(button.dataset.grupoTodas);
+  cambiarCapas(capasDatos.grupos.find((grupo) => grupo.id === id).capas,encendida,`[data-grupo-${encendida ? 'ninguna' : 'todas'}="${id}"]`);
+};
+el('#capas-ocultos').onchange = (event) => {
+  verOcultos = event.target.checked;
+  write('capasOcultos',verOcultos);
+  refresh(true);
+};
+
 function renderProgress() {
   const state = JSON.stringify([safeMode,adultMode,[...opened],[...bookmarked],entries.length]);
   if (progressState === state) return;
@@ -1783,6 +2194,8 @@ function setSheet(state, focus = false) {
 }
 
 function updateSheet(offset) {
+  controlCache = undefined;
+  labelSizes = undefined;
   const button = el('#mobile-filters');
   if (!mobileLayout.matches) {
     panel.style.removeProperty('--sheet-offset');
@@ -2314,17 +2727,25 @@ cargarMedios().then((loaded) => {
   if (regionPageId) renderRegionPage();
   catalogos.fotos(loaded);
 });
-// Mapa oficial (póster de Rockstar en teselas): solo si esta copia tiene
-// medios/mapa.json. Mientras se lee, el SVG propio y sus rótulos esperan
-// ocultos y el pie solo dice «Cuenta fan · No oficial» (index.html), para que
-// no se vea un cambio de mapa; sin él, todo sigue con la cartografía propia.
+// Mapa en teselas (el del juego o, de reserva, el póster de Rockstar): solo si
+// esta copia tiene medios/mapa.json. Mientras se lee, el SVG propio y sus
+// rótulos esperan ocultos y el pie solo dice «Cuenta fan · No oficial»
+// (index.html), para que no se vea un cambio de mapa; sin él, todo sigue con
+// la cartografía propia. El crédito, el aviso y el enlace del pie salen de
+// mapa.json (validarMapa solo admite los dos orígenes conocidos).
 function mapSource(oficial) {
-  map.classList.toggle('official-map',oficial);
+  map.classList.toggle('official-map',Boolean(oficial));
+  map.classList.toggle('mapa-juego',oficial?.tipo === 'juego');
+  const modo = !oficial ? 'propio' : oficial.tipo === 'juego' ? 'juego' : 'poster';
+  if (modo !== labelMode) renderLabels(modo);
   el('#map-credit').hidden = !oficial;
-  el('#map-credit').textContent = creditoMapa;
+  if (oficial) el('#map-credit').textContent = oficial.credito;
   for (const node of document.querySelectorAll('[data-map-source]')) {
-    node.textContent = !oficial ? node.dataset.propio : node.dataset.mapSource === 'aviso' ? avisoMapa : creditoMapa + '.';
+    node.textContent = !oficial ? node.dataset.propio : node.dataset.mapSource === 'aviso' ? avisoDe(oficial) : oficial.credito + '.';
   }
+  const enlace = el('#map-source-link');
+  enlace.href = oficial ? oficial.fuente : enlace.dataset.propio;
+  enlace.textContent = oficial ? oficial.enlace : enlace.dataset.propioTexto;
 }
 function dropOfficialMap() {
   teselas?.destruir();
@@ -2345,8 +2766,8 @@ cargarMapa().then((loaded) => {
   mapaOficial = loaded;
   world.querySelector('.map-terrain')?.remove();
   world.classList.remove('terrain-ready');
-  teselas = capaMapa(world,loaded,{fallo:dropOfficialMap});
-  mapSource(true);
+  teselas = capaMapa(world,loaded,{fallo:dropOfficialMap,noche:night});
+  mapSource(loaded);
   draw();
 });
 // Armas únicas, vehículos destacados y aeronaves con posición: llegan con
@@ -2357,6 +2778,23 @@ let catalogMerge;
 // van antes: si comparten id con una del catálogo, manda la de la ronda 3. Al
 // final, las del informe de Gemini (atlas-gemini.js) que el catálogo no tiene,
 // situadas junto a su ancla entre todas las anteriores.
+// Capas de GTAVIMap: se piden al abrir el mapa, cuando el navegador queda libre.
+// `data-capas` en <html> dice «listo» (o «error») para las comprobaciones.
+function cargarCapasMapa() {
+  capasCarga ??= new Promise((done) => (window.requestIdleCallback ?? ((next) => setTimeout(next,200)))(done,{timeout:1200}))
+    .then(() => import('./capas.js')).then(({cargarCapas}) => cargarCapas()).then((datos) => {
+      capasDatos = datos;
+      for (const capa of datos.capas) for (const punto of capa.puntos) puntosCapas.set(punto.id,punto);
+      document.documentElement.dataset.capas = 'listo';
+      refresh(true);
+    },(error) => {
+      capasFallo = true;
+      document.documentElement.dataset.capas = 'error';
+      console.warn(error);
+      renderCapas();
+    });
+  return capasCarga;
+}
 const mergeCatalog = () => (catalogMerge ??= Promise.all([import('./catalogo.js'),import('./atlas-ronda3.js'),import('./atlas-gemini.js')]).then(sumarCatalogo));
 function sumarCatalogo([{fichasCatalogo,catalogoSources,armas,vehiculos},ronda,gemini]) {
   Object.assign(sources,catalogoSources);
@@ -2405,6 +2843,7 @@ catalogos = iniciarCatalogos({
   catalogoCargado:mergeCatalog
 });
 if (sharedId && !index.has(sharedId) || document.documentElement.dataset.view === 'map') catalogos.cargarMapa().then(mergeCatalog);
+if (document.documentElement.dataset.view === 'map') cargarCapasMapa();
 // El catálogo, la radio y los personajes solo se traen cuando hacen falta: al
 // abrir su vista, al usar el buscador o cuando las cifras del inicio (que los
 // cuentan) se acercan a la pantalla. Así no pesan en la primera carga.

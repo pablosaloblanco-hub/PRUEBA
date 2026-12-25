@@ -2,6 +2,7 @@ import {evidenceLabels, researchSources, researchedEntries, researchFor} from '.
 import { expansion, newSources, officialReferences } from './atlas-update.js';
 import { ampliacion, ampliacionSources, correcciones } from './atlas-ampliacion.js';
 import { retiradas, correccionesRonda3 } from './atlas-ronda3-ajustes.js';
+import { correccionesGtavimap } from './atlas-gtavimap-ajustes.js';
 
 export const groups = {
   place: { label: 'Lugares', one: 'Lugar', color: '#65efda', icon: 'pin', description: 'Ciudades, barrios y paisajes de Leonida.' },
@@ -122,6 +123,10 @@ export function ficha([id,type,title,region,x,y,body,source,options = {}]) {
   }
   if (entry.mapped || (type === 'place' && entry.source === 'official')) entry.trust = 'official';
   Object.assign(entry, correcciones[id]?.(entry), correccionesRonda3[id]);
+  // Posición de GTAVIMap para las fichas que estaban mal colocadas (Pablo, 23/12):
+  // la ficha muestra el crédito «Datos: GTAVIMap». `posicionPrevia` guarda la
+  // anterior: el importador (importar-gtavimap.mjs) mide desde ella.
+  if (correccionesGtavimap[id] && !reference) Object.assign(entry, {posicionPrevia:{x:entry.x,y:entry.y}}, correccionesGtavimap[id], {posicionGtavimap:true});
   entry.capitulo = Math.max(1, Number(entry.capitulo ?? entry.chapter ?? 1) || 1);
   if (options.capitulo) entry.chapter = entry.capitulo;
   entry.adulto = entry.adulto === true;
