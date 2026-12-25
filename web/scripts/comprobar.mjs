@@ -2221,6 +2221,21 @@ async function capasGtavimap(browser) {
   const gemini = datosAtlas.sumarGemini(await import('../src/atlas-gemini.js'),[...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha)]);
   for (const entry of gemini) conocidas.add(entry.id);
   check(enlazados.length === 300 && enlazados.every((punto) => conocidas.has(punto.ficha)),`gtavimap: los ${enlazados.length} puntos que son una ficha del Atlas apuntan a una ficha que existe`);
+  // Regiones (Pablo, 25/12): sin límites dibujados, una ficha cuya región no
+  // comparte ninguna de sus 9 vecinas del mapa está casi seguro en la región
+  // equivocada (atlas-regiones.js y las reglas de frontera del README).
+  {
+    const {regionesCorregidas} = await import('../src/atlas-regiones.js');
+    const vistas = new Set();
+    const todas = [...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha),...gemini].filter((entry) => !vistas.has(entry.id) && vistas.add(entry.id));
+    const solas = todas.filter((entry) => !todas.filter((otra) => otra !== entry)
+      .sort((a,b) => Math.hypot(a.x - entry.x,a.y - entry.y) - Math.hypot(b.x - entry.x,b.y - entry.y))
+      .slice(0,9).some((otra) => otra.region === entry.region));
+    check(!solas.length && todas.every((entry) => datosAtlas.regions.includes(entry.region)),
+      `regiones: todas las fichas llevan una de las 8 regiones y ninguna queda sin vecinas de su región${solas.length ? ' → ' + solas.map((entry) => `${entry.id} (${entry.region})`).join(', ') : ''}`);
+    check(Object.entries(regionesCorregidas).every(([id,region]) => vistas.has(id) && datosAtlas.regions.includes(region) && todas.find((entry) => entry.id === id).region === region),
+      `regiones: las ${Object.keys(regionesCorregidas).length} correcciones de atlas-regiones.js apuntan a fichas que existen y se aplican`);
+  }
   const {correccionesGtavimap,lejanasGtavimap,dudosasGtavimap} = await import('../src/atlas-gtavimap-ajustes.js');
   const corregidas = Object.keys(correccionesGtavimap);
   const movidas = [...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha)].filter((entry) => correccionesGtavimap[entry.id]);
