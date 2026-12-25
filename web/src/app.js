@@ -830,8 +830,9 @@ function renderLabels(modo) {
   labelsTiles = modo === 'juego';
   labelPoints = modo === 'juego' ? Object.entries(rotulosMapa).flatMap(([nivel,lista]) => lista.map(([texto,x,y]) => [texto,x,y,nivel])) : modo === 'propio' ? regionLabels : [];
   el('#labels-toggle').hidden = modo === 'poster';
-  // «… COUNTY» se parte en dos líneas en pantallas estrechas (style.css, .corte).
-  el('#map-labels').innerHTML = labelPoints.map(([label,,,nivel]) => `<span class="map-label${nivel ? ' ' + nivel : ''}">${nivel === 'condado' ? label.replace(/ (COUNTY)$/,' <br class="corte">$1') : label}</span>`).join('');
+  // «Condado de …» (condados y subregiones) se parte en dos líneas en pantallas
+  // estrechas (style.css, .corte).
+  el('#map-labels').innerHTML = labelPoints.map(([label,,,nivel]) => `<span class="map-label${nivel ? ' ' + nivel : ''}">${nivel === 'condado' || nivel === 'zona' ? label.replace(/^(condado de) /i,'$1 <br class="corte">') : label}</span>`).join('');
   labels = [...el('#map-labels').children];
   labelSizes = undefined;
   labelOrder = undefined;
@@ -851,15 +852,18 @@ function measureLabels() {
     bottom:Math.min(camera.height - 4,credits?.height ? credits.top - frame.top - 2 : camera.height - 26)
   };
 }
-// Tramos de zoom de cada nivel (zoom relativo al inicial, 1 = 100 %): los
-// condados se ven al zoom inicial y se van al acercar; las ciudades llegan con
-// el primer «Acercar» (× 1,6), los lugares solo de cerca y el agua se queda
-// hasta que se acerca mucho. Si dos rótulos se tocan, se oculta el de nivel más
-// bajo (orden: condado, ciudad, agua, lugar), y ninguno se pinta bajo los
-// botones de zoom ni fuera de la franja libre. Los condados son zonas: se
-// desplazan un poco para caber en pantalla o no quedar bajo los botones.
-const tramosRotulo = {condado:[0,1.5],ciudad:[1.3,Infinity],agua:[0,2.6],lugar:[2.3,Infinity]};
-const prioridadRotulo = {condado:0,ciudad:1,agua:2,lugar:3};
+// Tramos de zoom de cada nivel (zoom relativo al inicial, 1 = 100 %), como en
+// el mapa del juego: los condados se ven al zoom inicial y se van al acercar;
+// las ciudades y las subregiones («zona») llegan con el primer «Acercar»
+// (× 1,6) y las subregiones se van al acercar más; los barrios, islas y lugares
+// y las bahías, lagos y ríos («aguas»), solo de cerca, y el océano y el golfo
+// («agua») se quedan hasta que se acerca mucho. Si dos rótulos se tocan, se
+// oculta el de nivel más bajo (orden: condado, ciudad, zona, agua, lugar,
+// aguas), y ninguno se pinta bajo los botones de zoom ni fuera de la franja
+// libre. Los condados son zonas: se desplazan un poco para caber en pantalla o
+// no quedar bajo los botones.
+const tramosRotulo = {condado:[0,1.5],zona:[1.5,3.2],ciudad:[1.3,Infinity],agua:[0,2.6],lugar:[2.3,Infinity],aguas:[2.3,Infinity]};
+const prioridadRotulo = {condado:0,ciudad:1,zona:2,agua:3,lugar:4,aguas:5};
 function placeLabels(medidas, controls) {
   labelOrder ??= labels.map((label,i) => i).sort((a,b) => prioridadRotulo[labelPoints[a][3]] - prioridadRotulo[labelPoints[b][3]] || a - b);
   const ratio = camera.z / camera.base;

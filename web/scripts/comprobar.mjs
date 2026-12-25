@@ -2487,10 +2487,11 @@ async function nocheMapa(browser) {
   await context.close();
 }
 
-// Rótulos propios sobre las teselas (el mapa del juego no trae nombres): por
-// niveles según el zoom (condados al inicio, ciudades al acercar, lugares de
-// cerca), sin pisarse entre sí ni quedar bajo los botones, y el botón «Rótulos»
-// los oculta y lo recuerda en el dispositivo.
+// Rótulos propios sobre las teselas (el mapa del juego no trae nombres): los
+// nombres del mapa del juego en español, por niveles según el zoom (condados al
+// inicio, ciudades y subregiones al acercar, barrios y lugares de cerca), sin
+// pisarse entre sí ni quedar bajo los botones, y el botón «Rótulos» los oculta
+// y lo recuerda en el dispositivo.
 const rotulosVisibles = (page) => page.evaluate(() => {
   const caja = (node) => node.getBoundingClientRect();
   const controls = caja(document.querySelector('.control-stack'));
@@ -2536,19 +2537,20 @@ async function rotulosTeselas(browser) {
     await page.waitForSelector('.map-point:not([hidden])');
     await page.waitForTimeout(800);
     const inicio = await rotulosVisibles(page);
-    check(inicio.textos.length >= (movil ? 3 : 5) && inicio.niveles.every((nivel) => nivel === 'condado' || nivel === 'agua') && !inicio.pisados.length && !inicio.bajoBotones.length && !inicio.fuera.length,
-      `${label}: al zoom inicial se ven los condados (${inicio.textos.join(', ')}), sin pisarse ni quedar bajo los botones${inicio.pisados.length ? ' → ' + inicio.pisados.join('; ') : ''}${inicio.bajoBotones.length ? ' → bajo los botones: ' + inicio.bajoBotones.join(', ') : ''}`);
+    // Con los nombres del mapa del juego en español (grabación de Pablo, 19/12).
+    check(inicio.textos.length >= (movil ? 3 : 5) && inicio.niveles.every((nivel) => nivel === 'condado' || nivel === 'agua') && inicio.textos.includes('CONDADO DE LEONARD') && !inicio.textos.some((texto) => /COUNTY|Ocean|Gulf/.test(texto)) && !inicio.pisados.length && !inicio.bajoBotones.length && !inicio.fuera.length,
+      `${label}: al zoom inicial se ven los condados con su nombre del juego en español (${inicio.textos.join(', ')}), sin pisarse ni quedar bajo los botones${inicio.pisados.length ? ' → ' + inicio.pisados.join('; ') : ''}${inicio.bajoBotones.length ? ' → bajo los botones: ' + inicio.bajoBotones.join(', ') : ''}`);
     await page.locator('#zoom-in').evaluate((button) => button.click());
     await page.waitForTimeout(900);
     const cerca = await rotulosVisibles(page);
-    check(cerca.niveles.includes('ciudad') && !cerca.niveles.includes('condado') && !cerca.pisados.length && !cerca.bajoBotones.length,
-      `${label}: al acercar (160 %) los condados dejan paso a las ciudades (${cerca.textos.join(', ')}), sin pisarse${cerca.pisados.length ? ' → ' + cerca.pisados.join('; ') : ''}`);
+    check(cerca.niveles.includes('ciudad') && cerca.niveles.includes('zona') && !cerca.niveles.includes('condado') && !cerca.pisados.length && !cerca.bajoBotones.length,
+      `${label}: al acercar (160 %) los condados dejan paso a las ciudades y las subregiones (${cerca.textos.join(', ')}), sin pisarse${cerca.pisados.length ? ' → ' + cerca.pisados.join('; ') : ''}`);
     await page.locator('#reset-map').click();
     await page.waitForTimeout(900);
-    const muyCerca = await ruedaSobre(page,'DOWNTOWN',2);
+    const muyCerca = await ruedaSobre(page,'CENTRO',2);
     const escala = await page.locator('#scale').textContent();
-    check(muyCerca.niveles.includes('lugar') && !muyCerca.pisados.length && !muyCerca.bajoBotones.length,
-      `${label}: de cerca sobre Vice City (${escala.split(' ·')[0]}) aparecen los lugares (${muyCerca.textos.join(', ')}), sin pisarse${muyCerca.pisados.length ? ' → ' + muyCerca.pisados.join('; ') : ''}`);
+    check(muyCerca.niveles.includes('lugar') && muyCerca.textos.includes('LITTLE CUBA') && !muyCerca.niveles.includes('zona') && !muyCerca.pisados.length && !muyCerca.bajoBotones.length,
+      `${label}: de cerca sobre Vice City (${escala.split(' ·')[0]}) aparecen los barrios y lugares y se van las subregiones (${muyCerca.textos.join(', ')}), sin pisarse${muyCerca.pisados.length ? ' → ' + muyCerca.pisados.join('; ') : ''}`);
     await page.locator('#reset-map').click();
     await page.waitForTimeout(900);
 

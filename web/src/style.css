@@ -928,9 +928,12 @@ html{scroll-padding-top:calc(var(--top-h) + 14px)}
 .map-label.ciudad{font-size:.72rem;letter-spacing:.1em;color:#fff}
 .map-label.lugar{font-size:.64rem;letter-spacing:.08em;color:#dbeaf2}
 .map-label.agua{font-size:.7rem;font-weight:600;font-style:italic;text-transform:none;letter-spacing:.06em;color:#cfe6f0b8}
+.map-label.zona{font-size:.72rem;font-weight:700;line-height:1.15;text-align:center;text-transform:none;letter-spacing:.04em;color:#f4ecd8}
+.map-label.aguas{font-size:.64rem;font-weight:600;font-style:italic;text-transform:none;letter-spacing:.04em;color:#cfe6f0c7}
 .map-contrast .map-label:is(.condado,.ciudad,.lugar){color:#18222c}
 .map-contrast .map-label.condado{color:#3b2a08}
-.map-contrast .map-label.agua{color:#16465ccc}
+.map-contrast .map-label.zona{color:#2e2612}
+.map-contrast .map-label:is(.agua,.aguas){color:#16465ccc}
 .viewport.sin-rotulos .map-labels{visibility:hidden}
 .control-stack .labels-toggle[aria-pressed="false"]{color:#9fb0c2}
 .viewport.official-map .compass{color:#e8fbff;filter:drop-shadow(0 1px 2px #031c26)}

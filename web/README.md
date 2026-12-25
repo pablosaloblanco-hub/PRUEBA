@@ -47,9 +47,9 @@ el nivel de detalle al 2000 % (solo las teselas de la zona visible), que se
 corte la descarga de las teselas que se quitan a medias, el marcador de Vice
 City, la vuelta al SVG sin `mapa.json`, con uno no válido o sin teselas, la
 variante nocturna (la real o, sin ella, simulada) con la vista clara, y los
-rótulos a 360 y 1280 px (condados al inicio, ciudades al acercar, lugares
-sobre Vice City, sin pisarse ni quedar bajo los botones, legibles de día y de
-noche) con el botón «Rótulos» (44 px, oculta y se recuerda al recargar), y
+rótulos a 360 y 1280 px (los nombres del juego en español: condados al
+inicio, ciudades y subregiones al acercar, barrios y lugares sobre Vice City,
+sin pisarse ni quedar bajo los botones, legibles de día y de noche) con el botón «Rótulos» (44 px, oculta y se recuerda al recargar), y
 que con el póster de reserva no haya rótulos propios. A 360 × 640 y 320 × 568
 comprueba que los botones del mapa no tapan los créditos ni la brújula y que
 «Datos: GTAVIMap» mide al menos 24 px de alto. Con o
@@ -230,12 +230,24 @@ lee `mapa.json` no se ven el SVG ni los rótulos y el pie dice solo «Cuenta fan
 
 **Rótulos propios.** El mapa del juego no trae nombres, así que sobre las
 teselas van los de `rotulosMapa` (`src/mapa.js`, en unidades del mundo, por
-niveles: 5 condados, 16 ciudades, 10 lugares y 2 de agua); `regionLabels`
-sigue para la cartografía SVG propia. `app.js` decide en cada fotograma cuáles
-caben: los condados al zoom inicial (en pantallas estrechas, en dos líneas) y
-hasta el 150 %, las ciudades desde el 130 %, los lugares desde el 230 % y el
-agua (en cursiva y más tenue) hasta el 260 %; si dos rótulos se tocan se oculta
-el de nivel más bajo, ninguno queda bajo los botones de zoom ni fuera de la
+niveles: 5 condados, 8 subregiones, 16 ciudades, 61 barrios, islas y lugares,
+2 de agua abierta y 25 bahías, lagos y ríos); `regionLabels` sigue para la
+cartografía SVG propia. Son los nombres del mapa del menú del juego en español
+(«CONDADO DE LEONARD», «Condado de Kelly Sur», «AIVC», «Base aérea Mile
+Zero», «Océano Atlántico», «Golfo de Leónida»…), leídos con OCR y a ojo en la
+grabación del mapa que hizo Pablo en su PS5 el 19/12, y cada uno va donde lo
+pone el juego, situado sobre nuestras teselas al casar los fotogramas con
+ellas. Es texto propio escrito a mano: los vídeos, los fotogramas y los
+recortes se quedan en `trabajo/` (fuera de git) y no entra ninguno en el
+repositorio. Lo que no se leía entero o no se podía situar se ha dejado fuera
+(ver `trabajo/mapa-juego/video-mapa-19dic.md`). `app.js` decide en cada
+fotograma cuáles caben, con tramos como los del juego: los condados al zoom
+inicial (en pantallas estrechas, en dos líneas, igual que las subregiones) y
+hasta el 150 %, las subregiones del 150 al 320 % (en minúsculas, como en el
+juego), las ciudades desde el 130 %, los barrios, islas y lugares y las bahías,
+lagos y ríos desde el 230 % y el océano y el golfo (en cursiva y más tenues)
+hasta el 260 %; si dos rótulos se tocan se oculta el de nivel más bajo (orden:
+condado, ciudad, subregión, agua, lugar, bahías y lagos), ninguno queda bajo los botones de zoom ni fuera de la
 franja libre del mapa (entre la barra de arriba y los créditos) y los condados
 se desplazan un poco para caber. Van bajo los marcadores, con la misma sombra
 de los de la cartografía propia (en la vista clara, texto oscuro con halo
