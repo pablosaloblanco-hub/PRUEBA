@@ -6,6 +6,16 @@ La app es el Atlas de Leonida dentro de una Trusted Web Activity (TWA), con el p
 
 Este plan pone en orden lo que falta, quién lo hace y cuánto tarda. Nada se sube a Play Console, se despliega ni se fusiona a `main` sin el permiso de Pablo para ese paso. Las claves y el almacén de firma no entran nunca en el repositorio.
 
+## Estado de partida (Pablo, 25/12)
+- Pablo **subió una versión a Play Console pero no la llegó a publicar.** Eso significa que ya tiene una **clave de subida**, la que firmó ese paquete, y que Play ya ha creado la **clave de firma de aplicaciones**.
+- **Clave de subida:**
+  - Hay que seguir usando esa misma clave en todas las versiones.
+  - Pablo debe guardar una copia del almacén y de sus contraseñas fuera del ordenador, nunca en el repositorio.
+  - Si se pierde, se pide a Play que restablezca la clave de subida, y eso tarda días.
+- **Número de versión:** la versión nueva tiene que llevar un `versionCode` mayor que el de la subida. Hay que confirmar cuál fue. Si fue el 3 o uno menor, la 2.2.0 con el 4 vale.
+- **La versión sin publicar:** se queda como borrador y la sustituye la 2.2.0. No hace falta borrarla.
+- **Las dos huellas de `assetlinks.json`:** vienen del traspaso de Codex (01/12) y no consta de qué clave son. Hay que cotejarlas con las de Play Console: la de la clave de firma de aplicaciones es obligatoria y la de la clave de subida, opcional.
+
 ## Calendario en una línea
 
 ```
@@ -139,9 +149,6 @@ Se cumple cuando estén hechos todos estos puntos:
 ## Decisiones que tiene que tomar Pablo
 1. **Dominio propio:** antes de la prueba cerrada o después.
 2. **Público objetivo:** 18 años o más (lo recomendado) o desde 16.
-3. **Estado de Play Console:**
-   - si ya subió alguna versión;
-   - si tiene la clave de subida;
-   - qué huella sale en «Firma de aplicaciones».
+3. **Datos de Play Console** (subió una versión sin publicar, 25/12): falta saber su `versionCode` y en qué pista está, y copiar las dos huellas SHA-256 de «Firma de aplicaciones», que son públicas.
 4. **Dónde se firma:** en su ordenador o en una CI con sus secretos.
 5. **Nombre en la tienda:** «Atlas de Leonida: guía fan» u otro sin «GTA».
