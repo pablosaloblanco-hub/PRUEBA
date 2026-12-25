@@ -601,10 +601,7 @@ curl -sS https://atlas.gta6espa.workers.dev/api/community   # 404 en JSON
 `atlas`, 106 archivos). Ese mismo día se publicó el mapa oficial de Leonida en
 teselas (338 archivos, versión `0fc433e6`), con el mismo método. El 21/12/2026
 se publicaron las 107 fichas del informe de Gemini (339 archivos, versión
-`1b29c34e`; solo cambiaron 4). **Lo publicado es la versión anterior a la v4**
-(portada, ayuda y secciones que la v4 retira). La v4 de este README, con la
-ronda 3, el catálogo y las fichas de Gemini sin repetir, **aún no está en
-producción**: se publica con el mismo método cuando Pablo lo apruebe. En el entorno de Claude Code en la nube, el proxy cambia
+`1b29c34e`; solo cambiaron 4). El 22/12/2026 se publicó la v4 (versión `908be429`) y el 25/12/2026, la v4 con el mapa del juego, la fase 1 de GTAVIMap, los rótulos en español y la búsqueda con los nombres del mapa (1.469 archivos, versión `b2b838bf`, desde `main` en `d826fe2`). El registro completo está en `docs/migracion-web-app.md`. En el entorno de Claude Code en la nube, el proxy cambia
 la cabecera `Authorization` de todas las peticiones a `api.cloudflare.com` por
 el token guardado, así que la subida de archivos de wrangler (que usa un JWT
 propio) falla con 401. Se hizo así: los archivos se dejaron en un espacio KV
