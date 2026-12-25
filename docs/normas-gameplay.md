@@ -20,6 +20,7 @@ La violencia de videojuego, las armas, la policía y las persecuciones están pe
 - ✚ **Anuncios y carteles del mundo:** cervezas, bares y nombres de tiendas que aparecen de fondo, mientras no sean sexuales ni lo principal del plano.
 - ✚ **Menús, mapa y móvil** unos segundos, si no se ve nada personal de Pablo.
 - ✚ **Golpes accidentales a peatones** al chocar, si el peatón no se queda tendido y no hay sangre.
+- ✚ **Caza de animales (Pablo, 25/12):** rastrear, apuntar y abatir animales, la lista y el mapa de caza, y llevar o vender la pieza. Sigue prohibida la sangre a la vista. Para no perder alcance en Instagram y TikTok, que limitan la violencia gráfica, el animal abatido no va en primer plano largo ni a cámara lenta, y el golpe del Reel no es la muerte del animal. Si la cacería es parte de una misión, valen las reglas de siempre: nada de cinemáticas ni de diálogos que cuenten la historia.
 
 ## NO se puede (sigue prohibido)
 - **Sangre ni heridas** a la vista, ni cuerpos tendidos de personas.
