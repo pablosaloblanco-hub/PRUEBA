@@ -1,4 +1,4 @@
-// Atlas de Leonida en Cloudflare Workers con recursos estáticos (fase 1, sin
+// Atlas Vice City GTAVI en Cloudflare Workers con recursos estáticos (fase 1, sin
 // comunidad): https://atlas.gta6espa.workers.dev
 // Se publica con `npm run publicar:cloudflare`, que compila con
 // ATLAS_SIN_COMUNIDAD=1. La cuenta y el token van en las variables de entorno
