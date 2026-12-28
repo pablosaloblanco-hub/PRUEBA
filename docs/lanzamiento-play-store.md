@@ -14,7 +14,7 @@ Este plan pone en orden lo que falta, quién lo hace y cuánto tarda. Nada se su
   - Si se pierde, se pide a Play que restablezca la clave de subida, y eso tarda días.
 - **Número de versión:** la versión nueva tiene que llevar un `versionCode` mayor que el de la subida. Hay que confirmar cuál fue. Si fue el 3 o uno menor, la 2.2.0 con el 4 vale.
 - **La versión sin publicar:** se queda como borrador y la sustituye la 2.2.0. No hace falta borrarla.
-- **Las dos huellas de `assetlinks.json`:** vienen del traspaso de Codex (01/12) y no consta de qué clave son. Hay que cotejarlas con las de Play Console: la de la clave de firma de aplicaciones es obligatoria y la de la clave de subida, opcional.
+- **Huellas de `assetlinks.json` (cotejadas en Play Console el 28/12):** Play usa tres para esta app: la de la clave anterior (`CC:2A…`), la clásica en uso (`04:E8…`) y la poscuántica (`DE:59…`). Faltaba la segunda y ya está en `web/src/.well-known/assetlinks.json`; hay que comprobarla en producción después del despliegue. La de la clave de subida es opcional.
 
 ## Calendario en una línea
 
@@ -149,6 +149,6 @@ Se cumple cuando estén hechos todos estos puntos:
 ## Decisiones que tiene que tomar Pablo
 1. **Dominio propio:** antes de la prueba cerrada o después.
 2. **Público objetivo:** 18 años o más (lo recomendado) o desde 16.
-3. **Datos de Play Console** (subió una versión sin publicar, 25/12): falta saber su `versionCode` y en qué pista está, y copiar las dos huellas SHA-256 de «Firma de aplicaciones», que son públicas.
+3. **Datos de Play Console:** resueltos el 28/12. La versión subida es la 1.0.0 (`versionCode` 1), en prueba interna y en la prueba cerrada Alpha sin enviar a revisión.
 4. **Dónde se firma:** en su ordenador o en una CI con sus secretos.
-5. **Nombre en la tienda:** «Atlas de Leonida: guía fan» u otro sin «GTA».
+5. **Nombre en la tienda:** decidido por Pablo el 28/12, «Atlas Vice City GTAVI», también para la web y sabiendo el riesgo de marca. Sustituye a «Atlas de Leonida: guía fan» en todo este plan.
