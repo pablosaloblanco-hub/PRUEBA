@@ -399,6 +399,28 @@ ficticios, consulta «Mis aportaciones» y aprueba el hallazgo en `/revision.htm
 El servidor local escucha solo en loopback. `ATLAS_PREVIEW_MODERATOR` es
 exclusivo de esta vista de prueba.
 
+### Regiones (Pablo, 25/12)
+
+Las 8 regiones del Atlas (Vice City, Leonida Keys, Grassrivers, Port Gellhorn,
+Ambrosia, Mount Kalaga, Leonida Norte y Costa Este) no son los condados del
+juego ni tienen límites dibujados: cada ficha lleva la suya. Para las fronteras
+valen estas reglas, y `src/atlas-regiones.js` corrige con ellas las fichas que
+caían en otra región:
+
+1. Bonanza, el pueblo de Moreau, Tallaloko y Millport son Leonida Norte; la mina
+   MacAlister, la papelera Lawton y el suroeste de Lummox, Mount Kalaga.
+2. Manifest Canyon es Mount Kalaga; el resto del norte de Kelly va con la región
+   de sus vecinas (Port Gellhorn o Ambrosia).
+3. Capri y el sur de Kelly que la rodea son Vice City.
+4. Shoeless Keys y Corsair Key son Leonida Keys; la tierra firme de Mariana es
+   Grassrivers, salvo el norte junto a Big Pine, que es Vice City. La lista de
+   cayos es cerrada: Bobcat Key sigue en Grassrivers y Catalan y Gloriana Key,
+   en Vice City.
+5. El norte del condado de Leonard es Costa Este.
+
+`npm run comprobar` falla si una ficha no comparte región con ninguna de sus 9
+vecinas del mapa: al añadir o mover una ficha, ponle la región de estas reglas.
+
 ## Fuentes editoriales y recursos
 
 `datos/publicaciones.json` es la instantánea local importada de
