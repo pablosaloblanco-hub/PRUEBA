@@ -2,20 +2,22 @@
 
 Desde la migración (Pablo, 01/12; corte el 12/12) todo **GTA 6 Español (@gta6espa)** se lleva con un solo sistema de agentes de Claude Code (`CLAUDE.md`, `.claude/`). Codex (ChatGPT) ya no trabaja en este repositorio: `AGENTS.md` y `.codex/` se retiraron. El sistema tiene dos áreas, y este archivo dice qué es de cada una y qué reglas comparten. Si choca con algo, decide Pablo.
 
+**Quién lo lleva (Pablo, 28/12; sustituye a lo anterior):** las dos áreas, `compartido/datos/` y Google Play las lleva el proyecto de Claude Code «Cuenta redes sociales GTA 6». La sesión «Sistema de gestión de agentes GTA6ESPA» solo termina de programar los Reels del 29/12 al 2/1 y no toca `web/` ni `android/`. Lo común (fichas, normas y fechas de lanzamiento de la web y la app) está en Notion, en «Coordinación editorial GTA 6 Español».
+
 | Área | Agentes | De qué se encarga |
 |---|---|---|
 | **Redes sociales** | estratega, investigador, redactor, disenador, editor-video, revisor, publicador, analista, coordinador, comunidad | Instagram, TikTok y YouTube: Reels, carruseles, historias, guías, calendario, Metricool y Drive |
 | **Web y app** | `web`, `app`, `revisor-web`, `despliegue` | Atlas de Leonida (web en `web/`) y app Android (`android/`): código, diseño, pruebas y despliegue |
 | **Pablo** | — | Decide, aprueba las fusiones a `main` y los despliegues, graba el gameplay y lleva las cuentas a mano |
 
-El director (`CLAUDE.md`) coordina las dos áreas y lanza los agentes.
+El director (`CLAUDE.md`), en las sesiones del proyecto, coordina las dos áreas y lanza los agentes.
 
 ## 1. Qué carpeta es de cada área
 | Ruta | Área |
 |---|---|
 | `gta6espa/`, `contenido/`, `config/`, `docs/`, `scripts/`, `tests/`, `requirements.txt` | Redes sociales |
 | `web/`, `android/` | Web y app |
-| `compartido/datos/` | La genera redes (`python -m gta6espa exportar`); la web la lee. No se edita a mano |
+| `compartido/datos/` | La genera redes (`python -m gta6espa exportar`, en las sesiones del proyecto); la web la lee. No se edita a mano |
 | `CLAUDE.md`, `.claude/`, `README.md`, `COORDINACION.md`, `.gitignore`, `compartido/PETICIONES.md` | Comunes |
 | `trabajo/` | Privado. Está en `.gitignore` y no se sube nunca |
 
@@ -39,7 +41,7 @@ El área de redes publica aquí, en JSON, lo que la web y la app pueden mostrar.
 La web muestra las publicaciones y guías de redes a partir de `compartido/datos/`, que ya pasaron por el investigador y el revisor. Las fichas del Atlas de Leonida siguen su propia norma (CLAUDE.md, «contenido máximo», Pablo 09/12): cada una redactada con fuentes citadas y marcada por capítulo, +18 o fuente única.
 
 ## 4. Pendientes entre áreas (`compartido/PETICIONES.md`)
-- `PETICIONES.md` queda como lista de pendientes entre las dos áreas y como histórico de lo hablado con Codex.
+- `PETICIONES.md` queda como lista de pendientes entre las dos áreas y como histórico de lo hablado con Codex. Desde el 28/12 las atiende el proyecto: allí están también lo que quedó sin corregir en el Atlas al traspasarlo.
 - Una fila lleva fecha, de qué área a cuál, qué se necesita, estado (`abierta`, `en curso`, `hecha`, `rechazada`) y respuesta.
 - Si algo choca con una regla de esta lista o cambia algo de fondo, se pregunta a Pablo.
 
