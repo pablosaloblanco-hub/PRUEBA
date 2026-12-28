@@ -1,6 +1,6 @@
 # Guion de grabación de Pablo (22/12/2026)
 
-Lista de sitios para grabar en PS5 y convertir en guías «dónde encontrar» (regla del 22/12 en `docs/secretos-leonida.md`). Son 52 escondites del capítulo 1, sin +18 ni spoilers, sacados del Atlas de Leonida con sus fuentes, y en 4 rutas. Pablo nombra cada archivo con su código (E01, E02…), y quien analice la grabación busca ese código aquí.
+Lista de sitios para grabar en PS5 y convertir en guías «dónde encontrar» (regla del 22/12 en `docs/secretos-leonida.md`). Son 52 escondites del capítulo 1 (más E53–E57, añadidos el 25/12 para la ruta de Key Lento), sin +18 ni spoilers, sacados del Atlas de Leonida con sus fuentes, y en 4 rutas. Pablo nombra cada archivo con su código (E01, E02…), y quien analice la grabación busca ese código aquí.
 
 Lo que tiene una sola fuente sale como «pendiente de verificación»: la grabación de Pablo es la prueba, pero antes de publicar los pasos el `investigador` los comprueba con una segunda fuente. Relojes: el Atlas aún no tiene ninguno de capítulo 1; si Pablo encuentra uno, se graba con la misma receta.
 
@@ -28,6 +28,11 @@ Límites (`docs/normas-gameplay.md`): ni disparar ni apuntar a personas, sin san
 - **E09 · Escaneo WAiNK: Derelict Spy Vessel** (Secreto). Barco espía abandonado en los Permit Keys. Escanéalo con la app WAiNK del móvil. *Grabar:* Saca el móvil, abre WAiNK y escanéalo. Deja el aviso 5 s en pantalla.
 - **E10 · El sirenito de Shoeless Keys** (Secreto · Pendiente de verificación). Influencer disfrazado de sirena grabándose en una playa aislada de Shoeless Keys, al noroeste de Key Lento. Se llega en barco o moto de agua. *Grabar:* Llega en barco o moto de agua y acércate despacio. Graba 10 s de lejos y 10 s de cerca.
 - **E11 · Mahi Nipper .38** (Arma de tienda). Solo a la venta en Chuck’s Tackle & Shot, Key Lento (1.160 $). *Grabar:* Entra, abre el menú en la versión exclusiva y cómprala. No hace falta probarla.
+- **E53 · Escaneo WAiNK: torre de Badger R&D** (Secreto · 25/12). Torre de radio de Badger R&D, en el centro de Key Lento (GTAVIMap, lugares de interés de WAiNK, capítulo 1). *Grabar:* plano de abajo arriba de la torre, escaneo y aviso 5 s.
+- **E54 · Escaneo WAiNK: Plunge Masters Deep Sea Chalet** (Secreto · 25/12). Chalet de buceo en la punta suroeste de Key Lento (GTAVIMap, curiosidades de WAiNK, capítulo 1). *Grabar:* plano del chalet, escaneo y aviso 5 s.
+- **E55 · Salto acrobático de Schlott Construction** (Reel · 25/12). Rampa en la obra de Schlott Construction, a unos metros de la casa de Navidad (GTAVIMap, saltos acrobáticos). *Grabar:* un salto en una sola toma; vale también si sale mal.
+- **E56 · Reloj B&G Ark Royal Quantum (rojo)** (Reloj · Opcional · Pendiente de verificación). En la caja fuerte de la casa del jugador de realidad virtual, que puede tocar en Key Lento, Capri o Ambrosia, y solo cuando él está en casa (gta.guide; GTAVIMap lo marca en el norte de Key Lento, capítulo 1). *Grabar:* la caja fuerte y el aviso del reloj. Si hubiera que amenazar o pegar a alguien, no sirve.
+- **E57 · Puente de Key Lento: saltos y reto** (Reel · 25/12). Dos saltos acrobáticos en el puente al suroeste de Key Lento, este y oeste (GTAVIMap). *Grabar:* reto «20 segundos sin chocar» cruzando el puente en una sola toma y después los saltos.
 
 ## Vice City (Vice City) · 18
 
