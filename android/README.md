@@ -36,8 +36,8 @@ otro paquete es una decisión de Pablo.
 - Color de fondo, barra de estado y barra de navegación `#0D1020`, el mismo que
   `theme_color` y `background_color` de `web/src/app.webmanifest` desde el
   Atlas v4 (hasta la 2.1.0 era `#10121C`).
-- Pendiente: el gráfico de la ficha (`ficha/grafico-atlas-1024x500.png`) lleva
-  todavía el nombre antiguo y la brújula. Lo rehace ChatGPT.
+- Gráfico de la ficha (`ficha/grafico-atlas-1024x500.png`) con el nombre y el
+  logotipo nuevos, hecho por ChatGPT y revisado el 29/12.
 
 Compilada el 29/12 con Android SDK Platform 36, Build Tools 36.0.0 y JDK 21:
 `./gradlew :app:assembleDebug :app:bundleRelease :app:lintDebug` termina sin

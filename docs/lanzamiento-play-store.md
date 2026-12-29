@@ -51,7 +51,7 @@ Se cumple cuando estén hechos todos estos puntos:
 
 ### Versión 2.2.0 (`versionCode` 4), agente `app`
 - **Host:** el definitivo, sea `workers.dev` o el dominio propio, cambiado en los tres sitios que dice `android/README.md`.
-- **Iconos y splash:** hechos en la 2.2.0 con el logotipo y el fondo actuales de la web. Falta el gráfico de la ficha.
+- **Iconos y splash:** hechos en la 2.2.0 con el logotipo y el fondo actuales de la web. El gráfico de la ficha, también (29/12).
 - **Compilación:** `./gradlew :app:bundleRelease :app:lintDebug` aquí (la red permite el SDK de Google), y `revisor-web` revisa el cambio.
 - **Firma:** la clave de subida nueva está en la carpeta privada del proyecto, fuera del repositorio. Se firma con las variables que explica `android/README.md`, y Pablo guarda su propia copia.
 - **Prueba en un móvil:** `adb shell pm get-app-links es.gta6espa.atlasleonida` tiene que dar `verified`. Además hay que comprobar que no sale la barra de URL, que el splash se ve con fondo `#0D1020`, que funcionan los enlaces externos y Atrás, y qué pasa sin conexión.
@@ -64,7 +64,7 @@ Se cumple cuando estén hechos todos estos puntos:
   - Explicar el mapa, las capas, «Mi partida», «Sin spoilers» y «+18» ocultos por defecto, y que no hay cuentas.
   - Una sola mención descriptiva del juego, con el aviso «Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive».
 - **Imágenes:**
-  - El icono de 512 px de `android/ficha/` ya lleva el logotipo actual. El gráfico de 1024×500 hay que rehacerlo: tiene el nombre antiguo, la brújula y «GTA 6 ESPAÑOL».
+  - El icono de 512 px y el gráfico de 1024×500 de `android/ficha/` ya llevan el nombre y el logotipo actuales.
   - Faltan **al menos 2 capturas de móvil**, mejor de 4 a 6.
   - Las capturas enseñan la interfaz (fichas, filtros, «Mi partida», búsqueda) y no llevan capturas de Rockstar en primer plano. Si se ve el mapa, que sea de lejos y con los rótulos propios.
   - Las crea ChatGPT siguiendo el reparto, a partir de capturas reales de la app.
