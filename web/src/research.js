@@ -10,6 +10,8 @@ export const researchSources = {
   homes: ['Beebom · Refugios de la historia', 'https://beebom.com/gta-6-safehouse-locations/'],
   homesMap: ['GTA6Walk · Refugios y desbloqueos', 'https://www.gta6walk.com/map/safehouses/'],
   weaponGuide: ['Beebom · Ubicaciones de armas únicas', 'https://beebom.com/gta-6-legendary-weapons/'],
+  powerpyxVariants: ['PowerPyx · Variantes de armas', 'https://www.powerpyx.com/gta-6-all-weapon-variants-locations/'],
+  gtabaseLyle: ['GTABase · Lyle’s H&L .38', 'https://www.gtabase.com/gta-6/weapons/lyles-h-l-38'],
   weaponDetails: ['GAMES.GG · Guía de armas únicas', 'https://games.gg/grand-theft-auto-vi/guides/all-legendary-weapons-locations-in-gta-6/'],
   weaponPocket: ['GTA6 Pocket · Armas únicas', 'https://gta6pocket.com/en/legendary-weapons/'],
   baseJumps: ['PowerPyx · Saltos BASE', 'https://www.powerpyx.com/gta-6-all-base-jump-locations/'],
@@ -75,7 +77,7 @@ const crossChecked = {
   'brian-lockup':['garageCodes','pocketCodes'],
   'couch-potato':['couch','weaponDetails'],
   scrapper:['arms','weaponGuide'],
-  'lyle-38':['weaponGuide','weaponDetails'],
+  'lyle-38':['powerpyxVariants','gtabaseLyle'],
   'ride-free':['arms','weaponDetails'],
   'cargo-38':['weaponGuide','weaponDetails'],
   'w-22':['weaponGuide','weaponPocket'],
@@ -84,6 +86,7 @@ const crossChecked = {
 };
 
 const revised = {
+  'lyle-38':{reviewedAt:'29 dic 2026'},
   'farm-fix':{body:'Laboratorio en la región de Ambrosia. La combinación aparece marcada en una libreta dentro del recinto.'},
   'wonder-whale':{evidence:['waink']},
   'thirsty-wolf-safe':{
