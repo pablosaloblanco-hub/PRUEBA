@@ -15,7 +15,7 @@ Este plan pone en orden lo que falta, quién lo hace y cuánto tarda. Nada se su
   - Si se pierde, se pide a Play que restablezca la clave de subida, y eso tarda días.
 - **Número de versión:** la versión nueva tiene que llevar un `versionCode` mayor que el de la subida. La subida es la 1.0.0 con el 1 (visto en Play Console el 28/12), así que la 2.2.0 con el 4 vale.
 - **La versión sin publicar:** se queda como borrador y la sustituye la 2.2.0. No hace falta borrarla.
-- **Huellas de `assetlinks.json` (cotejadas en Play Console el 28/12):** Play usa tres para esta app: la de la clave anterior (`CC:2A…`), la clásica en uso (`04:E8…`) y la poscuántica (`DE:59…`). Faltaba la segunda y ya está en `web/src/.well-known/assetlinks.json`; hay que comprobarla en producción después del despliegue. La de la clave de subida es opcional.
+- **Huellas de `assetlinks.json` (cotejadas en Play Console el 28/12):** Play usa tres para esta app: la de la clave anterior (`CC:2A…`), la clásica en uso (`04:E8…`) y la poscuántica (`DE:59…`). Faltaba la segunda y ya está en `web/src/.well-known/assetlinks.json`; producción la sirve desde el 29/12. La de la clave de subida es opcional.
 
 ## Calendario en una línea
 
@@ -38,7 +38,7 @@ La 2.2.0 no se puede subir hasta el 31/12 a las 9:40, cuando empieza a valer la 
 Se cumple cuando estén hechos todos estos puntos:
 
 1. Las mejoras de los rótulos aprobadas por `revisor-web`, el PR del Atlas fusionado a `main` por Pablo, y producción desplegada desde una rama que lleve todo `main` (con su permiso).
-2. `https://atlas.gta6espa.workers.dev/.well-known/assetlinks.json` responde con estado 200, en JSON y sin redirecciones (comprobado el 25/12). El archivo del repositorio lleva ya las tres huellas de Play; el 29/12 producción servía todavía solo dos (falta `04:E8…`), así que hay que desplegar la web antes de la prueba.
+2. `https://atlas.gta6espa.workers.dev/.well-known/assetlinks.json` responde con estado 200, en JSON y sin redirecciones (comprobado el 25/12). Producción sirve las tres huellas de Play desde el despliegue del 29/12 (comprobado ese día).
 3. Privacidad: la página `https://atlas.gta6espa.workers.dev/privacidad` funciona y dice que no hay cuentas, analítica ni publicidad. Antes del lanzamiento:
    - poner un correo de contacto (Play lo pide en la ficha y lo enseña en público: usar uno solo para la app, no el personal de Pablo);
    - comprobar con el agente `web` si el Worker guarda registros con IP (observabilidad de Cloudflare), para que la política y la declaración de datos digan lo mismo.
