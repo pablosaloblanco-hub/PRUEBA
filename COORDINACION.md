@@ -2,7 +2,7 @@
 
 Desde la migración (Pablo, 01/12; corte el 12/12) todo **GTA 6 Español (@gta6espa)** se lleva con un solo sistema de agentes de Claude Code (`CLAUDE.md`, `.claude/`). Codex (ChatGPT) ya no trabaja en este repositorio: `AGENTS.md` y `.codex/` se retiraron. El sistema tiene dos áreas, y este archivo dice qué es de cada una y qué reglas comparten. Si choca con algo, decide Pablo.
 
-**Quién lo lleva (Pablo, 28/12; sustituye a lo anterior):** las dos áreas, `compartido/datos/` y Google Play las lleva el proyecto de Claude Code «Cuenta redes sociales GTA 6». La sesión «Sistema de gestión de agentes GTA6ESPA» solo termina de programar los Reels del 29/12 al 2/1 y no toca `web/` ni `android/`. Lo común (fichas, normas y fechas de lanzamiento de la web y la app) está en Notion, en «Coordinación editorial GTA 6 Español».
+**Quién lo lleva (Pablo, 28/12; sustituye a lo anterior):** las dos áreas, `compartido/datos/` y Google Play las lleva el proyecto de Claude Code «Cuenta redes sociales GTA 6». La sesión «Sistema de gestión de agentes GTA6ESPA» se cerró el 29/12 (Pablo). Lo común (fichas, normas y fechas de lanzamiento de la web y la app) está en Notion, en «Coordinación editorial GTA 6 Español».
 
 | Área | Agentes | De qué se encarga |
 |---|---|---|
