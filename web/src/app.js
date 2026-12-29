@@ -2526,7 +2526,7 @@ backupInput.onchange = async () => {
   try {
     imported = readBackup(await file.text());
   } catch {
-    backupStatus.textContent = 'El archivo no es una copia válida de Atlas Leonida.';
+    backupStatus.textContent = 'El archivo no es una copia válida de Atlas Vice City GTAVI.';
     return;
   }
   const current = currentProgress();

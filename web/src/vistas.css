@@ -55,6 +55,7 @@ html[data-view="home"] .navigation{display:flex}
 @media(max-width:1180px){.navigation a .icon{display:none}.navigation a{padding-inline:6px;font-size:.82rem}}
 @media(max-width:960px) and (min-width:761px){.brand span{display:none}.navigation{gap:0}.navigation a{font-size:.8rem;padding-inline:5px}}
 @media(max-width:760px){:root{--top-h:54px}.top-inner,html[data-view="page"] .top-inner{width:calc(100% - 20px);grid-template-columns:1fr auto}.brand img{width:36px;height:36px}.top-button{width:40px;height:40px}}
+@media(max-width:350px){.brand{gap:7px}.brand strong{font-size:.95rem}.brand img{width:32px;height:32px}}
 
 /* ---------- Inicio de acceso rápido ---------- */
 .inicio{position:relative;isolation:isolate;padding-bottom:28px}

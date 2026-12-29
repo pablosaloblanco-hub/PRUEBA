@@ -13,7 +13,7 @@ function syncDisplay() {
   install.hidden = installed;
   installButton.hidden = installed || !installPrompt;
   if (installed) {
-    installStatus.textContent = 'Atlas Leonida está abierto como app.';
+    installStatus.textContent = 'Atlas Vice City GTAVI está abierto como app.';
     installStatus.hidden = false;
   }
 }
@@ -67,7 +67,7 @@ installButton.addEventListener('click', async () => {
 
 addEventListener('appinstalled', () => {
   installPrompt = undefined;
-  installStatus.textContent = 'Atlas Leonida se ha instalado.';
+  installStatus.textContent = 'Atlas Vice City GTAVI se ha instalado.';
   installStatus.hidden = false;
   syncDisplay();
 });
