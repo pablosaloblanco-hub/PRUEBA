@@ -70,7 +70,7 @@ const points = [
 
   ['couch-potato','weapon','Couch Potato Mustang .357','Port Gellhorn',298,447,'En el exterior de una casa móvil junto a Tanglewood Lane. Busca el sofá suspendido de un árbol.','couch',{approx:true}],
   ['scrapper','weapon','Scrapper VF5C','Port Gellhorn',228,442,'Variante que se encuentra en el piso superior del motel usado por Kolt & Associates.','arms',{approx:true}],
-  ['lyle-38','weapon','Lyle’s H&L .38','Leonida Norte',453,183,'Busca el maletero de un coche abandonado dentro de un granero de Bonanza.','arms',{approx:true}],
+  ['lyle-38','weapon','Lyle’s H&L .38','Leonida Norte',453,183,'En un cobertizo abandonado en lo alto de una colina, al sur de Bonanza: se entra por la puerta lateral. Según una sola guía, está en el maletero del coche que hay dentro (pendiente de verificación).','arms',{approx:true}],
   ['ride-free','weapon','Ride Free H&L .38','Ambrosia',463,443,'Está en la oficina del escondite de Final Chapter, cerca de Ambrosia.','arms',{approx:true}],
   ['cargo-38','weapon','Cargo H&L .38','Vice City',687,669,'Variante escondida en un contenedor de carga en el puerto de Vice City.','arms',{approx:true}],
   ['w-22','weapon','Kingfishers W-22','Grassrivers',421,874,'En un estuche del edificio principal de Fishing Shacks, en Wetman Bay.','arms',{approx:true}],

@@ -26,16 +26,17 @@ export const regionesCorregidas = {
   'veh-sludge-wraith-injection':'Ambrosia',
   'veh-wymans-67-dominator-buggy':'Ambrosia',
   'arma-turnt-nipper-38':'Vice City',
-  // Por sus vecinas (Featherstone Islands y el parque de Mount Kalaga)
+  // Por sus vecinas: fuera de las 5 reglas, manda la región de las fichas de al lado
   'featherstone':'Mount Kalaga',
   'tatmag-even-death-cant-part-us-one-life-one-love':'Mount Kalaga',
+  'state-prison':'Ambrosia',
+  'haunted-car':'Leonida Norte',
   // Regla 1
   'arma-redneck-w-22':'Mount Kalaga',
   // Regla 2
   'scan-monument-of-leonidan-supremacy':'Mount Kalaga',
   'med-red-rocks':'Mount Kalaga',
-  'arma-hellspawn-comshot-12':'Ambrosia',
-  'state-prison':'Ambrosia',
+  'arma-hellspawn-comshot-12':'Mount Kalaga',
   // Regla 3
   'veh-driveshaft-sovereign':'Vice City',
   'veh-elven-queen-youga':'Vice City',
@@ -45,5 +46,9 @@ export const regionesCorregidas = {
   'scan-triangler-sculpture':'Leonida Keys',
   'arma-chronic-vatra':'Vice City',
   'ammu-richardson-hunting-supplies':'Vice City',
-  'veh-gator-shack-bison':'Vice City'
+  'veh-gator-shack-bison':'Vice City',
+  'scan-vibrant-pond':'Grassrivers',
+  // Regla 5
+  'mod-one-eyed-willies':'Costa Este',
+  'sf-freddie':'Costa Este'
 };

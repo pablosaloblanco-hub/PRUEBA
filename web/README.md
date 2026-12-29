@@ -418,8 +418,12 @@ caían en otra región:
    en Vice City.
 5. El norte del condado de Leonard es Costa Este.
 
+Fuera de estas 5 reglas manda la región de las fichas vecinas (así van la cárcel
+estatal, las Featherstone Islands o el coche encantado).
+
 `npm run comprobar` falla si una ficha no comparte región con ninguna de sus 9
-vecinas del mapa: al añadir o mover una ficha, ponle la región de estas reglas.
+vecinas del mapa o si una de las fichas ancla de cada regla cambia de región (una
+corrección nueva en `atlas-regiones.js` necesita su ancla): al añadir o mover una ficha, ponle la región de estas reglas.
 
 ## Fuentes editoriales y recursos
 

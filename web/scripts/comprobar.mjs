@@ -1344,6 +1344,9 @@ async function ampliacion(browser) {
   const juntas = fichas.filter((entry) => entries.some((other) => other !== entry && Math.hypot(other.x - entry.x,other.y - entry.y) < 2 && !(entry.posicionGtavimap && other.posicionGtavimap))).map((entry) => entry.id);
   check(!juntas.length,`ampliación: ninguna ficha nueva cae encima de otra (≥ 2 unidades), salvo las que GTAVIMap pone juntas${juntas.length ? ' → ' + juntas.join(', ') : ''}`);
   const fix = (id) => byId.get(id);
+  const cajasOperacion = {2:['nova','farm-fix','thirsty-wolf-safe','sunrise-rv','palmer-safe','watson-safehouse','janjak-safe','drip-drops-safe','chatfield-safe','carrier-warehouse-safe'],3:['casa-guardia','saber-cuba-safe','saber-balsero-safe']};
+  const cajasMal = Object.entries(cajasOperacion).flatMap(([capitulo,ids]) => ids.filter((id) => fix(id).capitulo !== Number(capitulo) || !fix(id).adulto));
+  check(!cajasMal.length,`cajas: las 13 de operaciones ilegales van +18 y en el capítulo 2 (3 las de Guardia Brothers)${cajasMal.length ? ' → ' + cajasMal.join(', ') : ''}`);
   check(fix('thirsty-wolf-safe').code === '1982' && fix('thirsty-wolf-safe').trust !== 'disputed' && fix('applesauce-bobcat').code === '360782','correcciones: Thirsty Wolf lleva 1982 y el Applesauce Bobcat, 360782');
   check(fix('key-phoenix').x === 680 && fix('key-phoenix').y === 584 && fix('key-phoenix').body.includes('más adelante en la historia')
     && fix('casa-guardia').x === 575 && fix('casa-guardia').approx && fix('jason-refugio').body.includes('se cierra al terminar el capítulo 1'),'correcciones: Penumbra FF en Vespucci Island con aviso, Casa Guardia junto a Little Cuba y aviso en la casa de Key Lento');
@@ -1412,11 +1415,14 @@ async function ampliacion(browser) {
   await page.locator('#results [data-id="drones-tisha-wocka"]').click();
   const drones = await ficha.locator('.entry-sources a.source').evaluateAll((nodes) => nodes.map((node) => node.href));
   check(drones.length === 2 && drones.every((href) => href.startsWith('https://')) && (await ficha.textContent()).includes('Pendiente de confirmar en partida'),'ampliación: una furgoneta de drones enlaza sus 2 fuentes https y avisa de que falta confirmarla');
-  await buscarEn(page,'Thirsty Wolf caja');
-  await page.locator('#results [data-id="thirsty-wolf-safe"]').click();
+  // Las cajas de operaciones ilegales van como su botín: ocultas por defecto.
+  await buscarEn(page,'Thirsty Wolf');
+  check(!(await page.locator('#results [data-id="thirsty-wolf-safe"]').count()) && await page.locator('#results [data-id="thirsty-wolf-pool"]').count() === 1,'cajas: la de Thirsty Wolf no sale por defecto en el buscador del mapa y el billar del mismo bar, sí');
+  await buscarEn(page,'Pelican Valley');
+  await page.locator('#results [data-id="pelican-safe"]').click();
   const reveal = ficha.locator('[data-action="code"]',{hasText:'Mostrar código'});
   if (await reveal.count()) await reveal.click();
-  check((await ficha.locator('.code').textContent()) === '1982','correcciones: la ficha de Thirsty Wolf ya enseña la combinación 1982');
+  check((await ficha.locator('.code').textContent()) === '0072','cajas: la de Pelican Valley, que no es de una operación, sale por defecto y enseña su combinación');
   await buscarEn(page,'Final Flush');
   await page.locator('#results [data-id="final-flush"]').click();
   if (await reveal.count()) await reveal.click();
@@ -1809,6 +1815,14 @@ async function enlacesAntiguos(browser) {
   }));
   check(medidas.acciones.length >= 3 && medidas.relacionadas.length >= 1 && [...medidas.acciones,...medidas.relacionadas].every((alto) => alto >= 44),
     `ficha a 360 px: «Guardar», «Añadir a ruta», «Enlace» y la ficha relacionada miden 44 px de alto o más (${medidas.acciones.join(', ')} · ${medidas.relacionadas.join(', ')})`);
+  await phone.goto(base + '/?p=pelican-safe');
+  await phone.waitForSelector('#detail:not([hidden]) [data-action="code"]',{timeout:10000}).catch(() => {});
+  await phone.waitForTimeout(600);
+  const tactiles = await phone.evaluate(() => ['visit','code','close'].map((accion) => {
+    const caja = document.querySelector(`#detail [data-action="${accion}"]`)?.getBoundingClientRect();
+    return caja ? [Math.round(caja.width),Math.round(caja.height)] : [0,0];
+  }));
+  check(tactiles.every(([ancho,alto]) => ancho >= 44 && alto >= 44),`ficha a 360 px: «Marcar como encontrado», «Mostrar código» y «Cerrar ficha» miden 44 px o más (${tactiles.map((caja) => caja.join('×')).join(', ')})`);
   check(medidas.credito >= 12,`mapa a 360 px: el crédito «${mapCredit}» va a ${medidas.credito} px (12 o más)`);
   check(medidas.texto.includes('Hauners H-AT (gratis en el búnker de Balsero)') && medidas.texto.includes('Arma de tienda · Armas pesadas · Capítulo 1 (estimado)')
     && !medidas.texto.includes('Arma única') && medidas.texto.includes('Pendiente de verificación · 1 fuente'),
@@ -2186,7 +2200,7 @@ const fueraConocidos = ['meditation_jasons_house','easter_egg_key_lento_los_sant
 // Fichas que GTAVIMap pondría lejos del sitio que nombra su texto (2 fuentes):
 // clasificacion.json → no_mover (23/12). Se usa si no hay trabajo/gtavimap.
 const noMoverConocidos = ['veh-diamond-jubilee','veh-cherry-popper-boxville','pns-salton','veh-bloodbath-phoenix','veh-revenant-gauntlet','veh-yesteryear-boomazoom',
-  'old-goliath-scan','thicc-herbie-scan','ride-free','hamlet-bmx'];
+  'thicc-herbie-scan','ride-free','hamlet-bmx'];
 const fueraProtagonistas = ['easter_egg_ghost_ship_lighthouse','easter_egg_ghost_ship_journal','easter_egg_ghost_ship_wreck','waink_st_lucia_lighthouse'];
 const idCapa = (clave) => 'gv-' + clave.replace(/^native_/,'').toLowerCase().replace(/_/g,'-');
 
@@ -2236,14 +2250,32 @@ async function capasGtavimap(browser) {
     check(Object.entries(regionesCorregidas).every(([id,region]) => vistas.has(id) && datosAtlas.regions.includes(region) && todas.find((entry) => entry.id === id).region === region),
       `regiones: las ${Object.keys(regionesCorregidas).length} correcciones de atlas-regiones.js apuntan a fichas que existen y se aplican`);
   }
+  // Fichas ancla de cada regla de frontera, escritas aparte de atlas-regiones.js:
+  // si se deshace una corrección o se rompe una regla, falla aquí.
+  {
+    const anclas = {
+      'Leonida Norte':['bonanza','tallaloko','bonanza-giant-scan','scan-outlaws-cabin','op-carter-mining-boathouse','arma-tallaloko-knife','arma-marabunta-grande-type-9','air-lummox','haunted-car'],
+      'Mount Kalaga':['paper-mill-scan','manifest-canyon','scan-lovers-lookout','arma-redneck-w-22','scan-monument-of-leonidan-supremacy','med-red-rocks','arma-hellspawn-comshot-12','featherstone','tatmag-even-death-cant-part-us-one-life-one-love'],
+      'Ambrosia':['state-prison','ammu-tactical-outlet-guns','veh-sludge-wraith-injection','veh-wymans-67-dominator-buggy'],
+      'Vice City':['bugstars-burrito','arma-turnt-nipper-38','veh-driveshaft-sovereign','veh-elven-queen-youga','veh-acid-youga','veh-pacific-manchez','arma-chronic-vatra','ammu-richardson-hunting-supplies','veh-gator-shack-bison'],
+      'Leonida Keys':['scan-triangler-sculpture'],
+      'Grassrivers':['bobcat-key','scan-vibrant-pond','scan-buckskin-swamp-totem','grassrivers-visitor-center'],
+      'Costa Este':['mod-one-eyed-willies','sf-freddie','veh-freddies-dubsta','mount-hailes']
+    };
+    const {regionesCorregidas} = await import('../src/atlas-regiones.js');
+    const porId = new Map([...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha)].map((entry) => [entry.id,entry.region]));
+    const mal = Object.entries(anclas).flatMap(([region,lista]) => lista.filter((id) => porId.get(id) !== region).map((id) => `${id} (${porId.get(id)})`));
+    const sinAncla = Object.keys(regionesCorregidas).filter((id) => !Object.values(anclas).flat().includes(id));
+    check(!mal.length && !sinAncla.length,`regiones: las ${Object.values(anclas).flat().length} fichas ancla de las reglas de frontera están en su región${[...mal,...sinAncla].length ? ' → ' + [...mal,...sinAncla].join(', ') : ''}`);
+  }
   const {correccionesGtavimap,lejanasGtavimap,dudosasGtavimap} = await import('../src/atlas-gtavimap-ajustes.js');
   const corregidas = Object.keys(correccionesGtavimap);
   const movidas = [...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha)].filter((entry) => correccionesGtavimap[entry.id]);
-  check(corregidas.length === 309 && corregidas.every((id) => conocidas.has(id)) && movidas.every((entry) => entry.posicionGtavimap && entry.x === correccionesGtavimap[entry.id].x && entry.y === correccionesGtavimap[entry.id].y)
-    && lejanasGtavimap.length === 3 && lejanasGtavimap.every((id) => correccionesGtavimap[id]) && dudosasGtavimap.length === 14 && !dudosasGtavimap.some((id) => correccionesGtavimap[id]),
+  check(corregidas.length === 310 && corregidas.every((id) => conocidas.has(id)) && movidas.every((entry) => entry.posicionGtavimap && entry.x === correccionesGtavimap[entry.id].x && entry.y === correccionesGtavimap[entry.id].y)
+    && lejanasGtavimap.length === 3 && lejanasGtavimap.every((id) => correccionesGtavimap[id]) && dudosasGtavimap.length === 13 && !dudosasGtavimap.some((id) => correccionesGtavimap[id]),
     `gtavimap: ${corregidas.length} fichas pasan a la posición de GTAVIMap (${lejanasGtavimap.length} lejanas para revisar) y las ${dudosasGtavimap.length} dudosas no se tocan`);
   const quietas = [...fijas,...catalogo.fichasCatalogo.map(datosAtlas.ficha)].filter((entry) => noMover.includes(entry.id));
-  check(noMover.length === 10 && !noMover.some((id) => id in correccionesGtavimap) && noMover.every((id) => dudosasGtavimap.includes(id))
+  check(noMover.length === 9 && !noMover.some((id) => id in correccionesGtavimap) && noMover.every((id) => dudosasGtavimap.includes(id))
     && quietas.length === noMover.length && quietas.every((entry) => !entry.posicionGtavimap),
     `gtavimap: ninguna de las ${noMover.length} fichas de no_mover (su texto nombra otro sitio) está en las correcciones; van en las dudosas y conservan su posición`);
   // Estado (revisión del 23/12): «Probable» pide 2 fuentes contando GTAVIMap.

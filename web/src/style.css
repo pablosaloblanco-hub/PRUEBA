@@ -507,9 +507,10 @@ body.map-expanded{overflow:hidden}
 @media(max-width:760px){
   .detail{touch-action:pan-y}
   .detail-head{position:sticky;top:-15px;z-index:1;margin:-15px -15px 7px;padding:12px 15px 5px;background:#151b2b}
-  .detail-head .icon-button{min-height:40px;width:40px;flex:none}
-  .code-wrap .quiet{min-height:36px}
   /* Botones de la ficha y fichas relacionadas: 44 px para el dedo. */
+  .detail-head .icon-button{min-height:44px;width:44px;flex:none}
+  .code-wrap .quiet{min-height:44px;min-width:44px}
+  .detail .found-button{min-height:44px}
   .detail-actions .minor,.related-entries .minor{min-height:44px}
 }
 
