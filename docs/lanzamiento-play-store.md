@@ -141,7 +141,7 @@ Se cumple cuando estén hechos todos estos puntos:
 |---|---|
 | Web lista (mejoras, revisión y despliegue) | agentes `web` y `revisor-web`, con el permiso de Pablo para el PR y el despliegue |
 | Versión 2.2.0, compilación y revisión | agentes `app` y `revisor-web` |
-| Firma de subida y subida a la pista cerrada | Pablo (o CI con sus secretos) |
+| Firma de subida y subida a la pista cerrada | Claude con la clave nueva, con el sí de Pablo para cada subida |
 | Textos de la ficha y respuestas del cuestionario | Claude |
 | Capturas, gráfico y piezas para pedir testers y para el lanzamiento | ChatGPT (reparto de Notion), autorizadas por Pablo |
 | Contenido de la app en Play Console, grupo de testers y petición de producción | Pablo |
@@ -151,5 +151,5 @@ Se cumple cuando estén hechos todos estos puntos:
 1. **Dominio propio:** antes de la prueba cerrada o después.
 2. **Público objetivo:** 18 años o más (lo recomendado) o desde 16.
 3. **Datos de Play Console:** resueltos el 28/12. La versión subida es la 1.0.0 (`versionCode` 1), en prueba interna y en la prueba cerrada Alpha sin enviar a revisión.
-4. **Dónde se firma:** en su ordenador o en una CI con sus secretos.
+4. **Dónde se firma:** resuelto el 29/12 con la clave de subida nueva (ver «Estado de partida»).
 5. **Nombre en la tienda:** decidido por Pablo el 28/12, «Atlas Vice City GTAVI», también para la web y sabiendo el riesgo de marca. Sustituye a «Atlas de Leonida: guía fan» en todo este plan.
