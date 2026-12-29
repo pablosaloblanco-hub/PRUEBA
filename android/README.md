@@ -1,4 +1,4 @@
-# Atlas de Leonida para Android
+# Atlas Vice City GTAVI para Android
 
 Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive.
 
@@ -11,7 +11,7 @@ sin aportaciones de la comunidad) y el service worker, que limpia cachés de ver
 | Configuración | Valor |
 | --- | --- |
 | Identificador | `es.gta6espa.atlasleonida` |
-| Versión | `2.1.0` (`versionCode` 3) |
+| Versión | `2.2.0` (`versionCode` 4) |
 | Origen de la TWA | `https://atlas.gta6espa.workers.dev` (pruebas; dominio propio pendiente) |
 | Android | SDK objetivo 36. Android 7.0 (API 24) o posterior |
 | Herramientas | Gradle 8.13 con wrapper y Android Gradle Plugin 8.11.1 |
@@ -21,6 +21,30 @@ sin aportaciones de la comunidad) y el service worker, que limpia cachés de ver
 Todas las versiones conservan el paquete `es.gta6espa.atlasleonida` para
 actualizar la ficha existente de Google Play; crear una app independiente con
 otro paquete es una decisión de Pablo.
+
+### Versión 2.2.0 (`versionCode` 4)
+
+- Nombre nuevo de la app, «Atlas Vice City GTAVI» (Pablo, 28/12), en `app_name`
+  y en `ficha/ficha-es.txt`. El paquete y el origen de la TWA no cambian.
+- Se firma con la clave de subida creada el 29/12, que Play acepta desde el
+  31/12/2026 a las 9:40. La anterior se perdió y deja de valer.
+- Icono y splash con el logotipo actual de la web (`web/src/assets/brand.svg`,
+  la chincheta con el atardecer) en lugar de la brújula de la 1.0:
+  `res/drawable/atlas_logo.xml` (icono adaptativo y splash),
+  `res/drawable/atlas_fondo.xml` (fondo del icono adaptativo),
+  `res/mipmap-xxxhdpi/ic_launcher.png` y `ficha/icono-atlas-512.png`.
+- Color de fondo, barra de estado y barra de navegación `#0D1020`, el mismo que
+  `theme_color` y `background_color` de `web/src/app.webmanifest` desde el
+  Atlas v4 (hasta la 2.1.0 era `#10121C`).
+- Gráfico de la ficha (`ficha/grafico-atlas-1024x500.png`) con el nombre y el
+  logotipo nuevos, hecho por ChatGPT y revisado el 29/12.
+
+Compilada el 29/12 con Android SDK Platform 36, Build Tools 36.0.0 y JDK 21:
+`./gradlew :app:assembleDebug :app:bundleRelease :app:lintDebug` termina sin
+errores (lint: 0 errores y 2 avisos, `DataExtractionRules` y
+`MonochromeLauncherIcon`, que ya venían de la 2.0.0). `aapt2` confirma
+`versionCode` 4, `versionName` 2.2.0 y el nombre nuevo en el APK. No se ha
+probado en un dispositivo.
 
 ### Versión 2.1.0 (`versionCode` 3, aprobada por Pablo el 14/12)
 
@@ -84,13 +108,11 @@ necesita:
    subida se puede añadir su huella aparte. La entrada se genera con
    `python3 ficha/preparar-vinculo.py HUELLA`; la huella es pública, la clave
    no entra nunca en el repositorio.
-3. **Iconos y splash.** El icono adaptativo (`res/drawable/atlas_compass.xml`),
-   el icono antiguo (`res/mipmap-xxxhdpi/ic_launcher.png`), el icono de la
-   ficha (`ficha/icono-atlas-512.png`) y el gráfico de la ficha usan todavía los
-   acentos de la 1.0 (rosa `#FFA2CA`, turquesa `#7FE8D5`). Si el rediseño fija
-   los acentos en rosa `#FF5FA2` y turquesa `#65EFDA`, hay que regenerar los
-   cuatro a la vez para que no difieran, y revisar que el splash siga
-   encajando. Si cambia el fondo de la web, cambiar `app_background`.
+3. **Iconos y splash.** Desde la 2.2.0 salen de `web/src/assets/brand.svg`. Si
+   cambia el logotipo, hay que actualizar a la vez `res/drawable/atlas_logo.xml`,
+   `res/drawable/atlas_fondo.xml`, `res/mipmap-xxxhdpi/ic_launcher.png`,
+   `ficha/icono-atlas-512.png` y el gráfico de la ficha. Si cambia el fondo de la
+   web (`theme_color` del manifiesto), cambiar `app_background`.
 4. **Comprobación.** Con el APK instalado, `adb shell pm get-app-links
    es.gta6espa.atlasleonida` debe dar `verified` para el nuevo dominio; si no,
    la app se abre como pestaña de Chrome con barra de URL.
@@ -195,14 +217,14 @@ El plan completo de lanzamiento (fases, prueba cerrada, ficha, cuestionarios y r
   permiso de Pablo) y comprobar que `/.well-known/assetlinks.json` responde con
   estado 200, tipo JSON, sin redirecciones ni inicio de sesión, y que lleva la
   huella de la clave de firma de aplicaciones de Play.
-- Verificar en un dispositivo la 2.1.0 con la firma de distribución:
+- Verificar en un dispositivo la 2.2.0 con la firma de distribución:
   `adb shell pm get-app-links es.gta6espa.atlasleonida` debe dar `verified`
   para `atlas.gta6espa.workers.dev`, la app no debe enseñar barra de URL, y
   hay que probar los enlaces externos y el regreso a la app. La huella del APK
   de depuración puede diferir de las huellas asociadas al sitio.
-- Comprobar en el dispositivo que el splash sale con fondo `#10121C` y la
-  brújula centrada (la 2.0.0 y la 2.1.0 ya compilan con el SDK, pero no se han
-  probado en un dispositivo).
+- Comprobar en el dispositivo que el splash sale con fondo `#0D1020` y el
+  logotipo centrado, y que el icono se ve entero con la máscara del móvil
+  (ninguna versión desde la 2.0.0 se ha probado en un dispositivo).
 - Revisar la ficha, la política de privacidad, la declaración de datos y la
   clasificación antes de subir una versión.
 - Cuando haya dominio propio: nueva versión con el host cambiado en los tres

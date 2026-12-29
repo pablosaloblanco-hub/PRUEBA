@@ -9,12 +9,13 @@ Este plan pone en orden lo que falta, quién lo hace y cuánto tarda. Nada se su
 ## Estado de partida (Pablo, 25/12)
 - Pablo **subió una versión a Play Console pero no la llegó a publicar.** Eso significa que ya tiene una **clave de subida**, la que firmó ese paquete, y que Play ya ha creado la **clave de firma de aplicaciones**.
 - **Clave de subida:**
-  - Hay que seguir usando esa misma clave en todas las versiones.
+  - La original se perdió. El 29/12, con el sí de Pablo, se creó otra y se pidió el cambio en Play Console: **vale desde el 31/12/2026 a las 9:40**. Hasta entonces no se puede subir ninguna versión.
+  - Desde esa fecha hay que usar siempre la clave nueva.
   - Pablo debe guardar una copia del almacén y de sus contraseñas fuera del ordenador, nunca en el repositorio.
   - Si se pierde, se pide a Play que restablezca la clave de subida, y eso tarda días.
-- **Número de versión:** la versión nueva tiene que llevar un `versionCode` mayor que el de la subida. Hay que confirmar cuál fue. Si fue el 3 o uno menor, la 2.2.0 con el 4 vale.
+- **Número de versión:** la versión nueva tiene que llevar un `versionCode` mayor que el de la subida. La subida es la 1.0.0 con el 1 (visto en Play Console el 28/12), así que la 2.2.0 con el 4 vale.
 - **La versión sin publicar:** se queda como borrador y la sustituye la 2.2.0. No hace falta borrarla.
-- **Huellas de `assetlinks.json` (cotejadas en Play Console el 28/12):** Play usa tres para esta app: la de la clave anterior (`CC:2A…`), la clásica en uso (`04:E8…`) y la poscuántica (`DE:59…`). Faltaba la segunda y ya está en `web/src/.well-known/assetlinks.json`; hay que comprobarla en producción después del despliegue. La de la clave de subida es opcional.
+- **Huellas de `assetlinks.json` (cotejadas en Play Console el 28/12):** Play usa tres para esta app: la de la clave anterior (`CC:2A…`), la clásica en uso (`04:E8…`) y la poscuántica (`DE:59…`). Faltaba la segunda y ya está en `web/src/.well-known/assetlinks.json`; producción la sirve desde el 29/12. La de la clave de subida es opcional.
 
 ## Calendario en una línea
 
@@ -22,7 +23,7 @@ Este plan pone en orden lo que falta, quién lo hace y cuánto tarda. Nada se su
 Web lista ─► Preparar Play Console y versión 2.2.0 (1–3 días) ─► Prueba cerrada (14 días seguidos o más) ─► Pedir producción (revisión de hasta ~7 días) ─► Lanzamiento escalonado + campaña en redes
 ```
 
-Si la web queda lista y desplegada hacia el 28/12, la prueba cerrada puede empezar el 29–30/12. Con eso, se pide producción hacia el 13/01/2027 y se lanza en la segunda quincena de enero. **La parte que no se puede acortar son los 14 días de la prueba.**
+La 2.2.0 no se puede subir hasta el 31/12 a las 9:40, cuando empieza a valer la clave de subida nueva. Si se sube ese día y Play la aprueba enseguida, los 14 días acaban como pronto el 14/01/2027 y el lanzamiento queda para la segunda quincena de enero o después. **La parte que no se puede acortar son los 14 días de la prueba.**
 
 ## Las normas de Play que mandan (comprobadas el 25/12/2026)
 
@@ -30,14 +31,14 @@ Si la web queda lista y desplegada hacia el 28/12, la prueba cerrada puede empez
 |---|---|---|
 | Las cuentas personales creadas después del 13/11/2023 necesitan una **prueba cerrada con al menos 12 testers apuntados sin interrupción durante los últimos 14 días** antes de pedir producción. Las pruebas internas y las abiertas no cuentan. | Hay que buscar unos 20 testers para que nunca bajen de 12. Que usen la app de verdad: hay guías que cuentan rechazos por «poca participación». | [Ayuda de Play Console](https://support.google.com/googleplay/android-developer/answer/14151465) |
 | Desde el 31/08/2026, las apps nuevas y sus actualizaciones tienen que apuntar a **Android 16 (API 36)**. | Cumplido: la app ya apunta a SDK 36. Hacia agosto de 2027 habrá que subir a la API 37. | [Requisito de API objetivo](https://support.google.com/googleplay/android-developer/answer/11926878) |
-| **Propiedad intelectual y suplantación:** está prohibido usar marcas ajenas de forma que confunda sobre el origen, y los iconos, títulos o descripciones que sugieran una relación con otra empresa. Un «no oficial» no basta por sí solo. | Es **el mayor riesgo del lanzamiento** (ver «Riesgos»). Ni «GTA» ni «Rockstar» en el título ni en el icono, y nada de imágenes de Rockstar en la ficha de la tienda. | [Marcas](https://support.google.com/googleplay/android-developer/answer/9888072) · [Suplantación](https://support.google.com/googleplay/android-developer/answer/9888374) |
+| **Propiedad intelectual y suplantación:** está prohibido usar marcas ajenas de forma que confunda sobre el origen, y los iconos, títulos o descripciones que sugieran una relación con otra empresa. Un «no oficial» no basta por sí solo. | Es **el mayor riesgo del lanzamiento** (ver «Riesgos»). El nombre elegido por Pablo el 28/12, «Atlas Vice City GTAVI», lleva la marca y aumenta ese riesgo; Pablo lo aceptó. Ni «Rockstar» en el título, ni marcas ajenas en el icono, ni imágenes de Rockstar en la ficha de la tienda. | [Marcas](https://support.google.com/googleplay/android-developer/answer/9888072) · [Suplantación](https://support.google.com/googleplay/android-developer/answer/9888374) |
 
 ## Fase 0 · «La web está lista» (antes de tocar Play)
 
 Se cumple cuando estén hechos todos estos puntos:
 
 1. Las mejoras de los rótulos aprobadas por `revisor-web`, el PR del Atlas fusionado a `main` por Pablo, y producción desplegada desde una rama que lleve todo `main` (con su permiso).
-2. `https://atlas.gta6espa.workers.dev/.well-known/assetlinks.json` responde con estado 200, en JSON y sin redirecciones (comprobado el 25/12). Falta confirmar que una de sus dos huellas es la de la **clave de firma de aplicaciones de Play**: Play Console → Integridad de la aplicación → Firma de aplicaciones. La huella es pública; Pablo la copia y la cotejamos.
+2. `https://atlas.gta6espa.workers.dev/.well-known/assetlinks.json` responde con estado 200, en JSON y sin redirecciones (comprobado el 25/12). Producción sirve las tres huellas de Play desde el despliegue del 29/12 (comprobado ese día).
 3. Privacidad: la página `https://atlas.gta6espa.workers.dev/privacidad` funciona y dice que no hay cuentas, analítica ni publicidad. Antes del lanzamiento:
    - poner un correo de contacto (Play lo pide en la ficha y lo enseña en público: usar uno solo para la app, no el personal de Pablo);
    - comprobar con el agente `web` si el Worker guarda registros con IP (observabilidad de Cloudflare), para que la política y la declaración de datos digan lo mismo.
@@ -50,20 +51,20 @@ Se cumple cuando estén hechos todos estos puntos:
 
 ### Versión 2.2.0 (`versionCode` 4), agente `app`
 - **Host:** el definitivo, sea `workers.dev` o el dominio propio, cambiado en los tres sitios que dice `android/README.md`.
-- **Iconos y splash** con los colores de la web actual. Hoy los cuatro gráficos llevan todavía los acentos de la 1.0.
+- **Iconos y splash:** hechos en la 2.2.0 con el logotipo y el fondo actuales de la web. El gráfico de la ficha, también (29/12).
 - **Compilación:** `./gradlew :app:bundleRelease :app:lintDebug` aquí (la red permite el SDK de Google), y `revisor-web` revisa el cambio.
-- **Firma:** la firma de subida la pone Pablo en su ordenador. La otra opción es una CI con los secretos que él configure. El almacén y sus contraseñas no salen de su equipo.
-- **Prueba en un móvil:** `adb shell pm get-app-links es.gta6espa.atlasleonida` tiene que dar `verified`. Además hay que comprobar que no sale la barra de URL, que el splash se ve con fondo `#10121C`, que funcionan los enlaces externos y Atrás, y qué pasa sin conexión.
+- **Firma:** la clave de subida nueva está en la carpeta privada del proyecto, fuera del repositorio. Se firma con las variables que explica `android/README.md`, y Pablo guarda su propia copia.
+- **Prueba en un móvil:** `adb shell pm get-app-links es.gta6espa.atlasleonida` tiene que dar `verified`. Además hay que comprobar que no sale la barra de URL, que el splash se ve con fondo `#0D1020`, que funcionan los enlaces externos y Atrás, y qué pasa sin conexión.
 
 ### Ficha de la tienda: redacta Claude, crea las imágenes ChatGPT y autoriza Pablo
-- **Nombre:** «Atlas de Leonida: guía fan». Sin «GTA» ni «Rockstar».
+- **Nombre:** «Atlas Vice City GTAVI» (Pablo, 28/12, sabiendo el riesgo de marca).
 - **Descripción breve** (máximo 80 caracteres): «Mapa interactivo y guía fan en español: escondites, coches y coleccionables».
 - **Descripción larga:**
-  - Partir de `android/ficha/ficha-es.txt`, **quitando la frase de las «páginas privadas» y la «sesión autorizada»**, que es de cuando la web vivía en ChatGPT.
+  - La de `android/ficha/ficha-es.txt`, ya puesta al día.
   - Explicar el mapa, las capas, «Mi partida», «Sin spoilers» y «+18» ocultos por defecto, y que no hay cuentas.
   - Una sola mención descriptiva del juego, con el aviso «Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive».
 - **Imágenes:**
-  - Ya tenemos el icono de 512 px y el gráfico de 1024×500 en `android/ficha/`; se rehacen con los colores nuevos.
+  - El icono de 512 px y el gráfico de 1024×500 de `android/ficha/` ya llevan el nombre y el logotipo actuales.
   - Faltan **al menos 2 capturas de móvil**, mejor de 4 a 6.
   - Las capturas enseñan la interfaz (fichas, filtros, «Mi partida», búsqueda) y no llevan capturas de Rockstar en primer plano. Si se ve el mapa, que sea de lejos y con los rótulos propios.
   - Las crea ChatGPT siguiendo el reparto, a partir de capturas reales de la app.
@@ -127,7 +128,7 @@ Se cumple cuando estén hechos todos estos puntos:
 
 | Riesgo | Probabilidad | Qué hacemos |
 |---|---|---|
-| **Rechazo o retirada por propiedad intelectual.** La app enseña capturas oficiales de Rockstar y su mapa del juego vía GTAVIMap, y habla de su juego. | Media | Nombre e icono propios. Ficha sin capturas de Rockstar. Aviso «no oficial» visible. Créditos en la app. Si llega un rechazo, se lee el motivo exacto, se recurre por Play Console y Pablo decide si la versión de la app quita las capturas oficiales. Si Rockstar o Take-Two lo piden, se retira lo que pidan. |
+| **Rechazo o retirada por propiedad intelectual.** La app enseña capturas oficiales de Rockstar y su mapa del juego vía GTAVIMap, habla de su juego y lleva «GTAVI» y «Vice City» en el nombre (riesgo aceptado por Pablo el 28/12). | Alta | Icono propio. Tener pensado otro nombre sin «GTA» por si Play lo rechaza. Ficha sin capturas de Rockstar. Aviso «no oficial» visible. Créditos en la app. Si llega un rechazo, se lee el motivo exacto, se recurre por Play Console y Pablo decide si la versión de la app quita las capturas oficiales. Si Rockstar o Take-Two lo piden, se retira lo que pidan. |
 | No llegar a 12 testers o que no usen la app | Media | Pedir 20. Recordatorios. Una actualización a mitad de prueba. |
 | La clasificación sale alta (16 o 18) | Alta | Se acepta. Las fichas delicadas ya van ocultas por defecto y con textos neutros. |
 | La TWA se abre con barra de URL | Baja | Comprobar la huella de Play en `assetlinks.json` antes de subir, y `get-app-links` en un móvil. |
@@ -140,7 +141,7 @@ Se cumple cuando estén hechos todos estos puntos:
 |---|---|
 | Web lista (mejoras, revisión y despliegue) | agentes `web` y `revisor-web`, con el permiso de Pablo para el PR y el despliegue |
 | Versión 2.2.0, compilación y revisión | agentes `app` y `revisor-web` |
-| Firma de subida y subida a la pista cerrada | Pablo (o CI con sus secretos) |
+| Firma de subida y subida a la pista cerrada | Claude con la clave nueva, con el sí de Pablo para cada subida |
 | Textos de la ficha y respuestas del cuestionario | Claude |
 | Capturas, gráfico y piezas para pedir testers y para el lanzamiento | ChatGPT (reparto de Notion), autorizadas por Pablo |
 | Contenido de la app en Play Console, grupo de testers y petición de producción | Pablo |
@@ -150,5 +151,5 @@ Se cumple cuando estén hechos todos estos puntos:
 1. **Dominio propio:** antes de la prueba cerrada o después.
 2. **Público objetivo:** 18 años o más (lo recomendado) o desde 16.
 3. **Datos de Play Console:** resueltos el 28/12. La versión subida es la 1.0.0 (`versionCode` 1), en prueba interna y en la prueba cerrada Alpha sin enviar a revisión.
-4. **Dónde se firma:** en su ordenador o en una CI con sus secretos.
+4. **Dónde se firma:** resuelto el 29/12 con la clave de subida nueva (ver «Estado de partida»).
 5. **Nombre en la tienda:** decidido por Pablo el 28/12, «Atlas Vice City GTAVI», también para la web y sabiendo el riesgo de marca. Sustituye a «Atlas de Leonida: guía fan» en todo este plan.
