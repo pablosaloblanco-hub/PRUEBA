@@ -51,10 +51,10 @@ Se cumple cuando estén hechos todos estos puntos:
 
 ### Versión 2.2.0 (`versionCode` 4), agente `app`
 - **Host:** el definitivo, sea `workers.dev` o el dominio propio, cambiado en los tres sitios que dice `android/README.md`.
-- **Iconos y splash** con los colores de la web actual. Hoy los cuatro gráficos llevan todavía los acentos de la 1.0.
+- **Iconos y splash:** hechos en la 2.2.0 con el logotipo y el fondo actuales de la web. Falta el gráfico de la ficha.
 - **Compilación:** `./gradlew :app:bundleRelease :app:lintDebug` aquí (la red permite el SDK de Google), y `revisor-web` revisa el cambio.
 - **Firma:** la firma de subida la pone Pablo en su ordenador. La otra opción es una CI con los secretos que él configure. El almacén y sus contraseñas no salen de su equipo.
-- **Prueba en un móvil:** `adb shell pm get-app-links es.gta6espa.atlasleonida` tiene que dar `verified`. Además hay que comprobar que no sale la barra de URL, que el splash se ve con fondo `#10121C`, que funcionan los enlaces externos y Atrás, y qué pasa sin conexión.
+- **Prueba en un móvil:** `adb shell pm get-app-links es.gta6espa.atlasleonida` tiene que dar `verified`. Además hay que comprobar que no sale la barra de URL, que el splash se ve con fondo `#0D1020`, que funcionan los enlaces externos y Atrás, y qué pasa sin conexión.
 
 ### Ficha de la tienda: redacta Claude, crea las imágenes ChatGPT y autoriza Pablo
 - **Nombre:** «Atlas Vice City GTAVI» (Pablo, 28/12, sabiendo el riesgo de marca).
@@ -64,7 +64,7 @@ Se cumple cuando estén hechos todos estos puntos:
   - Explicar el mapa, las capas, «Mi partida», «Sin spoilers» y «+18» ocultos por defecto, y que no hay cuentas.
   - Una sola mención descriptiva del juego, con el aviso «Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive».
 - **Imágenes:**
-  - Ya tenemos el icono de 512 px y el gráfico de 1024×500 en `android/ficha/`; se rehacen con los colores nuevos.
+  - El icono de 512 px de `android/ficha/` ya lleva el logotipo actual. El gráfico de 1024×500 hay que rehacerlo: tiene el nombre antiguo, la brújula y «GTA 6 ESPAÑOL».
   - Faltan **al menos 2 capturas de móvil**, mejor de 4 a 6.
   - Las capturas enseñan la interfaz (fichas, filtros, «Mi partida», búsqueda) y no llevan capturas de Rockstar en primer plano. Si se ve el mapa, que sea de lejos y con los rótulos propios.
   - Las crea ChatGPT siguiendo el reparto, a partir de capturas reales de la app.
