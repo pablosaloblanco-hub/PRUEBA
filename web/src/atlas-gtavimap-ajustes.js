@@ -40,6 +40,7 @@ export const correccionesGtavimap = {
   "veh-queen-bee-paragon": {x:688.1,y:443.5}, // Queen Bee Paragon: de (681; 391), a 53 unidades
   "veh-emancipator-stallion": {x:437.9,y:418.5}, // Emancipator Stallion: de (389; 407,4), a 50,1 unidades
   "arma-drug-mule-kz-59": {x:219.2,y:948}, // Drug Mule KZ-59: de (192; 990), a 50 unidades
+  "old-goliath-scan": {x:450.8,y:404.1}, // Escaneo WAiNK: Old Goliath: de (496; 419), a 47,6 unidades; enlace manual
   "bobcat-carcass": {x:314.2,y:816}, // Bobcat Key Carcass: de (294; 773), a 47,5 unidades; enlace manual
   "fatal-incursion-scan": {x:448.9,y:1036.6}, // Escultura WAiNK: Fatal Incursion Plaque: de (481; 1006), a 44,3 unidades; enlace manual
   "w-22": {x:385.2,y:899}, // Kingfishers W-22: de (421; 874), a 43,7 unidades; enlace manual
@@ -339,7 +340,6 @@ export const dudosasGtavimap = [
   "arma-hunters-laird-350", // Hunter's Laird 350: 11 candidatos, el más cercano a 36,5
   "mod-coastal-auto", // Coastal Auto Care: 2 candidatos, el más cercano a 22,1
   "mod-euroform", // Euroform Automotive: 2 candidatos, el más cercano a 8,4
-  "old-goliath-scan", // Escaneo WAiNK: Old Goliath: no se mueve. El texto de la ficha dice «Sycamore Avenue, en el noreste de Ambrosia»; GTAVIMap lo pone 48 unidades al oeste, al noroeste de Ambrosia. El LÉEME dice «Magnolia Road, al noroeste», como GTAVIMap: falta revisar el texto de la ficha.
   "thicc-herbie-scan", // Escaneo WAiNK: Thicc Herbie: no se mueve. La ficha marca el mirador de Abismo Key desde el que se escanea el dirigible; GTAVIMap marca el dirigible, en Maroon Key, a 34 unidades.
   "ride-free", // Ride Free H&L .38: no se mueve. El texto de la ficha dice «oficina del escondite de Final Chapter»; GTAVIMap lo pone a 68 unidades, lejos de los demás objetos de ese escondite (hacia 484, 415).
   "hamlet-bmx", // BMX de Hamlet: no se mueve. El texto de la ficha dice «al norte de Hamlet»; GTAVIMap la pone en el centro de Hamlet, a menos de 2 unidades de la ficha de una revista de estilo.

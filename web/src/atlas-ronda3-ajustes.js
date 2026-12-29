@@ -24,8 +24,8 @@ export const correccionesRonda3 = {
   'the-vault-radio': {capitulo:3,capituloNota:'estimado',x:597,y:614},
   'black-eagle-door': {x:503,y:574},
   'black-eagle-safe': {x:508,y:578},
-  'carrier-warehouse-safe': {x:514,y:608},
-  'saber-balsero-safe': {x:562,y:613},
+  'carrier-warehouse-safe': {x:514,y:608,capitulo:2,capituloNota:'según la banda',adulto:true},
+  'saber-balsero-safe': {x:562,y:613,capitulo:3,capituloNota:'estimado',adulto:true},
   'wonder-whale': {x:488,y:1009},
   'moonstone-door': {x:495,y:987},
   'brian-lockup': {x:500,y:997},
@@ -33,14 +33,28 @@ export const correccionesRonda3 = {
   'base-outcrop': {x:441,y:276},
   'quarry-railroad': {x:378,y:696},
   'quarry-conveyor': {x:387,y:704},
-  'palmer-safe': {x:337,y:806},
+  'palmer-safe': {x:337,y:806,capitulo:2,capituloNota:'según la banda',adulto:true},
   'bobcat-carcass': {x:294,y:773},
   'pelican-safe': {x:418,y:843},
-  'sunrise-rv': {x:464,y:889},
+  'sunrise-rv': {x:464,y:889,capitulo:2,capituloNota:'según la banda',adulto:true},
   'grassrivers-visitor-center': {x:483,y:899},
   'jason-refugio': {x:504,y:994},
   // Botín de operaciones ilegales y fichas que comparten elemento con el
   // catálogo: mismo capítulo y +18 que su operación o que su arma o vehículo.
+  // Cajas fuertes de operaciones ilegales: no se abren sin hacer la operación
+  // (gta.guide y PowerPyx, 28/12), así que van como su botín. Las de Guardia
+  // Brothers, en el capítulo 3 por prudencia: una fuente las pone tras una
+  // misión posterior.
+  'nova': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'farm-fix': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'thirsty-wolf-safe': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'watson-safehouse': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'janjak-safe': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'drip-drops-safe': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'chatfield-safe': {capitulo:2,capituloNota:'según la banda',adulto:true},
+  'casa-guardia': {capitulo:3,capituloNota:'estimado',adulto:true},
+  'saber-cuba-safe': {capitulo:3,capituloNota:'estimado',adulto:true},
+  'lyle-38': {capitulo:3,capituloNota:'estimado'},
   'grx-556': {capitulo:2,capituloNota:'según la banda',adulto:true},
   'kolt-556': {capitulo:2,capituloNota:'según la banda',adulto:true},
   'polilla-negra': {capitulo:2,capituloNota:'según la banda',adulto:true},
