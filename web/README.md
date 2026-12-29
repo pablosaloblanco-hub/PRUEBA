@@ -627,7 +627,7 @@ curl -sS https://atlas.gta6espa.workers.dev/api/community   # 404 en JSON
 `atlas`, 106 archivos). Ese mismo día se publicó el mapa oficial de Leonida en
 teselas (338 archivos, versión `0fc433e6`), con el mismo método. El 21/12/2026
 se publicaron las 107 fichas del informe de Gemini (339 archivos, versión
-`1b29c34e`; solo cambiaron 4). El 22/12/2026 se publicó la v4 (versión `908be429`) y el 25/12/2026, la v4 con el mapa del juego, la fase 1 de GTAVIMap, los rótulos en español y la búsqueda con los nombres del mapa (1.469 archivos, versión `b2b838bf`, desde `main` en `d826fe2`). El registro completo está en `docs/migracion-web-app.md`. En el entorno de Claude Code en la nube, el proxy cambia
+`1b29c34e`; solo cambiaron 4). El 22/12/2026 se publicó la v4 (versión `908be429`) y el 25/12/2026, la v4 con el mapa del juego, la fase 1 de GTAVIMap, los rótulos en español y la búsqueda con los nombres del mapa (1.469 archivos, versión `b2b838bf`, desde `main` en `d826fe2`). El 29/12/2026 se publicó con el nombre «Atlas Vice City GTAVI» y las fichas corregidas (versión `f3926805`, desde `main` en `a9407d9`). El registro completo está en `docs/migracion-web-app.md`. En el entorno de Claude Code en la nube, el proxy cambia
 la cabecera `Authorization` de todas las peticiones a `api.cloudflare.com` por
 el token guardado, así que la subida de archivos de wrangler (que usa un JWT
 propio) falla con 401. Se hizo así: los archivos se dejaron en un espacio KV
@@ -705,8 +705,6 @@ enviar algo a redes hace falta la revisión editorial y la aprobación de Pablo.
 
 ## Pendiente antes de publicar
 
-- Publicar la v4 en Cloudflare (`npm run publicar:cloudflare`), con permiso de
-  Pablo: en producción sigue la versión `1b29c34e` del 21/12, anterior a la v4.
 - Comprobar `/.well-known/assetlinks.json` en `atlas.gta6espa.workers.dev` y la
   TWA con una versión firmada para distribución. `npm run comprobar` prueba su
   contenido y sus cabeceras en `wrangler dev`.
