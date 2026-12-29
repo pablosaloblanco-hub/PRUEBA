@@ -9,7 +9,8 @@ Este plan pone en orden lo que falta, quién lo hace y cuánto tarda. Nada se su
 ## Estado de partida (Pablo, 25/12)
 - Pablo **subió una versión a Play Console pero no la llegó a publicar.** Eso significa que ya tiene una **clave de subida**, la que firmó ese paquete, y que Play ya ha creado la **clave de firma de aplicaciones**.
 - **Clave de subida:**
-  - Hay que seguir usando esa misma clave en todas las versiones.
+  - La original se perdió. El 29/12, con el sí de Pablo, se creó otra y se pidió el cambio en Play Console: **vale desde el 31/12/2026 a las 9:40**. Hasta entonces no se puede subir ninguna versión.
+  - Desde esa fecha hay que usar siempre la clave nueva.
   - Pablo debe guardar una copia del almacén y de sus contraseñas fuera del ordenador, nunca en el repositorio.
   - Si se pierde, se pide a Play que restablezca la clave de subida, y eso tarda días.
 - **Número de versión:** la versión nueva tiene que llevar un `versionCode` mayor que el de la subida. Hay que confirmar cuál fue. Si fue el 3 o uno menor, la 2.2.0 con el 4 vale.
@@ -56,7 +57,7 @@ Se cumple cuando estén hechos todos estos puntos:
 - **Prueba en un móvil:** `adb shell pm get-app-links es.gta6espa.atlasleonida` tiene que dar `verified`. Además hay que comprobar que no sale la barra de URL, que el splash se ve con fondo `#10121C`, que funcionan los enlaces externos y Atrás, y qué pasa sin conexión.
 
 ### Ficha de la tienda: redacta Claude, crea las imágenes ChatGPT y autoriza Pablo
-- **Nombre:** «Atlas de Leonida: guía fan». Sin «GTA» ni «Rockstar».
+- **Nombre:** «Atlas Vice City GTAVI» (Pablo, 28/12, sabiendo el riesgo de marca).
 - **Descripción breve** (máximo 80 caracteres): «Mapa interactivo y guía fan en español: escondites, coches y coleccionables».
 - **Descripción larga:**
   - Partir de `android/ficha/ficha-es.txt`, **quitando la frase de las «páginas privadas» y la «sesión autorizada»**, que es de cuando la web vivía en ChatGPT.

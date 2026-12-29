@@ -1,4 +1,4 @@
-# Atlas de Leonida para Android
+# Atlas Vice City GTAVI para Android
 
 Cuenta fan · No oficial · Sin relación con Rockstar Games ni Take-Two Interactive.
 
@@ -11,7 +11,7 @@ sin aportaciones de la comunidad) y el service worker, que limpia cachés de ver
 | Configuración | Valor |
 | --- | --- |
 | Identificador | `es.gta6espa.atlasleonida` |
-| Versión | `2.1.0` (`versionCode` 3) |
+| Versión | `2.2.0` (`versionCode` 4) |
 | Origen de la TWA | `https://atlas.gta6espa.workers.dev` (pruebas; dominio propio pendiente) |
 | Android | SDK objetivo 36. Android 7.0 (API 24) o posterior |
 | Herramientas | Gradle 8.13 con wrapper y Android Gradle Plugin 8.11.1 |
@@ -21,6 +21,15 @@ sin aportaciones de la comunidad) y el service worker, que limpia cachés de ver
 Todas las versiones conservan el paquete `es.gta6espa.atlasleonida` para
 actualizar la ficha existente de Google Play; crear una app independiente con
 otro paquete es una decisión de Pablo.
+
+### Versión 2.2.0 (`versionCode` 4)
+
+- Nombre nuevo de la app, «Atlas Vice City GTAVI» (Pablo, 28/12), en `app_name`
+  y en `ficha/ficha-es.txt`. El paquete y el origen de la TWA no cambian.
+- Se firma con la clave de subida creada el 29/12, que Play acepta desde el
+  31/12/2026 a las 9:40. La anterior se perdió y deja de valer.
+- Pendiente: el gráfico de la ficha (`ficha/grafico-atlas-1024x500.png`) lleva
+  todavía el nombre antiguo, y los iconos, los acentos de la 1.0.
 
 ### Versión 2.1.0 (`versionCode` 3, aprobada por Pablo el 14/12)
 
@@ -195,7 +204,7 @@ El plan completo de lanzamiento (fases, prueba cerrada, ficha, cuestionarios y r
   permiso de Pablo) y comprobar que `/.well-known/assetlinks.json` responde con
   estado 200, tipo JSON, sin redirecciones ni inicio de sesión, y que lleva la
   huella de la clave de firma de aplicaciones de Play.
-- Verificar en un dispositivo la 2.1.0 con la firma de distribución:
+- Verificar en un dispositivo la 2.2.0 con la firma de distribución:
   `adb shell pm get-app-links es.gta6espa.atlasleonida` debe dar `verified`
   para `atlas.gta6espa.workers.dev`, la app no debe enseñar barra de URL, y
   hay que probar los enlaces externos y el regreso a la app. La huella del APK

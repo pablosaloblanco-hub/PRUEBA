@@ -2,7 +2,7 @@ import argparse
 import json
 import re
 
-parser = argparse.ArgumentParser(description="Genera el vínculo de Google Play para Atlas de Leonida.")
+parser = argparse.ArgumentParser(description="Genera el vínculo de Google Play para Atlas Vice City GTAVI.")
 parser.add_argument("sha256", help="Huella del certificado de firma de aplicaciones de Google Play")
 args = parser.parse_args()
 fingerprint = args.sha256.upper()
