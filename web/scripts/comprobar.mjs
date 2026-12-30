@@ -1348,6 +1348,7 @@ async function ampliacion(browser) {
   const cajasMal = Object.entries(cajasOperacion).flatMap(([capitulo,ids]) => ids.filter((id) => fix(id).capitulo !== Number(capitulo) || !fix(id).adulto));
   check(!cajasMal.length,`cajas: las 13 de operaciones ilegales van +18 y en el capítulo 2 (3 las de Guardia Brothers)${cajasMal.length ? ' → ' + cajasMal.join(', ') : ''}`);
   check(fix('thirsty-wolf-safe').code === '1982' && fix('thirsty-wolf-safe').trust !== 'disputed' && fix('applesauce-bobcat').code === '360782','correcciones: Thirsty Wolf lleva 1982 y el Applesauce Bobcat, 360782');
+  check(fix('belpoint-wreck-safe').code === '731997' && ![fix('belpoint-wreck-safe').source,...fix('belpoint-wreck-safe').evidence].includes('dexertoSafes'),'correcciones: el yate de Belpoint lleva 731997 (4242 es la caja del Big Day Motel) y no cita la lista que lo confunde');
   check(fix('key-phoenix').x === 680 && fix('key-phoenix').y === 584 && fix('key-phoenix').body.includes('más adelante en la historia')
     && fix('casa-guardia').x === 575 && fix('casa-guardia').approx && fix('jason-refugio').body.includes('se cierra al terminar el capítulo 1'),'correcciones: Penumbra FF en Vespucci Island con aviso, Casa Guardia junto a Little Cuba y aviso en la casa de Key Lento');
   check(['leaf-links','mount-hailes'].every((id) => fix(id).body.includes('golf de 18 hoyos')) && ['sahara-arena','fleeca-field','howe-dairy'].every((id) => fix(id).body.includes('WAiNK'))
