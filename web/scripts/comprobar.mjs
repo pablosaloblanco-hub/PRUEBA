@@ -2806,6 +2806,35 @@ async function rotulosPoster(browser) {
   await context.close();
 }
 
+// «Mi partida»: con cifras de tres dígitos (el Atlas entero marcado), ningún
+// contador pisa el nombre de su categoría ni se sale de la tarjeta, tampoco con
+// la letra del sistema al 130 %.
+async function contadoresPartida(browser) {
+  const context = await browser.newContext({viewport:{width:360,height:800}});
+  const page = await context.newPage();
+  const done = watch(page,'contadores de Mi partida');
+  await page.goto(base + '/#mi-partida');
+  await page.waitForSelector('#progress-groups .progress-item');
+  const mal = [];
+  for (const letra of [16,20.8]) for (const ancho of [320,360,390,430,476,761,1280]) {
+    await page.setViewportSize({width:ancho,height:800});
+    mal.push(...await page.evaluate(({letra,ancho}) => {
+      document.documentElement.style.fontSize = `${letra}px`;
+      const caja = (nodo) => { const rango = document.createRange(); rango.selectNodeContents(nodo); return rango.getBoundingClientRect(); };
+      return [...document.querySelectorAll('#progress-groups .progress-item')].flatMap((item) => {
+        const cifra = item.querySelector('strong');
+        cifra.textContent = '288 / 288';
+        const a = caja(item.querySelector('span:not(.progress-ring)')), b = caja(cifra), tarjeta = item.getBoundingClientRect();
+        const pisa = a.right > b.left + .5 && a.left < b.right - .5 && a.bottom > b.top + 1 && a.top < b.bottom - 1;
+        return pisa || Math.max(a.right,b.right) > tarjeta.right + .5 ? [`${item.textContent.trim().split(/\s{2,}/)[0]} a ${ancho} px y letra de ${letra}`] : [];
+      });
+    },{letra,ancho}));
+  }
+  check(!mal.length,`Mi partida: los contadores no pisan el texto entre 320 y 1280 px, tampoco con la letra grande${mal.length ? ` (${mal.join('; ')})` : ''}`);
+  done();
+  await context.close();
+}
+
 // Móviles pequeños (revisión del 23/12): los botones del mapa no tapan los
 // créditos ni la brújula, y «Datos: GTAVIMap» se puede tocar (24 px de alto).
 async function pantallasPequenas(browser) {
@@ -2910,6 +2939,7 @@ try {
   }
   else console.log('AVISO sin medios/mapa.json: se omiten las pruebas del mapa oficial (descarga el póster y ejecuta `npm run mapa`)');
   await pantallasPequenas(browser);
+  await contadoresPartida(browser);
   await fallback(browser);
   await firstLoad(browser,'/');
   await firstLoad(browser,'/#explorar');
